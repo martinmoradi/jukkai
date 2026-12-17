@@ -22,8 +22,8 @@ export function animateHome(gsap: typeof Gsap) {
         defaults: { ease: 'none', duration: 1 },
       })
       .to('[data-hero-film]', { yPercent: 22 }, 0)
-      .to('[data-practice-link="studio"]', { xPercent: -14 }, 0)
-      .to('[data-practice-link="galerie"]', { xPercent: 14 }, 0);
+      .to('[data-title-studio]', { xPercent: -14 }, 0)
+      .to('[data-title-galerie]', { xPercent: 14 }, 0);
     // Two glimpses of blue move in counterpoint, then settle for reading.
     const opening = gsap.timeline({
       scrollTrigger: {

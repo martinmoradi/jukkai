@@ -1,5 +1,9 @@
 .hero {
   --title: min(9vw, 15.2svh);
+  /* Each second line steps towards the centre. The first step also drops the
+     accent of INTÉRIEUR between two letters: under the C it reads as a cedilla. */
+  --step-studio: 2.65em;
+  --step-galerie: 1.66em;
   /* Distance from the screen's foot to the last baseline, equal to the sides. */
   --foot: min(var(--gutter), 7svh);
   position: relative;
@@ -64,7 +68,6 @@
 }
 .hero h1 a {
   position: absolute;
-  transition: opacity 600ms var(--ease);
 }
 .architecture {
   top: calc(var(--header-height) + 1.8svh);
@@ -97,6 +100,12 @@
 .gallery .line + .line > span {
   animation-delay: 750ms;
 }
+.architecture .line + .line {
+  margin-left: var(--step-studio);
+}
+.gallery .line + .line {
+  margin-right: var(--step-galerie);
+}
 .gallery em {
   margin-right: 0.04em;
   font-style: italic;
@@ -111,55 +120,60 @@
   letter-spacing: -0.01em;
   animation: dim 1.4s 1.3s ease both;
 }
-.enter {
-  position: relative;
-  display: inline-block;
-  margin-top: 0.7em;
-  font-style: italic;
-}
-.enter::after {
+/* The navigation's separator, picked up again at the foot of the film: light
+   runs down the same line and nudges the arrowhead as it lands. */
+.cue {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
+  bottom: var(--foot);
+  left: calc(50% - 7.5px);
+  width: 15px;
+  height: clamp(56px, 15svh, 168px);
+  animation: dim 1.4s 1.5s ease both;
+}
+.cue span {
+  position: absolute;
+  inset: 0 7px 1px;
+  overflow: clip;
+  background: rgb(255 250 241 / 34%);
+}
+.cue span::before {
+  position: absolute;
+  inset: 0;
   content: '';
-  background: currentcolor;
+  background: linear-gradient(transparent, currentcolor 85%);
+  transform: translateY(-101%);
+  animation: fall 2.8s 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
 }
-/* Choosing one practice dims the other; the film follows. */
-.hero h1:has(a:focus-visible) a:not(:focus-visible) {
-  opacity: 0.28;
+.cue svg {
+  position: absolute;
+  bottom: 0;
+  width: 15px;
+  overflow: visible;
+  animation: land 2.8s 2.4s ease-out infinite;
 }
-@media (hover: hover) and (pointer: fine) {
-  .hero h1:has(a:hover) a:not(:hover) {
-    opacity: 0.28;
-  }
-  .enter:hover::after {
-    animation: redraw 900ms var(--ease);
-  }
-}
+/* Upright screens: the title keeps its width and the place takes its own line. */
 @media (max-aspect-ratio: 1/1) {
   .hero {
     --title: min(12.7vw, 11svh);
-  }
-}
-/* Phones: the place and the way in share the last line, under the title. */
-@media (max-aspect-ratio: 1/1) and (max-width: 700px) {
-  .hero {
-    --foot: 30px;
+    --step-studio: 1.3em;
+    --step-galerie: 1.3em;
+    --foot: clamp(30px, 4vw, 48px);
   }
   .gallery {
-    bottom: calc(var(--foot) + 74px);
+    bottom: calc(var(--foot) + clamp(74px, 12vw, 120px));
   }
   .place {
-    right: var(--gutter);
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    font-size: min(18px, 4.5vw);
+    font-size: clamp(14px, 4.5vw, 22px);
   }
-  .enter {
-    margin-top: 0;
+  .cue {
+    height: clamp(44px, 8vw, 72px);
+  }
+}
+/* Without the separator above, the arrow closes the line at the right. */
+@media (max-width: 540px) {
+  .cue {
+    right: calc(var(--gutter) - 2px);
+    left: auto;
   }
 }
 @keyframes dim {
@@ -172,21 +186,24 @@
     transform: translateY(108%);
   }
 }
-@keyframes redraw {
-  0% {
-    transform: scaleX(1);
-    transform-origin: right;
-  }
-  45% {
-    transform: scaleX(0);
-    transform-origin: right;
-  }
-  46% {
-    transform: scaleX(0);
-    transform-origin: left;
+@keyframes fall {
+  45%,
+  55% {
+    transform: none;
   }
   100% {
-    transform: scaleX(1);
-    transform-origin: left;
+    transform: translateY(101%);
+  }
+}
+@keyframes land {
+  0%,
+  38% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(5px);
+  }
+  85% {
+    transform: none;
   }
 }

@@ -54,10 +54,7 @@ const opening = HOME_FILM[0].image;
     <canvas aria-hidden='true' data-shots={JSON.stringify(shots)}></canvas>
   </div>
   <h1 id='home-title'>
-    <a
-      href='#architecture'
-      class={styles.architecture}
-      data-practice-link='studio'>
+    <a href='#architecture' class={styles.architecture} data-title-studio>
       <span class={styles.line}>
         <span>Architecture</span>
       </span>{' '}
@@ -65,7 +62,7 @@ const opening = HOME_FILM[0].image;
         <span>d’intérieur</span>
       </span>
     </a>{' '}
-    <a href='#galerie' class={styles.gallery} data-practice-link='galerie'>
+    <a href='#galerie' class={styles.gallery} data-title-galerie>
       <span class={styles.line}>
         <span>
           <em>&amp;</em> Galerie
@@ -76,12 +73,13 @@ const opening = HOME_FILM[0].image;
       </span>
     </a>
   </h1>
-  <div class={styles.place}>
-    <p>
-      Jukkai by Crystelle Terrasson, <br />à Châteaugiron, près de&nbsp;Rennes.
-    </p>
-    <a href='#esprit' class={styles.enter}>
-      Entrez
-    </a>
+  <p class={styles.place}>
+    Jukkai by Crystelle Terrasson, <br />à Châteaugiron, près de&nbsp;Rennes.
+  </p>
+  <div class={styles.cue} aria-hidden='true'>
+    <span></span>
+    <svg viewBox='0 0 15 9' fill='none'>
+      <path d='M.5.5l7 7 7-7' stroke='currentColor'></path>
+    </svg>
   </div>
 </section>
