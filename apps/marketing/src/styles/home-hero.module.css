@@ -30,13 +30,21 @@
 }
 .film {
   z-index: -1;
+  container-type: size;
 }
 .film img {
+  /* Match filmCrop before WebGL starts, including off-centre subjects. */
+  width: calc(max(100cqw, 100cqh * var(--aspect)) * var(--zoom));
+  max-width: none;
+  height: calc(max(100cqh, 100cqw / var(--aspect)) * var(--zoom));
   object-fit: cover;
-  object-position: var(--origin);
   filter: saturate(0.9);
-  transform-origin: var(--origin);
-  scale: var(--zoom);
+  translate: clamp(
+      100cqw - 100%,
+      100cqw * var(--frame-x) - 100% * var(--subject-x),
+      0px
+    )
+    clamp(100cqh - 100%, 100cqh * var(--frame-y) - 100% * var(--subject-y), 0px);
 }
 .film canvas {
   opacity: 0;

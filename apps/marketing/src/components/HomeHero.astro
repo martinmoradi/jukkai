@@ -34,10 +34,7 @@ const shots = await Promise.all(
   ),
 );
 const opening = HOME_FILM[0];
-// The opening shot places its subject at the same percentage in the frame.
-const origin = opening.framing.subject
-  .map((point) => point * 100 + '%')
-  .join(' ');
+const { subject, position } = opening.framing;
 ---
 
 <section
@@ -50,7 +47,14 @@ const origin = opening.framing.subject
       src={opening.image}
       widths={WIDTHS}
       sizes={sizesFor(opening.image)}
-      style={{ '--origin': origin, '--zoom': opening.from.zoom }}
+      style={{
+        '--aspect': opening.image.width / opening.image.height,
+        '--zoom': opening.from.zoom,
+        '--subject-x': subject[0],
+        '--subject-y': subject[1],
+        '--frame-x': position[0],
+        '--frame-y': position[1],
+      }}
       width={1440}
       quality={QUALITY}
       loading='eager'
