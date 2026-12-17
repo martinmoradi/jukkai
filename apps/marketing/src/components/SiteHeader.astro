@@ -8,6 +8,8 @@ interface Props {
 }
 const { contact = false } = Astro.props;
 const gallery = Astro.url.pathname.startsWith('/galerie');
+// The homepage opens on a photograph; scrolling then updates the tone.
+const tone = Astro.url.pathname === '/' ? 'photo' : 'light';
 const action = gallery
   ? { href: '#ouverture', label: 'Horaires et accès', shortLabel: 'Horaires' }
   : contact
@@ -22,6 +24,7 @@ const action = gallery
 <header
   class={styles.header}
   data-site-header
+  data-tone={tone}
   data-immersive={!contact || undefined}>
   <nav class={styles.navigation} aria-label='Navigation principale'>
     <div class={styles.identity}>

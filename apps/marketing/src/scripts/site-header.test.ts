@@ -1,0 +1,59 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { initSiteHeader } from './site-header';
+
+type Change = { target: Element; isIntersecting: boolean };
+let notify: (changes: Change[]) => void;
+
+const section = (id: string) => document.getElementById(id)!;
+const header = () => document.querySelector<HTMLElement>('[data-site-header]')!;
+
+beforeEach(() => {
+  vi.stubGlobal(
+    'IntersectionObserver',
+    class {
+      constructor(callback: (changes: Change[]) => void) {
+        notify = callback;
+      }
+      observe() {}
+    },
+  );
+  document.body.innerHTML = `
+    <header data-site-header data-tone="photo"></header>
+    <main>
+      <section id="hero" data-header-tone="photo" style="background-color: rgb(38, 27, 20)"></section>
+      <section id="story"></section>
+      <section id="studio" data-header-tone="dark" style="background-color: rgb(32, 27, 26)"></section>
+    </main>
+    <footer id="footer" data-header-tone="dark" style="background-color: rgb(68, 28, 25)"></footer>`;
+  initSiteHeader();
+});
+afterEach(() => vi.unstubAllGlobals());
+
+describe('site header', () => {
+  it('follows the section touching the navigation, not the ones below it', () => {
+    notify([
+      { target: section('story'), isIntersecting: true },
+      { target: section('studio'), isIntersecting: true },
+    ]);
+    expect(header().dataset.tone).toBe('light');
+    expect(header().style.getPropertyValue('--ground')).toBe('');
+
+    notify([{ target: section('story'), isIntersecting: false }]);
+    expect(header().dataset.tone).toBe('dark');
+    expect(header().style.getPropertyValue('--ground')).toBe('rgb(32, 27, 26)');
+  });
+
+  it('restores the earlier section when scrolling back up', () => {
+    notify([{ target: section('studio'), isIntersecting: true }]);
+    notify([{ target: section('story'), isIntersecting: true }]);
+    expect(header().dataset.tone).toBe('light');
+    expect(header().style.getPropertyValue('--ground')).toBe('');
+  });
+
+  it('tints itself with the footer at the end of the page', () => {
+    notify([{ target: section('footer'), isIntersecting: true }]);
+    expect(header().dataset.tone).toBe('dark');
+    expect(header().style.getPropertyValue('--ground')).toBe('rgb(68, 28, 25)');
+  });
+});
