@@ -54,15 +54,15 @@ const opening = HOME_FILM[0].image;
     <canvas aria-hidden='true' data-shots={JSON.stringify(shots)}></canvas>
   </div>
   <h1 id='home-title'>
-    <a href='#architecture' class={styles.architecture} data-title-studio>
+    <span class={styles.architecture} data-title-studio>
       <span class={styles.line}>
         <span>Architecture</span>
       </span>{' '}
       <span class={styles.line}>
         <span>d’intérieur</span>
       </span>
-    </a>{' '}
-    <a href='#galerie' class={styles.gallery} data-title-galerie>
+    </span>{' '}
+    <span class={styles.gallery} data-title-galerie>
       <span class={styles.line}>
         <span>
           <em>&amp;</em> Galerie
@@ -71,15 +71,20 @@ const opening = HOME_FILM[0].image;
       <span class={styles.line}>
         <span>d’art</span>
       </span>
-    </a>
+    </span>
   </h1>
   <p class={styles.place}>
     Jukkai by Crystelle Terrasson, <br />à Châteaugiron, près de&nbsp;Rennes.
   </p>
   <div class={styles.cue} aria-hidden='true'>
-    <span></span>
-    <svg viewBox='0 0 15 9' fill='none'>
-      <path d='M.5.5l7 7 7-7' stroke='currentColor'></path>
+    <svg viewBox='0 0 100 100' fill='none' stroke='currentColor'>
+      <circle cx='50' cy='50' r='49'></circle>
+      <circle cx='50' cy='50' r='49' pathLength='1' data-film-ring></circle>
     </svg>
+    {[0, 1].map(() => (
+      <svg viewBox='0 0 48 32' fill='none' stroke='currentColor'>
+        <path d='M1 16h45M37 2l9 14-9 14'></path>
+      </svg>
+    ))}
   </div>
 </section>

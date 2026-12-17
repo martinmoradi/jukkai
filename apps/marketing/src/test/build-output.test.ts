@@ -243,8 +243,6 @@ describe('published site', () => {
     expect(
       document.querySelector('h1')!.textContent.replace(/\s+/g, ' ').trim(),
     ).toBe('Architecture d’intérieur & Galerie d’art');
-    expect(document.querySelector('h1 a[href="#architecture"]')).not.toBeNull();
-    expect(document.querySelector('h1 a[href="#galerie"]')).not.toBeNull();
     expect(document.querySelector('#esprit')!.textContent).toContain(
       'Studio Terrasson',
     );
