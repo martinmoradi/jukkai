@@ -1,9 +1,9 @@
 .hero {
   /* Scale with both axes, leaving room beside D’ART for the centred cue. */
   --title: min(10vw, 7vw + 3.2svh, 15.2svh);
-  /* Align the two Ds beneath the H of ARCHITECTURE and the G of GALERIE. */
   --step-studio: 1.97em;
-  --step-galerie: 1.313em;
+  /* Let the curve of the G extend a little past the straight stem of the D. */
+  --step-galerie: 1.29em;
   --cue: clamp(56px, 6vw, 96px);
   /* Distance from the screen's foot to the last baseline, equal to the sides. */
   --foot: min(var(--gutter), 7svh);
