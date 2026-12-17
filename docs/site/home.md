@@ -1,7 +1,7 @@
 # Home
 
 **Status:** rebuild in review, related to [#164](https://github.com/martinmoradi/jukkai/issues/164). **URL:** `/`.
-**Last reviewed:** 2026-12-17.
+**Last reviewed:** 2026-12-18.
 
 ## Goal and segment
 
@@ -17,8 +17,17 @@ the studio project carousel, then a Galerie invitation. The magazine experience
 moves to the [Galerie page](galerie.md). The studio leads to a phone conversation
 through [Contact](contact.md). The Galerie leads to hours and directions.
 
-**Design proposal.** The blue of a banquette and a painted gaze introduce
-Crystelle and the transition from Studio Terrasson to Jukkai. The studio
+**Design proposal.** The introduction (`#esprit`) follows the film as an
+opening spread in three beats: the name (述懐, « Délivrer ce que le cœur
+gardait »), Crystelle and the move from Studio Terrasson to Jukkai, then her
+portrait beside the studio and the Galerie, with the vision line « Le même œil
+dessine les espaces et choisit les œuvres ». Missions and the team stay with the
+studio passage. Martin preferred the magazine edition's introduction, so its
+words return with a new layout. Crystelle disliked the window-light portrait;
+the Galerie portrait from Contact replaces it. The statement darkens word by
+word as it scrolls into view, and the portrait opens from a narrow window.
+With reduced motion everything is static. The Galerie page still repeats the
+name heading until its own introduction is written. The studio
 passage connects home and workplace examples to the choice between
 [design and a full mission](architecture/missions.md). The Galerie passage
 introduces Crystelle's selection, including artists from the region, and invites
