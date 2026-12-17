@@ -161,31 +161,30 @@
   border-radius: 50%;
   animation: dim 1.4s 1.5s ease both;
 }
+/* Keep the ring transforms separate from the masked SVG shimmer. */
+.cue::before,
+.cue::after {
+  position: absolute;
+  inset: 1.5%;
+  content: '';
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.42;
+  transition:
+    transform 550ms cubic-bezier(0.25, 0.65, 0.3, 1),
+    opacity 400ms ease;
+}
+.cue::after {
+  inset: 12.3%;
+  opacity: 0.65;
+}
 .cue svg {
   display: block;
   width: 100%;
-  overflow: visible;
   stroke-width: 2;
-}
-.cue circle {
-  opacity: 0.42;
-  fill: #ffd68a;
-  fill-opacity: 0;
-  stroke-width: 1;
-  transform-origin: center;
-  transition:
-    transform 600ms var(--ease),
-    fill-opacity 400ms ease,
-    opacity 400ms ease;
-}
-.cue circle + circle {
-  opacity: 0.65;
-  stroke-width: 1.35;
-}
-.cue g {
   transition: transform 500ms var(--ease);
 }
-.cue g > path {
+.cue path {
   opacity: 0.8;
 }
 /* A brighter leading edge leaves a longer, softer tail up the shaft. */
@@ -200,25 +199,24 @@
 }
 /* Touch browsers can keep :hover latched when returning from the introduction. */
 @media (not (any-pointer: coarse)) {
-  .cue:is(:hover, :focus-visible) circle:first-child {
+  .cue:is(:hover, :focus-visible)::before {
     opacity: 0.72;
   }
-  .cue:is(:hover, :focus-visible) circle + circle {
+  .cue:is(:hover, :focus-visible)::after {
     opacity: 1;
-    fill-opacity: 0.13;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .cue:is(:hover, :focus-visible) circle:first-child {
-      transform: scale(1.05);
+    .cue:is(:hover, :focus-visible)::before {
+      transform: scale(1.075);
     }
-    .cue:is(:hover, :focus-visible) g {
-      transform: translateY(4px);
+    .cue:is(:hover, :focus-visible) svg {
+      transform: translateY(4%);
     }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cue:active g {
-    transform: translateY(6px);
+  .cue:active svg {
+    transform: translateY(6%);
   }
 }
 /* Only stack the place and title when the header loses its separator. */
