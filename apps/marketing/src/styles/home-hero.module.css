@@ -109,9 +109,6 @@
 .caption {
   transition: opacity 350ms;
 }
-.caption span {
-  margin-left: 14px;
-}
 @media (not (any-pointer: coarse)) {
   .hero:has(.gallery:is(:hover, :focus-visible)) .frames img + img {
     opacity: 1;
@@ -134,9 +131,6 @@
   .caption {
     line-height: 1.6;
     text-align: right;
-  }
-  .caption span {
-    display: block;
   }
   .scroll {
     gap: 10px;
@@ -193,9 +187,6 @@
 @media (max-width: 360px) {
   .bottom {
     font-size: 10px;
-  }
-  .caption span {
-    margin-left: 0;
   }
   .scroll {
     gap: 6px;
