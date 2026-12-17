@@ -49,6 +49,10 @@
   grid-template-columns: repeat(2, 1fr);
   grid-column: 2;
   gap: clamp(18px, 1.6vw, 32px);
+  /* Keep the separator and arrow on the same pixel grid. */
+  @supports (width: round(1px, 2px)) {
+    gap: clamp(18px, round(1.6vw, 2px), 32px);
+  }
 }
 .activities::before {
   position: absolute;
@@ -59,6 +63,7 @@
   content: '';
   background: var(--ink);
   opacity: 0.4;
+  translate: -50% 0;
 }
 .header[data-tone='dark'] .activities::before {
   background: var(--paper);
