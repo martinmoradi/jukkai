@@ -4,7 +4,8 @@ import Lenis from 'lenis';
 
 function smoothHomeScroll(gsap: typeof Gsap) {
   const lenis = new Lenis({
-    lerp: 0.14,
+    // Let a wheel gesture cover 90% of its distance in about half a second.
+    lerp: 0.075,
     stopInertiaOnNavigate: true,
     virtualScroll: () =>
       !document.documentElement.hasAttribute('data-page-transition'),

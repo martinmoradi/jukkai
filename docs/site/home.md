@@ -52,7 +52,8 @@ passage. The header has no background. The logo, without its byline, shows
 the negative of what passes behind it; each button carries its own glass, light or
 dark to suit the section. Revisit a menu when projects and professional spaces have destinations.
 
-On wide screens without touch input, the preview uses Lenis for wheel scrolling.
+On wide screens without touch input, the preview uses Lenis to ease wheel
+scrolling over a longer glide while preserving the distance of each gesture.
 GSAP follows that position directly through the collage and horizontal gallery.
 Small screens, touch devices and reduced motion keep native scrolling.
 When graphics are slow, the film holds its current shot during scrolling.
