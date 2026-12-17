@@ -242,7 +242,7 @@
   left: calc(26% - var(--open) * 22%);
   opacity: calc(1 - var(--exit) * 6);
 }
-.track[data-scroll] .controls:focus-within {
+.track[data-scroll] .controls:has(:focus-visible) {
   opacity: 1;
 }
 .track[data-scroll]:has(:focus-visible) .arch {
