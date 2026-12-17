@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+
+import heart from '#/assets/origine/coeur.webp';
+import portrait from '#/assets/origine/crystelle.webp';
+import banquette from '#/assets/studio/banquette.webp';
+import { HERO_ARTWORK } from '#/data/galerie';
+import styles from '#/styles/home-origin.module.css';
+---
+
+<section class={styles.origin} id='esprit' aria-labelledby='origin-title'>
+  <h2 class={styles.rhyme} id='origin-title' data-rhyme>
+    <span class={styles.line}>
+      <span>Le bleu</span>
+      <span class={styles.frame} data-detail>
+        <Image
+          src={banquette}
+          width={760}
+          sizes='(max-width: 700px) 38vw, 22vw'
+          widths={[360, 540, 760]}
+          alt=''
+          loading='lazy'
+        />
+      </span>
+      <span>
+        d’une <em>banquette.</em>
+      </span>
+    </span>
+    <span class={styles.line}>
+      <span>Le bleu d’un</span>
+      <span class={styles.frame} data-detail>
+        <Image
+          src={HERO_ARTWORK.image}
+          width={760}
+          sizes='(max-width: 700px) 38vw, 22vw'
+          widths={[360, 540, 760]}
+          alt=''
+          loading='lazy'
+        />
+      </span>
+      <em>regard.</em>
+    </span>
+  </h2>
+  <div class={styles.story} data-origin-story>
+    <figure class={styles.portrait} data-portrait>
+      <Image
+        src={portrait}
+        width={1200}
+        widths={[480, 800, 1200, 1600]}
+        sizes='(max-width: 760px) 68vw, 32vw'
+        loading='lazy'
+        alt='Crystelle Terrasson dans la lumière de la fenêtre.'
+      />
+    </figure>
+    <h3 class={styles.name}>
+      Crystelle <em>Terrasson</em>
+    </h3>
+    <div class={styles.words}>
+      <p>
+        Depuis trente ans, Crystelle Terrasson imagine des intérieurs. Sur un
+        nuancier, elle sait ce qu’un bleu peut faire à une pièce. Devant une
+        toile, c’est lui qui la surprend.
+      </p>
+      <p>
+        En 2012, elle fonde le Studio Terrasson. En 2026, à Châteaugiron, elle
+        réalise un rêve de petite fille en ouvrant une galerie d’art aux côtés
+        du studio. Les deux partagent désormais une adresse et un nom, Jukkai.
+      </p>
+      <Image
+        src={heart}
+        alt=''
+        width={180}
+        loading='lazy'
+        class={styles.heart}
+        data-heart
+      />
+    </div>
+  </div>
+</section>

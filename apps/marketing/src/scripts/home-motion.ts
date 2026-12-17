@@ -5,16 +5,73 @@ export function animateHome(gsap: typeof Gsap) {
   if (!track) return;
   const media = gsap.matchMedia();
   media.add('(prefers-reduced-motion: no-preference)', () => {
-    document.querySelectorAll('main h2, main h3').forEach((heading) => {
-      if (heading.getBoundingClientRect().top < innerHeight) return;
-      gsap.from(heading, {
-        y: '0.38em',
-        opacity: 0,
-        duration: 1.05,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: heading, start: 'top 92%', once: true },
-      });
+    const rhyme = document.querySelector<HTMLElement>('[data-rhyme]')!;
+    const story = document.querySelector<HTMLElement>('[data-origin-story]')!;
+    // Two glimpses of blue move in counterpoint, then settle for reading.
+    const opening = gsap.timeline({
+      scrollTrigger: {
+        trigger: rhyme,
+        start: 'top 95%',
+        end: 'center 48%',
+        scrub: 0.5,
+      },
+      defaults: { ease: 'power2.out', duration: 1 },
     });
+    [...rhyme.children].forEach((line, i) => {
+      const detail = line.querySelector('[data-detail]')!;
+      opening
+        .from(line, { xPercent: i ? 13 : -13 }, i * 0.18)
+        .from(
+          detail,
+          { clipPath: i ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' },
+          i * 0.18,
+        )
+        .from(line.querySelector('img'), { scale: 1.65 }, i * 0.18);
+    });
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: story,
+          start: 'top 100%',
+          end: 'top 32%',
+          scrub: 0.45,
+        },
+      })
+      .from(
+        '[data-portrait]',
+        {
+          clipPath: 'inset(12% 37% 14% round 50%)',
+          duration: 1,
+          ease: 'power2.inOut',
+        },
+        0,
+      )
+      .from('[data-portrait] img', { scale: 1.3, duration: 1 }, 0)
+      .from(
+        story.querySelector('h3'),
+        { xPercent: -4, yPercent: 18, duration: 0.8 },
+        0.12,
+      );
+    gsap.from('[data-heart]', {
+      scale: 0.3,
+      rotation: -45,
+      opacity: 0,
+      duration: 1,
+      ease: 'back.out(2)',
+      scrollTrigger: { trigger: '[data-heart]', start: 'top 90%', once: true },
+    });
+    document
+      .querySelectorAll('#architecture :is(h2,h3), #galerie :is(h2,h3)')
+      .forEach((heading) => {
+        if (heading.getBoundingClientRect().top < innerHeight) return;
+        gsap.from(heading, {
+          y: '0.38em',
+          opacity: 0,
+          duration: 1.05,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: heading, start: 'top 92%', once: true },
+        });
+      });
   });
   media.add(
     '(min-width: 1024px) and (min-height: 600px) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)',
