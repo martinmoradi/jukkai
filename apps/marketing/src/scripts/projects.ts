@@ -51,16 +51,19 @@ function playback(track: HTMLElement, advance: () => void) {
       sync();
     }
   });
-  track.querySelectorAll('button:not([data-play])').forEach((button) => {
-    button.addEventListener('mouseenter', () => {
-      hover = true;
-      sync();
+  track
+    .querySelectorAll<HTMLButtonElement>('button:not([data-play])')
+    .forEach((button) => {
+      button.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        hover = true;
+        sync();
+      });
+      button.addEventListener('pointerleave', () => {
+        hover = false;
+        sync();
+      });
     });
-    button.addEventListener('mouseleave', () => {
-      hover = false;
-      sync();
-    });
-  });
   new IntersectionObserver(
     ([entry]) => {
       visible = entry.intersectionRatio >= 0.6;
