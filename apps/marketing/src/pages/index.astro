@@ -1,19 +1,75 @@
 ---
-import ArtworkHero from '#/components/ArtworkHero.astro';
-import ArtworkSequence from '#/components/ArtworkSequence.astro';
-import ArtworkViewer from '#/components/ArtworkViewer.astro';
-import Introduction from '#/components/Introduction.astro';
-import Opening from '#/components/Opening.astro';
+import { Image } from 'astro:assets';
+
+import portrait from '#/assets/magazine/crystelle-galerie.webp';
+import Arrow from '#/components/Arrow.astro';
+import HomeHero from '#/components/HomeHero.astro';
+import StudioCarousel from '#/components/StudioCarousel.astro';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
+import styles from '#/styles/home.module.css';
 ---
 
 <EditorialLayout
-  title='Jukkai by Crystelle Terrasson — Galerie & architecture d’intérieur, Châteaugiron'
-  description='Studio Terrasson devient Jukkai. À Châteaugiron, près de Rennes, le studio d’architecture intérieure poursuit son activité aux côtés de la Galerie.'>
-  <ArtworkHero />
-  <Introduction />
-  <ArtworkSequence />
-
-  <Opening />
-  <ArtworkViewer />
+  title='Jukkai by Crystelle Terrasson — Architecture d’intérieur & Galerie d’art près de Rennes'
+  description='À Châteaugiron, près de Rennes, Jukkai by Crystelle Terrasson réunit un studio d’architecture intérieure et une galerie d’art. Découvrez les projets et préparez votre visite.'>
+  <HomeHero />
+  <section id='esprit' class={styles.intro} aria-labelledby='origin-title'>
+    <div class={styles.sitting} data-picture-parallax>
+      <Image
+        src={portrait}
+        widths={[480, 800, 1200, 1440]}
+        sizes='(max-width:760px) 75vw, 36vw'
+        width={1200}
+        alt='Crystelle Terrasson assise au milieu des œuvres qu’elle a choisies.'
+        loading='lazy'
+      />
+    </div>
+    <div class={styles.origin}>
+      <p class={styles.label}>L’esprit Jukkai</p>
+      <h2 id='origin-title'>
+        Il y a des lieux où l’on se sent bien.{' '}
+        <em>Et des œuvres avec lesquelles on se verrait bien vivre.</em>
+      </h2>
+      <p class={styles.copy}>
+        Depuis trente ans, Crystelle Terrasson imagine des intérieurs. À
+        Châteaugiron, près de Rennes, le Studio Terrasson qu’elle a fondé en
+        2012 devient Jukkai. Crystelle y réalise un rêve d’enfance en ouvrant sa
+        galerie d’art.
+      </p>
+    </div>
+  </section>
+  <section
+    id='architecture'
+    class={styles.studio}
+    aria-labelledby='studio-title'>
+    <div class={styles.chapter}>
+      <div>
+        <p class={styles.label}>01 &nbsp; / &nbsp; Architecture d’intérieur</p>
+        <h2 id='studio-title'>Le studio</h2>
+      </div>
+      <p class={styles.copy}>
+        Dans une cuisine, où posez-vous les courses ? Au restaurant, peut-on
+        rejoindre sa table sans gêner le service ? Crystelle Terrasson et Laura
+        Corbel, toutes deux architectes d’intérieur diplômées, partent de ces
+        gestes pour dessiner les espaces.
+      </p>
+    </div>
+    <StudioCarousel />
+    <div class={styles.invitation}>
+      <h3>
+        Et chez <em>vous ?</em>
+      </h3>
+      <p class={styles.copy}>
+        Une pièce à repenser, une maison à rénover ou un lieu de travail à
+        inventer ? Du premier croquis au suivi du chantier, nous décidons
+        ensemble jusqu’où vous accompagner.
+      </p>
+      <a class={styles.link} href='/contact/#appel'>
+        Convenir d’un premier appel <Arrow diagonal />
+      </a>
+      <p class={styles.note}>
+        Le studio vous reçoit sur rendez-vous du lundi au vendredi.
+      </p>
+    </div>
+  </section>
 </EditorialLayout>
