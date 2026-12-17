@@ -9,6 +9,7 @@ interface Props {
 }
 const { contact = false } = Astro.props;
 const gallery = Astro.url.pathname.startsWith('/galerie');
+const galleryLink = gallery ? 'Horaires' : 'Galerie';
 ---
 
 <header
@@ -35,10 +36,9 @@ const gallery = Astro.url.pathname.startsWith('/galerie');
     </a>
     <a
       class={styles.sectionLink}
-      href='/galerie/'
-      aria-label='Galerie'
-      aria-current={gallery ? 'page' : undefined}>
-      <RollingLabel text='Galerie' />
+      href={gallery ? '#ouverture' : '/galerie/'}
+      aria-label={galleryLink}>
+      <RollingLabel text={galleryLink} />
     </a>
     <a
       class={styles.contactLink}

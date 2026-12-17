@@ -385,8 +385,7 @@
 .contactLink:hover svg {
   transform: translate(3px, -3px);
 }
-.contactLink::after,
-.sectionLink[aria-current]::after {
+.contactLink::after {
   position: absolute;
   right: 0;
   bottom: 5px;

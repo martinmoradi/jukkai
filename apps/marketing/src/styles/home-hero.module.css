@@ -33,12 +33,14 @@
 }
 .frames img + img {
   opacity: 0;
+  filter: brightness(0.82);
   transform: scale(1.07);
   transition:
     opacity 750ms ease,
     transform 1.4s var(--ease);
 }
 .hero h1 {
+  height: 100%;
   font-family: var(--serif);
   font-size: min(7.5vw, 11.5svh);
   font-weight: 200;
@@ -185,5 +187,25 @@
 @media (1/1 < aspect-ratio < 3/2) {
   .frames img:first-child {
     object-position: 35% center;
+  }
+}
+
+@media (max-width: 360px) {
+  .bottom {
+    font-size: 10px;
+  }
+  .caption span {
+    margin-left: 0;
+  }
+  .scroll {
+    gap: 6px;
+  }
+}
+@media (2/3 <= aspect-ratio <= 1/1) {
+  .architecture {
+    top: 14%;
+  }
+  .hero h1 {
+    font-size: min(11vw, 9.4svh);
   }
 }
