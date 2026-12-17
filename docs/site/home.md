@@ -28,8 +28,13 @@ visitors to look, ask about a piece or buy it. The French remains a draft.
 from still photographs: ten short shots, cut so that a room and a work answer each
 other by colour or form (cobalt tiles and a cobalt bear, brass lights and a gold
 queen). Depth maps baked with `scripts/film-depth.py` give each photo a moving
-camera and a shifting focus; the edit lives in `src/data/home-film.ts`. The second
-lines keep the same type size. On wider screens the D of « D’INTÉRIEUR »
+camera and a shifting focus. Each shot in `src/data/home-film.ts` pairs a detail
+in the photograph with its intended position on screen. As the frame changes
+shape or the camera zooms, the crop follows that detail as far as the edges
+allow. In the closing portrait, both eyes sit above the wordmark on wide screens.
+On narrow phones the crop favours the eye on the viewer’s right.
+
+The second lines keep the same type size. On wider screens the D of « D’INTÉRIEUR »
 sits under the H of « ARCHITECTURE ». The D of « D’ART » sits just inside
 the curve of the G in « GALERIE » for optical alignment.
 The type scales with the viewport so the lower title shares a baseline with
