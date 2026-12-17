@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+
+import portrait from '#/assets/magazine/crystelle-galerie.webp';
+import VoyageHeading from '#/components/VoyageHeading.astro';
+import styles from '#/styles/home-introduction.module.css';
+---
+
+<!--
+  The name, the person, then the place. Each beat says one thing; the studio
+  section below carries the missions and the team.
+-->
+<section
+  class={styles.introduction}
+  id='esprit'
+  aria-labelledby='introduction-title'
+  tabindex='-1'
+  data-introduction>
+  <p class={styles.name} data-introduction-reveal>
+    <span>Jukkai</span>
+    <span lang='ja'>述懐</span>
+    <span class={styles.gloss}>Interprétation éditoriale du nom</span>
+  </p>
+  <VoyageHeading
+    id='introduction-title'
+    class={styles.title}
+    align='staggered'
+    lines={['Délivrer ce que', 'le cœur gardait.']}
+  />
+  <div class={styles.chapter}>
+    <p class={styles.margin} data-introduction-reveal>
+      Un nouveau chapitre
+    </p>
+    <p class={styles.statement} data-statement>
+      Depuis trente ans,{' '}
+      <span class={styles.together}>Crystelle Terrasson</span> imagine des
+      intérieurs. Aujourd’hui,{' '}
+      <span class={styles.together}>le Studio Terrasson</span> devient{' '}
+      <em>Jukkai.</em>
+    </p>
+  </div>
+  <div class={styles.spread}>
+    <figure class={styles.portrait}>
+      <div class={styles.window} data-portrait>
+        <Image
+          src={portrait}
+          alt='Crystelle Terrasson, assise parmi les toiles et sculptures qu’elle réunit pour Jukkai.'
+          widths={[640, 960, 1440, 1920]}
+          sizes='(max-width: 800px) calc(100vw - 40px), 54vw'
+          width={1440}
+          loading='lazy'
+        />
+      </div>
+      <figcaption data-introduction-reveal>
+        <span>Crystelle Terrasson</span>
+        <span>Architecte d’intérieur · Fondatrice</span>
+      </figcaption>
+    </figure>
+    <div class={styles.words}>
+      <p class={styles.detail} data-introduction-reveal>
+        À Châteaugiron, le studio qu’elle a fondé en 2012 poursuit ses projets
+        d’architecture intérieure. Une galerie d’art le rejoint, née d’une envie
+        de longue date&nbsp;: travailler au contact des artistes et partager les
+        œuvres qui la touchent.
+      </p>
+      <p class={styles.eye} data-introduction-reveal>
+        Le même œil dessine les espaces <em>et choisit les œuvres.</em>
+      </p>
+    </div>
+  </div>
+</section>
