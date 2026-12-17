@@ -33,7 +33,11 @@ const shots = await Promise.all(
     },
   ),
 );
-const opening = HOME_FILM[0].image;
+const opening = HOME_FILM[0];
+// The opening shot places its subject at the same percentage in the frame.
+const origin = opening.framing.subject
+  .map((point) => point * 100 + '%')
+  .join(' ');
 ---
 
 <section
@@ -43,14 +47,15 @@ const opening = HOME_FILM[0].image;
   data-home-film>
   <div class={styles.film} data-hero-film>
     <Image
-      src={opening}
+      src={opening.image}
       widths={WIDTHS}
-      sizes={sizesFor(opening)}
+      sizes={sizesFor(opening.image)}
+      style={{ '--origin': origin, '--zoom': opening.from.zoom }}
       width={1440}
       quality={QUALITY}
       loading='eager'
       fetchpriority='high'
-      alt='Un scooter lumineux au-dessus de la banquette bleu nuit du restaurant Le Capri.'
+      alt='Un îlot en bois et des suspensions en verre dans une cuisine ouverte sur le jardin.'
     />
     <canvas aria-hidden='true' data-shots={JSON.stringify(shots)}></canvas>
   </div>
