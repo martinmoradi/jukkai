@@ -268,6 +268,20 @@ describe('published site', () => {
     page.window.close();
   });
 
+  it('keeps the glass navigation blurred in Safari before version 18', async () => {
+    const page = new JSDOM(await published('index.html'));
+    const sheets = [
+      ...page.window.document.querySelectorAll('link[rel="stylesheet"]'),
+    ].map((link) => published(link.getAttribute('href')!.slice(1)));
+    const css = (await Promise.all(sheets)).join('');
+    const standard = css.match(/[;{]backdrop-filter:/g) ?? [];
+    expect(standard.length).toBeGreaterThan(0);
+    expect(css.match(/[;{]-webkit-backdrop-filter:/g)).toHaveLength(
+      standard.length,
+    );
+    page.window.close();
+  });
+
   it('opens the homepage on a photograph that a film can replace', async () => {
     const page = new JSDOM(await published('index.html'));
     const hero = page.window.document.querySelector('[data-home-film]')!;
