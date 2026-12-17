@@ -5,6 +5,10 @@
   /* Let the curve of the G extend a little past the straight stem of the D. */
   --step-galerie: 1.29em;
   --cue: clamp(56px, 6vw, 96px);
+  /* Keep the separator and arrow on the same pixel grid. */
+  @supports (width: round(1px, 2px)) {
+    --cue: clamp(56px, round(6vw, 2px), 96px);
+  }
   /* Distance from the screen's foot to the last baseline, equal to the sides. */
   --foot: min(var(--gutter), 7svh);
   position: relative;
