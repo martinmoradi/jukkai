@@ -1,6 +1,9 @@
 .hero {
   /* Scale with both axes, leaving room beside D’ART for the centred cue. */
   --title: min(10vw, 7vw + 3.2svh, 15.2svh);
+  /* Align the two Ds beneath the H of ARCHITECTURE and the G of GALERIE. */
+  --step-studio: 1.97em;
+  --step-galerie: 1.313em;
   --cue: clamp(48px, 4vw, 72px);
   /* Distance from the screen's foot to the last baseline, equal to the sides. */
   --foot: min(var(--gutter), 7svh);
@@ -70,7 +73,8 @@
   top: calc(var(--header-height) + 1.8svh);
   left: var(--gutter);
   margin-left: -0.03em;
-  text-align: right;
+  /* Leave the acute accent clear of the C above it. */
+  line-height: 0.94;
 }
 .gallery {
   right: var(--gutter);
@@ -99,14 +103,10 @@
   animation-delay: 750ms;
 }
 .architecture .line + .line {
-  /* Set É between C and T. The R extends slightly further than the E. */
-  margin-right: 0.031em;
-  font-size: 0.875em;
-  letter-spacing: -0.055em;
+  margin-left: var(--step-studio);
 }
 .gallery .line + .line {
-  /* Align the ink of D and G, including Hatton’s different side bearings. */
-  margin-right: 1.313em;
+  margin-right: var(--step-galerie);
 }
 .gallery em {
   margin-right: 0.04em;
@@ -153,6 +153,8 @@
 @media (max-width: 540px) {
   .hero {
     --title: min(12.7vw, 11svh);
+    /* The accent now sits between the first T and E. */
+    --step-studio: 0.69em;
     --foot: 30px;
   }
   .gallery {
