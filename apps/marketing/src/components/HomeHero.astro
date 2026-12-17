@@ -79,8 +79,11 @@ const opening = HOME_FILM[0].image;
   <div class={styles.cue} aria-hidden='true'>
     <svg viewBox='0 0 100 100' fill='none' stroke='currentColor'>
       <circle cx='50' cy='50' r='48'></circle>
-      <circle cx='50' cy='50' r='41'></circle>
-      <path d='M50 27v45M36 63l14 9 14-9'></path>
+      <circle cx='50' cy='50' r='37'></circle>
+      <path
+        id='home-cue-arrow'
+        d='M50 25v49M36 61Q46 65 50 74Q54 65 64 61'></path>
+      <use href='#home-cue-arrow'></use>
     </svg>
   </div>
 </section>
