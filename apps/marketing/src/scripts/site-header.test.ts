@@ -19,9 +19,9 @@ beforeEach(() => {
     },
   );
   document.body.innerHTML = `
-    <header data-site-header data-tone="photo"></header>
+    <header data-site-header data-tone="dark"></header>
     <main>
-      <section id="hero" data-header-tone="photo" style="background-color: rgb(38, 27, 20)"></section>
+      <section id="hero" data-header-tone="dark" style="background-color: rgb(38, 27, 20)"></section>
       <section id="story"></section>
       <section id="studio" data-header-tone="dark" style="background-color: rgb(32, 27, 26)"></section>
     </main>
@@ -31,7 +31,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('site header', () => {
-  it('follows the section touching the navigation, not the ones below it', () => {
+  it('follows the section behind the buttons, not the ones below it', () => {
     notify([
       { target: section('story'), isIntersecting: true },
       { target: section('studio'), isIntersecting: true },
