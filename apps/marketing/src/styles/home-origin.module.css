@@ -1,0 +1,146 @@
+.origin {
+  padding: clamp(128px, 15vw, 300px) var(--gutter) clamp(120px, 14vw, 280px);
+  scroll-margin-top: calc(-1 * var(--anchor-offset));
+  background: #f7f5ef;
+}
+.rhyme {
+  display: grid;
+  gap: 1.75vw;
+  font: 200 6.15vw/1.1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.rhyme em {
+  color: #183e69;
+}
+.line {
+  display: flex;
+  gap: 0.23em;
+  align-items: center;
+  white-space: nowrap;
+}
+.line + .line {
+  justify-self: end;
+  margin-right: 4vw;
+}
+.frame {
+  width: 2.5em;
+  height: 1.12em;
+  margin-bottom: 0.12em;
+  overflow: hidden;
+}
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 43%;
+}
+.line + .line .frame {
+  width: 2.96em;
+}
+.line + .line img {
+  object-position: 50% 12%;
+}
+.story {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  margin-top: clamp(120px, 14vw, 280px);
+}
+.portrait {
+  grid-area: 1 / 5 / 2 / 9;
+  overflow: hidden;
+}
+.portrait img {
+  width: 100%;
+}
+.name {
+  z-index: 1;
+  grid-area: 1 / 1 / 2 / 7;
+  align-self: start;
+  margin-top: 5vw;
+  font:
+    400 8.6vw/0.93 voyage,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.name em {
+  display: block;
+  margin-top: 0.22em;
+  margin-left: 3.3vw;
+  font: 200 italic 0.81em/1 var(--serif);
+}
+.words {
+  grid-area: 1 / 9 / 2 / 13;
+  padding-left: 4vw;
+  font-size: clamp(17px, 1.3vw, 23px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.words p + p {
+  margin-top: 1.2em;
+}
+.heart {
+  width: clamp(80px, 7vw, 125px);
+  margin: 0.4em 0 -2em -1em;
+  rotate: -9deg;
+}
+@media (max-width: 960px) {
+  .name {
+    font-size: 6.25vw;
+  }
+  .portrait {
+    grid-column: 4/8;
+  }
+  .words {
+    grid-column: 8/-1;
+  }
+}
+@media (max-width: 760px) {
+  .origin {
+    padding-block: 26vw 20vw;
+  }
+  .rhyme {
+    gap: 10vw;
+    font-size: 10vw;
+  }
+  .line {
+    flex-wrap: wrap;
+    gap: 0.07em 0.25em;
+    align-items: center;
+  }
+  .line > span:last-child {
+    margin-left: 7vw;
+  }
+  .line + .line {
+    justify-content: end;
+    margin-right: 0;
+  }
+  .line + .line .frame {
+    width: 3.3em;
+  }
+  .line + .line em {
+    margin-right: 12vw;
+  }
+  .story {
+    margin-top: 22vw;
+  }
+  .portrait {
+    grid-column: 6/-1;
+  }
+  .name {
+    grid-column: 1/10;
+    align-self: end;
+    margin: 0 0 -12vw;
+    font-size: 11vw;
+  }
+  .name em {
+    font-size: 1.04em;
+  }
+  .words {
+    grid-area: 2/2/3/-1;
+    max-width: 42ch;
+    padding: 0;
+    margin-top: 24vw;
+  }
+}
