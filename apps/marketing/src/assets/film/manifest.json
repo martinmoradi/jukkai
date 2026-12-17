@@ -25,6 +25,13 @@
       "depthSha256": "26fabf0e87b0bae9394872972956e381de2721219bcb7a408875bccd199f4930"
     },
     {
+      "file": "cuisine-verriere.webp",
+      "sourceSha256": "298d960d31418d41cd83548ceb9702d977f394de7285767357cc5debf1c0c982",
+      "sha256": "3b264600bce99f5437b0dc9bc76d31900a37e6744e2120fefd9a1af2731356a9",
+      "dimensions": "2200x1467",
+      "depthSha256": "e8efbec84a44543bbff267d1e18e69de2f439f8ec1ff3ab3103853f8eebcb031"
+    },
+    {
       "file": "suspensions-laiton.webp",
       "sourceSha256": "a59a9719d06eef4968a60ad9760d4da0395dd8c712cf01175811ed5c55bff467",
       "sha256": "599dae637a46b27537376c668810d4b1a7061a26766cc2e10a9ed9950c600204",

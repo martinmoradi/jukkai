@@ -1,6 +1,8 @@
 import banquetteDepth from '#/assets/film/banquette-depth.webp';
 import chiens from '#/assets/film/chiens.webp';
 import chiensDepth from '#/assets/film/chiens-depth.webp';
+import cuisine from '#/assets/film/cuisine-verriere.webp';
+import cuisineDepth from '#/assets/film/cuisine-verriere-depth.webp';
 import lampe from '#/assets/film/lampe-ambre.webp';
 import lampeDepth from '#/assets/film/lampe-ambre-depth.webp';
 import laque from '#/assets/film/laque-rouge.webp';
@@ -57,6 +59,17 @@ export const HOME_FILM = [
     framing: { subject: [0.45, 0.25], position: [0.48, 0.35] },
     from: { zoom: 1.04, x: -0.054, focus: 0.9 },
     to: { zoom: 1.1, x: 0.046, dolly: 0.06, focus: 0.9 },
+  },
+  {
+    image: cuisine,
+    depth: cuisineDepth,
+    duration: 1900,
+    framing: { subject: [0.63, 0.42], position: [0.56, 0.36] },
+    from: { zoom: 1.05, x: -0.035, focus: 0.42 },
+    to: { zoom: 1.09, x: 0.032, dolly: 0.055, focus: 0.42 },
+    exposure: 0.96,
+    title: 'Une verrière intérieure',
+    credit: 'C. Ablain · Architecte T. Rocher',
   },
   {
     image: suspensions,
