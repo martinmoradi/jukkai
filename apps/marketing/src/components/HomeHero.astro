@@ -78,13 +78,9 @@ const opening = HOME_FILM[0].image;
   </p>
   <div class={styles.cue} aria-hidden='true'>
     <svg viewBox='0 0 100 100' fill='none' stroke='currentColor'>
-      <circle cx='50' cy='50' r='49'></circle>
-      <circle cx='50' cy='50' r='49' pathLength='1' data-film-ring></circle>
+      <circle cx='50' cy='50' r='48'></circle>
+      <circle cx='50' cy='50' r='41'></circle>
+      <path d='M50 27v45M36 63l14 9 14-9'></path>
     </svg>
-    {[0, 1].map(() => (
-      <svg viewBox='0 0 48 32' fill='none' stroke='currentColor'>
-        <path d='M1 16h45M37 2l9 14-9 14'></path>
-      </svg>
-    ))}
   </div>
 </section>
