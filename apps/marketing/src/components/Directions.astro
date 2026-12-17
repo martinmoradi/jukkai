@@ -1,0 +1,17 @@
+---
+import Arrow from '#/components/Arrow.astro';
+import { CRYSTELLE } from '#/data/crystelle';
+
+const { street, postalCode, locality } = CRYSTELLE.address;
+const destination = encodeURIComponent(
+  `${street}, ${postalCode} ${locality}, France`,
+);
+---
+
+<a
+  class='text-link'
+  href={`https://www.google.com/maps/search/?api=1&query=${destination}`}
+  data-maps-link
+  data-apple-maps-url={`https://maps.apple.com/?q=${destination}`}>
+  Voir l’itinéraire <Arrow diagonal />
+</a>

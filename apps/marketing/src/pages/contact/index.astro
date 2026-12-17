@@ -3,13 +3,11 @@ import { Image } from 'astro:assets';
 
 import portrait from '#/assets/magazine/crystelle-galerie.webp';
 import Arrow from '#/components/Arrow.astro';
+import Directions from '#/components/Directions.astro';
+import Hours from '#/components/Hours.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
 import styles from '#/styles/contact.module.css';
-
-const address = `${CRYSTELLE.address.street}, ${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}, France`;
-const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
-const appleMapsUrl = `https://maps.apple.com/?q=${encodeURIComponent(address)}`;
 ---
 
 <EditorialLayout
@@ -22,10 +20,10 @@ const appleMapsUrl = `https://maps.apple.com/?q=${encodeURIComponent(address)}`;
       <h1 id='contact-title'>Un mot à Crystelle.</h1>
     </div>
     <div class={styles.contactGrid}>
-      <div class={styles.details}>
+      <div class={styles.details} id='appel'>
         <p class={styles.intro}>
-          Une question sur la Galerie, une œuvre qui vous plaît, un projet
-          d’intérieur. Appelez Crystelle ou écrivez-lui.
+          Un projet d’intérieur ? Appelez Crystelle ou envoyez-lui vos
+          disponibilités pour convenir d’un premier échange téléphonique.
         </p>
         <div class={styles.contactOptions}>
           <a href={`tel:${CRYSTELLE.phoneTel}`} class={styles.contactOption}>
@@ -48,18 +46,12 @@ const appleMapsUrl = `https://maps.apple.com/?q=${encodeURIComponent(address)}`;
             <br />
             {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
           </address>
-          <p>
-            Le studio d’architecture d’intérieur vous reçoit déjà sur
-            rendez-vous. L’ouverture officielle de Jukkai et de sa Galerie est
-            prévue en octobre 2026.
-          </p>
-          <a
-            class='text-link'
-            href={mapsUrl}
-            data-maps-link
-            data-apple-maps-url={appleMapsUrl}>
-            Voir l’itinéraire <Arrow diagonal />
+          <p>Le studio vous reçoit sur rendez-vous du lundi au vendredi.</p>
+          <a class='text-link' href='/galerie/#ouverture'>
+            La Galerie <Arrow diagonal />
           </a>
+          <Hours />
+          <Directions />
         </div>
         <div class={styles.otherLinks}>
           <a href={CRYSTELLE.instagram.url}>

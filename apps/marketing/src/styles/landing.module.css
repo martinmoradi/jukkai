@@ -76,3 +76,10 @@
     padding-left: 8%;
   }
 }
+.invitation > a + p {
+  margin-top: 32px;
+}
+.invitation p a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
