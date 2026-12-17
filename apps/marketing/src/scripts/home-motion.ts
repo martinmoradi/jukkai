@@ -108,6 +108,8 @@ export function animateHome(gsap: typeof Gsap) {
     const collage = track.querySelector<HTMLElement>('[data-collage]')!;
     const controls = track.querySelector<HTMLElement>('[data-controls]')!;
     const stage = track.querySelector<HTMLElement>('[data-stage]')!;
+    // Both passages pin below the same sticky navigation.
+    const stickyStart = () => `top ${getComputedStyle(stage).top}`;
     const light = (event: PointerEvent) => {
       stage.style.setProperty('--light-x', `${event.clientX}px`);
       stage.style.setProperty(
@@ -121,7 +123,7 @@ export function animateHome(gsap: typeof Gsap) {
       .timeline({
         scrollTrigger: {
           trigger: track,
-          start: 'top top',
+          start: stickyStart,
           end: 'bottom 50%',
           scrub: 0.35,
           onUpdate: ({ progress }) => {
@@ -145,7 +147,7 @@ export function animateHome(gsap: typeof Gsap) {
       ease: 'none',
       scrollTrigger: {
         trigger: walk,
-        start: 'top top',
+        start: stickyStart,
         end: 'bottom bottom',
         onRefreshInit: measure,
         invalidateOnRefresh: true,
