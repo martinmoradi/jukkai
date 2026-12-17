@@ -19,7 +19,6 @@ export interface FilmShot extends Shot {
  */
 export function initHomeFilm(hero: HTMLElement) {
   const canvas = hero.querySelector('canvas')!;
-  const ring = hero.querySelector<SVGElement>('[data-film-ring]')!;
   const shots = JSON.parse(canvas.dataset.shots!) as FilmShot[];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = (navigator as { connection?: { saveData?: boolean } })
@@ -27,9 +26,7 @@ export function initHomeFilm(hero: HTMLElement) {
   if (connection?.saveData) return;
 
   let renderer: ReturnType<typeof createFilmRenderer>;
-  const length = shots.reduce((total, shot) => total + shot.duration, 0);
   let current = 0;
-  let played = 0;
   let elapsed = 0;
   let lastTime = 0;
   let raf = 0;
@@ -133,13 +130,6 @@ export function initHomeFilm(hero: HTMLElement) {
   function stop() {
     renderer = undefined;
     delete hero.dataset.film;
-    ring.style.removeProperty('stroke-dashoffset');
-  }
-
-  /** The ring draws itself over one showing, then unwinds over the next. */
-  function trace(frame: number) {
-    played = (played + Math.min(50, frame)) % (length * 2);
-    ring.style.strokeDashoffset = String(1 - played / length);
   }
 
   function tick(time: number) {
@@ -151,7 +141,6 @@ export function initHomeFilm(hero: HTMLElement) {
     lastTime = time;
     if (elapsed >= shots[current].duration) cut();
     draw(time);
-    trace(frame);
     hero.dataset.film = 'playing';
     keepPace(frame);
     raf = requestAnimationFrame(tick);
