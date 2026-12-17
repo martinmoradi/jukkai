@@ -2,12 +2,6 @@
   "source": "media/projects/manifest.csv on Storage, keyed by SHA-256 to protect client names",
   "images": [
     {
-      "file": "capri-vespa.webp",
-      "sourceSha256": "786e51b458ed6fbd67a9f21fe63a63814b52c2b56cc9cbd0c1cb8c634664a352",
-      "sha256": "03d09f546edb61852d070a9f5fdcc07f8fd02cb7eeb934650143507f11608275",
-      "dimensions": "2560x1440"
-    },
-    {
       "file": "claustra.webp",
       "sourceSha256": "f8aa7de002a5e98b83d6eec078752a467883750997b770a4f62b304150ebfad2",
       "sha256": "3923187d2d00a58961606871b9ac7f3c41158a3d96ea0ca2b690cf6f88c68b08",
