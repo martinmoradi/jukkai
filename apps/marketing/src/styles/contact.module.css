@@ -86,7 +86,10 @@
   line-height: 1.7;
 }
 .visit a {
-  margin-top: 15px;
+  margin-top: 22px;
+}
+.visit a + p {
+  margin-top: 18px;
 }
 .otherLinks {
   display: flex;

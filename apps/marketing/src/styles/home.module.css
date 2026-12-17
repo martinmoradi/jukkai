@@ -81,26 +81,6 @@
   margin-block: clamp(44px, 5vw, 110px) clamp(30px, 4vw, 90px);
   text-align: left;
 }
-.link {
-  display: inline-flex;
-  gap: 32px;
-  align-items: center;
-  min-height: 52px;
-  padding-block: 10px;
-  font-size: clamp(17px, 1.45vw, 26px);
-  border-bottom: 1px solid currentColor;
-  transition: color 350ms;
-}
-.link svg {
-  width: 26px;
-  transition: transform 450ms var(--ease);
-}
-.link:hover {
-  color: var(--accent-active);
-}
-.link:hover svg {
-  transform: translate(4px, -4px);
-}
 .note {
   margin-top: 24px;
   color: var(--ivory);
@@ -120,9 +100,6 @@
     grid-template-columns: 1fr;
     gap: 1em;
     max-width: none;
-  }
-  .link {
-    gap: 14px;
   }
 }
 .gallery {
