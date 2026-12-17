@@ -20,18 +20,35 @@ export function animateHome(gsap: typeof Gsap) {
     '(min-width: 1024px) and (min-height: 600px) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)',
     () => {
       track.dataset.scroll = '';
+      const collage = track.querySelector<HTMLElement>('[data-collage]')!;
+      const controls = track.querySelector<HTMLElement>('[data-controls]')!;
+      const stage = track.querySelector<HTMLElement>('[data-stage]')!;
+      const light = (event: PointerEvent) => {
+        stage.style.setProperty('--light-x', `${event.clientX}px`);
+        stage.style.setProperty(
+          '--light-y',
+          `${event.clientY - stage.getBoundingClientRect().top}px`,
+        );
+      };
+      stage.addEventListener('pointermove', light);
+
       gsap
         .timeline({
           scrollTrigger: {
             trigger: track,
             start: 'top top',
-            end: 'bottom 60%',
-            scrub: 0.45,
+            end: 'bottom 50%',
+            scrub: 0.35,
+            onUpdate: ({ progress }) => {
+              collage.inert = progress > 0.3;
+              controls.inert = progress > 0.89;
+            },
             invalidateOnRefresh: true,
           },
         })
-        .to(track, { '--open': 1, duration: 1.2, ease: 'power1.inOut' })
-        .to(track, { '--exit': 1, duration: 0.78, ease: 'power1.inOut' }, 1.92);
+        .to(track, { '--open': 1, duration: 1.5, ease: 'none' })
+        .to(track, { '--travel-down': 1, duration: 3, ease: 'none' }, 0)
+        .to(track, { '--exit': 1, duration: 1, ease: 'power1.inOut' }, 2.5);
       const walk = document.querySelector<HTMLElement>('[data-walk]')!;
       const hanging = walk.querySelector<HTMLElement>('[data-hanging]')!;
       walk.dataset.scroll = '';
@@ -54,6 +71,9 @@ export function animateHome(gsap: typeof Gsap) {
       return () => {
         walk.style.removeProperty('--travel');
         delete walk.dataset.scroll;
+        stage.removeEventListener('pointermove', light);
+        collage.inert = false;
+        controls.inert = false;
         delete track.dataset.scroll;
       };
     },

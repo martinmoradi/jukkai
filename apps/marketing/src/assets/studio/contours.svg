@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="1">
+  <defs>
+    <path id="curve" d="M1180 -380C1630 550 250 210 430 1260"/>
+    <g id="fold">
+      <use href="#curve"/>
+      <use href="#curve" x="9"/>
+      <use href="#curve" x="18"/>
+      <use href="#curve" x="27"/>
+      <use href="#curve" x="36"/>
+      <use href="#curve" x="45"/>
+      <use href="#curve" x="54"/>
+      <use href="#curve" x="63"/>
+    </g>
+    <g id="ribbon">
+      <use href="#fold"/>
+      <use href="#fold" x="72"/>
+      <use href="#fold" x="144"/>
+      <use href="#fold" x="216"/>
+    </g>
+  </defs>
+  <use href="#ribbon" x="-656"/>
+  <use href="#ribbon" x="-368"/>
+  <use href="#ribbon" x="-80"/>
+  <use href="#ribbon" x="208"/>
+  <use href="#ribbon" x="496"/>
+</svg>
