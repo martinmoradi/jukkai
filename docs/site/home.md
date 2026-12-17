@@ -17,10 +17,19 @@ the studio project carousel, then a Galerie invitation. The magazine experience
 moves to the [Galerie page](galerie.md). The studio leads to a phone conversation
 through [Contact](contact.md). The Galerie leads to hours and directions.
 
-**Design proposal.** The wide-screen collage opens into one project. Visitors
-control the sequence. A horizontal artwork passage becomes a vertical edit on
-touch screens, small screens and with reduced motion. A shared footer closes
-the page. The draft leaves the FAQ and reviews out pending a useful question or
+**Design proposal.** The blue of a banquette and a painted gaze introduce
+Crystelle and the transition from Studio Terrasson to Jukkai. The studio
+passage connects home and workplace examples to the choice between
+[design and a full mission](architecture/missions.md). The Galerie passage
+introduces Crystelle's selection, including artists from the region, and invites
+visitors to look, ask about a piece or buy it. The French remains a draft.
+
+On wide screens the collage opens into one project. The sequence advances
+automatically while in view, with pause and manual navigation. Reduced motion
+keeps it manual. The horizontal artwork passage becomes a vertical edit on
+touch screens, small screens and with reduced motion. Martin confirmed the
+project photography credits can sit discreetly in the footer.
+The draft leaves the FAQ and reviews out pending a useful question or
 a verified excerpt. The S/A image choices are provisional
 ([#157](https://github.com/martinmoradi/jukkai/issues/157)).
 
