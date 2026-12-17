@@ -11,6 +11,15 @@ export function initEditorialMotion() {
   ) {
     mapsLink.href = mapsLink.dataset.appleMapsUrl;
   }
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const homeHero = document.querySelector('[data-home-hero]');
+  if (header && homeHero) {
+    new IntersectionObserver(
+      ([entry]) =>
+        header.toggleAttribute('data-on-photo', entry.isIntersecting),
+      { rootMargin: `-${header.offsetHeight}px 0px 0px` },
+    ).observe(homeHero);
+  }
   initArtworkViewer();
   initHeroSequence();
   if (
