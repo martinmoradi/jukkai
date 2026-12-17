@@ -1,7 +1,7 @@
 # Home
 
-**Status:** live (magazine edition); rebuild shaped in [#164](https://github.com/martinmoradi/jukkai/issues/164). **URL:** `/`.
-**Last reviewed:** 2026-10-13.
+**Status:** rebuild in review, related to [#164](https://github.com/martinmoradi/jukkai/issues/164). **URL:** `/`.
+**Last reviewed:** 2026-12-17.
 
 ## Goal and segment
 
@@ -11,20 +11,18 @@ that story ([foundation §5](../strategy/foundation.md#5-center-of-gravity-the-t
 then each visitor is routed to the page that answers their question. All segments
 pass through here; it is mainly the referral visitor who heard a name and searched for it.
 
-**Tentative (Martin, 2026-10-08):** storytelling and a beautiful presentation, not a
-catalogue of what Jukkai does. The hard part is presenting two activities neatly.
-Working shape: a hero, then what Jukkai is, then an interior-design section and a
-Galerie section, each with its call to action, then a sample of existing Google
-review excerpts. The reviews are for trust, not search: Google shows no review
-stars for a business's own reviews on its own site.
+**In review ([#179](https://github.com/martinmoradi/jukkai/pull/179)).**
+Martin requested a diagonal heading linking the two activities, an introduction,
+the studio project carousel, then a Galerie invitation. The magazine experience
+moves to the [Galerie page](galerie.md). The studio leads to a phone conversation
+through [Contact](contact.md). The Galerie leads to hours and directions.
 
-**Re-mapped (Martin, 2026-10-12/13):** the current homepage, a two-day sprint about
-the Galerie, is not preserved; its Galerie content moves to the [Galerie page](galerie.md).
-The bar is a designer's hand: thoughtful motion, a real grid, negative space. Images
-are Editorial Images only; B2B work belongs when the image is editorial, with the
-proof in the caption. The main call to action books a first call. Tentative: the hero
-keeps the authored edit of strong stills, improved by cutting between interiors and
-artworks; a manifesto, testimonials and a Q&A are judged on the prototype ([#164](https://github.com/martinmoradi/jukkai/issues/164)).
+**Design proposal.** The wide-screen collage opens into one project. Visitors
+control the sequence. A horizontal artwork passage becomes a vertical edit on
+touch screens, small screens and with reduced motion. A shared footer closes
+the page. The draft leaves the FAQ and reviews out pending a useful question or
+a verified excerpt. The S/A image choices are provisional
+([#157](https://github.com/martinmoradi/jukkai/issues/157)).
 
 ## Visitor question
 
@@ -62,13 +60,9 @@ ce qui me concerne ? »
 
 ## Open gaps
 
-- **The story's copy and tone:** it has to work for both the ceiling segment and the
-  suitable smaller missions that stay welcome. Drafted in the prototype ([#164](https://github.com/martinmoradi/jukkai/issues/164)),
-  then built in the Jukkai v1 tickets.
-- **Architecture is under-presented live:** the interior-design section points to the
-  [Architecture page](architecture/index.md), built in the Jukkai v1 tickets.
-- **Stale live copy:** « La Galerie ouvre en octobre 2026 » and « Bientôt, les portes
-  s'ouvrent ». The Galerie opened on 2026-10-09; [#162](https://github.com/martinmoradi/jukkai/issues/162) fixes it on its own.
-- **Review excerpts:** exact, source-checked excerpts from the Google profile
-  ([§10](../strategy/foundation.md#10-proof-bank)); Martin.
-- People: portraits of Crystelle and Laura, and the image selection (Martin).
+- Martin reviews the French, photographs, credits and interaction design on the
+  preview. See [#164](https://github.com/martinmoradi/jukkai/issues/164) for the broader design study.
+- The [Architecture page](architecture/index.md) and project pages come later.
+- Call booking remains open. See [Contact](contact.md).
+- Review excerpts need exact, source-checked wording from the Google profile
+  ([§10](../strategy/foundation.md#10-proof-bank)).
