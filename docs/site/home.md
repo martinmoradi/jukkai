@@ -31,8 +31,10 @@ the blue banquette at Le Capri (57) leads into a close-up of painted eyes.
 Two wider shots then show the kitchen at Belle Époque (11) and the Galerie
 in Martin’s November photograph (191939394), cropped above the entrance mat.
 The banquette is also the still fallback. Later in the loop, the curved
-woodwork at the Rennes tiers-lieu (39) leads into the blue bear and the
-green ceiling at Le Capri (12) into the bee.
+woodwork at the Rennes tiers-lieu (39) leads into the blue bear. Between
+the green ceiling at Le Capri (12) and the red pendant, this cut tries
+Martin’s photograph of the puzzle sculpture (201735981). A slow zoom with
+very little sideways movement keeps its outline steady against the Galerie.
 
 Depth maps baked with `scripts/film-depth.py` give each photo a moving camera
 and a shifting focus. Each shot in `src/data/home-film.ts` pairs a detail in

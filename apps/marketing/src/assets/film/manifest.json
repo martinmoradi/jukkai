@@ -1,5 +1,5 @@
 {
-  "source": "Project photos are keyed by SHA-256 in media/projects/manifest.csv on Storage. The Galerie room source is relative to the Jukkai Storage root. Artwork and scene sources are in media/library/.",
+  "source": "Project photos are keyed by SHA-256 in media/projects/manifest.csv on Storage. The Galerie room and puzzle sources are relative to the Jukkai Storage root. Artwork and scene sources are in media/library/.",
   "depth": "Each *-depth.webp is baked from its photo by scripts/film-depth.py with Depth Anything V2 Small (Apache 2.0).",
   "images": [
     {
@@ -72,13 +72,12 @@
       "depthSha256": "eb05d8132945f9c9a6cf44e3a86544bbebf22c0c486b23bf68a413ccfd4df871"
     },
     {
-      "file": "../magazine/hero/mister-zion-01.webp",
-      "sourceSha256": "8c0706e0ae589a735b70a1b45557491b49d824df99c35825cf9abf6a2d12d602",
-      "sha256": "764e6796fbf26fc8ddf97f5672f63f230f69ec12a17e0e90f4629e5ee2842ba6",
-      "dimensions": "1920x1920",
-      "depthSha256": "ba9ea2b83d4807400c502609b989d6abcd7bf6b2b8eba8b62350260ec266aaa3",
-      "source": "media/library/artworks/mister-zion-01.jpg",
-      "depthFile": "abeille-depth.webp"
+      "file": "puzzle.webp",
+      "source": "photoshop-11-11/PXL_20261111_201735981.PORTRAIT.jpg",
+      "sourceSha256": "5e4aa2c24c1e16049e2eab2fef4ef605400c3b823a929127a043eed8f42e7cf4",
+      "sha256": "1659ae555bab8073e14e7c1f51be07921f87755ddc2326078af852158f476299",
+      "dimensions": "1800x2397",
+      "depthSha256": "ced3a1b200217fd8fda63b41e242735b314e2df7045a1a6a5e3ef2d1598a10f3"
     },
     {
       "file": "laque-rouge.webp",
