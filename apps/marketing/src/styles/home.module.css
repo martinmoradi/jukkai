@@ -4,7 +4,7 @@
   gap: 2vw;
   align-items: center;
   margin-inline: var(--gutter);
-  margin-bottom: clamp(60px, 7vw, 150px);
+  margin-bottom: clamp(48px, 4vw, 90px);
 }
 .label,
 .note {
@@ -17,15 +17,27 @@
 }
 .invitation h3 {
   font-family: var(--serif);
-  font-size: clamp(44px, 6.6vw, 144px);
-  font-weight: 300;
+  font-size: clamp(42px, 7.8vw, 160px);
+  font-weight: 200;
   line-height: 1.12;
   letter-spacing: -0.035em;
   text-wrap: pretty;
 }
 
 .invitation em {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.1em;
+}
+.invitation em svg {
+  position: absolute;
+  top: 46%;
+  left: 51%;
+  width: 129%;
+  max-width: none;
   color: var(--accent-active);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
 }
 .copy {
   max-width: 44ch;
@@ -34,15 +46,18 @@
   text-wrap: pretty;
 }
 .studio {
-  padding: clamp(72px, 8vw, 180px) 0;
+  --ground: #201b1a;
+  --accent-active: #ff855d;
+  padding: clamp(86px, 9vw, 190px) 0;
+  color: #fff7e6;
   scroll-margin-top: calc(-1 * var(--anchor-offset));
-  background: #efece4;
+  background: var(--ground);
 }
-.chapter > div {
-  grid-column: 1 / 8;
+.copy p + p {
+  margin-top: 1em;
 }
 .chapter h2 {
-  margin-top: 32px;
+  grid-column: 1 / 8;
   font-family: voyage, Georgia, serif;
   font-size: 12vw;
   font-weight: 400;
@@ -58,10 +73,13 @@
   padding: clamp(68px, 7vw, 130px) var(--gutter) 0;
   text-align: center;
 }
-.invitation .copy {
-  max-width: 49ch;
-  margin: 22px 0 38px;
-  text-wrap: balance;
+.missions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6vw;
+  max-width: min(78vw, 1220px);
+  margin-block: clamp(44px, 5vw, 110px) clamp(30px, 4vw, 90px);
+  text-align: left;
 }
 .link {
   display: inline-flex;
@@ -85,7 +103,8 @@
 }
 .note {
   margin-top: 24px;
-  color: var(--ink-soft);
+  color: var(--ivory);
+  text-wrap: balance;
 }
 @media (max-width: 760px) {
   .chapter {
@@ -95,8 +114,12 @@
     align-items: start;
   }
   .chapter h2 {
-    margin-top: 22px;
     font-size: 21vw;
+  }
+  .missions {
+    grid-template-columns: 1fr;
+    gap: 1em;
+    max-width: none;
   }
   .link {
     gap: 14px;
@@ -116,12 +139,15 @@
   grid-column: 1/8;
 }
 .welcome h2 {
-  margin-block: 36px;
+  margin-bottom: 36px;
   font:
-    400 10.6vw/0.95 voyage,
+    400 min(10.6vw, 20svh)/0.95 voyage,
     Georgia,
     serif;
   letter-spacing: -0.035em;
+}
+.reveal {
+  overflow: clip;
 }
 .hanging img {
   width: 100%;
@@ -136,8 +162,21 @@
 .canvas {
   grid-column: 1/6;
 }
+.encounter {
+  grid-column: 7/-1;
+}
+.question {
+  margin-bottom: clamp(30px, 3vw, 60px);
+  font: 200 min(5.5vw, 10svh)/1.07 var(--serif);
+  letter-spacing: -0.035em;
+}
+.question em {
+  display: block;
+  margin-left: 1em;
+  color: #183e69;
+}
 .dogs {
-  grid-column: 7/13;
+  grid-column: 3/11;
 }
 .walk[data-scroll] {
   height: calc(100svh + var(--travel));
@@ -164,6 +203,12 @@
 .walk[data-scroll] .canvas {
   width: min(44vw, 68svh);
   margin-top: 14svh;
+}
+.walk[data-scroll] .encounter {
+  width: 39vw;
+}
+.walk[data-scroll] .copy {
+  font-size: clamp(17px, min(1.3vw, 3svh), 23px);
 }
 .walk[data-scroll] .dogs {
   width: min(55vw, 92svh);
@@ -218,6 +263,13 @@
   }
   .canvas {
     grid-column: 4/13;
+  }
+  .encounter {
+    grid-column: 1/-1;
+    margin-block: 7vw;
+  }
+  .question {
+    font-size: 11vw;
   }
   .dogs {
     grid-column: 1/-1;

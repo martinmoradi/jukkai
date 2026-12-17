@@ -4,6 +4,9 @@ export function animateHome(gsap: typeof Gsap) {
   const track = document.querySelector<HTMLElement>('[data-projects]');
   if (!track) return;
   const media = gsap.matchMedia();
+  const wide =
+    '((min-width: 1024px) and (min-height: 600px) and (not (any-pointer: coarse)))';
+  const frames = document.querySelectorAll('[data-art-frame]');
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const rhyme = document.querySelector<HTMLElement>('[data-rhyme]')!;
     const story = document.querySelector<HTMLElement>('[data-origin-story]')!;
@@ -60,6 +63,19 @@ export function animateHome(gsap: typeof Gsap) {
       ease: 'back.out(2)',
       scrollTrigger: { trigger: '[data-heart]', start: 'top 90%', once: true },
     });
+    const stroke = document.querySelector<SVGPathElement>('[data-stroke]')!;
+    const length = stroke.getTotalLength();
+    gsap.fromTo(
+      stroke,
+      { strokeDasharray: length, strokeDashoffset: length },
+      {
+        strokeDashoffset: 0,
+        duration: 0.9,
+        delay: 0.36,
+        ease: 'power2.inOut',
+        scrollTrigger: { trigger: stroke, start: 'top 88%', once: true },
+      },
+    );
     document
       .querySelectorAll('#architecture :is(h2,h3), #galerie :is(h2,h3)')
       .forEach((heading) => {
@@ -73,66 +89,91 @@ export function animateHome(gsap: typeof Gsap) {
         });
       });
   });
-  media.add(
-    '(min-width: 1024px) and (min-height: 600px) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)',
-    () => {
-      track.dataset.scroll = '';
-      const collage = track.querySelector<HTMLElement>('[data-collage]')!;
-      const controls = track.querySelector<HTMLElement>('[data-controls]')!;
-      const stage = track.querySelector<HTMLElement>('[data-stage]')!;
-      const light = (event: PointerEvent) => {
-        stage.style.setProperty('--light-x', `${event.clientX}px`);
-        stage.style.setProperty(
-          '--light-y',
-          `${event.clientY - stage.getBoundingClientRect().top}px`,
-        );
-      };
-      stage.addEventListener('pointermove', light);
-
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: track,
-            start: 'top top',
-            end: 'bottom 50%',
-            scrub: 0.35,
-            onUpdate: ({ progress }) => {
-              collage.inert = progress > 0.3;
-              controls.inert = progress > 0.89;
-            },
-            invalidateOnRefresh: true,
-          },
-        })
-        .to(track, { '--open': 1, duration: 1.5, ease: 'none' })
-        .to(track, { '--travel-down': 1, duration: 3, ease: 'none' }, 0)
-        .to(track, { '--exit': 1, duration: 1, ease: 'power1.inOut' }, 2.5);
-      const walk = document.querySelector<HTMLElement>('[data-walk]')!;
-      const hanging = walk.querySelector<HTMLElement>('[data-hanging]')!;
-      walk.dataset.scroll = '';
-      const travel = () => Math.max(0, hanging.offsetWidth - walk.clientWidth);
-      const measure = () => walk.style.setProperty('--travel', `${travel()}px`);
-      measure();
-      gsap.to(hanging, {
-        x: () => -travel(),
+  media.add(`(not ${wide}) and (prefers-reduced-motion: no-preference)`, () => {
+    frames.forEach((frame) => {
+      gsap.from(frame.querySelector('img'), {
+        scale: 1.16,
         ease: 'none',
         scrollTrigger: {
-          trigger: walk,
-          start: 'top top',
-          end: 'bottom bottom',
-          onRefreshInit: measure,
-          invalidateOnRefresh: true,
-          scrub: 0.45,
+          trigger: frame,
+          start: 'top bottom',
+          end: 'center center',
+          scrub: 0.4,
         },
       });
+    });
+  });
+  media.add(`${wide} and (prefers-reduced-motion: no-preference)`, () => {
+    track.dataset.scroll = '';
+    const collage = track.querySelector<HTMLElement>('[data-collage]')!;
+    const controls = track.querySelector<HTMLElement>('[data-controls]')!;
+    const stage = track.querySelector<HTMLElement>('[data-stage]')!;
+    const light = (event: PointerEvent) => {
+      stage.style.setProperty('--light-x', `${event.clientX}px`);
+      stage.style.setProperty(
+        '--light-y',
+        `${event.clientY - stage.getBoundingClientRect().top}px`,
+      );
+    };
+    stage.addEventListener('pointermove', light);
 
-      return () => {
-        walk.style.removeProperty('--travel');
-        delete walk.dataset.scroll;
-        stage.removeEventListener('pointermove', light);
-        collage.inert = false;
-        controls.inert = false;
-        delete track.dataset.scroll;
-      };
-    },
-  );
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: track,
+          start: 'top top',
+          end: 'bottom 50%',
+          scrub: 0.35,
+          onUpdate: ({ progress }) => {
+            collage.inert = progress > 0.3;
+            controls.inert = progress > 0.89;
+          },
+          invalidateOnRefresh: true,
+        },
+      })
+      .to(track, { '--open': 1, duration: 1.5, ease: 'none' })
+      .to(track, { '--travel-down': 1, duration: 3, ease: 'none' }, 0)
+      .to(track, { '--exit': 1, duration: 1, ease: 'power1.inOut' }, 2.5);
+    const walk = document.querySelector<HTMLElement>('[data-walk]')!;
+    const hanging = walk.querySelector<HTMLElement>('[data-hanging]')!;
+    walk.dataset.scroll = '';
+    const travel = () => Math.max(0, hanging.offsetWidth - walk.clientWidth);
+    const measure = () => walk.style.setProperty('--travel', `${travel()}px`);
+    measure();
+    const passage = gsap.to(hanging, {
+      x: () => -travel(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: walk,
+        start: 'top top',
+        end: 'bottom bottom',
+        onRefreshInit: measure,
+        invalidateOnRefresh: true,
+        scrub: 0.45,
+      },
+    });
+
+    frames.forEach((frame) => {
+      gsap.from(frame.querySelector('img'), {
+        scale: 1.18,
+        xPercent: -8,
+        ease: 'power2.out',
+        scrollTrigger: {
+          containerAnimation: passage,
+          trigger: frame,
+          start: 'left right',
+          end: 'center center',
+          scrub: true,
+        },
+      });
+    });
+    return () => {
+      walk.style.removeProperty('--travel');
+      delete walk.dataset.scroll;
+      stage.removeEventListener('pointermove', light);
+      collage.inert = false;
+      controls.inert = false;
+      delete track.dataset.scroll;
+    };
+  });
 }
