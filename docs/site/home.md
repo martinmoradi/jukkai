@@ -30,8 +30,8 @@ other by colour or form (cobalt tiles and a cobalt bear, brass lights and a gold
 queen). Depth maps baked with `scripts/film-depth.py` give each photo a moving
 camera and a shifting focus; the edit lives in `src/data/home-film.ts`. The second
 lines keep the same type size. On wider screens the D of « D’INTÉRIEUR »
-sits under the H of « ARCHITECTURE ». The D of « D’ART » sits under the G
-of « GALERIE ».
+sits under the H of « ARCHITECTURE ». The D of « D’ART » sits just inside
+the curve of the G in « GALERIE » for optical alignment.
 The type scales with the viewport so the lower title shares a baseline with
 the byline. On phones up to 540px wide, the byline has its own row. The place
 is written as part of the name (« Jukkai by Crystelle Terrasson, à Châteaugiron… »)
