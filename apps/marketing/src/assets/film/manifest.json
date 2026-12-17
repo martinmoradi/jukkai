@@ -62,11 +62,12 @@
       "depthSha256": "e4ff068785d8e9581a31db5810c4930451c97fb5565ebab0b6682b3fc1585da8"
     },
     {
-      "file": "fresque.webp",
-      "sourceSha256": "584f43c60497e713d3acff65380f527105631b96cd95b05d533c53b7f9c57897",
-      "sha256": "ffced1e647e29d063249d2f98d1b213ee493579aa4c1a77279e172b0ed531bbe",
-      "dimensions": "1800x2696",
-      "depthSha256": "dc48cb7103221f5e498f5f91a38a8e096aac5e6232055cf17334eef27ec02f89"
+      "file": "../studio/banquette.webp",
+      "sourceSha256": "082eec507699a0b7a7dfac4aa52e6b7f1a9ccf056408c22656bc31e6f779cb78",
+      "sha256": "a488a5db4c969fa6fcd153bac4d3affd81c6048ea23be025922147a0992ba512",
+      "dimensions": "2560x1709",
+      "depthFile": "banquette-depth.webp",
+      "depthSha256": "44e6a694f2564445cc324e265c48ec1b28de27946ca3826f58ad648aa6e610a3"
     },
     {
       "file": "portrait-bleu.webp",

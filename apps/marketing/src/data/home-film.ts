@@ -1,7 +1,6 @@
+import banquetteDepth from '#/assets/film/banquette-depth.webp';
 import chiens from '#/assets/film/chiens.webp';
 import chiensDepth from '#/assets/film/chiens-depth.webp';
-import fresque from '#/assets/film/fresque.webp';
-import fresqueDepth from '#/assets/film/fresque-depth.webp';
 import lampe from '#/assets/film/lampe-ambre.webp';
 import lampeDepth from '#/assets/film/lampe-ambre-depth.webp';
 import laque from '#/assets/film/laque-rouge.webp';
@@ -18,13 +17,14 @@ import suspensions from '#/assets/film/suspensions-laiton.webp';
 import suspensionsDepth from '#/assets/film/suspensions-laiton-depth.webp';
 import zellige from '#/assets/film/zellige.webp';
 import zelligeDepth from '#/assets/film/zellige-depth.webp';
+import banquette from '#/assets/studio/banquette.webp';
 
 import type { Shot } from './home-film-edit';
 
 /**
  * The homepage film: one eye moving between rooms and works. Cuts rhyme by
  * colour or form: cobalt tiles and a cobalt bear, brass lights and a gold
- * queen, red lacquer and a red dog, a painted wall and a painted face.
+ * queen, red lacquer and a red dog, sunlit blue velvet and painted blue eyes.
  * Titles name the project in the footer credits, as in the studio carousel.
  */
 export const HOME_FILM = [
@@ -111,12 +111,14 @@ export const HOME_FILM = [
     exposure: 0.92,
   },
   {
-    image: fresque,
-    depth: fresqueDepth,
-    duration: 1300,
-    framing: { subject: [0.5, 0.22], position: [0.5, 0.29] },
-    from: { zoom: 1.14, y: 0.078 },
-    to: { zoom: 1.14, y: -0.078 },
+    image: banquette,
+    depth: banquetteDepth,
+    duration: 1800,
+    framing: { subject: [0.46, 0.416], position: [0.52, 0.27] },
+    from: { zoom: 1.06, x: 0.045, focus: 0.2 },
+    to: { zoom: 1.11, x: -0.04, dolly: 0.055, focus: 0.2 },
+    aperture: 0.48,
+    exposure: 1.18,
     title: 'Le restaurant Le Capri',
     credit: 'Julie Brichet',
   },
