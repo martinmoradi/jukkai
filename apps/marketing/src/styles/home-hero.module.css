@@ -106,16 +106,10 @@
   color: var(--ink);
   background: var(--paper);
 }
-.caption {
-  transition: opacity 350ms;
-}
 @media (not (any-pointer: coarse)) {
   .hero:has(.gallery:is(:hover, :focus-visible)) .frames img + img {
     opacity: 1;
     transform: scale(1);
-  }
-  .hero:has(.gallery:is(:hover, :focus-visible)) .caption {
-    opacity: 0;
   }
 }
 @media (max-aspect-ratio: 1/1) {
@@ -128,7 +122,8 @@
   .bottom {
     font-size: 11px;
   }
-  .caption {
+  .place {
+    max-width: 14ch;
     line-height: 1.6;
     text-align: right;
   }

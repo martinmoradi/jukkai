@@ -1,4 +1,4 @@
-/** Tint the navigation with the ground of the section passing beneath it. */
+/** Match the navigation buttons to the section passing beneath them. */
 export function initSiteHeader() {
   const header = document.querySelector<HTMLElement>('[data-site-header]');
   if (!header || !window.IntersectionObserver) return;
@@ -12,8 +12,8 @@ export function initSiteHeader() {
         if (isIntersecting) visible.add(target);
         else visible.delete(target);
       });
-      // The area above the header's lower edge is excluded, so the first
-      // visible section in document order is the one touching the navigation.
+      // The area above the buttons' centre is excluded, so the first visible
+      // section in document order is the one behind them.
       const current = sections.find((section) => visible.has(section));
       if (!current) return;
       header.dataset.tone = current.dataset.headerTone ?? 'light';
@@ -22,7 +22,7 @@ export function initSiteHeader() {
         header.style.removeProperty('--ground');
       else header.style.setProperty('--ground', ground);
     },
-    { rootMargin: `-${header.offsetHeight}px 0px 0px` },
+    { rootMargin: `-${header.offsetHeight / 2}px 0px 0px` },
   );
   sections.forEach((section) => observer.observe(section));
 }
