@@ -12,8 +12,8 @@ not an architecture segment. For architecture clients it is a halo, never a
 cross-sell ([§7](../strategy/foundation.md#7-offer-architecture)).
 
 The draft carries over the magazine film, story, artwork viewer and portrait.
-`/galerie/#ouverture` leads directly to hours, address and directions. The visit
-details follow [current delivery](../operations/current-delivery.md) and
+`/galerie/#ouverture` leads directly to hours, address and a compact directions
+button. The visit details follow [current delivery](../operations/current-delivery.md) and
 [#162](https://github.com/martinmoradi/jukkai/issues/162).
 
 ## Visitor question

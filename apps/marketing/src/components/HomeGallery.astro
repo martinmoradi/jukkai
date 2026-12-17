@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 
-import Arrow from '#/components/Arrow.astro';
 import Directions from '#/components/Directions.astro';
+import EditorialButton from '#/components/EditorialButton.astro';
 import Hours from '#/components/Hours.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 import { GALERIE_IMAGES, HERO_ARTWORK } from '#/data/galerie';
@@ -93,9 +93,7 @@ const [, stillLife, dogs] = GALERIE_IMAGES;
   <div id='ouverture' class={styles.visit}>
     <div>
       <h3>Poussez la porte.</h3>
-      <a class={styles.link} href='/galerie/'>
-        Découvrir la Galerie <Arrow diagonal />
-      </a>
+      <EditorialButton href='/galerie/' label='Découvrir la Galerie' />
     </div>
     <div>
       <p class={styles.label}>Horaires de la Galerie</p>
