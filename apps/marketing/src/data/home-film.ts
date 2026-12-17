@@ -1,4 +1,3 @@
-import abeilleDepth from '#/assets/film/abeille-depth.webp';
 import arbre from '#/assets/film/arbre.webp';
 import arbreDepth from '#/assets/film/arbre-depth.webp';
 import banquetteDepth from '#/assets/film/banquette-depth.webp';
@@ -16,18 +15,19 @@ import ours from '#/assets/film/ours-bleu.webp';
 import oursDepth from '#/assets/film/ours-bleu-depth.webp';
 import portrait from '#/assets/film/portrait-bleu.webp';
 import portraitDepth from '#/assets/film/portrait-bleu-depth.webp';
+import puzzle from '#/assets/film/puzzle.webp';
+import puzzleDepth from '#/assets/film/puzzle-depth.webp';
 import reine from '#/assets/film/reine-doree.webp';
 import reineDepth from '#/assets/film/reine-doree-depth.webp';
 import suspensions from '#/assets/film/suspensions-laiton.webp';
 import suspensionsDepth from '#/assets/film/suspensions-laiton-depth.webp';
-import abeille from '#/assets/magazine/hero/mister-zion-01.webp';
 import banquette from '#/assets/studio/banquette.webp';
 
 import type { Shot } from './home-film-edit';
 
 /**
  * Alternate interiors and the Galerie, including the cut back to the banquette.
- * Pair brass with gold, the canopy with a bee, lacquer with a red dog and
+ * Pair brass with gold, the canopy with the puzzle, lacquer with a red dog and
  * sunlit blue velvet with painted blue eyes.
  * Titles name the project in the footer credits, as in the studio carousel.
  */
@@ -124,13 +124,12 @@ export const HOME_FILM = [
     credit: 'Julie Brichet',
   },
   {
-    image: abeille,
-    depth: abeilleDepth,
+    image: puzzle,
+    depth: puzzleDepth,
     duration: 1500,
-    framing: { subject: [0.52, 0.38], position: [0.51, 0.4] },
-    from: { zoom: 1.1, x: 0.02, y: -0.025 },
-    to: { zoom: 1.05, x: -0.02, y: 0.025 },
-    exposure: 0.83,
+    framing: { subject: [0.685, 0.255], position: [0.54, 0.22] },
+    from: { zoom: 1.13, x: 0.012 },
+    to: { zoom: 1.2, x: -0.012 },
   },
   {
     image: laque,
