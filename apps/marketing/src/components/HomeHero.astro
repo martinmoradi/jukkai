@@ -83,16 +83,22 @@ const opening = HOME_FILM[0].image;
     <span>Jukkai by Crystelle Terrasson, </span>à Châteaugiron, près
     de&nbsp;Rennes.
   </p>
-  <div class={styles.cue} aria-hidden='true'>
-    <svg viewBox='0 0 100 100' fill='none' stroke='currentColor'>
+  <a class={styles.cue} href='#esprit' aria-label='Découvrir Jukkai'>
+    <svg
+      viewBox='0 0 100 100'
+      fill='none'
+      stroke='currentColor'
+      aria-hidden='true'>
       <circle cx='50' cy='50' r='48'></circle>
       <circle cx='50' cy='50' r='37'></circle>
-      <path
-        id='home-cue-arrow'
-        d='M50 25v49M36 61Q46 65 50 74Q54 65 64 61'></path>
-      <use href='#home-cue-arrow'></use>
+      <g>
+        <path
+          id='home-cue-arrow'
+          d='M50 25v49M36 61Q46 65 50 74Q54 65 64 61'></path>
+        <use href='#home-cue-arrow'></use>
+      </g>
     </svg>
-  </div>
+  </a>
 </section>
 
 <script>

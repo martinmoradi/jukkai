@@ -243,6 +243,11 @@ describe('published site', () => {
     expect(
       document.querySelector('h1')!.textContent.replace(/\s+/g, ' ').trim(),
     ).toBe('Architecture d’intérieur & Galerie d’art');
+    const cue = document.querySelector('[data-home-film] a[href="#esprit"]')!;
+    expect(cue.getAttribute('aria-label')).toBe('Découvrir Jukkai');
+    expect(document.querySelector('#esprit')!.getAttribute('tabindex')).toBe(
+      '-1',
+    );
     expect(document.querySelector('#esprit')!.textContent).toContain(
       'Studio Terrasson',
     );

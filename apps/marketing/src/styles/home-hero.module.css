@@ -158,30 +158,63 @@
   bottom: max(12px, var(--foot) - var(--cue) * 0.26);
   left: calc(50% - var(--cue) / 2);
   width: var(--cue);
+  border-radius: 50%;
   animation: dim 1.4s 1.5s ease both;
 }
 .cue svg {
   display: block;
   width: 100%;
+  overflow: visible;
   stroke-width: 2;
 }
 .cue circle {
   opacity: 0.42;
+  fill: #ffd68a;
+  fill-opacity: 0;
   stroke-width: 1;
+  transform-origin: center;
+  transition:
+    transform 600ms var(--ease),
+    fill-opacity 400ms ease,
+    opacity 400ms ease;
 }
 .cue circle + circle {
   opacity: 0.65;
   stroke-width: 1.35;
 }
-.cue path {
-  stroke-opacity: 0.76;
+.cue g {
+  transition: transform 500ms var(--ease);
 }
-/* Sweep the gold copy down the arrow, leaving both rings still. */
+.cue g > path {
+  opacity: 0.8;
+}
+/* A brighter leading edge leaves a longer, softer tail up the shaft. */
 .cue use {
-  mask-image: linear-gradient(transparent 36%, black 50%, transparent 64%);
+  filter: drop-shadow(0 0 3px #ffb539);
+  mask-image: linear-gradient(transparent 35%, black 50%, transparent 55%);
+  mask-position: 0 0;
   mask-size: 100% 300%;
-  stroke: #f7cb81;
-  animation: shimmer 7s 3s linear infinite;
+  stroke: #ffca65;
+  stroke-width: 3.2;
+  animation: shimmer 5.2s 2s linear infinite;
+}
+.cue:is(:hover, :focus-visible) circle:first-child {
+  opacity: 0.72;
+}
+.cue:is(:hover, :focus-visible) circle + circle {
+  opacity: 1;
+  fill-opacity: 0.13;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cue:is(:hover, :focus-visible) circle:first-child {
+    transform: scale(1.05);
+  }
+  .cue:is(:hover, :focus-visible) g {
+    transform: translateY(4px);
+  }
+  .cue:active g {
+    transform: translateY(6px);
+  }
 }
 /* Only stack the place and title when the header loses its separator. */
 @media (max-width: 540px) {
@@ -220,9 +253,9 @@
 }
 @keyframes shimmer {
   0% {
-    mask-position: 0 100%;
+    mask-position: 0 78%;
   }
-  30%,
+  40%,
   100% {
     mask-position: 0 0;
   }
