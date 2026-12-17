@@ -1,10 +1,15 @@
+import abeilleDepth from '#/assets/film/abeille-depth.webp';
+import arbre from '#/assets/film/arbre.webp';
+import arbreDepth from '#/assets/film/arbre-depth.webp';
 import banquetteDepth from '#/assets/film/banquette-depth.webp';
+import canopee from '#/assets/film/canopee.webp';
+import canopeeDepth from '#/assets/film/canopee-depth.webp';
 import chiens from '#/assets/film/chiens.webp';
 import chiensDepth from '#/assets/film/chiens-depth.webp';
 import cuisine from '#/assets/film/cuisine-verriere.webp';
 import cuisineDepth from '#/assets/film/cuisine-verriere-depth.webp';
-import lampe from '#/assets/film/lampe-ambre.webp';
-import lampeDepth from '#/assets/film/lampe-ambre-depth.webp';
+import galerie from '#/assets/film/galerie.webp';
+import galerieDepth from '#/assets/film/galerie-depth.webp';
 import laque from '#/assets/film/laque-rouge.webp';
 import laqueDepth from '#/assets/film/laque-rouge-depth.webp';
 import ours from '#/assets/film/ours-bleu.webp';
@@ -15,16 +20,15 @@ import reine from '#/assets/film/reine-doree.webp';
 import reineDepth from '#/assets/film/reine-doree-depth.webp';
 import suspensions from '#/assets/film/suspensions-laiton.webp';
 import suspensionsDepth from '#/assets/film/suspensions-laiton-depth.webp';
-import zellige from '#/assets/film/zellige.webp';
-import zelligeDepth from '#/assets/film/zellige-depth.webp';
+import abeille from '#/assets/magazine/hero/mister-zion-01.webp';
 import banquette from '#/assets/studio/banquette.webp';
 
 import type { Shot } from './home-film-edit';
 
 /**
- * The homepage film: one eye moving between rooms and works. Cuts rhyme by
- * colour or form: cobalt tiles and a cobalt bear, brass lights and a gold
- * queen, red lacquer and a red dog, sunlit blue velvet and painted blue eyes.
+ * Alternate interiors and the Galerie, including the cut back to the kitchen.
+ * Pair brass with gold, the canopy with a bee, lacquer with a red dog and
+ * sunlit blue velvet with painted blue eyes.
  * Titles name the project in the footer credits, as in the studio carousel.
  */
 export const HOME_FILM = [
@@ -40,14 +44,23 @@ export const HOME_FILM = [
     credit: 'C. Ablain · Architecte T. Rocher',
   },
   {
-    image: zellige,
-    depth: zelligeDepth,
-    duration: 1500,
-    framing: { subject: [0.37, 0.4], position: [0.26, 0.33] },
-    from: { zoom: 1.06, x: 0.078, focus: 0.9 },
-    to: { zoom: 1.06, x: -0.046, focus: 0.2 },
-    aperture: 1.1,
-    title: 'Le restaurant Le Capri',
+    image: galerie,
+    depth: galerieDepth,
+    duration: 2100,
+    framing: { subject: [0.116, 0.435], position: [0.38, 0.385] },
+    from: { zoom: 1.04, x: -0.02 },
+    to: { zoom: 1.085, x: 0.02, dolly: 0.04 },
+    exposure: 1.06,
+  },
+  {
+    image: arbre,
+    depth: arbreDepth,
+    duration: 1700,
+    framing: { subject: [0.435, 0.54], position: [0.54, 0.5] },
+    from: { zoom: 1.09, x: -0.048, focus: 0.2 },
+    to: { zoom: 1.06, x: 0.04, focus: 0.2 },
+    aperture: 0.56,
+    title: 'Un tiers-lieu à Rennes',
     credit: 'Julie Brichet',
   },
   {
@@ -78,16 +91,24 @@ export const HOME_FILM = [
     to: { zoom: 1.07, y: -0.062, x: -0.016, focus: 0.9 },
   },
   {
-    image: lampe,
-    depth: lampeDepth,
-    duration: 1500,
-    framing: { subject: [0.42, 0.59], position: [0.46, 0.61] },
-    from: { zoom: 1.04, x: -0.046, dolly: 0, focus: 0.2 },
-    to: { zoom: 1.09, x: 0.031, dolly: 0.1, focus: 0.95 },
-    aperture: 1,
-    exposure: 0.9,
-    title: 'Un tiers-lieu à Rennes',
+    image: canopee,
+    depth: canopeeDepth,
+    duration: 1800,
+    framing: { subject: [0.67, 0.59], position: [0.56, 0.4] },
+    from: { zoom: 1.05, x: -0.024, y: 0.024 },
+    to: { zoom: 1.09, x: 0.02, y: -0.03 },
+    exposure: 1.08,
+    title: 'Le restaurant Le Capri',
     credit: 'Julie Brichet',
+  },
+  {
+    image: abeille,
+    depth: abeilleDepth,
+    duration: 1500,
+    framing: { subject: [0.52, 0.38], position: [0.51, 0.4] },
+    from: { zoom: 1.1, x: 0.02, y: -0.025 },
+    to: { zoom: 1.05, x: -0.02, y: 0.025 },
+    exposure: 0.83,
   },
   {
     image: laque,

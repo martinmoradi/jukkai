@@ -1,5 +1,5 @@
 {
-  "source": "Artworks and scenes come from media/library/. Project photos are in media/projects/manifest.csv on Storage, keyed by SHA-256 to protect client names.",
+  "source": "Project photos are keyed by SHA-256 in media/projects/manifest.csv on Storage. The Galerie room source is relative to the Jukkai Storage root. Artwork and scene sources are in media/library/.",
   "depth": "Each *-depth.webp is baked from its photo by scripts/film-depth.py with Depth Anything V2 Small (Apache 2.0).",
   "images": [
     {
@@ -10,11 +10,20 @@
       "depthSha256": "e8efbec84a44543bbff267d1e18e69de2f439f8ec1ff3ab3103853f8eebcb031"
     },
     {
-      "file": "zellige.webp",
-      "sourceSha256": "c29706112a727039bd9d627c374a9ed231e2a9c93d0c72fba21dda55b4e57c91",
-      "sha256": "7c266a322975720ab845cfcaf2d43f069e3b6461799b8f1d82c36a304a1cbea0",
-      "dimensions": "1800x2696",
-      "depthSha256": "4911c4ca46986c0f327c9537a4ac489a95db9aa1b08bc6692c371f9477181887"
+      "file": "galerie.webp",
+      "sourceSha256": "167b2f7bfe643aa485d265a1469ad9ff13b5124a383e9a89aeb8cdcfd9a5190c",
+      "sha256": "b98468fca94f085006db16077d25a8aa18645bf609c79ad67f9e77fdd0e1ec6f",
+      "dimensions": "2200x1370",
+      "depthSha256": "a91f218e0b79e17bfde103d717c84ea21ffa38e859f994305397692ab44ad918",
+      "source": "photoshop-11-11/PXL_20261111_191939394.LONG_EXPOSURE-02.ORIGINAL.jpg",
+      "crop": "Top 4080x2540 of 4080x3064, excluding the entrance mat."
+    },
+    {
+      "file": "arbre.webp",
+      "sourceSha256": "9706a493f46d514f5c4155668908b2d3a3c5abb2509df65160b6d5cf1f89a9f1",
+      "sha256": "5b3139af6cbde44bcd2caf6330e1ad52f6e667e106f37a71cee13d8c89cc2d2b",
+      "dimensions": "2200x1469",
+      "depthSha256": "06a668472391fed78c826a424563e0d8fb5b6b8e98a832ebeaf5b2b04f7996f1"
     },
     {
       "file": "ours-bleu.webp",
@@ -40,11 +49,20 @@
       "depthSha256": "4b233036c1739c062cb9c036344718112d29ded8fd8d2a42443e527272de01bb"
     },
     {
-      "file": "lampe-ambre.webp",
-      "sourceSha256": "84b7796dbc7ba4fdaa962a20060e36454906cb65f058d48cbc6386e041f2e193",
-      "sha256": "a5bcdd7c5f9d2e749a6e127e17dd6c4101cda1eec29aaba03e28a0ba1fc223e7",
-      "dimensions": "1800x2696",
-      "depthSha256": "383ed24efc0eb798fd8ebead42503beb8bb63788f73ab0d6da599e04ef638d71"
+      "file": "canopee.webp",
+      "sourceSha256": "60550eb442207f31bf94de7ac96fddcf8c14401078e655f468c4dfe4d4407125",
+      "sha256": "1dfddc9cb58506e94ebdeeeacac3333efd78c2e74a924751499de9ba89736297",
+      "dimensions": "1800x3200",
+      "depthSha256": "eb05d8132945f9c9a6cf44e3a86544bbebf22c0c486b23bf68a413ccfd4df871"
+    },
+    {
+      "file": "../magazine/hero/mister-zion-01.webp",
+      "sourceSha256": "8c0706e0ae589a735b70a1b45557491b49d824df99c35825cf9abf6a2d12d602",
+      "sha256": "764e6796fbf26fc8ddf97f5672f63f230f69ec12a17e0e90f4629e5ee2842ba6",
+      "dimensions": "1920x1920",
+      "depthSha256": "ba9ea2b83d4807400c502609b989d6abcd7bf6b2b8eba8b62350260ec266aaa3",
+      "source": "media/library/artworks/mister-zion-01.jpg",
+      "depthFile": "abeille-depth.webp"
     },
     {
       "file": "laque-rouge.webp",
