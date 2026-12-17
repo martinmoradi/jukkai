@@ -28,13 +28,16 @@ visitors to look, ask about a piece or buy it. The French remains a draft.
 from still photographs: ten short shots, cut so that a room and a work answer each
 other by colour or form (cobalt tiles and a cobalt bear, brass lights and a gold
 queen). Depth maps baked with `scripts/film-depth.py` give each photo a moving
-camera and a shifting focus; the edit lives in `src/data/home-film.ts`. In each
-corner the second line steps towards the centre, as in Martin's reference. The place is written as
-part of the name (« Jukkai by Crystelle Terrasson, à Châteaugiron… ») because on
-its own it read as a caption for the project in the picture. The title does
-not link anywhere. The carousel's circled arrow points down under the navigation's
-separator; its ring shows the film's progress, and it is a cue, not a link. Reduced motion, data saving, slow graphics or no WebGL keep the first
-photo. Shot choices are an agent proposal from the unreviewed tier pass
+camera and a shifting focus; the edit lives in `src/data/home-film.ts`. The second
+lines step towards the centre, with « D’ART » aligned under the G of « GALERIE ».
+The type scales with the viewport so the lower title shares a baseline with
+the byline. On phones up to 540px wide, the byline has its own row. The place
+is written as part of the name (« Jukkai by Crystelle Terrasson, à Châteaugiron… »)
+because on its own it read as a caption for the project in the picture.
+The title and arrow are unlinked. Two rings frame the down arrow beneath
+the navigation separator. A soft shimmer crosses the strokes independently
+of the film and stays off with reduced motion. Reduced motion, data saving,
+slow graphics or no WebGL keep the first photo. Shot choices are an agent proposal from the unreviewed tier pass
 ([#157](https://github.com/martinmoradi/jukkai/issues/157)); the place line is a
 draft. AI video could later replace a shot.
 

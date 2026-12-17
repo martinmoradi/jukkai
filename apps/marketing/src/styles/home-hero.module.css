@@ -1,9 +1,9 @@
 .hero {
-  --title: min(9vw, 15.2svh);
-  /* Each second line steps towards the centre. The first step also drops the
-     accent of INTÉRIEUR between two letters: under the C it reads as a cedilla. */
-  --step-studio: 2.65em;
-  --step-galerie: 1.66em;
+  /* Scale with both axes, leaving room beside D’ART for the centred cue. */
+  --title: min(10vw, 7vw + 3.2svh, 15.2svh);
+  /* Tuck the accent between C and T and align D’ART with the G above it. */
+  --step-studio: 2.08em;
+  --step-galerie: 1.31em;
   --cue: clamp(48px, 4vw, 72px);
   /* Distance from the screen's foot to the last baseline, equal to the sides. */
   --foot: min(var(--gutter), 7svh);
@@ -62,8 +62,7 @@
 .hero h1 {
   font-size: var(--title);
   font-weight: 200;
-  /* Just enough for the accent of INTÉRIEUR to clear the line above. */
-  line-height: 0.97;
+  line-height: 0.92;
   text-transform: uppercase;
   letter-spacing: -0.035em;
 }
@@ -77,7 +76,7 @@
 }
 .gallery {
   right: var(--gutter);
-  bottom: calc(var(--foot) - 0.16em);
+  bottom: calc(var(--foot) - 0.14em);
   margin-right: -0.03em;
   text-align: right;
 }
@@ -115,7 +114,7 @@
   position: absolute;
   bottom: calc(var(--foot) - 0.3em);
   left: var(--gutter);
-  font-size: clamp(18px, min(1.75vw, 3.2svh), 32px);
+  font-size: clamp(14px, min(2.25vw, 3.2svh), 32px);
   font-weight: 300;
   line-height: 1.22;
   letter-spacing: -0.01em;
@@ -148,23 +147,20 @@
 .cue circle + circle {
   opacity: 0.6;
 }
-/* Upright screens: the title keeps its width and the place takes its own line. */
-@media (max-aspect-ratio: 1/1) {
+/* Only stack the place and title when the header loses its separator. */
+@media (max-width: 540px) {
   .hero {
     --title: min(12.7vw, 11svh);
-    --step-studio: 1.3em;
-    --step-galerie: 1.3em;
-    --foot: clamp(30px, 4vw, 48px);
+    /* The accent now sits between the first T and E. */
+    --step-studio: 0.69em;
+    --foot: 30px;
   }
   .gallery {
-    bottom: calc(var(--foot) + clamp(74px, 12vw, 120px));
+    bottom: calc(var(--foot) + 60px);
   }
   .place {
     font-size: clamp(14px, 4.5vw, 22px);
   }
-}
-/* Without the separator above, the arrow closes the line at the right. */
-@media (max-width: 540px) {
   .cue {
     right: var(--gutter);
     left: auto;
