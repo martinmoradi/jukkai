@@ -1,0 +1,80 @@
+{
+  "source": "Artworks and scenes come from media/library/. Project photos are in media/projects/manifest.csv on Storage, keyed by SHA-256 to protect client names.",
+  "depth": "Each *-depth.webp is baked from its photo by scripts/film-depth.py with Depth Anything V2 Small (Apache 2.0).",
+  "images": [
+    {
+      "file": "restaurant.webp",
+      "sourceSha256": "e727cb4a50edf815c32f76dc49bceb70b5b8ace1a19f35469f0ce97d002d6f83",
+      "sha256": "e279a993c4face8f0b4a44a5b58339475dbe106a864f4dd6236884540d6c9ca8",
+      "dimensions": "2400x1350",
+      "depthSha256": "44e04ffbd2893c52811a678bb34eab91695bd850300629a2e6dba8cc7a87b495"
+    },
+    {
+      "file": "zellige.webp",
+      "sourceSha256": "c29706112a727039bd9d627c374a9ed231e2a9c93d0c72fba21dda55b4e57c91",
+      "sha256": "7c266a322975720ab845cfcaf2d43f069e3b6461799b8f1d82c36a304a1cbea0",
+      "dimensions": "1800x2696",
+      "depthSha256": "4911c4ca46986c0f327c9537a4ac489a95db9aa1b08bc6692c371f9477181887"
+    },
+    {
+      "file": "ours-bleu.webp",
+      "source": "media/library/artworks/la-pointe-01.jpg",
+      "sourceSha256": "ae2425eef35138a4d5bcaa0f977a7377b596d04237d6901b2d15a0df58f75c88",
+      "sha256": "c76833b47abf7056f0dd4bfcce6afe3ecef45ec56861acd30b1d732d21447fc1",
+      "dimensions": "1800x2250",
+      "depthSha256": "26fabf0e87b0bae9394872972956e381de2721219bcb7a408875bccd199f4930"
+    },
+    {
+      "file": "suspensions-laiton.webp",
+      "sourceSha256": "a59a9719d06eef4968a60ad9760d4da0395dd8c712cf01175811ed5c55bff467",
+      "sha256": "599dae637a46b27537376c668810d4b1a7061a26766cc2e10a9ed9950c600204",
+      "dimensions": "1800x2700",
+      "depthSha256": "7bb74fee7c5893e5a449b05b3688e40f7e0483c34505261cdb1d3a8a8c727783"
+    },
+    {
+      "file": "reine-doree.webp",
+      "source": "media/library/artworks/m-hope-08.jpg",
+      "sourceSha256": "e88818381eb8205c8ed44b174ba52b603b9ce9ab35adbc268b4664bbf5850a98",
+      "sha256": "20770a4e3986464648e48d8e19137be412529b36a767724e96ddf6fcd4563b6a",
+      "dimensions": "1800x2250",
+      "depthSha256": "4b233036c1739c062cb9c036344718112d29ded8fd8d2a42443e527272de01bb"
+    },
+    {
+      "file": "lampe-ambre.webp",
+      "sourceSha256": "84b7796dbc7ba4fdaa962a20060e36454906cb65f058d48cbc6386e041f2e193",
+      "sha256": "a5bcdd7c5f9d2e749a6e127e17dd6c4101cda1eec29aaba03e28a0ba1fc223e7",
+      "dimensions": "1800x2696",
+      "depthSha256": "383ed24efc0eb798fd8ebead42503beb8bb63788f73ab0d6da599e04ef638d71"
+    },
+    {
+      "file": "laque-rouge.webp",
+      "sourceSha256": "f0bb7fff3dad5d311233a4fd2b6290ae55de6bb782bed58cc0f55fc67c96182e",
+      "sha256": "ad58b8ec445e792eecceb5262d4cbd020d253d9588902cb58fe4b3ac84bb446e",
+      "dimensions": "1800x2700",
+      "depthSha256": "45aef58e680d28b1ceef28758b3a14fb8a40b082dd8036b4c2931fa245d5e817"
+    },
+    {
+      "file": "chiens.webp",
+      "source": "media/library/scenes/dogs-with-real-dog.jpg",
+      "sourceSha256": "3bdf5ce22e5e2279da18c6b58df52534ce683c89501239cdb8c5eb90458d525d",
+      "sha256": "c8250849c19d5461e4553ca24e79b3202fae49ca18e30177614399007c7f5c51",
+      "dimensions": "2200x1652",
+      "depthSha256": "e4ff068785d8e9581a31db5810c4930451c97fb5565ebab0b6682b3fc1585da8"
+    },
+    {
+      "file": "fresque.webp",
+      "sourceSha256": "584f43c60497e713d3acff65380f527105631b96cd95b05d533c53b7f9c57897",
+      "sha256": "ffced1e647e29d063249d2f98d1b213ee493579aa4c1a77279e172b0ed531bbe",
+      "dimensions": "1800x2696",
+      "depthSha256": "dc48cb7103221f5e498f5f91a38a8e096aac5e6232055cf17334eef27ec02f89"
+    },
+    {
+      "file": "portrait-bleu.webp",
+      "source": "media/library/artworks/yoann-bonneville-02.jpg",
+      "sourceSha256": "6e883432d076cf088a3e4b602e804173f048ff135e6cdf8fabd620a731f49ecd",
+      "sha256": "ec186fce5550cdfbec2194762015a57a03936d9a585f5397e62a2c14adb41153",
+      "dimensions": "2000x2000",
+      "depthSha256": "9d696ec684351ba45cf8b0117a671ba35eb75aa975ed5b692e90023ea9b18f1f"
+    }
+  ]
+}
