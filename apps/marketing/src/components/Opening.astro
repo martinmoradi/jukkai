@@ -9,7 +9,10 @@ import { CRYSTELLE } from '#/data/crystelle';
 import styles from '#/styles/landing.module.css';
 ---
 
-<section class={styles.opening} aria-labelledby='opening-title'>
+<section
+  class={styles.opening}
+  aria-labelledby='opening-title'
+  data-header-tone='dark'>
   <div class={styles.openingInner}>
     <p class:list={['eyebrow', styles.openingLabel]}>Horaires et accès</p>
     <VoyageHeading
