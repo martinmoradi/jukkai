@@ -9,7 +9,7 @@ import { CRYSTELLE } from '#/data/crystelle';
 import styles from '#/styles/landing.module.css';
 ---
 
-<section class={styles.opening} id='ouverture' aria-labelledby='opening-title'>
+<section class={styles.opening} aria-labelledby='opening-title'>
   <div class={styles.openingInner}>
     <p class:list={['eyebrow', styles.openingLabel]}>Horaires et accès</p>
     <VoyageHeading
@@ -31,7 +31,7 @@ import styles from '#/styles/landing.module.css';
           />
         </div>
       </figure>
-      <div class={styles.invitation}>
+      <div class={styles.invitation} id='ouverture'>
         <h3>
           On se retrouve
           <br />à Châteaugiron.
@@ -44,8 +44,9 @@ import styles from '#/styles/landing.module.css';
         <Hours />
         <Directions />
         <p>
-          Une œuvre vous plaît ? <a href='/contact/'>Écrivez à Crystelle</a>{' '}
-          pour en savoir plus.
+          Une œuvre vous plaît&nbsp;?{' '}
+          <a href={`mailto:${CRYSTELLE.email}`}>Écrivez à Crystelle</a> pour en
+          savoir plus.
         </p>
       </div>
     </div>

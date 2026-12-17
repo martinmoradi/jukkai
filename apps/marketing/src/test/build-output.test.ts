@@ -237,22 +237,60 @@ describe('published site', () => {
     },
   );
 
-  it('resolves every homepage section link and public contact destination', async () => {
+  it('routes both sides of the homepage without requiring motion or a booking widget', async () => {
     const page = new JSDOM(await published('index.html'));
     const document = page.window.document;
-    for (const anchor of document.querySelectorAll<HTMLAnchorElement>(
-      'a[href^="#"], a[href^="/#"]',
-    )) {
-      const href = anchor.getAttribute('href')!;
-      const id = href.slice(href.indexOf('#') + 1);
-      expect(
-        document.getElementById(id),
-        `Missing section ${id}`,
-      ).not.toBeNull();
+    expect(
+      document.querySelector('h1')!.textContent.replace(/\s+/g, ' ').trim(),
+    ).toBe('Architecture d’intérieur & Galerie d’art');
+    expect(document.querySelector('h1 a[href="#architecture"]')).not.toBeNull();
+    expect(document.querySelector('h1 a[href="#galerie"]')).not.toBeNull();
+    expect(document.querySelector('#esprit')!.textContent).toContain(
+      'Studio Terrasson',
+    );
+    const slides = document.querySelectorAll('#architecture [data-slide]');
+    expect(slides).toHaveLength(7);
+    for (const slide of slides) {
+      expect(slide.querySelector('figcaption')!.textContent).toContain('©');
+      expect(slide.querySelector('img')!.getAttribute('alt')).toBeTruthy();
+      expect(slide.querySelector('img')!.getAttribute('srcset')).toBeTruthy();
     }
-    expect(document.querySelector('a[href="/contact/"]')).not.toBeNull();
-    expect(await exists('contact/index.html')).toBe(true);
+    expect(
+      document.querySelector('#architecture a[href="/contact/#appel"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('#galerie a[href="/galerie/"]'),
+    ).not.toBeNull();
+    expect(document.querySelector('#galerie [data-maps-link]')).not.toBeNull();
     page.window.close();
+  });
+
+  it('resolves every editorial page link and fragment', async () => {
+    const pages = new Map<string, JSDOM>();
+    for (const path of ['/', '/galerie/', '/contact/']) {
+      const url = new URL(path, 'https://jukkai.fr/');
+      pages.set(
+        path,
+        new JSDOM(await published(path.slice(1) + 'index.html'), {
+          url: url.href,
+        }),
+      );
+    }
+    const broken: string[] = [];
+    for (const page of pages.values()) {
+      for (const link of page.window.document.querySelectorAll<HTMLAnchorElement>(
+        'a[href]',
+      )) {
+        const { origin, pathname, hash } = new URL(link.href);
+        if (origin !== 'https://jukkai.fr' || pathname.startsWith('/_astro/'))
+          continue;
+        const target = pages.get(pathname)?.window.document;
+        if (!target || (hash && !target.getElementById(hash.slice(1))))
+          broken.push(link.href);
+      }
+    }
+    expect(broken).toEqual([]);
+    pages.forEach((page) => page.window.close());
   });
 
   it('publishes the redirect and header rules Cloudflare Pages reads', async () => {
