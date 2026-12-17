@@ -1,6 +1,6 @@
 ---
 import wordmark from '#/assets/magazine/jukkai-wordmark-primary.svg';
-import Arrow from '#/components/Arrow.astro';
+import EditorialButton from '#/components/EditorialButton.astro';
 import RollingLabel from '#/components/RollingLabel.astro';
 import styles from '#/styles/chrome.module.css';
 
@@ -40,11 +40,11 @@ const galleryLink = gallery ? 'Horaires' : 'Galerie';
       aria-label={galleryLink}>
       <RollingLabel text={galleryLink} />
     </a>
-    <a
-      class={styles.contactLink}
+    <EditorialButton
+      compact
+      label='Contact'
       href='/contact/'
-      aria-current={contact ? 'page' : undefined}>
-      Contact <Arrow diagonal />
-    </a>
+      aria-current={contact ? 'page' : undefined}
+    />
   </nav>
 </header>

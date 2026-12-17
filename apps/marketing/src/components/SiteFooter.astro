@@ -1,6 +1,7 @@
 ---
 import wordmark from '#/assets/magazine/jukkai-wordmark-primary-no-byline.svg';
 import Arrow from '#/components/Arrow.astro';
+import EditorialButton from '#/components/EditorialButton.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 import { slides } from '#/data/studio';
 import styles from '#/styles/chrome.module.css';
@@ -8,9 +9,7 @@ import styles from '#/styles/chrome.module.css';
 
 <footer class={styles.footer}>
   <div class={styles.footerInfo}>
-    <a class={styles.write} href='/contact/'>
-      On se parle ? <Arrow diagonal />
-    </a>
+    <EditorialButton href='/contact/' label='On se parle ?' tone='ivory' />
     <address>
       <span>Jukkai by Crystelle Terrasson</span>
       <br />
