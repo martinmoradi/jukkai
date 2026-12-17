@@ -49,6 +49,9 @@
   position: absolute;
   inset: 0;
 }
+.window {
+  isolation: isolate;
+}
 .track[data-ready] figure {
   opacity: 0;
   transition: opacity 350ms ease;
@@ -60,7 +63,7 @@
 .track[data-ready] .arch::after {
   z-index: 2;
   content: '';
-  background: linear-gradient(transparent 55%, #090603b8);
+  background: linear-gradient(transparent 48%, #090603d4);
 }
 .track[data-ready] .controls {
   position: absolute;
