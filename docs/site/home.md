@@ -50,6 +50,10 @@ passage. The header has no background. The logo, without its byline, shows
 the negative of what passes behind it; each button carries its own glass, light or
 dark to suit the section. Revisit a menu when projects and professional spaces have destinations.
 
+On wide screens without touch input, the preview uses Lenis for wheel scrolling.
+GSAP follows that position directly through the collage and horizontal gallery.
+Small screens, touch devices and reduced motion keep native scrolling.
+
 On wide screens the collage opens into one project. The sequence advances
 automatically while in view, with pause and manual navigation. Reduced motion
 keeps it manual. The horizontal artwork passage becomes a vertical edit on
