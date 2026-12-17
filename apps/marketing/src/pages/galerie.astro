@@ -1,0 +1,19 @@
+---
+import ArtworkHero from '#/components/ArtworkHero.astro';
+import ArtworkSequence from '#/components/ArtworkSequence.astro';
+import ArtworkViewer from '#/components/ArtworkViewer.astro';
+import Introduction from '#/components/Introduction.astro';
+import Opening from '#/components/Opening.astro';
+import EditorialLayout from '#/layouts/EditorialLayout.astro';
+---
+
+<EditorialLayout
+  title='Jukkai by Crystelle Terrasson — La Galerie à Châteaugiron'
+  description='Découvrez les peintures et sculptures choisies par Crystelle à la Galerie Jukkai by Crystelle Terrasson, près de Rennes. Horaires, adresse et itinéraire.'>
+  <ArtworkHero />
+  <Introduction />
+  <ArtworkSequence />
+
+  <Opening />
+  <ArtworkViewer />
+</EditorialLayout>
