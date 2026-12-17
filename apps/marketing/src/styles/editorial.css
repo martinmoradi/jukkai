@@ -116,26 +116,6 @@ address {
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.text-link {
-  display: inline-flex;
-  gap: 30px;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 0;
-  font-size: 16px;
-  border-bottom: 1px solid currentColor;
-}
-.text-link svg {
-  width: 23px;
-  height: 23px;
-  transition: transform 300ms var(--ease);
-}
-.text-link:hover svg {
-  transform: translate(4px, -4px);
-}
-.text-link:active {
-  opacity: 0.65;
-}
 @media (max-width: 800px) {
   :root {
     --header-height: 68px;

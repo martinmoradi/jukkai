@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import portrait from '#/assets/magazine/crystelle-galerie.webp';
 import Arrow from '#/components/Arrow.astro';
 import Directions from '#/components/Directions.astro';
+import EditorialButton from '#/components/EditorialButton.astro';
 import Hours from '#/components/Hours.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
@@ -47,9 +48,7 @@ import styles from '#/styles/contact.module.css';
             {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
           </address>
           <p>Le studio vous reçoit sur rendez-vous du lundi au vendredi.</p>
-          <a class='text-link' href='/galerie/#ouverture'>
-            La Galerie <Arrow diagonal />
-          </a>
+          <EditorialButton href='/galerie/#ouverture' label='La Galerie' />
           <Hours />
           <Directions />
         </div>

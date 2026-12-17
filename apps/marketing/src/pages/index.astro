@@ -1,5 +1,5 @@
 ---
-import Arrow from '#/components/Arrow.astro';
+import EditorialButton from '#/components/EditorialButton.astro';
 import HomeGallery from '#/components/HomeGallery.astro';
 import HomeHero from '#/components/HomeHero.astro';
 import HomeOrigin from '#/components/HomeOrigin.astro';
@@ -69,9 +69,11 @@ import styles from '#/styles/home.module.css';
           côtés jusqu’à la réception des travaux.
         </p>
       </div>
-      <a class={styles.link} href='/contact/#appel'>
-        Convenir d’un premier appel <Arrow diagonal />
-      </a>
+      <EditorialButton
+        href='/contact/#appel'
+        label='Convenir d’un premier appel'
+        tone='ivory'
+      />
       <p class={styles.note}>
         Le studio vous reçoit sur rendez-vous du lundi au vendredi.
       </p>

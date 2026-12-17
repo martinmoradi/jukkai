@@ -1,5 +1,5 @@
 ---
-import Arrow from '#/components/Arrow.astro';
+import EditorialButton from '#/components/EditorialButton.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 
 const { street, postalCode, locality } = CRYSTELLE.address;
@@ -8,10 +8,11 @@ const destination = encodeURIComponent(
 );
 ---
 
-<a
-  class='text-link'
+<EditorialButton
+  compact
+  tone='ivory'
+  label='Voir l’itinéraire'
   href={`https://www.google.com/maps/search/?api=1&query=${destination}`}
   data-maps-link
-  data-apple-maps-url={`https://maps.apple.com/?q=${destination}`}>
-  Voir l’itinéraire <Arrow diagonal />
-</a>
+  data-apple-maps-url={`https://maps.apple.com/?q=${destination}`}
+/>
