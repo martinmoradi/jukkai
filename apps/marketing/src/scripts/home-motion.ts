@@ -12,7 +12,36 @@ function smoothHomeScroll(gsap: typeof Gsap) {
   const tick = (seconds: number) => lenis.raf(seconds * 1000);
   lenis.on('scroll', () => ScrollTrigger.update());
   gsap.ticker.add(tick);
+
+  // Keep modified clicks, the skip link and header navigation native.
+  const cue = document.querySelector<HTMLAnchorElement>(
+    '[data-home-film] a[href="#esprit"]',
+  )!;
+  const introduction = document.getElementById('esprit')!;
+  const descend = (event: MouseEvent) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    if (location.hash !== cue.hash) history.pushState(null, '', cue.hash);
+    introduction.focus({ preventScroll: true });
+    lenis.scrollTo(introduction, {
+      duration: 1.1,
+      easing: gsap.parseEase('power1.inOut'),
+    });
+  };
+  const reset = () => lenis.reset();
+  cue.addEventListener('click', descend);
+  window.addEventListener('popstate', reset);
   return () => {
+    window.removeEventListener('popstate', reset);
+    cue.removeEventListener('click', descend);
     gsap.ticker.remove(tick);
     lenis.destroy();
   };
