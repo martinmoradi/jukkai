@@ -121,10 +121,7 @@
 }
 @media (max-aspect-ratio: 1/1) {
   .hero h1 {
-    font-size: 11.6vw;
-  }
-  .architecture {
-    top: 17%;
+    font-size: min(11.6vw, 10svh);
   }
   .gallery {
     bottom: 21%;
@@ -165,7 +162,7 @@
     transform: translateY(0);
   }
 }
-@media (min-aspect-ratio: 1/1) {
+@media (aspect-ratio > 1/1) {
   .frames img:first-child {
     object-position: 8% center;
     transform-origin: left center;
@@ -173,9 +170,6 @@
   }
 }
 @media (max-aspect-ratio: 1/1) {
-  .hero h1 {
-    font-size: min(11.6vw, 10svh);
-  }
   .frames img:first-child {
     object-position: 49% center;
   }

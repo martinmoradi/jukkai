@@ -222,11 +222,11 @@
 .footer {
   padding: 0 var(--gutter);
   color: var(--ivory);
-  background: var(--ink);
+  background: #441c19;
 }
 .footerInfo {
   display: grid;
-  grid-template-columns: 1.2fr 1.5fr 1fr 1.2fr;
+  grid-template-columns: 2fr 1.3fr 1fr 1fr;
   gap: 30px;
   align-items: start;
   padding: 64px 0 56px;
@@ -234,10 +234,29 @@
   line-height: 1.75;
   border-top: 1px solid #eae2d238;
 }
+.write {
+  display: flex;
+  gap: 0.4em;
+  align-items: center;
+  font:
+    400 clamp(36px, 4.4vw, 96px)/1.1 voyage,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+.write svg {
+  width: 0.72em;
+  transition: transform 500ms var(--ease);
+}
+.write:hover svg {
+  transform: translate(6px, -6px);
+}
 .footerMark {
-  width: 180px;
+  display: block;
+  margin-block: 2vw 5vw;
 }
 .footerMark img {
+  width: 100%;
   filter: brightness(0) saturate(100%) invert(91%) sepia(15%) saturate(239%)
     hue-rotate(356deg) brightness(99%) contrast(88%);
 }
@@ -300,8 +319,7 @@
     font-size: 16px;
   }
   .footerMark {
-    width: 140px;
-    margin-bottom: 8px;
+    margin-block: 24px 48px;
   }
   .footerLinks a {
     min-height: 44px;
