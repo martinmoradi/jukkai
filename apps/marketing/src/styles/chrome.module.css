@@ -1,73 +1,53 @@
-/* Registered so the tint can fade from one section's ground to the next. */
-@property --veil {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: transparent;
-}
+/* The header only reserves space. Its logo and buttons are fixed separately,
+   because a shared stacking context would stop the logo blending with the page. */
 .header {
   --ground: var(--paper);
-  --veil: color-mix(in srgb, var(--ground) 84%, transparent);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  --glass: color-mix(in srgb, var(--ground) 92%, var(--ink));
   height: var(--header-height);
-  padding-inline: var(--gutter);
-  transition:
-    --veil 400ms ease,
-    color 400ms ease;
-}
-.header::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  content: '';
-  background: var(--veil);
-  backdrop-filter: blur(10px);
 }
 .header[data-immersive] {
   margin-bottom: calc(-1 * var(--header-height));
 }
-.header:is([data-tone='photo'], [data-tone='dark']) {
-  --veil: color-mix(in srgb, var(--ground) 78%, transparent);
-  color: #fff7e6;
+.header[data-tone='dark'] {
+  --ground: #201b1a;
+  --glass: color-mix(in srgb, var(--ground) 86%, white);
 }
-.header[data-tone='photo'] {
-  --veil: rgb(23 14 8 / 48%);
+.brand,
+.actions {
+  position: fixed;
+  top: 0;
+  z-index: 20;
+  height: var(--header-height);
 }
-.header:is([data-tone='photo'], [data-tone='dark']) .brand img {
-  filter: brightness(0) invert(1);
-}
-.navigation {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  height: 100%;
-}
-.identity,
+/* White under a difference blend shows the negative of whatever is behind it. */
 .brand {
+  left: var(--gutter);
   display: flex;
   align-items: center;
-}
-.identity {
-  gap: clamp(18px, 2vw, 36px);
-}
-.brand {
-  min-height: 44px;
+  color: white;
+  mix-blend-mode: difference;
 }
 .brand img {
   width: clamp(92px, 8.5vw, 120px);
   height: auto;
-  transition: filter 400ms ease;
+  filter: brightness(0) invert(1);
 }
-.place {
-  font-size: 13px;
-  line-height: 1.3;
+.actions {
+  right: var(--gutter);
+  left: var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  pointer-events: none;
+}
+.actions a {
+  pointer-events: auto;
 }
 .activities {
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-column: 2;
   gap: clamp(18px, 1.6vw, 32px);
 }
 .activities::before {
@@ -77,10 +57,13 @@
   left: 50%;
   width: 1px;
   content: '';
-  background: currentColor;
+  background: var(--ink);
   opacity: 0.4;
 }
-.navigation .button {
+.header[data-tone='dark'] .activities::before {
+  background: var(--paper);
+}
+.actions .button {
   width: clamp(224px, 16vw, 310px);
   min-width: 0;
   padding-inline: 8px;
@@ -89,21 +72,22 @@
     background-color 400ms ease,
     border-color 400ms ease;
 }
-.navigation > .button {
+.actions > .button {
+  grid-column: 3;
   justify-self: end;
   width: clamp(180px, 14vw, 264px);
 }
 .activities .button {
   --surface: var(--paper);
   --foreground: var(--ink);
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  background: color-mix(in srgb, var(--glass) 82%, transparent);
   border-color: transparent;
   border-top-color: rgb(29 29 27 / 12%);
+  backdrop-filter: blur(10px);
 }
-.header:is([data-tone='photo'], [data-tone='dark']) .activities .button {
+.header[data-tone='dark'] .activities .button {
   --surface: var(--ink);
   --foreground: var(--paper);
-  background: rgb(255 255 255 / 13%);
   border-top-color: rgb(255 255 255 / 30%);
 }
 .accessibleLabel {
@@ -116,11 +100,6 @@
 .shortLabel {
   display: none;
 }
-@media (max-width: 1120px) {
-  .place {
-    display: none;
-  }
-}
 @media (max-width: 980px) {
   .longLabel {
     display: none;
@@ -128,7 +107,7 @@
   .shortLabel {
     display: block;
   }
-  .navigation .button {
+  .actions .button {
     width: clamp(94px, 19vw, 160px);
   }
   .brand img {
@@ -136,10 +115,12 @@
   }
 }
 @media (max-width: 540px) {
-  .header {
-    padding-inline: clamp(10px, 3.2vw, 18px);
+  .brand {
+    left: clamp(10px, 3.2vw, 18px);
   }
-  .navigation {
+  .actions {
+    right: clamp(10px, 3.2vw, 18px);
+    left: clamp(10px, 3.2vw, 18px);
     grid-template-columns: 1fr 2fr 1fr;
     gap: 8px;
   }
@@ -149,7 +130,7 @@
   .activities::before {
     display: none;
   }
-  .navigation .button {
+  .actions .button {
     width: 100%;
     padding-inline: 2px;
     font-size: clamp(10.5px, 3vw, 12px);
@@ -198,7 +179,7 @@
   border-radius: 8px;
 }
 .buttonIvory,
-.header:is([data-tone='photo'], [data-tone='dark']) .navigation > .button {
+.header[data-tone='dark'] .actions > .button {
   --surface: var(--ivory);
   --foreground: var(--ink);
 }
