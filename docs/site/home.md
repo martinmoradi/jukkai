@@ -31,8 +31,9 @@ queen). Depth maps baked with `scripts/film-depth.py` give each photo a moving
 camera and a shifting focus; the edit lives in `src/data/home-film.ts`. In each
 corner the second line steps towards the centre, as in Martin's reference. The place is written as
 part of the name (« Jukkai by Crystelle Terrasson, à Châteaugiron… ») because on
-its own it read as a caption for the project in the picture. An arrow that is
-not a link continues the navigation's separator. Reduced motion, data saving, slow graphics or no WebGL keep the first
+its own it read as a caption for the project in the picture. The title does
+not link anywhere. The carousel's circled arrow points down under the navigation's
+separator; its ring shows the film's progress, and it is a cue, not a link. Reduced motion, data saving, slow graphics or no WebGL keep the first
 photo. Shot choices are an agent proposal from the unreviewed tier pass
 ([#157](https://github.com/martinmoradi/jukkai/issues/157)); the place line is a
 draft. AI video could later replace a shot.

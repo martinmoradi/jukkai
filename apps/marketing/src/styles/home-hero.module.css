@@ -4,6 +4,7 @@
      accent of INTÉRIEUR between two letters: under the C it reads as a cedilla. */
   --step-studio: 2.65em;
   --step-galerie: 1.66em;
+  --cue: clamp(38px, 3.2vw, 60px);
   /* Distance from the screen's foot to the last baseline, equal to the sides. */
   --foot: min(var(--gutter), 7svh);
   position: relative;
@@ -66,7 +67,7 @@
   text-transform: uppercase;
   letter-spacing: -0.035em;
 }
-.hero h1 a {
+.hero h1 > span {
   position: absolute;
 }
 .architecture {
@@ -120,36 +121,47 @@
   letter-spacing: -0.01em;
   animation: dim 1.4s 1.3s ease both;
 }
-/* The navigation's separator, picked up again at the foot of the film: light
-   runs down the same line and nudges the arrowhead as it lands. */
+/* The studio carousel's arrow, pointing down under the navigation's separator.
+   Its ring follows the film; the arrow falls through and returns from above. */
 .cue {
   position: absolute;
   bottom: var(--foot);
-  left: calc(50% - 7.5px);
-  width: 15px;
-  height: clamp(56px, 15svh, 168px);
+  left: calc(50% - var(--cue) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--cue);
+  height: var(--cue);
+  overflow: clip;
+  border-radius: 50%;
   animation: dim 1.4s 1.5s ease both;
 }
-.cue span {
-  position: absolute;
-  inset: 0 7px 1px;
-  overflow: clip;
-  background: rgb(255 250 241 / 34%);
-}
-.cue span::before {
-  position: absolute;
-  inset: 0;
-  content: '';
-  background: linear-gradient(transparent, currentcolor 85%);
-  transform: translateY(-101%);
-  animation: fall 2.8s 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
-}
 .cue svg {
-  position: absolute;
-  bottom: 0;
-  width: 15px;
+  grid-area: 1/1;
+  width: 42%;
   overflow: visible;
-  animation: land 2.8s 2.4s ease-out infinite;
+  rotate: 90deg;
+}
+.cue path {
+  stroke-width: 2.8;
+  animation: fall 4s 2.6s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+/* The twin waits out of sight, one circle above. */
+.cue svg:last-child path {
+  transform: translateX(-120px);
+  animation-name: follow;
+}
+.cue svg:first-child {
+  width: 100%;
+  rotate: -90deg;
+}
+.cue circle {
+  opacity: 0.32;
+  stroke-width: 2;
+}
+.cue circle + circle {
+  opacity: 1;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
 }
 /* Upright screens: the title keeps its width and the place takes its own line. */
 @media (max-aspect-ratio: 1/1) {
@@ -165,14 +177,11 @@
   .place {
     font-size: clamp(14px, 4.5vw, 22px);
   }
-  .cue {
-    height: clamp(44px, 8vw, 72px);
-  }
 }
 /* Without the separator above, the arrow closes the line at the right. */
 @media (max-width: 540px) {
   .cue {
-    right: calc(var(--gutter) - 2px);
+    right: var(--gutter);
     left: auto;
   }
 }
@@ -187,23 +196,14 @@
   }
 }
 @keyframes fall {
-  45%,
-  55% {
-    transform: none;
-  }
+  30%,
   100% {
-    transform: translateY(101%);
+    transform: translateX(120px);
   }
 }
-@keyframes land {
-  0%,
-  38% {
-    transform: none;
-  }
-  50% {
-    transform: translateY(5px);
-  }
-  85% {
+@keyframes follow {
+  30%,
+  100% {
     transform: none;
   }
 }
