@@ -1,51 +1,87 @@
 ---
-import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getImage, Image } from 'astro:assets';
 
-import artwork from '#/assets/magazine/contrasting-bears.webp';
-import interior from '#/assets/studio/capri-vespa.webp';
-import Arrow from '#/components/Arrow.astro';
+import { HOME_FILM } from '#/data/home-film';
 import styles from '#/styles/home-hero.module.css';
+
+const WIDTHS = [720, 1080, 1440, 1920];
+const QUALITY = 74;
+// Photos fill the screen, so tall screens need them wider than the viewport.
+// Phones take half that: the film is veiled and moving.
+const sizesFor = ({ width, height }: ImageMetadata) => {
+  const cover = Math.round((width / height) * 100);
+  return `(orientation: portrait) max(50vw, ${cover / 2}svh), max(100vw, ${cover}svh)`;
+};
+const shots = await Promise.all(
+  HOME_FILM.map(
+    async ({ image, depth, title: _title, credit: _credit, ...shot }) => {
+      const photo = await getImage({
+        src: image,
+        widths: WIDTHS.filter((width) => width <= image.width),
+        width: 1440,
+        quality: QUALITY,
+      });
+      return {
+        ...shot,
+        src: photo.src,
+        srcset: photo.srcSet.attribute,
+        sizes: sizesFor(image),
+        depth: depth.src,
+      };
+    },
+  ),
+);
+const opening = HOME_FILM[0].image;
 ---
 
 <section
   class={styles.hero}
   aria-labelledby='home-title'
-  data-header-tone='dark'>
-  <div class={styles.frames}>
+  data-header-tone='dark'
+  data-home-film>
+  <div class={styles.film} data-hero-film>
     <Image
-      src={interior}
-      widths={[800, 1280, 1600, 1920, 2560]}
-      sizes='(orientation: portrait) 175svh, 100vw'
-      width={1920}
-      quality={86}
+      src={opening}
+      widths={WIDTHS}
+      sizes={sizesFor(opening)}
+      width={1440}
+      quality={QUALITY}
       loading='eager'
       fetchpriority='high'
       alt='Un scooter lumineux au-dessus de la banquette bleu nuit du restaurant Le Capri.'
     />
-    <Image
-      src={artwork}
-      widths={[800, 1280, 1920]}
-      sizes='100vw'
-      width={1600}
-      loading='lazy'
-      fetchpriority='low'
-      alt=''
-    />
+    <canvas aria-hidden='true' data-shots={JSON.stringify(shots)}></canvas>
   </div>
   <h1 id='home-title'>
-    <a href='#architecture' class={styles.architecture}>
-      <span>Architecture</span> <span>d’intérieur</span>
+    <a
+      href='#architecture'
+      class={styles.architecture}
+      data-practice-link='studio'>
+      <span class={styles.line}>
+        <span>Architecture</span>
+      </span>{' '}
+      <span class={styles.line}>
+        <span>d’intérieur</span>
+      </span>
     </a>{' '}
-    <a href='#galerie' class={styles.gallery}>
-      <span>
-        <em>&amp;</em> Galerie d’art
+    <a href='#galerie' class={styles.gallery} data-practice-link='galerie'>
+      <span class={styles.line}>
+        <span>
+          <em>&amp;</em> Galerie
+        </span>
+      </span>{' '}
+      <span class={styles.line}>
+        <span>d’art</span>
       </span>
     </a>
   </h1>
-  <div class={styles.bottom}>
-    <a href='#esprit' class={styles.scroll}>
-      <Arrow /> Découvrir Jukkai
+  <div class={styles.place}>
+    <p>
+      Jukkai by Crystelle Terrasson, <br />à Châteaugiron, près de&nbsp;Rennes.
+    </p>
+    <a href='#esprit' class={styles.enter}>
+      Entrez
     </a>
-    <p class={styles.place}>Châteaugiron, près&nbsp;de&nbsp;Rennes</p>
   </div>
 </section>
