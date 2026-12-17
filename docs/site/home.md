@@ -26,12 +26,13 @@ visitors to look, ask about a piece or buy it. The French remains a draft.
 
 **Opening in review.** The title sits in two opposite corners over a film made
 from still photographs. Martin wanted to try alternating interior design and
-the Galerie throughout the loop. The proposed cut opens on the kitchen at
-Belle Époque (11), also the still fallback, then shows Martin’s November
-photograph of the Galerie (191939394), cropped above the entrance mat.
-The curved woodwork at the Rennes tiers-lieu (39) leads into the blue bear.
-Le Capri appears twice. The green ceiling (12) leads into the bee and the
-sunlit blue banquette (57) into the painted eyes of the closing portrait.
+the Galerie throughout the loop. In the opening Martin proposed, sunlight on
+the blue banquette at Le Capri (57) leads into a close-up of painted eyes.
+Two wider shots then show the kitchen at Belle Époque (11) and the Galerie
+in Martin’s November photograph (191939394), cropped above the entrance mat.
+The banquette is also the still fallback. Later in the loop, the curved
+woodwork at the Rennes tiers-lieu (39) leads into the blue bear and the
+green ceiling at Le Capri (12) into the bee.
 
 Depth maps baked with `scripts/film-depth.py` give each photo a moving camera
 and a shifting focus. Each shot in `src/data/home-film.ts` pairs a detail in
