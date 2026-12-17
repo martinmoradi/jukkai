@@ -1,4 +1,22 @@
 import type { gsap as Gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+
+function smoothHomeScroll(gsap: typeof Gsap) {
+  const lenis = new Lenis({
+    lerp: 0.14,
+    stopInertiaOnNavigate: true,
+    virtualScroll: () =>
+      !document.documentElement.hasAttribute('data-page-transition'),
+  });
+  const tick = (seconds: number) => lenis.raf(seconds * 1000);
+  lenis.on('scroll', () => ScrollTrigger.update());
+  gsap.ticker.add(tick);
+  return () => {
+    gsap.ticker.remove(tick);
+    lenis.destroy();
+  };
+}
 
 export function animateHome(gsap: typeof Gsap) {
   const track = document.querySelector<HTMLElement>('[data-projects]');
@@ -7,7 +25,8 @@ export function animateHome(gsap: typeof Gsap) {
   const wide =
     '((min-width: 1024px) and (min-height: 600px) and (not (any-pointer: coarse)))';
   const frames = document.querySelectorAll('[data-art-frame]');
-  media.add('(prefers-reduced-motion: no-preference)', () => {
+  const motion = '(prefers-reduced-motion: no-preference)';
+  media.add(motion, () => {
     const rhyme = document.querySelector<HTMLElement>('[data-rhyme]')!;
     const story = document.querySelector<HTMLElement>('[data-origin-story]')!;
     // Leaving the film: the room sinks behind the page and its title parts.
@@ -103,7 +122,7 @@ export function animateHome(gsap: typeof Gsap) {
         });
       });
   });
-  media.add(`(not ${wide}) and (prefers-reduced-motion: no-preference)`, () => {
+  media.add(`(not ${wide}) and ${motion}`, () => {
     frames.forEach((frame) => {
       gsap.from(frame.querySelector('img'), {
         scale: 1.16,
@@ -117,7 +136,8 @@ export function animateHome(gsap: typeof Gsap) {
       });
     });
   });
-  media.add(`${wide} and (prefers-reduced-motion: no-preference)`, () => {
+  media.add(`${wide} and ${motion}`, () => {
+    const stopSmoothScroll = smoothHomeScroll(gsap);
     track.dataset.scroll = '';
     const collage = track.querySelector<HTMLElement>('[data-collage]')!;
     const controls = track.querySelector<HTMLElement>('[data-controls]')!;
@@ -138,7 +158,8 @@ export function animateHome(gsap: typeof Gsap) {
           // The projects pass behind the navigation, so their stage fills the screen.
           start: 'top top',
           end: 'bottom 50%',
-          scrub: 0.35,
+          // Lenis already eases the scroll position on wide screens.
+          scrub: true,
           onUpdate: ({ progress }) => {
             collage.inert = progress > 0.3;
             controls.inert = progress > 0.89;
@@ -166,7 +187,7 @@ export function animateHome(gsap: typeof Gsap) {
         end: 'bottom bottom',
         onRefreshInit: measure,
         invalidateOnRefresh: true,
-        scrub: 0.45,
+        scrub: true,
       },
     });
 
@@ -185,6 +206,7 @@ export function animateHome(gsap: typeof Gsap) {
       });
     });
     return () => {
+      stopSmoothScroll();
       walk.style.removeProperty('--travel');
       delete walk.dataset.scroll;
       stage.removeEventListener('pointermove', light);

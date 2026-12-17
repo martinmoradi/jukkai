@@ -124,7 +124,8 @@ address {
 }
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    /* ScrollTrigger can restore an inline smooth value after a live switch. */
+    scroll-behavior: auto !important;
   }
   *,
   *::before,
