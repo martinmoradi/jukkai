@@ -10,6 +10,20 @@ export function animateHome(gsap: typeof Gsap) {
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const rhyme = document.querySelector<HTMLElement>('[data-rhyme]')!;
     const story = document.querySelector<HTMLElement>('[data-origin-story]')!;
+    // Leaving the film: the room sinks behind the page and its title parts.
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: '[data-home-film]',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+        defaults: { ease: 'none', duration: 1 },
+      })
+      .to('[data-hero-film]', { yPercent: 22 }, 0)
+      .to('[data-practice-link="studio"]', { xPercent: -14 }, 0)
+      .to('[data-practice-link="galerie"]', { xPercent: 14 }, 0);
     // Two glimpses of blue move in counterpoint, then settle for reading.
     const opening = gsap.timeline({
       scrollTrigger: {
