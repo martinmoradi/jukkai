@@ -1,7 +1,6 @@
 ---
 import wordmark from '#/assets/magazine/jukkai-wordmark-primary.svg';
 import EditorialButton from '#/components/EditorialButton.astro';
-import RollingLabel from '#/components/RollingLabel.astro';
 import styles from '#/styles/chrome.module.css';
 
 interface Props {
@@ -9,41 +8,58 @@ interface Props {
 }
 const { contact = false } = Astro.props;
 const gallery = Astro.url.pathname.startsWith('/galerie');
-const galleryLink = gallery ? 'Horaires' : 'Galerie';
+const action = gallery
+  ? { href: '#ouverture', label: 'Horaires et accès', shortLabel: 'Horaires' }
+  : contact
+    ? { href: '#appel', label: 'Contact' }
+    : {
+        href: '/contact/#appel',
+        label: 'Convenir d’un appel',
+        shortLabel: 'Contact',
+      };
 ---
 
 <header
   class={styles.header}
   data-site-header
-  data-immersive={!contact || undefined}
-  data-on-film={!contact || undefined}
-  data-home={(!contact && !gallery) || undefined}>
-  <a
-    class={styles.brand}
-    href='/'
-    aria-label='Jukkai by Crystelle Terrasson — accueil'>
-    <img
-      src={wordmark.src}
-      width='887'
-      height='356'
-      alt='Jukkai by Crystelle Terrasson'
-    />
-  </a>
-  <p class={styles.place}>Châteaugiron, près de Rennes</p>
+  data-immersive={!contact || undefined}>
   <nav class={styles.navigation} aria-label='Navigation principale'>
-    <a class={styles.sectionLink} href='/#architecture' aria-label='Le studio'>
-      <RollingLabel text='Le studio' />
-    </a>
-    <a
-      class={styles.sectionLink}
-      href={gallery ? '#ouverture' : '/galerie/'}
-      aria-label={galleryLink}>
-      <RollingLabel text={galleryLink} />
-    </a>
+    <div class={styles.identity}>
+      <a
+        class={styles.brand}
+        href='/'
+        aria-label='Jukkai by Crystelle Terrasson — accueil'>
+        <img
+          src={wordmark.src}
+          width='887'
+          height='356'
+          alt='Jukkai by Crystelle Terrasson'
+        />
+      </a>
+      <p class={styles.place}>
+        Châteaugiron,
+        <br />
+        près de Rennes
+      </p>
+    </div>
+    <div class={styles.activities}>
+      <EditorialButton
+        compact
+        href='/#architecture'
+        label='Architecture d’intérieur'
+        shortLabel='Studio'
+      />
+      <EditorialButton
+        compact
+        href='/galerie/'
+        label='Galerie d’art'
+        shortLabel='Galerie'
+        aria-current={gallery ? 'page' : undefined}
+      />
+    </div>
     <EditorialButton
       compact
-      label='Contact'
-      href='/contact/'
+      {...action}
       aria-current={contact ? 'page' : undefined}
     />
   </nav>
