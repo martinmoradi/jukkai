@@ -1,9 +1,5 @@
 .header {
   --nav-ease: cubic-bezier(0.35, 0.35, 0, 1);
-  --button-surface: var(--ink);
-  --button-ink: var(--paper);
-  --button-fill: var(--paper);
-  --button-hover-ink: var(--ink);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -65,49 +61,85 @@
     rotate calc(450ms + var(--letter-index) * 32ms) var(--nav-ease),
     scale calc(450ms + var(--letter-index) * 32ms) var(--nav-ease);
 }
+/* Keyboard focus uses the same treatment as pointer hover. */
+.sectionLink:focus-visible .letter {
+  translate: 0 -105%;
+}
+.sectionLink:focus-visible .letter::after {
+  rotate: 0deg;
+  scale: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sectionLink:hover .letter {
+    translate: 0 -105%;
+  }
+  .sectionLink:hover .letter::after {
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sectionLink:is(:hover, :focus-visible) .letter {
+    translate: none;
+  }
+  .sectionLink .letter::after {
+    display: none;
+  }
+}
+
 .button {
   --nav-ease: cubic-bezier(0.35, 0.35, 0, 1);
+  --surface: var(--ink);
+  --foreground: var(--ivory);
   position: relative;
   display: inline-flex;
+  align-items: start;
+  justify-content: start;
+  width: fit-content;
+  min-width: min(100%, 14em);
+  max-width: 100%;
+  min-height: 4.5em;
+  padding: 0.65em 2.8em 2em 0.85em;
+  overflow: hidden;
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1.3;
+  text-align: left;
+  text-transform: uppercase;
+  background: var(--surface);
+  border: 1px solid var(--surface);
+  border-radius: 8px;
+}
+.buttonIvory,
+.header[data-on-film='true'] .button {
+  --surface: var(--ivory);
+  --foreground: var(--ink);
+}
+.compact {
   align-items: center;
   justify-content: center;
-  min-width: 144px;
-  min-height: 50px;
-  padding: 14px 24px;
-  overflow: hidden;
-  font-size: 16px;
-  color: var(--button-ink, var(--paper));
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  background: var(--button-surface, var(--ink));
-  border: 1px solid var(--button-surface, var(--ink));
-  border-radius: 6px;
-}
-.buttonIvory {
-  --button-surface: var(--ivory);
-  --button-ink: var(--ink);
-  --button-fill: var(--ink);
-  --button-hover-ink: var(--ivory);
+  min-width: min(100%, 10em);
+  min-height: 44px;
+  padding: 0.5em 1em;
 }
 .button::before {
   position: absolute;
   inset: 0;
   content: '';
-  background: var(--button-fill, var(--paper));
+  background: var(--foreground);
   border-radius: 50% 50% 0 0;
   translate: 0 101%;
   transition:
     border-radius 900ms var(--nav-ease),
     translate 900ms var(--nav-ease);
 }
-.button::after {
+.button:not(.compact)::after {
   position: absolute;
-  right: 7px;
-  bottom: 7px;
-  width: 5px;
-  height: 5px;
+  right: 8px;
+  bottom: 8px;
+  width: 8px;
+  height: 8px;
   content: '';
-  background: currentColor;
+  background: var(--foreground);
   border-radius: 50%;
   transition:
     background-color 900ms var(--nav-ease),
@@ -115,6 +147,7 @@
 }
 .button .rollingLabel {
   overflow: visible;
+  color: var(--foreground);
   transition: color 300ms var(--nav-ease);
 }
 .button .letter {
@@ -130,93 +163,52 @@
     scale 900ms var(--nav-ease);
 }
 .button[aria-current] .rollingLabel {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  box-shadow: 0 1px var(--foreground);
 }
 .button:focus-visible {
-  outline-color: var(--button-surface, var(--ink));
+  outline-offset: 4px;
 }
-/* Keyboard focus uses the same treatment as pointer hover. */
-.sectionLink:focus-visible .letter {
-  translate: 0 -105%;
-}
-.sectionLink:focus-visible .letter::after {
-  rotate: 0deg;
-  scale: 1;
-}
-.button:focus-visible::before {
-  border-radius: 6px;
+.button:is(:hover, :focus-visible)::before {
+  border-radius: 0;
   translate: 0 0;
+  transition-duration: 300ms, 900ms;
 }
-.button:focus-visible::after {
-  background: var(--button-hover-ink, var(--ink));
+.button:not(.compact):is(:hover, :focus-visible)::after {
+  background: var(--accent);
   scale: 0.5;
 }
-.button:focus-visible .rollingLabel {
+.button:is(:hover, :focus-visible) .rollingLabel {
   color: transparent;
 }
-.button:focus-visible .letter {
+.button:is(:hover, :focus-visible) .letter {
   translate: 0 -50%;
   transition-delay: calc(var(--letter-centre) * 30ms);
 }
-.button:focus-visible .letter::after {
-  color: var(--button-hover-ink, var(--ink));
+.button:is(:hover, :focus-visible) .letter::after {
+  color: var(--surface);
   scale: 1;
   translate: 0 50%;
   transition-delay: calc(var(--letter-centre) * 30ms);
 }
-@media (hover: hover) and (pointer: fine) {
-  .sectionLink:hover .letter {
-    translate: 0 -105%;
-  }
-  .sectionLink:hover .letter::after {
-    rotate: 0deg;
-    scale: 1;
-  }
-  .button:hover::before {
-    border-radius: 6px;
-    translate: 0 0;
-  }
-  .button:hover::after {
-    background: var(--button-hover-ink, var(--ink));
-    scale: 0.5;
-  }
-  .button:hover .rollingLabel {
-    color: transparent;
-  }
-  .button:hover .letter {
-    translate: 0 -50%;
-    transition-delay: calc(var(--letter-centre) * 30ms);
-  }
-  .button:hover .letter::after {
-    color: var(--button-hover-ink, var(--ink));
-    scale: 1;
-    translate: 0 50%;
-    transition-delay: calc(var(--letter-centre) * 30ms);
-  }
-}
 .button:active {
-  box-shadow: inset 0 0 0 2px currentColor;
+  opacity: 0.8;
 }
-@media (prefers-reduced-motion: reduce) {
-  .navigation .letter,
-  .navigation .letter::after,
-  .button .letter,
-  .button .letter::after {
-    rotate: none !important;
-    scale: none !important;
-    translate: none !important;
+@media (prefers-reduced-motion: reduce),
+  (hover: none),
+  (forced-colors: active) {
+  .button:is(:hover, :focus-visible) .letter {
+    translate: none;
   }
-  .navigation .letter::after,
   .button .letter::after {
     display: none;
   }
-  .button:is(:hover, :focus-visible)::before {
-    border-radius: 6px;
-    translate: 0 0;
-  }
   .button:is(:hover, :focus-visible) .rollingLabel {
-    color: var(--button-hover-ink, var(--ink));
+    color: var(--surface);
+  }
+  .button::before,
+  .button:not(.compact)::after,
+  .button .rollingLabel {
+    transition: none;
   }
 }
 .footer {
@@ -233,23 +225,6 @@
   font-size: 16px;
   line-height: 1.75;
   border-top: 1px solid #eae2d238;
-}
-.write {
-  display: flex;
-  gap: 0.4em;
-  align-items: center;
-  font:
-    400 clamp(36px, 4.4vw, 96px)/1.1 voyage,
-    Georgia,
-    serif;
-  letter-spacing: -0.035em;
-}
-.write svg {
-  width: 0.72em;
-  transition: transform 500ms var(--ease);
-}
-.write:hover svg {
-  transform: translate(6px, -6px);
 }
 .footerMark {
   display: block;
@@ -307,11 +282,6 @@
     gap: 20px;
     font-size: 16px;
   }
-
-  .button {
-    min-width: 128px;
-    padding: 12px 16px;
-  }
   .footerInfo {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -343,10 +313,6 @@
   position: fixed;
 }
 .header[data-on-film='true'] {
-  --button-surface: white;
-  --button-ink: black;
-  --button-fill: black;
-  --button-hover-ink: white;
   color: white;
   background: transparent;
   mix-blend-mode: difference;
@@ -375,26 +341,7 @@
   background: currentColor;
   border-radius: 50%;
 }
-.contactLink {
-  gap: 12px;
-}
-.contactLink svg {
-  width: 20px;
-  transition: transform 450ms var(--ease);
-}
-.contactLink:hover svg {
-  transform: translate(3px, -3px);
-}
-.contactLink::after {
-  position: absolute;
-  right: 0;
-  bottom: 5px;
-  left: 0;
-  height: 1px;
-  content: '';
-  background: currentColor;
-}
-@media (max-width: 960px) {
+@media (max-width: 1000px) {
   .place {
     display: none;
   }
@@ -407,23 +354,26 @@
   .brand img {
     width: 86px;
   }
-  .contactLink {
-    gap: 4px;
-  }
-  .contactLink svg {
-    width: 15px;
+  .navigation .button {
+    min-width: 0;
+    padding-inline: 8px;
+    font-size: 12px;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 390px) {
+  .header {
+    padding-inline: 16px;
+  }
   .brand img {
     width: 73px;
   }
   .navigation {
-    gap: 12px;
-    font-size: 13px;
+    gap: 8px;
+    font-size: 12px;
   }
-  .contactLink svg {
-    display: none;
+  .navigation .button {
+    padding-inline: 6px;
+    font-size: 11px;
   }
 }
 
