@@ -156,12 +156,12 @@
   grid-column: 3/11;
 }
 .walk[data-scroll] {
-  height: calc(100svh + var(--travel));
+  height: calc(100svh - var(--header-height) + var(--travel));
 }
 .walk[data-scroll] .wall {
   position: sticky;
-  top: 0;
-  height: 100svh;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
   overflow: clip;
 }
 .walk[data-scroll] .hanging {
@@ -179,7 +179,7 @@
 }
 .walk[data-scroll] .canvas {
   width: min(44vw, 68svh);
-  margin-top: 14svh;
+  margin-top: 8svh;
 }
 .walk[data-scroll] .encounter {
   width: 39vw;
@@ -189,7 +189,7 @@
 }
 .walk[data-scroll] .dogs {
   width: min(55vw, 92svh);
-  margin-bottom: 10svh;
+  margin-bottom: 5svh;
 }
 .visit {
   display: grid;
