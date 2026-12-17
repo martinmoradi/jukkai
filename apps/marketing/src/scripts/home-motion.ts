@@ -9,7 +9,12 @@ function smoothHomeScroll(gsap: typeof Gsap) {
     virtualScroll: () =>
       !document.documentElement.hasAttribute('data-page-transition'),
   });
-  const tick = (seconds: number) => lenis.raf(seconds * 1000);
+  // A slow film frame before the gesture shouldn't consume the start of the scroll.
+  let time = 0;
+  const tick = (_seconds: number, deltaMs: number) => {
+    time += Math.min(deltaMs, 50);
+    lenis.raf(time);
+  };
   lenis.on('scroll', () => ScrollTrigger.update());
   gsap.ticker.add(tick);
 

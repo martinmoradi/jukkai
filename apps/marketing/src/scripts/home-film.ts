@@ -34,6 +34,8 @@ export function initHomeFilm(hero: HTMLElement) {
   let quality = 1;
   let frames = 0;
   let frameTime = 0;
+  let lastScroll = window.scrollY;
+  const slowFrame = 30;
   const pictures = new Map<number, Picture>();
   const loading = new Set<number>();
   const failed = new Set<number>();
@@ -122,7 +124,7 @@ export function initHomeFilm(hero: HTMLElement) {
     const average = frameTime / frames;
     frames = 0;
     frameTime = 0;
-    if (average < 30) return;
+    if (average < slowFrame) return;
     if (quality > 0.5) quality *= 0.7;
     else stop();
   }
@@ -135,6 +137,14 @@ export function initHomeFilm(hero: HTMLElement) {
   function tick(time: number) {
     raf = 0;
     if (!playing()) return;
+    // On slow graphics, hold the shot while the page itself is moving.
+    const moving = lastScroll !== window.scrollY;
+    lastScroll = window.scrollY;
+    if (moving && frameTime > frames * slowFrame) {
+      lastTime = 0;
+      raf = requestAnimationFrame(tick);
+      return;
+    }
     // A stalled frame must not throw the camera forward.
     const frame = lastTime ? time - lastTime : 0;
     elapsed += Math.min(50, frame);
@@ -176,9 +186,13 @@ export function initHomeFilm(hero: HTMLElement) {
   document.addEventListener('jukkai:transition-end', sync);
   window.addEventListener('pageshow', sync);
   reduced.addEventListener('change', () => void start().then(sync));
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    sync();
-  }).observe(hero);
+  // The hero still touches the viewport edge at the introduction anchor.
+  new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.intersectionRatio >= 0.001;
+      sync();
+    },
+    { threshold: 0.001 },
+  ).observe(hero);
   void start();
 }
