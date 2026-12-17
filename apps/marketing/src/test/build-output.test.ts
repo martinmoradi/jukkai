@@ -250,8 +250,13 @@ describe('published site', () => {
     );
     const slides = document.querySelectorAll('#architecture [data-slide]');
     expect(slides).toHaveLength(7);
+    const credits = document.querySelector('footer details')!;
+    expect(credits.textContent).toContain('C. Ablain');
+    expect(credits.textContent).toContain('Julie Brichet');
     for (const slide of slides) {
-      expect(slide.querySelector('figcaption')!.textContent).toContain('©');
+      const title = slide.querySelector('figcaption')!.textContent.trim();
+      expect(title).not.toContain('©');
+      expect(credits.textContent).toContain(title);
       expect(slide.querySelector('img')!.getAttribute('alt')).toBeTruthy();
       expect(slide.querySelector('img')!.getAttribute('srcset')).toBeTruthy();
     }

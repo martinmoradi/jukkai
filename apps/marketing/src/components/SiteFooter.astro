@@ -2,6 +2,7 @@
 import wordmark from '#/assets/magazine/jukkai-wordmark-primary-no-byline.svg';
 import Arrow from '#/components/Arrow.astro';
 import { CRYSTELLE } from '#/data/crystelle';
+import { slides } from '#/data/studio';
 import styles from '#/styles/chrome.module.css';
 ---
 
@@ -41,7 +42,19 @@ import styles from '#/styles/chrome.module.css';
   </a>
   <div class={styles.colophon}>
     <span>Architecture d’intérieur & Galerie</span>
-    <span>Châteaugiron · Près de Rennes</span>
+    {Astro.url.pathname === '/' && (
+      <details class={styles.credits}>
+        <summary>Crédits photos</summary>
+        <dl>
+          {slides.map(({ title, credit }) => (
+            <div>
+              <dt>{title}</dt>
+              <dd>© {credit}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    )}
     <a href='#contenu'>Revenir en haut ↑</a>
   </div>
 </footer>

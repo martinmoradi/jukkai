@@ -329,7 +329,7 @@
     gap: 8px 20px;
     font-size: 14px;
   }
-  .colophon span:nth-child(2) {
+  .colophon > span {
     display: none;
   }
 }
@@ -424,5 +424,31 @@
   }
   .contactLink svg {
     display: none;
+  }
+}
+
+.credits {
+  align-self: start;
+}
+.credits summary {
+  padding-block: 14px;
+  cursor: pointer;
+}
+.credits dl {
+  font-size: 15px;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.credits dl div {
+  padding-block: 10px;
+  border-top: 1px solid #eae2d238;
+}
+.credits dd {
+  margin: 0;
+}
+@media (max-width: 800px) {
+  .credits[open] {
+    width: 100%;
   }
 }
