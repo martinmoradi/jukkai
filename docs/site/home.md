@@ -31,7 +31,9 @@ queen). Depth maps baked with `scripts/film-depth.py` give each photo a moving
 camera and a shifting focus. Each shot in `src/data/home-film.ts` pairs a detail
 in the photograph with its intended position on screen. As the frame changes
 shape or the camera zooms, the crop follows that detail as far as the edges
-allow. In the closing portrait, both eyes sit above the wordmark on wide screens.
+allow. Martin chose the sunlit blue banquette at Le Capri (57) to replace the
+mural. Its blue leads into the painted eyes of the closing portrait.
+Both eyes sit above the wordmark on wide screens.
 On narrow phones the crop favours the eye on the viewer’s right.
 
 The second lines keep the same type size. On wider screens the D of « D’INTÉRIEUR »
