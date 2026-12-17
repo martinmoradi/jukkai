@@ -276,7 +276,9 @@ describe('published site', () => {
   it('keeps the glass navigation blurred in Safari before version 18', async () => {
     const page = new JSDOM(await published('index.html'));
     const sheets = [
-      ...page.window.document.querySelectorAll('link[rel="stylesheet"]'),
+      ...page.window.document.querySelectorAll(
+        'link[rel="stylesheet"][href^="/_astro/"]',
+      ),
     ].map((link) => published(link.getAttribute('href')!.slice(1)));
     const css = (await Promise.all(sheets)).join('');
     const standard = css.match(/[;{]backdrop-filter:/g) ?? [];
