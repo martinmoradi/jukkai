@@ -2,6 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import { getImage, Image } from 'astro:assets';
 
+import wordmark from '#/assets/magazine/jukkai-wordmark-primary.svg';
 import { HOME_FILM } from '#/data/home-film';
 import styles from '#/styles/home-hero.module.css';
 
@@ -53,6 +54,11 @@ const opening = HOME_FILM[0].image;
     />
     <canvas aria-hidden='true' data-shots={JSON.stringify(shots)}></canvas>
   </div>
+  <div
+    class={styles.wordmark}
+    aria-hidden='true'
+    data-home-wordmark
+    style={{ '--wordmark': `url("${wordmark.src}")` }}></div>
   <h1 id='home-title'>
     <span class={styles.architecture} data-title-studio>
       <span class={styles.line}>
@@ -74,7 +80,8 @@ const opening = HOME_FILM[0].image;
     </span>
   </h1>
   <p class={styles.place}>
-    Jukkai by Crystelle Terrasson, <br />à Châteaugiron, près de&nbsp;Rennes.
+    <span>Jukkai by Crystelle Terrasson, </span>à Châteaugiron, près
+    de&nbsp;Rennes.
   </p>
   <div class={styles.cue} aria-hidden='true'>
     <svg viewBox='0 0 100 100' fill='none' stroke='currentColor'>
@@ -87,3 +94,15 @@ const opening = HOME_FILM[0].image;
     </svg>
   </div>
 </section>
+
+<script>
+  const mark = document.querySelector('[data-home-wordmark]');
+  const brand = document.querySelector<HTMLElement>(
+    '[data-site-header] a[href="/"]',
+  );
+  if (mark && brand) {
+    new IntersectionObserver(([entry]) => {
+      brand.style.visibility = entry.isIntersecting ? 'hidden' : '';
+    }).observe(mark);
+  }
+</script>
