@@ -52,7 +52,7 @@ afterAll(async () => {
 
 describe('published site', () => {
   it('introduces the Galerie while preserving Studio Terrasson continuity', async () => {
-    const page = new JSDOM(await published('index.html'));
+    const page = new JSDOM(await published('galerie/index.html'));
     const document = page.window.document;
     const introduction = document.querySelector('#esprit')!;
     const introductionText = introduction.textContent?.replace(/\s+/g, ' ');
@@ -66,22 +66,18 @@ describe('published site', () => {
     expect(introduction.textContent).toContain('galerie d’art');
     expect(introduction.textContent).toContain('poursuit ses projets');
     expect(introduction.textContent).toContain('fondé en 2012');
-    expect(document.querySelector('#opening-title')?.textContent).toContain(
-      'octobre 2026',
-    );
+    const opening = document.querySelector('#ouverture')!;
+    expect(opening.textContent).toContain('Du mercredi au samedi');
+    expect(opening.textContent).toContain('Les autres jours sur rendez-vous');
     expect(
-      document.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim(),
-    ).toBe(
-      'Jukkai by Crystelle Terrasson — Architecture d’intérieur & Galerie',
-    );
+      opening.querySelector('[data-maps-link]')?.getAttribute('href'),
+    ).toContain(encodeURIComponent(CRYSTELLE.address.street));
+    expect(document.querySelector('h1')?.textContent).toContain('La Galerie');
     expect(
       document.querySelector('[data-art-hero-image]')?.getAttribute('alt'),
     ).toContain('Yoann Bonneville');
     expect(document.querySelector('#esprit')?.textContent).toContain(
       'Studio Terrasson',
-    );
-    expect(document.querySelector('#ouverture')?.textContent).toContain(
-      'vous reçoit déjà sur rendez-vous',
     );
     expect(document.querySelector('#architecture')?.textContent).toContain(
       'Laura',
@@ -95,7 +91,7 @@ describe('published site', () => {
     page.window.close();
   });
 
-  it.each(['index.html', 'contact/index.html'])(
+  it.each(['index.html', 'galerie/index.html', 'contact/index.html'])(
     'describes one factual public identity in %s',
     async (file) => {
       const page = new JSDOM(await published(file));
@@ -127,7 +123,7 @@ describe('published site', () => {
   );
 
   it('ships responsive artwork frames with a static opening and optional playback', async () => {
-    const page = new JSDOM(await published('index.html'));
+    const page = new JSDOM(await published('galerie/index.html'));
     const document = page.window.document;
     const hero = document.querySelector('[data-artwork-hero]')!;
     expect(hero.querySelector('video')).toBeNull();
@@ -165,7 +161,7 @@ describe('published site', () => {
   });
 
   it('offers the full artwork images even when scripts are unavailable', async () => {
-    const page = new JSDOM(await published('index.html'));
+    const page = new JSDOM(await published('galerie/index.html'));
     const links = page.window.document.querySelectorAll('a[data-artwork]');
     expect(links.length).toBeGreaterThan(0);
     for (const link of links) {
@@ -176,7 +172,7 @@ describe('published site', () => {
     page.window.close();
   });
 
-  it('publishes only the two magazine pages in the public sitemap', async () => {
+  it('publishes the editorial pages in the public sitemap', async () => {
     const xml = await published('sitemap-0.xml');
     const sitemap = new JSDOM(xml, { contentType: 'text/xml' });
     const urls = [...sitemap.window.document.querySelectorAll('loc')].map(
@@ -185,12 +181,14 @@ describe('published site', () => {
     expect(urls.sort()).toEqual([
       'https://jukkai.fr/',
       'https://jukkai.fr/contact/',
+      'https://jukkai.fr/galerie/',
     ]);
     sitemap.window.close();
   });
 
   it.each([
     ['index.html', 'https://jukkai.fr/'],
+    ['galerie/index.html', 'https://jukkai.fr/galerie/'],
     ['contact/index.html', 'https://jukkai.fr/contact/'],
   ])(
     'makes %s discoverable and usable without client rendering',
@@ -225,8 +223,11 @@ describe('published site', () => {
       expect(
         document.querySelector('a[href="mailto:ct@jukkai.fr"]'),
       ).not.toBeNull();
-      expect(document.querySelector('main')?.textContent).toContain('octobre');
-      expect(document.querySelector('main')?.textContent).toContain('2026');
+      expect(html).not.toMatch(/octobre 2026|Bientôt, les portes/i);
+      const text = document
+        .querySelector('main')!
+        .textContent.replace(/\s+/g, ' ');
+      expect(text).toContain('10 h 30 – 12 h 30 et 14 h – 18 h');
 
       for (const image of document.querySelectorAll('img')) {
         expect(image.hasAttribute('alt')).toBe(true);

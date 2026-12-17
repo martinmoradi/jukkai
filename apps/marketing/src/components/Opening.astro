@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 
 import rio from '#/assets/magazine/rio-chair.webp';
-import EditorialButton from '#/components/EditorialButton.astro';
+import Directions from '#/components/Directions.astro';
+import Hours from '#/components/Hours.astro';
 import VoyageHeading from '#/components/VoyageHeading.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 import styles from '#/styles/landing.module.css';
@@ -10,14 +11,12 @@ import styles from '#/styles/landing.module.css';
 
 <section class={styles.opening} id='ouverture' aria-labelledby='opening-title'>
   <div class={styles.openingInner}>
-    <p class:list={['eyebrow', styles.openingLabel]}>
-      Bientôt, les portes s’ouvrent
-    </p>
+    <p class:list={['eyebrow', styles.openingLabel]}>Horaires et accès</p>
     <VoyageHeading
       id='opening-title'
       class={styles.openingTitle}
       align='staggered'
-      lines={['La Galerie ouvre', 'en octobre 2026.']}
+      lines={['La porte', 'est ouverte.']}
     />
     <div class={styles.openingBottom}>
       <figure class={styles.rio}>
@@ -42,14 +41,12 @@ import styles from '#/styles/landing.module.css';
           <br />
           {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
         </address>
+        <Hours />
+        <Directions />
         <p>
-          Le studio d’architecture intérieure vous reçoit déjà sur rendez-vous.
+          Une œuvre vous plaît ? <a href='/contact/'>Écrivez à Crystelle</a>{' '}
+          pour en savoir plus.
         </p>
-        <EditorialButton
-          href='/contact/'
-          label='Contacter Crystelle'
-          tone='ivory'
-        />
       </div>
     </div>
   </div>
