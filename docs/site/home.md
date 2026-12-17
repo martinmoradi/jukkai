@@ -39,6 +39,7 @@ because on its own it read as a caption for the project in the picture.
 The title stays unlinked. The circular arrow links to the introduction (`#esprit`).
 At rest, both rings stay still while a glint of gold runs down the arrow.
 On hover or keyboard focus the outer ring opens slightly and the arrow dips.
+Both rings stay transparent so the photograph remains visible through them.
 Reduced motion keeps the arrow still and moves directly to the introduction.
 Reduced motion, data saving,
 slow graphics or no WebGL keep the first photo. Shot choices are an agent proposal from the unreviewed tier pass
@@ -56,7 +57,8 @@ On wide screens without touch input, the preview uses Lenis to ease wheel
 scrolling over a longer glide while preserving the distance of each gesture.
 GSAP follows that position directly through the collage and horizontal gallery.
 Small screens, touch devices and reduced motion keep native scrolling.
-When graphics are slow, the film holds its current shot during scrolling.
+When graphics are slow, the film holds its current shot during scrolling
+and while the arrow responds to hover or keyboard focus.
 
 On wide screens the collage opens into one project. The sequence advances
 automatically while in view, with pause and manual navigation. Reduced motion
