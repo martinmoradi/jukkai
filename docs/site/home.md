@@ -23,9 +23,11 @@ passage connects home and workplace examples to the choice between
 [design and a full mission](architecture/missions.md). The Galerie passage
 introduces Crystelle's selection, including artists from the region, and invites
 visitors to look, ask about a piece or buy it. The French remains a draft.
-The preview pairs a light button for arranging a call with a dark one for
-discovering the Galerie. Both use a centred label like the Contact button in
-the header and stay still with reduced motion.
+
+**Navigation in review.** The sticky header names both activities on desktop
+and uses shorter labels on small screens. The studio leads to the homepage
+section until its page exists. The call link stays in place through the Galerie
+passage. Revisit a menu when projects and professional spaces have destinations.
 
 On wide screens the collage opens into one project. The sequence advances
 automatically while in view, with pause and manual navigation. Reduced motion
