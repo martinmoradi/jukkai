@@ -4,7 +4,7 @@
      accent of INTÉRIEUR between two letters: under the C it reads as a cedilla. */
   --step-studio: 2.65em;
   --step-galerie: 1.66em;
-  --cue: clamp(38px, 3.2vw, 60px);
+  --cue: clamp(48px, 4vw, 72px);
   /* Distance from the screen's foot to the last baseline, equal to the sides. */
   --foot: min(var(--gutter), 7svh);
   position: relative;
@@ -121,47 +121,32 @@
   letter-spacing: -0.01em;
   animation: dim 1.4s 1.3s ease both;
 }
-/* The studio carousel's arrow, pointing down under the navigation's separator.
-   Its ring follows the film; the arrow falls through and returns from above. */
+/* Keep the arrow on the navigation axis. Only the strokes catch the light. */
 .cue {
   position: absolute;
-  bottom: var(--foot);
+  bottom: calc(var(--foot) / 2);
   left: calc(50% - var(--cue) / 2);
-  display: grid;
-  place-items: center;
   width: var(--cue);
-  height: var(--cue);
-  overflow: clip;
-  border-radius: 50%;
   animation: dim 1.4s 1.5s ease both;
 }
 .cue svg {
-  grid-area: 1/1;
-  width: 42%;
-  overflow: visible;
-  rotate: 90deg;
-}
-.cue path {
-  stroke-width: 2.8;
-  animation: fall 4s 2.6s cubic-bezier(0.7, 0, 0.2, 1) infinite;
-}
-/* The twin waits out of sight, one circle above. */
-.cue svg:last-child path {
-  transform: translateX(-120px);
-  animation-name: follow;
-}
-.cue svg:first-child {
+  display: block;
   width: 100%;
-  rotate: -90deg;
+  mask-image: linear-gradient(
+    115deg,
+    rgb(0 0 0 / 65%) 38%,
+    black 50%,
+    rgb(0 0 0 / 65%) 62%
+  );
+  mask-size: 300% 100%;
+  stroke-width: 2.5;
+  animation: shimmer 7s 3s ease-in-out infinite;
 }
 .cue circle {
-  opacity: 0.32;
-  stroke-width: 2;
+  stroke-width: 1.8;
 }
 .cue circle + circle {
-  opacity: 1;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
+  opacity: 0.6;
 }
 /* Upright screens: the title keeps its width and the place takes its own line. */
 @media (max-aspect-ratio: 1/1) {
@@ -195,15 +180,12 @@
     transform: translateY(108%);
   }
 }
-@keyframes fall {
-  30%,
-  100% {
-    transform: translateX(120px);
+@keyframes shimmer {
+  0% {
+    mask-position: 100% 0;
   }
-}
-@keyframes follow {
   30%,
   100% {
-    transform: none;
+    mask-position: 0 0;
   }
 }
