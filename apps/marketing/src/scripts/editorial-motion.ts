@@ -15,6 +15,9 @@ export function initEditorialMotion() {
   initSiteHeader();
   initArtworkViewer();
   initHeroSequence();
+  const film = document.querySelector<HTMLElement>('[data-home-film]');
+  if (film)
+    void import('./home-film').then(({ initHomeFilm }) => initHomeFilm(film));
   if (
     !document.querySelector(
       '[data-projects], [data-artwork-hero], [data-art-sequence], [data-voyage-heading], [data-picture-parallax]',
