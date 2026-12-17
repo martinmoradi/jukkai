@@ -270,6 +270,25 @@ describe('published site', () => {
     page.window.close();
   });
 
+  it.each([
+    ['index.html', '/contact/#appel'],
+    ['galerie/index.html', '#ouverture'],
+    ['contact/index.html', '#appel'],
+  ])(
+    'keeps both activities and the page action in the header of %s',
+    async (file, action) => {
+      const page = new JSDOM(await published(file));
+      const links = page.window.document.querySelectorAll('header nav a');
+      expect([...links].map((link) => link.getAttribute('href'))).toEqual([
+        '/',
+        '/#architecture',
+        '/galerie/',
+        action,
+      ]);
+      page.window.close();
+    },
+  );
+
   it('resolves every editorial page link and fragment', async () => {
     const pages = new Map<string, JSDOM>();
     for (const path of ['/', '/galerie/', '/contact/']) {

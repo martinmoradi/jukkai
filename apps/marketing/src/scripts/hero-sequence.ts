@@ -9,7 +9,6 @@ export function initHeroSequence() {
   const frames = [...hero.querySelectorAll<HTMLElement>('[data-hero-frame]')];
   const images = frames.map((frame) => frame.querySelector('img')!);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const header = document.querySelector<HTMLElement>('[data-site-header]');
   const ready = new Set<number>();
   const failed = new Set<number>();
   const loading = new Map<number, Promise<void>>();
@@ -179,15 +178,4 @@ export function initHeroSequence() {
     },
     { threshold: 0.001 },
   ).observe(stage);
-
-  // Keep the existing header handover tied to the sticky hero's visible edge.
-  if (header) {
-    header.dataset.headerReady = 'true';
-    new IntersectionObserver(
-      ([entry]) => {
-        header.dataset.onFilm = String(entry.isIntersecting);
-      },
-      { rootMargin: `-${header.offsetHeight}px 0px 0px`, threshold: 0 },
-    ).observe(stage);
-  }
 }

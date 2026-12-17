@@ -1,37 +1,150 @@
 .header {
-  --nav-ease: cubic-bezier(0.35, 0.35, 0, 1);
   position: sticky;
   top: 0;
   z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   height: var(--header-height);
-  padding: 0 var(--gutter);
-  background: var(--paper);
+  padding-inline: var(--gutter);
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  backdrop-filter: blur(18px);
 }
+.header[data-immersive] {
+  margin-bottom: calc(-1 * var(--header-height));
+}
+.header[data-on-photo] {
+  color: white;
+  background: transparent;
+  backdrop-filter: none;
+}
+.header[data-on-photo]::before {
+  position: absolute;
+  inset: 0 0 -36px;
+  z-index: -1;
+  pointer-events: none;
+  content: '';
+  background: rgb(23 14 8 / 48%);
+  backdrop-filter: blur(14px);
+  mask-image: linear-gradient(black 55%, transparent);
+}
+.header[data-on-photo] .brand img {
+  filter: brightness(0) invert(1);
+}
+.navigation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 100%;
+}
+.identity,
 .brand {
   display: flex;
-  flex-shrink: 0;
   align-items: center;
+}
+.identity {
+  gap: clamp(18px, 2vw, 36px);
+}
+.brand {
   min-height: 44px;
 }
 .brand img {
-  width: 122px;
+  width: clamp(92px, 8.5vw, 120px);
   height: auto;
 }
-.navigation {
-  display: flex;
-  gap: clamp(24px, 3vw, 54px);
-  align-items: center;
-  font-size: 16px;
+.place {
+  font-size: 13px;
+  line-height: 1.3;
 }
-.navigation a {
+.activities {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(18px, 1.6vw, 32px);
 }
+.activities::before {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: 50%;
+  width: 1px;
+  content: '';
+  background: currentColor;
+  opacity: 0.4;
+}
+.navigation .button {
+  width: clamp(224px, 16vw, 310px);
+  min-width: 0;
+  padding-inline: 8px;
+  font-size: clamp(12px, 0.88vw, 16px);
+}
+.navigation > .button {
+  justify-self: end;
+  width: clamp(180px, 14vw, 264px);
+}
+.activities .button {
+  --surface: var(--paper);
+  --foreground: var(--ink);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border-color: transparent;
+  border-top-color: rgb(29 29 27 / 12%);
+}
+.header[data-on-photo] .activities .button {
+  --surface: var(--ink);
+  --foreground: var(--paper);
+  background: rgb(255 255 255 / 13%);
+  border-top-color: rgb(255 255 255 / 30%);
+}
+.accessibleLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.shortLabel {
+  display: none;
+}
+@media (max-width: 1120px) {
+  .place {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .longLabel {
+    display: none;
+  }
+  .shortLabel {
+    display: block;
+  }
+  .navigation .button {
+    width: clamp(94px, 19vw, 160px);
+  }
+  .brand img {
+    width: 86px;
+  }
+}
+@media (max-width: 540px) {
+  .header {
+    padding-inline: clamp(10px, 3.2vw, 18px);
+  }
+  .navigation {
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 8px;
+  }
+  .activities {
+    gap: 8px;
+  }
+  .activities::before {
+    display: none;
+  }
+  .navigation .button {
+    width: 100%;
+    padding-inline: 2px;
+    font-size: clamp(10.5px, 3vw, 12px);
+  }
+  .brand img {
+    width: clamp(64px, 19vw, 86px);
+  }
+}
+
 .rollingLabel {
   position: relative;
   display: block;
@@ -48,45 +161,6 @@
   inset: 0;
   content: attr(data-letter);
 }
-/* The menu's next letters turn upward in a wave; the link itself stays still. */
-.sectionLink .letter {
-  transition: translate calc(450ms + var(--letter-index) * 32ms) var(--nav-ease);
-}
-.sectionLink .letter::after {
-  transform-origin: 0 100%;
-  rotate: 60deg;
-  scale: 1.5;
-  translate: 0 105%;
-  transition:
-    rotate calc(450ms + var(--letter-index) * 32ms) var(--nav-ease),
-    scale calc(450ms + var(--letter-index) * 32ms) var(--nav-ease);
-}
-/* Keyboard focus uses the same treatment as pointer hover. */
-.sectionLink:focus-visible .letter {
-  translate: 0 -105%;
-}
-.sectionLink:focus-visible .letter::after {
-  rotate: 0deg;
-  scale: 1;
-}
-@media (hover: hover) and (pointer: fine) {
-  .sectionLink:hover .letter {
-    translate: 0 -105%;
-  }
-  .sectionLink:hover .letter::after {
-    rotate: 0deg;
-    scale: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sectionLink:is(:hover, :focus-visible) .letter {
-    translate: none;
-  }
-  .sectionLink .letter::after {
-    display: none;
-  }
-}
-
 .button {
   --nav-ease: cubic-bezier(0.35, 0.35, 0, 1);
   --surface: var(--ink);
@@ -110,7 +184,7 @@
   border-radius: 8px;
 }
 .buttonIvory,
-.header[data-on-film='true'] .button {
+.header[data-on-photo] .navigation > .button {
   --surface: var(--ivory);
   --foreground: var(--ink);
 }
@@ -254,13 +328,6 @@
   }
 }
 @media (max-width: 800px) {
-  .brand img {
-    width: 88px;
-  }
-  .navigation {
-    gap: 20px;
-    font-size: 16px;
-  }
   .footerInfo {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -280,79 +347,6 @@
   }
   .colophon > span {
     display: none;
-  }
-}
-
-.header[data-immersive] {
-  position: absolute;
-  right: 0;
-  left: 0;
-}
-.header[data-header-ready] {
-  position: fixed;
-}
-.header[data-on-film='true'] {
-  color: white;
-  background: transparent;
-  mix-blend-mode: difference;
-}
-.header[data-on-film='true'] .brand img {
-  filter: brightness(0) invert(1);
-}
-
-.header[data-home] {
-  height: clamp(80px, 11svh, 120px);
-  color: white;
-  mix-blend-mode: normal;
-}
-.place {
-  position: absolute;
-  left: 36%;
-  font-size: 14px;
-}
-.place::before {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 10px;
-  vertical-align: middle;
-  content: '';
-  background: currentColor;
-  border-radius: 50%;
-}
-@media (max-width: 1000px) {
-  .place {
-    display: none;
-  }
-}
-@media (max-width: 600px) {
-  .navigation {
-    gap: 16px;
-    font-size: 14px;
-  }
-  .brand img {
-    width: 86px;
-  }
-  .navigation .button {
-    min-width: 0;
-    padding-inline: 8px;
-    font-size: 12px;
-  }
-}
-@media (max-width: 390px) {
-  .header {
-    padding-inline: 16px;
-  }
-  .brand img {
-    width: 73px;
-  }
-  .navigation {
-    gap: 8px;
-    font-size: 12px;
-  }
-  .navigation .button {
-    padding-inline: 6px;
-    font-size: 11px;
   }
 }
 
