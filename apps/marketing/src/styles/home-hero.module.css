@@ -4,7 +4,7 @@
   /* Align the two Ds beneath the H of ARCHITECTURE and the G of GALERIE. */
   --step-studio: 1.97em;
   --step-galerie: 1.313em;
-  --cue: clamp(48px, 4vw, 72px);
+  --cue: clamp(56px, 6vw, 96px);
   /* Distance from the screen's foot to the last baseline, equal to the sides. */
   --foot: min(var(--gutter), 7svh);
   position: relative;
@@ -122,10 +122,10 @@
   letter-spacing: -0.01em;
   animation: dim 1.4s 1.3s ease both;
 }
-/* Keep the arrow on the navigation axis. Only the strokes catch the light. */
+/* Centre on the navigation separator, with the arrow tip on the byline. */
 .cue {
   position: absolute;
-  bottom: calc(var(--foot) / 2);
+  bottom: max(12px, var(--foot) - var(--cue) * 0.26);
   left: calc(50% - var(--cue) / 2);
   width: var(--cue);
   animation: dim 1.4s 1.5s ease both;
@@ -133,21 +133,25 @@
 .cue svg {
   display: block;
   width: 100%;
-  mask-image: linear-gradient(
-    115deg,
-    rgb(0 0 0 / 65%) 38%,
-    black 50%,
-    rgb(0 0 0 / 65%) 62%
-  );
-  mask-size: 300% 100%;
-  stroke-width: 2.5;
-  animation: shimmer 7s 3s ease-in-out infinite;
+  stroke-width: 2;
 }
 .cue circle {
-  stroke-width: 1.8;
+  opacity: 0.42;
+  stroke-width: 1;
 }
 .cue circle + circle {
-  opacity: 0.6;
+  opacity: 0.65;
+  stroke-width: 1.35;
+}
+.cue path {
+  stroke-opacity: 0.76;
+}
+/* Sweep the gold copy down the arrow, leaving both rings still. */
+.cue use {
+  mask-image: linear-gradient(transparent 36%, black 50%, transparent 64%);
+  mask-size: 100% 300%;
+  stroke: #f7cb81;
+  animation: shimmer 7s 3s linear infinite;
 }
 /* Only stack the place and title when the header loses its separator. */
 @media (max-width: 540px) {
@@ -180,7 +184,7 @@
 }
 @keyframes shimmer {
   0% {
-    mask-position: 100% 0;
+    mask-position: 0 100%;
   }
   30%,
   100% {
