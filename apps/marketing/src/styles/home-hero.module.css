@@ -1,6 +1,6 @@
 .hero {
   /* Scale with both axes, leaving room beside D’ART for the centred cue. */
-  --title: min(10vw, 7vw + 3.2svh, 15.2svh);
+  --title: min(6.6vw, 4vw + 1.8svh, 9svh);
   --step-studio: 1.97em;
   /* Let the curve of the G extend a little past the straight stem of the D. */
   --step-galerie: 1.29em;
@@ -52,7 +52,11 @@
   animation: dim 2.4s 150ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 .film::before {
-  background: rgb(26 21 18 / 50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgb(26 21 18 / 62%),
+    rgb(26 21 18 / 50%) 75%
+  );
 }
 .film::after {
   background: linear-gradient(
@@ -62,6 +66,18 @@
     transparent 62%,
     rgb(10 8 7 / 46%)
   );
+}
+.wordmark {
+  position: absolute;
+  inset: calc(var(--header-height) + 4svh + 2 * var(--title)) 0
+    calc(var(--foot) + 2 * var(--title) + 2svh);
+  width: min(72vw, 33vw + 32svh, 90svh);
+  margin-inline: auto;
+  pointer-events: none;
+  background: white;
+  mix-blend-mode: difference;
+  mask: var(--wordmark) center / contain no-repeat;
+  animation: dim 1.6s 350ms ease both;
 }
 .hero h1 {
   font-size: var(--title);
@@ -126,6 +142,16 @@
   letter-spacing: -0.01em;
   animation: dim 1.4s 1.3s ease both;
 }
+.place span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.place::first-letter {
+  text-transform: uppercase;
+}
 /* Centre on the navigation separator, with the arrow tip on the byline. */
 .cue {
   position: absolute;
@@ -160,10 +186,16 @@
 /* Only stack the place and title when the header loses its separator. */
 @media (max-width: 540px) {
   .hero {
-    --title: min(12.7vw, 11svh);
+    --title: min(9.5vw, 8svh);
     /* The accent now sits between the first T and E. */
     --step-studio: 0.69em;
     --foot: 30px;
+  }
+  .wordmark {
+    bottom: calc(var(--foot) + 2 * var(--title) + 60px);
+    width: calc(100% - 2 * var(--gutter));
+    /* Reinforce the byline's fine strokes at small sizes. */
+    mask-image: var(--wordmark), var(--wordmark);
   }
   .gallery {
     bottom: calc(var(--foot) + 60px);
