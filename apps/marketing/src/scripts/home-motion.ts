@@ -108,8 +108,6 @@ export function animateHome(gsap: typeof Gsap) {
     const collage = track.querySelector<HTMLElement>('[data-collage]')!;
     const controls = track.querySelector<HTMLElement>('[data-controls]')!;
     const stage = track.querySelector<HTMLElement>('[data-stage]')!;
-    // Both passages pin below the same sticky navigation.
-    const stickyStart = () => `top ${getComputedStyle(stage).top}`;
     const light = (event: PointerEvent) => {
       stage.style.setProperty('--light-x', `${event.clientX}px`);
       stage.style.setProperty(
@@ -123,7 +121,8 @@ export function animateHome(gsap: typeof Gsap) {
       .timeline({
         scrollTrigger: {
           trigger: track,
-          start: stickyStart,
+          // The projects pass behind the navigation, so their stage fills the screen.
+          start: 'top top',
           end: 'bottom 50%',
           scrub: 0.35,
           onUpdate: ({ progress }) => {
@@ -138,6 +137,7 @@ export function animateHome(gsap: typeof Gsap) {
       .to(track, { '--exit': 1, duration: 1, ease: 'power1.inOut' }, 2.5);
     const walk = document.querySelector<HTMLElement>('[data-walk]')!;
     const hanging = walk.querySelector<HTMLElement>('[data-hanging]')!;
+    const wall = hanging.parentElement!;
     walk.dataset.scroll = '';
     const travel = () => Math.max(0, hanging.offsetWidth - walk.clientWidth);
     const measure = () => walk.style.setProperty('--travel', `${travel()}px`);
@@ -147,7 +147,8 @@ export function animateHome(gsap: typeof Gsap) {
       ease: 'none',
       scrollTrigger: {
         trigger: walk,
-        start: stickyStart,
+        // The artworks hang below the navigation.
+        start: () => `top ${getComputedStyle(wall).top}`,
         end: 'bottom bottom',
         onRefreshInit: measure,
         invalidateOnRefresh: true,
