@@ -1,31 +1,42 @@
+/* Registered so the tint can fade from one section's ground to the next. */
+@property --veil {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
 .header {
+  --ground: var(--paper);
+  --veil: color-mix(in srgb, var(--ground) 84%, transparent);
   position: sticky;
   top: 0;
   z-index: 20;
   height: var(--header-height);
   padding-inline: var(--gutter);
-  background: color-mix(in srgb, var(--paper) 93%, transparent);
-  backdrop-filter: blur(18px);
+  transition:
+    --veil 400ms ease,
+    color 400ms ease;
+}
+.header::before {
+  position: absolute;
+  inset: 0 0 -44px;
+  z-index: -1;
+  pointer-events: none;
+  content: '';
+  background: var(--veil);
+  backdrop-filter: blur(14px);
+  mask-image: linear-gradient(black 48%, rgb(0 0 0 / 55%) 70%, transparent);
 }
 .header[data-immersive] {
   margin-bottom: calc(-1 * var(--header-height));
 }
-.header[data-on-photo] {
-  color: white;
-  background: transparent;
-  backdrop-filter: none;
+.header:is([data-tone='photo'], [data-tone='dark']) {
+  --veil: color-mix(in srgb, var(--ground) 78%, transparent);
+  color: #fff7e6;
 }
-.header[data-on-photo]::before {
-  position: absolute;
-  inset: 0 0 -36px;
-  z-index: -1;
-  pointer-events: none;
-  content: '';
-  background: rgb(23 14 8 / 48%);
-  backdrop-filter: blur(14px);
-  mask-image: linear-gradient(black 55%, transparent);
+.header[data-tone='photo'] {
+  --veil: rgb(23 14 8 / 48%);
 }
-.header[data-on-photo] .brand img {
+.header:is([data-tone='photo'], [data-tone='dark']) .brand img {
   filter: brightness(0) invert(1);
 }
 .navigation {
@@ -48,6 +59,7 @@
 .brand img {
   width: clamp(92px, 8.5vw, 120px);
   height: auto;
+  transition: filter 400ms ease;
 }
 .place {
   font-size: 13px;
@@ -74,6 +86,9 @@
   min-width: 0;
   padding-inline: 8px;
   font-size: clamp(12px, 0.88vw, 16px);
+  transition:
+    background-color 400ms ease,
+    border-color 400ms ease;
 }
 .navigation > .button {
   justify-self: end;
@@ -86,7 +101,7 @@
   border-color: transparent;
   border-top-color: rgb(29 29 27 / 12%);
 }
-.header[data-on-photo] .activities .button {
+.header:is([data-tone='photo'], [data-tone='dark']) .activities .button {
   --surface: var(--ink);
   --foreground: var(--paper);
   background: rgb(255 255 255 / 13%);
@@ -184,7 +199,7 @@
   border-radius: 8px;
 }
 .buttonIvory,
-.header[data-on-photo] .navigation > .button {
+.header:is([data-tone='photo'], [data-tone='dark']) .navigation > .button {
   --surface: var(--ivory);
   --foreground: var(--ink);
 }
