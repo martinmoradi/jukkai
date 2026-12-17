@@ -66,11 +66,13 @@ async function animateEditorial() {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
   if (document.querySelector('[data-projects]')) {
-    const [{ animateHome }] = await Promise.all([
+    const [{ animateHome }, { animateVoyageHeadings }] = await Promise.all([
       import('./home-motion'),
+      import('./voyage-heading'),
       document.fonts.ready,
     ]);
     animateHome(gsap);
+    animateVoyageHeadings(gsap);
   } else {
     const [
       { animateHero },
