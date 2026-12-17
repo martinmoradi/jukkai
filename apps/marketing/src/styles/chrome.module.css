@@ -18,13 +18,12 @@
 }
 .header::before {
   position: absolute;
-  inset: 0 0 -44px;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
   content: '';
   background: var(--veil);
-  backdrop-filter: blur(14px);
-  mask-image: linear-gradient(black 48%, rgb(0 0 0 / 55%) 70%, transparent);
+  backdrop-filter: blur(10px);
 }
 .header[data-immersive] {
   margin-bottom: calc(-1 * var(--header-height));
