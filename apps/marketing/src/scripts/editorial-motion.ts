@@ -15,7 +15,7 @@ export function initEditorialMotion() {
   initHeroSequence();
   if (
     !document.querySelector(
-      '[data-artwork-hero], [data-art-sequence], [data-voyage-heading], [data-picture-parallax]',
+      '[data-projects], [data-artwork-hero], [data-art-sequence], [data-voyage-heading], [data-picture-parallax]',
     )
   )
     return;
@@ -52,31 +52,35 @@ export function initEditorialMotion() {
 }
 
 async function animateEditorial() {
-  const [
-    { gsap },
-    { ScrollTrigger },
-    { animateHero },
-    { animateArtworkSequence },
-    { animateVoyageHeadings },
-    { animatePictureParallax },
-  ] = await Promise.all([
-    import('gsap'),
-    import('gsap/ScrollTrigger'),
-    import('./hero-motion'),
-    import('./artwork-sequence'),
-    import('./voyage-heading'),
-    import('./picture-parallax'),
-  ]);
+  const [{ gsap }, { ScrollTrigger }, { animatePictureParallax }] =
+    await Promise.all([
+      import('gsap'),
+      import('gsap/ScrollTrigger'),
+      import('./picture-parallax'),
+    ]);
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
-  animateHero(gsap);
-  await document.fonts.ready;
   if (document.querySelector('[data-projects]')) {
-    const { animateHome } = await import('./home-motion');
+    const [{ animateHome }] = await Promise.all([
+      import('./home-motion'),
+      document.fonts.ready,
+    ]);
     animateHome(gsap);
+  } else {
+    const [
+      { animateHero },
+      { animateArtworkSequence },
+      { animateVoyageHeadings },
+    ] = await Promise.all([
+      import('./hero-motion'),
+      import('./artwork-sequence'),
+      import('./voyage-heading'),
+    ]);
+    animateHero(gsap);
+    await document.fonts.ready;
+    animateArtworkSequence(gsap);
+    animateVoyageHeadings(gsap);
   }
-  animateArtworkSequence(gsap);
-  animateVoyageHeadings(gsap);
   animatePictureParallax(gsap);
   ScrollTrigger.refresh();
   // Native fragments may have landed before enhancement changed section heights.

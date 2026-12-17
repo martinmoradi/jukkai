@@ -4,6 +4,18 @@ export function animateHome(gsap: typeof Gsap) {
   const track = document.querySelector<HTMLElement>('[data-projects]');
   if (!track) return;
   const media = gsap.matchMedia();
+  media.add('(prefers-reduced-motion: no-preference)', () => {
+    document.querySelectorAll('main h2, main h3').forEach((heading) => {
+      if (heading.getBoundingClientRect().top < innerHeight) return;
+      gsap.from(heading, {
+        y: '0.38em',
+        opacity: 0,
+        duration: 1.05,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: heading, start: 'top 92%', once: true },
+      });
+    });
+  });
   media.add(
     '(min-width: 1024px) and (min-height: 600px) and (not (any-pointer: coarse)) and (prefers-reduced-motion: no-preference)',
     () => {
