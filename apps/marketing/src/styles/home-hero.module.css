@@ -165,7 +165,7 @@
 .cue::before,
 .cue::after {
   position: absolute;
-  inset: 1.5%;
+  inset: 1px;
   content: '';
   border: 1px solid currentColor;
   border-radius: 50%;
@@ -183,6 +183,12 @@
   width: 100%;
   stroke-width: 2;
   transition: transform 500ms var(--ease);
+}
+/* Firefox rounds upright boxes to whole pixels, so these few pixels of travel
+   would show as steps. An imperceptible turn keeps the movement continuous. */
+.cue::before,
+.cue svg {
+  rotate: 0.02deg;
 }
 .cue path {
   opacity: 0.8;
@@ -207,7 +213,8 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     .cue:is(:hover, :focus-visible)::before {
-      transform: scale(1.075);
+      /* Ends on a whole pixel at the full cue size, so the line stays crisp. */
+      transform: scale(1.064);
     }
     .cue:is(:hover, :focus-visible) svg {
       transform: translateY(4%);
