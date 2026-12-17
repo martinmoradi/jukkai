@@ -27,9 +27,9 @@ visitors to look, ask about a piece or buy it. The French remains a draft.
 **Navigation in review.** The sticky header names both activities on desktop
 and uses shorter labels on small screens. The studio leads to the homepage
 section until its page exists. The call link stays in place through the Galerie
-passage. The header has no bar: it fades into the background of the section
-behind it, with light lettering on dark sections, and project photographs pass
-behind it. Revisit a menu when projects and professional spaces have destinations.
+passage. The header is a pane of glass tinted with the background of the
+section behind it, with light lettering on dark sections. Its blur stops at its
+lower edge, and project photographs pass behind it. Revisit a menu when projects and professional spaces have destinations.
 
 On wide screens the collage opens into one project. The sequence advances
 automatically while in view, with pause and manual navigation. Reduced motion
