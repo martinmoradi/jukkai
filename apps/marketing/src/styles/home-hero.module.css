@@ -33,8 +33,10 @@
 }
 .film img {
   object-fit: cover;
+  object-position: var(--origin);
   filter: saturate(0.9);
-  scale: 1.04;
+  transform-origin: var(--origin);
+  scale: var(--zoom);
 }
 .film canvas {
   opacity: 0;

@@ -13,8 +13,6 @@ import portrait from '#/assets/film/portrait-bleu.webp';
 import portraitDepth from '#/assets/film/portrait-bleu-depth.webp';
 import reine from '#/assets/film/reine-doree.webp';
 import reineDepth from '#/assets/film/reine-doree-depth.webp';
-import restaurant from '#/assets/film/restaurant.webp';
-import restaurantDepth from '#/assets/film/restaurant-depth.webp';
 import suspensions from '#/assets/film/suspensions-laiton.webp';
 import suspensionsDepth from '#/assets/film/suspensions-laiton-depth.webp';
 import zellige from '#/assets/film/zellige.webp';
@@ -31,15 +29,15 @@ import type { Shot } from './home-film-edit';
  */
 export const HOME_FILM = [
   {
-    image: restaurant,
-    depth: restaurantDepth,
+    image: cuisine,
+    depth: cuisineDepth,
     duration: 2600,
-    framing: { subject: [0.49, 0.5], position: [0.49, 0.5] },
-    from: { zoom: 1.04, dolly: 0, y: 0.023, focus: 0.15 },
-    to: { zoom: 1.08, dolly: 0.12, y: -0.023, focus: 0.15 },
-    aperture: 0.5,
-    title: 'Le restaurant Le Capri',
-    credit: 'Julie Brichet',
+    framing: { subject: [0.63, 0.42], position: [0.63, 0.42] },
+    from: { zoom: 1.05, focus: 0.42 },
+    to: { zoom: 1.1, x: 0.05, dolly: 0.055, focus: 0.42 },
+    exposure: 0.96,
+    title: 'Une verrière intérieure',
+    credit: 'C. Ablain · Architecte T. Rocher',
   },
   {
     image: zellige,
@@ -59,17 +57,6 @@ export const HOME_FILM = [
     framing: { subject: [0.45, 0.25], position: [0.48, 0.35] },
     from: { zoom: 1.04, x: -0.054, focus: 0.9 },
     to: { zoom: 1.1, x: 0.046, dolly: 0.06, focus: 0.9 },
-  },
-  {
-    image: cuisine,
-    depth: cuisineDepth,
-    duration: 1900,
-    framing: { subject: [0.63, 0.42], position: [0.56, 0.36] },
-    from: { zoom: 1.05, x: -0.035, focus: 0.42 },
-    to: { zoom: 1.09, x: 0.032, dolly: 0.055, focus: 0.42 },
-    exposure: 0.96,
-    title: 'Une verrière intérieure',
-    credit: 'C. Ablain · Architecte T. Rocher',
   },
   {
     image: suspensions,
