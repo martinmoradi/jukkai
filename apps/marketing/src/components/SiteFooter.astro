@@ -3,8 +3,16 @@ import wordmark from '#/assets/magazine/jukkai-wordmark-primary-no-byline.svg';
 import Arrow from '#/components/Arrow.astro';
 import EditorialButton from '#/components/EditorialButton.astro';
 import { CRYSTELLE } from '#/data/crystelle';
+import { HOME_FILM } from '#/data/home-film';
 import { slides } from '#/data/studio';
 import styles from '#/styles/chrome.module.css';
+
+// One line per project, whether its photos appear in the film, the carousel or both.
+const credits = new Map(
+  [...slides, ...HOME_FILM].flatMap((item) =>
+    'credit' in item ? [[item.title, item.credit]] : [],
+  ),
+);
 ---
 
 <footer class={styles.footer} data-header-tone='dark'>
@@ -45,7 +53,7 @@ import styles from '#/styles/chrome.module.css';
       <details class={styles.credits}>
         <summary>Crédits photos</summary>
         <dl>
-          {slides.map(({ title, credit }) => (
+          {[...credits].map(([title, credit]) => (
             <div>
               <dt>{title}</dt>
               <dd>© {credit}</dd>
