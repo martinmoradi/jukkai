@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 
-import Arrow from '#/components/Arrow.astro';
 import { slides } from '#/data/studio';
 import styles from '#/styles/studio-carousel.module.css';
 ---
@@ -11,10 +10,15 @@ import styles from '#/styles/studio-carousel.module.css';
   data-projects
   role='region'
   aria-label='Réalisations du studio'>
-  <div class={styles.stage}>
-    <div class={styles.collage} aria-hidden='true'>
-      {slides.slice(1).map(({ image }) => (
-        <Image src={image} alt='' width={540} loading='lazy' />
+  <div class={styles.stage} data-stage>
+    <div class={styles.collage} data-collage>
+      {slides.slice(1).map(({ image, title }, i) => (
+        <button
+          type='button'
+          aria-label={`Voir le projet · ${title}`}
+          data-pick={i + 1}>
+          <Image src={image} alt='' width={640} loading='lazy' />
+        </button>
       ))}
     </div>
     <div class={styles.window}>
@@ -35,15 +39,67 @@ import styles from '#/styles/studio-carousel.module.css';
         ))}
       </div>
     </div>
-    <div class={styles.controls}>
-      <span data-count></span>
-      <div data-title aria-live='polite' aria-atomic='true'></div>
-      <button type='button' aria-label='Projet précédent' data-prev>
-        <Arrow />
-      </button>
-      <button type='button' aria-label='Projet suivant' data-next>
-        <Arrow />
-      </button>
+    <div class={styles.controls} data-controls>
+      <div class={styles.titles}>
+        <span data-title aria-live='polite' aria-atomic='true'></span>
+        {slides.map(({ title }) => (
+          <span aria-hidden='true' data-lettering>
+            {Array.from(title).map((letter, i) => (
+              <span style={{ '--i': i }}>{letter}</span>
+            ))}
+          </span>
+        ))}
+      </div>
+      <div class={styles.navigation}>
+        <button
+          type='button'
+          class={styles.play}
+          data-play
+          aria-label='Suspendre le défilement'
+          hidden>
+          <svg viewBox='0 0 24 24' aria-hidden='true' fill='currentColor'>
+            <path d='M6 4h4v16H6zM14 4h4v16h-4z'></path>
+            <path d='M6 3l14 9-14 9z'></path>
+          </svg>
+        </button>
+        {['prev', 'next'].map((direction) => (
+          <button
+            type='button'
+            class={styles.arrow}
+            aria-label={
+              direction === 'prev' ? 'Projet précédent' : 'Projet suivant'
+            }
+            data-prev={direction === 'prev' || undefined}
+            data-next={direction === 'next' || undefined}>
+            {[0, 1].map(() => (
+              <svg
+                viewBox='0 0 48 32'
+                fill='none'
+                stroke='currentColor'
+                aria-hidden='true'>
+                <path d='M1 16h45M37 2l9 14-9 14'></path>
+              </svg>
+            ))}
+            {direction === 'next' && (
+              <svg
+                class={styles.timer}
+                viewBox='0 0 100 100'
+                aria-hidden='true'>
+                <circle
+                  data-ring
+                  cx='50'
+                  cy='50'
+                  r='48'
+                  pathLength='1'
+                  fill='none'
+                  stroke='currentColor'
+                  stroke-width='2.5'></circle>
+              </svg>
+            )}
+          </button>
+        ))}
+        <span data-count class={styles.count}></span>
+      </div>
     </div>
   </div>
 </div>
