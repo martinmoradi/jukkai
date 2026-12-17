@@ -26,16 +26,38 @@ import banquette from '#/assets/studio/banquette.webp';
 import type { Shot } from './home-film-edit';
 
 /**
- * Alternate interiors and the Galerie, including the cut back to the kitchen.
+ * Alternate interiors and the Galerie, including the cut back to the banquette.
  * Pair brass with gold, the canopy with a bee, lacquer with a red dog and
  * sunlit blue velvet with painted blue eyes.
  * Titles name the project in the footer credits, as in the studio carousel.
  */
 export const HOME_FILM = [
   {
+    image: banquette,
+    depth: banquetteDepth,
+    duration: 2600,
+    framing: { subject: [0.46, 0.416], position: [0.52, 0.27] },
+    from: { zoom: 1.06, x: 0.045, focus: 0.2 },
+    to: { zoom: 1.11, x: -0.04, dolly: 0.055, focus: 0.2 },
+    aperture: 0.48,
+    exposure: 1.18,
+    title: 'Le restaurant Le Capri',
+    credit: 'Julie Brichet',
+  },
+  {
+    image: portrait,
+    depth: portraitDepth,
+    duration: 2000,
+    // Keep the right eye clear of the wordmark even when only one eye fits.
+    framing: { subject: [0.675, 0.26], position: [0.74, 0.28] },
+    from: { zoom: 1.2, x: -0.046, y: -0.031 },
+    to: { zoom: 1.06, x: 0.046, y: 0.016 },
+    exposure: 0.82,
+  },
+  {
     image: cuisine,
     depth: cuisineDepth,
-    duration: 2600,
+    duration: 1800,
     framing: { subject: [0.63, 0.42], position: [0.63, 0.42] },
     from: { zoom: 1.05, focus: 0.42 },
     to: { zoom: 1.1, x: 0.05, dolly: 0.055, focus: 0.42 },
@@ -130,28 +152,6 @@ export const HOME_FILM = [
     to: { zoom: 1.12, x: 0.039, dolly: 0.08, focus: 0.75 },
     aperture: 0.9,
     exposure: 0.92,
-  },
-  {
-    image: banquette,
-    depth: banquetteDepth,
-    duration: 1800,
-    framing: { subject: [0.46, 0.416], position: [0.52, 0.27] },
-    from: { zoom: 1.06, x: 0.045, focus: 0.2 },
-    to: { zoom: 1.11, x: -0.04, dolly: 0.055, focus: 0.2 },
-    aperture: 0.48,
-    exposure: 1.18,
-    title: 'Le restaurant Le Capri',
-    credit: 'Julie Brichet',
-  },
-  {
-    image: portrait,
-    depth: portraitDepth,
-    duration: 2000,
-    // Keep the right eye clear of the wordmark even when only one eye fits.
-    framing: { subject: [0.675, 0.26], position: [0.74, 0.28] },
-    from: { zoom: 1.2, x: -0.046, y: -0.031 },
-    to: { zoom: 1.06, x: 0.046, y: 0.016 },
-    exposure: 0.82,
   },
 ] satisfies (Shot & {
   image: ImageMetadata;

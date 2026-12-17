@@ -3,6 +3,22 @@
   "depth": "Each *-depth.webp is baked from its photo by scripts/film-depth.py with Depth Anything V2 Small (Apache 2.0).",
   "images": [
     {
+      "file": "../studio/banquette.webp",
+      "sourceSha256": "082eec507699a0b7a7dfac4aa52e6b7f1a9ccf056408c22656bc31e6f779cb78",
+      "sha256": "a488a5db4c969fa6fcd153bac4d3affd81c6048ea23be025922147a0992ba512",
+      "dimensions": "2560x1709",
+      "depthFile": "banquette-depth.webp",
+      "depthSha256": "44e6a694f2564445cc324e265c48ec1b28de27946ca3826f58ad648aa6e610a3"
+    },
+    {
+      "file": "portrait-bleu.webp",
+      "source": "media/library/artworks/yoann-bonneville-02.jpg",
+      "sourceSha256": "6e883432d076cf088a3e4b602e804173f048ff135e6cdf8fabd620a731f49ecd",
+      "sha256": "ec186fce5550cdfbec2194762015a57a03936d9a585f5397e62a2c14adb41153",
+      "dimensions": "2000x2000",
+      "depthSha256": "9d696ec684351ba45cf8b0117a671ba35eb75aa975ed5b692e90023ea9b18f1f"
+    },
+    {
       "file": "cuisine-verriere.webp",
       "sourceSha256": "298d960d31418d41cd83548ceb9702d977f394de7285767357cc5debf1c0c982",
       "sha256": "3b264600bce99f5437b0dc9bc76d31900a37e6744e2120fefd9a1af2731356a9",
@@ -78,22 +94,6 @@
       "sha256": "c8250849c19d5461e4553ca24e79b3202fae49ca18e30177614399007c7f5c51",
       "dimensions": "2200x1652",
       "depthSha256": "e4ff068785d8e9581a31db5810c4930451c97fb5565ebab0b6682b3fc1585da8"
-    },
-    {
-      "file": "../studio/banquette.webp",
-      "sourceSha256": "082eec507699a0b7a7dfac4aa52e6b7f1a9ccf056408c22656bc31e6f779cb78",
-      "sha256": "a488a5db4c969fa6fcd153bac4d3affd81c6048ea23be025922147a0992ba512",
-      "dimensions": "2560x1709",
-      "depthFile": "banquette-depth.webp",
-      "depthSha256": "44e6a694f2564445cc324e265c48ec1b28de27946ca3826f58ad648aa6e610a3"
-    },
-    {
-      "file": "portrait-bleu.webp",
-      "source": "media/library/artworks/yoann-bonneville-02.jpg",
-      "sourceSha256": "6e883432d076cf088a3e4b602e804173f048ff135e6cdf8fabd620a731f49ecd",
-      "sha256": "ec186fce5550cdfbec2194762015a57a03936d9a585f5397e62a2c14adb41153",
-      "dimensions": "2000x2000",
-      "depthSha256": "9d696ec684351ba45cf8b0117a671ba35eb75aa975ed5b692e90023ea9b18f1f"
     }
   ]
 }
