@@ -1,0 +1,247 @@
+.track {
+  --open: 1;
+  --exit: 0;
+  position: relative;
+}
+.stage {
+  position: relative;
+  overflow: clip;
+}
+.stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stage figcaption,
+.controls > div {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.45vw, 48px);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+.stage small {
+  display: block;
+  margin-top: 6px;
+  font: 400 13px/1.35 var(--sans);
+  letter-spacing: 0;
+}
+.track:not([data-ready]) .arch {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 48px 24px;
+  padding: var(--gutter);
+}
+.track:not([data-ready]) figure img {
+  height: auto;
+  margin-bottom: 20px;
+}
+.collage,
+.controls,
+.track[data-ready] figure figcaption {
+  display: none;
+}
+.track[data-ready] .stage {
+  height: clamp(460px, 75svh, 960px);
+}
+.track[data-ready] :is(.window, .arch, figure),
+.arch::after {
+  position: absolute;
+  inset: 0;
+}
+.track[data-ready] figure {
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+.track[data-ready] figure[data-active] {
+  opacity: 1;
+  transition-duration: 200ms;
+}
+.track[data-ready] .arch::after {
+  z-index: 2;
+  content: '';
+  background: linear-gradient(transparent 55%, #090603b8);
+}
+.track[data-ready] .controls {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 6%;
+  left: var(--gutter);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: white;
+}
+.controls > span {
+  margin-right: 1.5vw;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.controls > div {
+  flex: 1;
+}
+.controls > div > * {
+  display: block;
+  animation: lift 750ms var(--ease);
+}
+.controls button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 50px;
+  aspect-ratio: 1;
+  background: transparent;
+  border: 1px solid #fffc;
+  border-radius: 50%;
+  transition:
+    background 400ms,
+    color 400ms;
+}
+.controls button:first-of-type {
+  rotate: 180deg;
+}
+.controls button:hover {
+  color: var(--ink);
+  background: white;
+}
+.controls svg {
+  width: 24px;
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (max-width: 760px) {
+  .track[data-ready] .stage {
+    height: clamp(440px, 125vw, 660px);
+  }
+  .track[data-ready] .controls {
+    gap: 8px;
+  }
+  .controls > span {
+    position: absolute;
+    bottom: calc(100% + 12px);
+  }
+  .controls button {
+    width: 44px;
+  }
+  .stage small {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track[data-ready] figure[data-active] {
+    z-index: 1;
+    animation: unfold 1.25s var(--ease);
+  }
+  .track[data-ready] figure:not([data-active]) {
+    transition-delay: 1.25s;
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: scale(1.09);
+  }
+  to {
+    clip-path: inset(0);
+    transform: scale(1);
+  }
+}
+/* Adapt the six satellites, opening window and arch from Martin’s Obsidian study. */
+.track[data-scroll] {
+  --open: 0;
+  height: 330svh;
+}
+.track[data-scroll] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.track[data-scroll] .collage {
+  display: block;
+}
+.collage img {
+  position: absolute;
+  width: 18%;
+  height: 28%;
+  transform: translate(
+    calc(var(--open) * var(--x)),
+    calc(var(--open) * var(--y))
+  );
+}
+.collage img:nth-child(1) {
+  --x: 30vw;
+  --y: -30vh;
+  top: 0;
+  right: 13%;
+  width: 14%;
+  height: 21%;
+}
+.collage img:nth-child(2) {
+  --x: 30vw;
+  --y: -10vh;
+  top: 31%;
+  right: 0;
+  height: 32%;
+}
+.collage img:nth-child(3) {
+  --x: 35vw;
+  --y: 20vh;
+  right: 11%;
+  bottom: 0;
+  width: 11%;
+  height: 26%;
+}
+.collage img:nth-child(4) {
+  --x: -22vw;
+  --y: 30vh;
+  bottom: 0;
+  left: 11%;
+  width: 17%;
+  height: 21%;
+}
+.collage img:nth-child(5) {
+  --x: -30vw;
+  --y: 10vh;
+  top: 34%;
+  left: 0;
+  width: 14%;
+  height: 34%;
+}
+.collage img:nth-child(6) {
+  --x: -35vw;
+  --y: -30vh;
+  top: 2%;
+  left: 6%;
+  width: 15%;
+  height: 22%;
+}
+.track[data-scroll] .window {
+  clip-path: inset(calc(26% * (1 - var(--open))) calc(24% * (1 - var(--open))));
+}
+.track[data-scroll] .arch {
+  clip-path: inset(
+    calc(40% * var(--exit)) calc(40% * var(--exit)) 0 round
+      calc(11vw * var(--exit)) calc(11vw * var(--exit)) 0 0
+  );
+  scale: calc(0.75 + var(--open) * 0.25);
+}
+.track[data-scroll] .arch img {
+  transform-origin: center bottom;
+  scale: calc(1 - var(--exit) * 0.4);
+}
+.track[data-scroll] .controls {
+  right: calc(26% - var(--open) * 22%);
+  bottom: calc(29% - var(--open) * 23%);
+  left: calc(26% - var(--open) * 22%);
+  opacity: calc(1 - var(--exit) * 6);
+}
+.track[data-scroll] .controls:focus-within {
+  opacity: 1;
+}
+.track[data-scroll]:has(:focus-visible) .arch {
+  clip-path: none;
+}

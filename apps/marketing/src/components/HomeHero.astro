@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+
+import artwork from '#/assets/magazine/contrasting-bears.webp';
+import interior from '#/assets/studio/capri-vespa.webp';
+import Arrow from '#/components/Arrow.astro';
+import styles from '#/styles/home-hero.module.css';
+---
+
+<section class={styles.hero} aria-labelledby='home-title'>
+  <div class={styles.frames}>
+    <Image
+      src={interior}
+      widths={[800, 1280, 1600, 1920, 2560]}
+      sizes='(orientation: portrait) 175svh, 100vw'
+      width={1920}
+      quality={86}
+      loading='eager'
+      fetchpriority='high'
+      alt='Un scooter lumineux au-dessus de la banquette bleu nuit du restaurant Le Capri.'
+    />
+    <Image
+      src={artwork}
+      widths={[800, 1280, 1920]}
+      sizes='100vw'
+      width={1600}
+      loading='lazy'
+      fetchpriority='low'
+      alt=''
+    />
+  </div>
+  <h1 id='home-title'>
+    <a href='#architecture' class={styles.architecture}>
+      <span>Architecture</span> <span>d’intérieur</span>
+    </a>{' '}
+    <a href='#galerie' class={styles.gallery}>
+      <span>
+        <em>&amp;</em> Galerie d’art
+      </span>
+    </a>
+  </h1>
+  <div class={styles.bottom}>
+    <a href='#esprit' class={styles.scroll}>
+      <Arrow /> Découvrir Jukkai
+    </a>
+    <p class={styles.caption}>
+      Le Capri, Fougères <span>© Julie Brichet</span>
+    </p>
+  </div>
+</section>

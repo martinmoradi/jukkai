@@ -71,6 +71,10 @@ async function animateEditorial() {
   ScrollTrigger.config({ ignoreMobileResize: true });
   animateHero(gsap);
   await document.fonts.ready;
+  if (document.querySelector('[data-projects]')) {
+    const { animateHome } = await import('./home-motion');
+    animateHome(gsap);
+  }
   animateArtworkSequence(gsap);
   animateVoyageHeadings(gsap);
   animatePictureParallax(gsap);

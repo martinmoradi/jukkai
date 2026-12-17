@@ -21,7 +21,7 @@
   min-height: 44px;
 }
 .brand img {
-  width: 108px;
+  width: 122px;
   height: auto;
 }
 .navigation {
@@ -29,8 +29,6 @@
   gap: clamp(24px, 3vw, 54px);
   align-items: center;
   font-size: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .navigation a {
   position: relative;
@@ -56,8 +54,7 @@
 }
 /* The menu's next letters turn upward in a wave; the link itself stays still. */
 .sectionLink .letter {
-  transition: translate calc(900ms + var(--letter-index) * 150ms)
-    var(--nav-ease);
+  transition: translate calc(450ms + var(--letter-index) * 32ms) var(--nav-ease);
 }
 .sectionLink .letter::after {
   transform-origin: 0 100%;
@@ -65,8 +62,8 @@
   scale: 1.5;
   translate: 0 105%;
   transition:
-    rotate calc(900ms + var(--letter-index) * 150ms) var(--nav-ease),
-    scale calc(900ms + var(--letter-index) * 150ms) var(--nav-ease);
+    rotate calc(450ms + var(--letter-index) * 32ms) var(--nav-ease),
+    scale calc(450ms + var(--letter-index) * 32ms) var(--nav-ease);
 }
 .button {
   --nav-ease: cubic-bezier(0.35, 0.35, 0, 1);
@@ -291,9 +288,7 @@
     gap: 20px;
     font-size: 16px;
   }
-  .sectionLink {
-    display: none !important;
-  }
+
   .button {
     min-width: 128px;
     padding: 12px 16px;
@@ -340,4 +335,77 @@
 }
 .header[data-on-film='true'] .brand img {
   filter: brightness(0) invert(1);
+}
+
+.header[data-home] {
+  height: clamp(80px, 11svh, 120px);
+  color: white;
+  mix-blend-mode: normal;
+}
+.place {
+  position: absolute;
+  left: 36%;
+  font-size: 14px;
+}
+.place::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  vertical-align: middle;
+  content: '';
+  background: currentColor;
+  border-radius: 50%;
+}
+.contactLink {
+  gap: 12px;
+}
+.contactLink svg {
+  width: 20px;
+  transition: transform 450ms var(--ease);
+}
+.contactLink:hover svg {
+  transform: translate(3px, -3px);
+}
+.contactLink::after,
+.sectionLink[aria-current]::after {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 1px;
+  content: '';
+  background: currentColor;
+}
+@media (max-width: 960px) {
+  .place {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .navigation {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .brand img {
+    width: 86px;
+  }
+  .contactLink {
+    gap: 4px;
+  }
+  .contactLink svg {
+    width: 15px;
+  }
+}
+@media (max-width: 370px) {
+  .brand img {
+    width: 73px;
+  }
+  .navigation {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .contactLink svg {
+    display: none;
+  }
 }
