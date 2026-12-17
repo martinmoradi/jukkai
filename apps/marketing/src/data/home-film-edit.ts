@@ -14,8 +14,11 @@ export interface Camera {
 export interface Shot {
   /** Milliseconds on screen. */
   duration: number;
-  /** Point of the photo to centre, for landscape then portrait screens. */
-  centre: [landscape: [number, number], portrait: [number, number]];
+  /** Place a point in the photo at a point in the frame, measured from top left. */
+  framing: {
+    subject: [number, number];
+    position: [number, number];
+  };
   from: Camera;
   to: Camera;
   /** Lens blur away from the focused depth, in percent of the screen height. */
