@@ -1,4 +1,4 @@
-import { nextShot, type Practice, type Shot } from '#/data/home-film-edit';
+import type { Shot } from '#/data/home-film-edit';
 
 import {
   createFilmRenderer,
@@ -31,16 +31,12 @@ export function initHomeFilm(hero: HTMLElement) {
   let lastTime = 0;
   let raf = 0;
   let inView = false;
-  let practice: Practice | undefined;
-  let cutRequested = false;
   let quality = 1;
   let frames = 0;
   let frameTime = 0;
   const pictures = new Map<number, Picture>();
   const loading = new Set<number>();
   const failed = new Set<number>();
-  const pointer = { x: 0, y: 0 };
-  const drift = { x: 0, y: 0 };
 
   const playing = () =>
     Boolean(renderer) &&
@@ -49,12 +45,13 @@ export function initHomeFilm(hero: HTMLElement) {
     !reduced.matches &&
     !document.documentElement.dataset.pageTransition;
 
-  /** The cut to make next, plus one shot of each practice ready for a hover. */
-  const upcoming = () => [
-    nextShot(shots, current, practice),
-    nextShot(shots, current, 'studio'),
-    nextShot(shots, current, 'galerie'),
-  ];
+  /** The following shot, passing over photos that failed to load. */
+  function following() {
+    let next = current;
+    do next = (next + 1) % shots.length;
+    while (failed.has(next) && next !== current);
+    return next;
+  }
 
   async function bitmap(source: Partial<HTMLImageElement>) {
     const image = new Image();
@@ -82,31 +79,17 @@ export function initHomeFilm(hero: HTMLElement) {
     }
   }
 
-  function prepare() {
-    const wanted = upcoming();
-    for (const [index, picture] of pictures) {
-      if (index === current || wanted.includes(index)) continue;
-      renderer!.release(picture);
-      pictures.delete(index);
-    }
-    // In turn, so the shot needed first never competes for the network.
-    void wanted.reduce(
-      (queue, index) => queue.then(() => load(index)),
-      Promise.resolve(),
-    );
-  }
-
   function cut() {
-    let next = nextShot(shots, current, practice);
-    for (let tries = 0; failed.has(next) && tries < shots.length; tries++)
-      next = nextShot(shots, next, practice);
+    const next = following();
     // Until the next photo is decoded, the camera simply keeps moving.
     if (!pictures.has(next)) return void load(next);
+    if (next !== current) {
+      renderer!.release(pictures.get(current)!);
+      pictures.delete(current);
+    }
     current = next;
     elapsed = 0;
-    cutRequested = false;
-    hero.dataset.practice = shots[current].practice;
-    prepare();
+    void load(following());
   }
 
   function draw(time: number) {
@@ -116,15 +99,13 @@ export function initHomeFilm(hero: HTMLElement) {
       const from = shot.from[key] ?? rest;
       return from + ((shot.to[key] ?? rest) - from) * progress;
     };
-    drift.x += (pointer.x - drift.x) * 0.045;
-    drift.y += (pointer.y - drift.y) * 0.045;
     // A held camera is never perfectly still.
     const sway = time / 1000;
     const portrait = canvas.clientHeight > canvas.clientWidth;
     const view: View = {
       centre: shot.centre[portrait ? 1 : 0],
-      x: move('x', 0) + drift.x * 0.018 + Math.sin(sway * 1.3) * 0.002,
-      y: move('y', 0) + drift.y * 0.018 + Math.sin(sway * 1.7 + 1) * 0.002,
+      x: move('x', 0) + Math.sin(sway * 1.3) * 0.002,
+      y: move('y', 0) + Math.sin(sway * 1.7 + 1) * 0.002,
       zoom: move('zoom', 1.05),
       dolly: move('dolly', 0),
       focus: Math.min(1, Math.max(0, move('focus', 0.5))),
@@ -158,7 +139,7 @@ export function initHomeFilm(hero: HTMLElement) {
     const frame = lastTime ? time - lastTime : 0;
     elapsed += Math.min(50, frame);
     lastTime = time;
-    if (cutRequested || elapsed >= shots[current].duration) cut();
+    if (elapsed >= shots[current].duration) cut();
     draw(time);
     hero.dataset.film = 'playing';
     keepPace(frame);
@@ -173,28 +154,6 @@ export function initHomeFilm(hero: HTMLElement) {
     if (pictures.has(current) && playing()) raf = requestAnimationFrame(tick);
   }
 
-  /** Pointing at one half of the title keeps the film with that practice. */
-  function follow(next?: Practice) {
-    if (practice === next) return;
-    practice = next;
-    cutRequested = Boolean(next) && shots[current].practice !== next;
-  }
-  const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  hero.querySelectorAll<HTMLElement>('[data-practice-link]').forEach((link) => {
-    const target = link.dataset.practiceLink as Practice;
-    link.addEventListener('focus', () => {
-      if (link.matches(':focus-visible')) follow(target);
-    });
-    link.addEventListener('blur', () => follow());
-    if (!mouse) return;
-    link.addEventListener('pointerenter', () => follow(target));
-    link.addEventListener('pointerleave', () => follow());
-  });
-  if (mouse)
-    hero.addEventListener('pointermove', (event) => {
-      pointer.x = event.clientX / innerWidth - 0.5;
-      pointer.y = event.clientY / innerHeight - 0.5;
-    });
   canvas.addEventListener('webglcontextlost', () => {
     // The photograph underneath takes over again.
     stop();
@@ -209,7 +168,7 @@ export function initHomeFilm(hero: HTMLElement) {
     if (!renderer) return;
     await load(current);
     if (!pictures.has(current)) return;
-    prepare();
+    void load(following());
     sync();
   }
   document.addEventListener('visibilitychange', sync);

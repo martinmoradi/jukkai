@@ -1,5 +1,3 @@
-export type Practice = 'studio' | 'galerie';
-
 /** A camera position. Shots move between two of these at constant speed. */
 export interface Camera {
   /** Sideways and vertical travel of the near plane, in screen widths/heights. */
@@ -14,7 +12,6 @@ export interface Camera {
 }
 
 export interface Shot {
-  practice: Practice;
   /** Milliseconds on screen. */
   duration: number;
   /** Point of the photo to centre, for landscape then portrait screens. */
@@ -25,17 +22,4 @@ export interface Shot {
   aperture?: number;
   /** Evens out photos that are brighter or darker than their neighbours. */
   exposure?: number;
-}
-
-/** The shot after `index`, staying with one practice when asked. */
-export function nextShot(
-  shots: readonly Pick<Shot, 'practice'>[],
-  index: number,
-  practice?: Practice,
-) {
-  for (let step = 1; step <= shots.length; step++) {
-    const candidate = (index + step) % shots.length;
-    if (!practice || shots[candidate].practice === practice) return candidate;
-  }
-  return index;
 }

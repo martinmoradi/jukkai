@@ -270,7 +270,7 @@ describe('published site', () => {
     page.window.close();
   });
 
-  it('opens the homepage on a photograph that a film of both practices can replace', async () => {
+  it('opens the homepage on a photograph that a film can replace', async () => {
     const page = new JSDOM(await published('index.html'));
     const hero = page.window.document.querySelector('[data-home-film]')!;
     const opening = hero.querySelector('img')!;
@@ -281,10 +281,8 @@ describe('published site', () => {
     );
     const shots = JSON.parse(
       hero.querySelector('canvas')!.getAttribute('data-shots')!,
-    ) as { practice: string; src: string; srcset: string; depth: string }[];
-    expect(new Set(shots.map(({ practice }) => practice))).toEqual(
-      new Set(['studio', 'galerie']),
-    );
+    ) as { src: string; srcset: string; depth: string }[];
+    expect(shots.length).toBeGreaterThan(1);
     for (const { src, srcset, depth } of shots) {
       const photos = srcset.split(', ').map((entry) => entry.split(' ')[0]);
       for (const path of [src, depth, ...photos])

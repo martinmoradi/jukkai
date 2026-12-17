@@ -31,7 +31,6 @@ export const HOME_FILM = [
   {
     image: restaurant,
     depth: restaurantDepth,
-    practice: 'studio',
     duration: 2600,
     centre: [
       [0.5, 0.5],
@@ -46,7 +45,6 @@ export const HOME_FILM = [
   {
     image: zellige,
     depth: zelligeDepth,
-    practice: 'studio',
     duration: 1500,
     centre: [
       [0.5, 0.47],
@@ -61,7 +59,6 @@ export const HOME_FILM = [
   {
     image: ours,
     depth: oursDepth,
-    practice: 'galerie',
     duration: 1700,
     centre: [
       [0.44, 0.3],
@@ -73,7 +70,6 @@ export const HOME_FILM = [
   {
     image: suspensions,
     depth: suspensionsDepth,
-    practice: 'studio',
     duration: 1600,
     centre: [
       [0.5, 0.24],
@@ -88,7 +84,6 @@ export const HOME_FILM = [
   {
     image: reine,
     depth: reineDepth,
-    practice: 'galerie',
     duration: 1600,
     centre: [
       [0.5, 0.3],
@@ -100,7 +95,6 @@ export const HOME_FILM = [
   {
     image: lampe,
     depth: lampeDepth,
-    practice: 'studio',
     duration: 1500,
     centre: [
       [0.5, 0.55],
@@ -116,7 +110,6 @@ export const HOME_FILM = [
   {
     image: laque,
     depth: laqueDepth,
-    practice: 'studio',
     duration: 1300,
     centre: [
       [0.5, 0.45],
@@ -131,7 +124,6 @@ export const HOME_FILM = [
   {
     image: chiens,
     depth: chiensDepth,
-    practice: 'galerie',
     duration: 1900,
     centre: [
       [0.5, 0.5],
@@ -145,7 +137,6 @@ export const HOME_FILM = [
   {
     image: fresque,
     depth: fresqueDepth,
-    practice: 'studio',
     duration: 1300,
     centre: [
       [0.5, 0.45],
@@ -159,7 +150,6 @@ export const HOME_FILM = [
   {
     image: portrait,
     depth: portraitDepth,
-    practice: 'galerie',
     duration: 2000,
     centre: [
       [0.5, 0.55],
