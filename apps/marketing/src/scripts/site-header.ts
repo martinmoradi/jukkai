@@ -17,6 +17,10 @@ export function initSiteHeader() {
       const current = sections.find((section) => visible.has(section));
       if (!current) return;
       header.dataset.tone = current.dataset.headerTone ?? 'light';
+      header.toggleAttribute(
+        'data-over-film',
+        current.hasAttribute('data-home-film'),
+      );
       const ground = getComputedStyle(current).backgroundColor;
       if (!ground || ground === 'transparent' || ground === 'rgba(0, 0, 0, 0)')
         header.style.removeProperty('--ground');

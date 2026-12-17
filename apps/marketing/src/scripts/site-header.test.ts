@@ -21,7 +21,7 @@ beforeEach(() => {
   document.body.innerHTML = `
     <header data-site-header data-tone="dark"></header>
     <main>
-      <section id="hero" data-header-tone="dark" style="background-color: rgb(38, 27, 20)"></section>
+      <section id="hero" data-home-film data-header-tone="dark" style="background-color: rgb(38, 27, 20)"></section>
       <section id="story"></section>
       <section id="studio" data-header-tone="dark" style="background-color: rgb(32, 27, 26)"></section>
     </main>
@@ -31,6 +31,17 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('site header', () => {
+  it('uses the transparent navigation only over the homepage film', () => {
+    notify([{ target: section('hero'), isIntersecting: true }]);
+    expect(header().hasAttribute('data-over-film')).toBe(true);
+
+    notify([
+      { target: section('hero'), isIntersecting: false },
+      { target: section('studio'), isIntersecting: true },
+    ]);
+    expect(header().hasAttribute('data-over-film')).toBe(false);
+  });
+
   it('follows the section behind the buttons, not the ones below it', () => {
     notify([
       { target: section('story'), isIntersecting: true },
