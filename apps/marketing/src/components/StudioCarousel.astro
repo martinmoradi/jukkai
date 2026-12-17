@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+
+import reception from '#/assets/studio/accueil-corail.webp';
+import seats from '#/assets/studio/assises.webp';
+import capri from '#/assets/studio/banquette.webp';
+import games from '#/assets/studio/billard.webp';
+import kitchen from '#/assets/studio/claustra.webp';
+import swings from '#/assets/studio/salon-suspendu.webp';
+import glass from '#/assets/studio/verriere.webp';
+import Arrow from '#/components/Arrow.astro';
+import styles from '#/styles/studio-carousel.module.css';
+
+const slides = [
+  {
+    image: reception,
+    title: 'L’accueil d’une agence',
+    alt: 'Comptoir orange et bois sous un puits de lumière corail.',
+    credit: 'C. Ablain',
+  },
+  {
+    image: swings,
+    title: 'Un tiers-lieu à Rennes',
+    alt: 'Des assises vertes suspendues autour de tables rondes devant les fenêtres.',
+    credit: 'Julie Brichet',
+  },
+  {
+    image: kitchen,
+    title: 'Une cuisine ouverte',
+    alt: 'Un claustra en bois sombre sépare le salon de la cuisine baignée de lumière.',
+    credit: 'C. Ablain',
+  },
+  {
+    image: seats,
+    title: 'Des bureaux à Rennes',
+    alt: 'Fauteuils jaunes et rouges autour d’une table noire.',
+    credit: 'C. Ablain',
+  },
+  {
+    image: games,
+    title: 'Une salle de jeux',
+    alt: 'Un billard rouge au pied de l’escalier, sous les lignes lumineuses du plafond.',
+    credit: 'C. Ablain',
+  },
+  {
+    image: glass,
+    title: 'Une verrière intérieure',
+    alt: 'Une porte vitrée noire dans un encadrement mouluré ouvre sur la cuisine.',
+    credit: 'C. Ablain · Architecte T. Rocher',
+  },
+  {
+    image: capri,
+    title: 'Le restaurant Le Capri',
+    alt: 'Un rayon de soleil sur le velours bleu de la banquette.',
+    credit: 'Julie Brichet',
+  },
+];
+---
+
+<div
+  class={styles.track}
+  data-projects
+  role='region'
+  aria-label='Réalisations du studio'>
+  <div class={styles.stage}>
+    <div class={styles.collage} aria-hidden='true'>
+      {slides.slice(1).map(({ image }) => (
+        <Image src={image} alt='' width={540} loading='lazy' />
+      ))}
+    </div>
+    <div class={styles.window}>
+      <div class={styles.arch}>
+        {slides.map(({ image, title, alt, credit }, index) => (
+          <figure data-slide data-active={index === 0 || undefined}>
+            <Image
+              src={image}
+              widths={[640, 960, 1440, image.width]}
+              sizes='(max-width: 760px) 140vw, 100vw'
+              width={image.width}
+              alt={alt}
+              loading='lazy'
+              quality={84}
+            />
+            <figcaption>
+              <span>{title}</span> <small>© {credit}</small>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <div class={styles.controls}>
+      <span data-count></span>
+      <div data-title aria-live='polite' aria-atomic='true'></div>
+      <button type='button' aria-label='Projet précédent' data-prev>
+        <Arrow />
+      </button>
+      <button type='button' aria-label='Projet suivant' data-next>
+        <Arrow />
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+  import { initProjects } from '#/scripts/projects';
+  initProjects();
+</script>

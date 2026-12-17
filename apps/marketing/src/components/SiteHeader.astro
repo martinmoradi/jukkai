@@ -1,6 +1,6 @@
 ---
-import wordmark from '#/assets/magazine/jukkai-wordmark-primary-no-byline.svg';
-import EditorialButton from '#/components/EditorialButton.astro';
+import wordmark from '#/assets/magazine/jukkai-wordmark-primary.svg';
+import Arrow from '#/components/Arrow.astro';
 import RollingLabel from '#/components/RollingLabel.astro';
 import styles from '#/styles/chrome.module.css';
 
@@ -8,31 +8,43 @@ interface Props {
   contact?: boolean;
 }
 const { contact = false } = Astro.props;
-const sections = [
-  { href: '/galerie/', label: 'La Galerie' },
-  { href: '/#esprit', label: 'Crystelle & Jukkai' },
-  { href: '/galerie/#ouverture', label: 'Le lieu' },
-];
+const gallery = Astro.url.pathname.startsWith('/galerie');
 ---
 
 <header
   class={styles.header}
   data-site-header
   data-immersive={!contact || undefined}
-  data-on-film={!contact || undefined}>
-  <a class={styles.brand} href='/' aria-label='Jukkai — accueil'>
-    <img src={wordmark.src} width='120' height='48' alt='Jukkai' />
-  </a>
-  <nav class={styles.navigation} aria-label='Navigation principale'>
-    {sections.map(({ href, label }) => (
-      <a class={styles.sectionLink} href={href} aria-label={label}>
-        <RollingLabel text={label} />
-      </a>
-    ))}
-    <EditorialButton
-      href='/contact/'
-      label='Contact'
-      aria-current={contact ? 'page' : undefined}
+  data-on-film={!contact || undefined}
+  data-home={(!contact && !gallery) || undefined}>
+  <a
+    class={styles.brand}
+    href='/'
+    aria-label='Jukkai by Crystelle Terrasson — accueil'>
+    <img
+      src={wordmark.src}
+      width='887'
+      height='356'
+      alt='Jukkai by Crystelle Terrasson'
     />
+  </a>
+  <p class={styles.place}>Châteaugiron, près de Rennes</p>
+  <nav class={styles.navigation} aria-label='Navigation principale'>
+    <a class={styles.sectionLink} href='/#architecture' aria-label='Le studio'>
+      <RollingLabel text='Le studio' />
+    </a>
+    <a
+      class={styles.sectionLink}
+      href='/galerie/'
+      aria-label='Galerie'
+      aria-current={gallery ? 'page' : undefined}>
+      <RollingLabel text='Galerie' />
+    </a>
+    <a
+      class={styles.contactLink}
+      href='/contact/'
+      aria-current={contact ? 'page' : undefined}>
+      Contact <Arrow diagonal />
+    </a>
   </nav>
 </header>

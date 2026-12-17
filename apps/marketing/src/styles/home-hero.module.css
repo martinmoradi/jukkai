@@ -1,0 +1,195 @@
+.hero {
+  position: relative;
+  height: max(100svh, 520px);
+  overflow: clip;
+  color: #fffaf1;
+  background: #261b14;
+  isolation: isolate;
+}
+.frames,
+.frames img,
+.frames::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.frames {
+  z-index: -1;
+}
+.frames::after {
+  content: '';
+  background: linear-gradient(
+    175deg,
+    #170d04a8,
+    #130b0438 43%,
+    #0c090519 50%,
+    #090704a6 92%
+  );
+}
+.frames img:first-child {
+  animation: settle 4.8s var(--ease) both;
+}
+.frames img + img {
+  opacity: 0;
+  transform: scale(1.07);
+  transition:
+    opacity 750ms ease,
+    transform 1.4s var(--ease);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: min(7.5vw, 11.5svh);
+  font-weight: 200;
+  line-height: 1.04;
+  text-transform: uppercase;
+  letter-spacing: -0.043em;
+}
+.hero h1 a {
+  position: absolute;
+  display: block;
+}
+.hero h1 span {
+  display: block;
+  animation: arrive 1.35s var(--ease) both;
+}
+.architecture {
+  top: 17%;
+  left: var(--gutter);
+}
+.architecture span + span {
+  animation-delay: 100ms;
+}
+.gallery {
+  right: var(--gutter);
+  bottom: 14%;
+}
+.gallery em {
+  margin-right: 0.05em;
+  font-style: italic;
+}
+.hero h1 .gallery span {
+  animation-delay: 220ms;
+}
+.bottom {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 4%;
+  left: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.scroll {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.scroll svg {
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  rotate: 90deg;
+  transition:
+    color 450ms,
+    background 450ms;
+}
+.scroll:hover svg {
+  color: var(--ink);
+  background: var(--paper);
+}
+.caption {
+  transition: opacity 350ms;
+}
+.caption span {
+  margin-left: 14px;
+}
+@media (not (any-pointer: coarse)) {
+  .hero:has(.gallery:is(:hover, :focus-visible)) .frames img + img {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .hero:has(.gallery:is(:hover, :focus-visible)) .caption {
+    opacity: 0;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero h1 {
+    font-size: 11.6vw;
+  }
+  .architecture {
+    top: 17%;
+  }
+  .gallery {
+    bottom: 21%;
+  }
+  .bottom {
+    font-size: 11px;
+  }
+  .caption {
+    line-height: 1.6;
+    text-align: right;
+  }
+  .caption span {
+    display: block;
+  }
+  .scroll {
+    gap: 10px;
+  }
+  .scroll svg {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.09);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 42%);
+    transform: translateY(36%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-30%);
+    transform: translateY(0);
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .frames img:first-child {
+    object-position: 8% center;
+    transform-origin: left center;
+    scale: 1.09;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero h1 {
+    font-size: min(11.6vw, 10svh);
+  }
+  .frames img:first-child {
+    object-position: 49% center;
+  }
+}
+@media (max-height: 580px) {
+  .architecture {
+    top: 102px;
+  }
+  .gallery {
+    bottom: 18%;
+  }
+}
+@media (1/1 < aspect-ratio < 3/2) {
+  .frames img:first-child {
+    object-position: 35% center;
+  }
+}

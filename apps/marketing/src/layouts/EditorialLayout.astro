@@ -128,7 +128,7 @@ const structuredData = {
         const mode =
           incoming || internalVisit || historyVisit
             ? 'reveal'
-            : location.pathname === '/' && !location.hash
+            : location.pathname === '/galerie/' && !location.hash
               ? 'intro'
               : '';
         if (!mode) return;

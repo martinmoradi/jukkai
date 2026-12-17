@@ -1,0 +1,138 @@
+.intro,
+.chapter {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2vw;
+  align-items: center;
+  margin-inline: var(--gutter);
+}
+.intro {
+  padding-block: clamp(100px, 13vw, 250px);
+}
+.sitting {
+  grid-column: 2 / 6;
+}
+.sitting img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 18% center;
+}
+.origin {
+  grid-column: 7 / 13;
+}
+.label,
+.note {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.origin h2,
+.invitation h3 {
+  font-family: var(--serif);
+  font-size: clamp(34px, 3.55vw, 78px);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.origin h2 {
+  margin-block: 3vw;
+}
+.intro em,
+.invitation em {
+  color: var(--accent-active);
+}
+.copy {
+  max-width: 44ch;
+  font-size: clamp(17px, 1.3vw, 23px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.studio {
+  padding: clamp(72px, 8vw, 180px) 0;
+  scroll-margin-top: calc(-1 * var(--anchor-offset));
+  background: #efece4;
+}
+.chapter {
+  margin-bottom: clamp(60px, 7vw, 150px);
+}
+.chapter > div {
+  grid-column: 1 / 8;
+}
+.chapter h2 {
+  margin-top: 32px;
+  font-family: voyage, Georgia, serif;
+  font-size: 12vw;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.chapter .copy {
+  grid-column: 8 / 13;
+}
+.invitation {
+  display: grid;
+  justify-items: center;
+  padding: clamp(68px, 7vw, 130px) var(--gutter) 0;
+  text-align: center;
+}
+.invitation h3 {
+  font-size: clamp(44px, 6.6vw, 144px);
+}
+.invitation .copy {
+  max-width: 49ch;
+  margin: 22px 0 38px;
+  text-wrap: balance;
+}
+.link {
+  display: inline-flex;
+  gap: 32px;
+  align-items: center;
+  min-height: 52px;
+  padding-block: 10px;
+  font-size: clamp(17px, 1.45vw, 26px);
+  border-bottom: 1px solid currentColor;
+  transition: color 350ms;
+}
+.link svg {
+  width: 26px;
+  transition: transform 450ms var(--ease);
+}
+.link:hover {
+  color: var(--accent-active);
+}
+.link:hover svg {
+  transform: translate(4px, -4px);
+}
+.note {
+  margin-top: 24px;
+  color: var(--ink-soft);
+}
+@media (max-width: 760px) {
+  .intro,
+  .chapter {
+    display: flex;
+    flex-direction: column;
+    gap: 42px;
+    align-items: start;
+  }
+  .sitting {
+    order: 2;
+    width: 75%;
+    margin-left: auto;
+  }
+  .origin h2 {
+    margin-block: 28px;
+  }
+  .chapter h2 {
+    margin-top: 22px;
+    font-size: 21vw;
+  }
+  .link {
+    gap: 14px;
+  }
+}
