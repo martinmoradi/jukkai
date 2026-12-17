@@ -25,14 +25,16 @@ introduces Crystelle's selection, including artists from the region, and invites
 visitors to look, ask about a piece or buy it. The French remains a draft.
 
 **Opening in review.** The title sits in two opposite corners over a film made
-from still photographs: ten short shots, cut so that a room and a work answer each
+from still photographs: eleven short shots, cut so that a room and a work answer each
 other by colour or form (cobalt tiles and a cobalt bear, brass lights and a gold
 queen). Depth maps baked with `scripts/film-depth.py` give each photo a moving
 camera and a shifting focus. Each shot in `src/data/home-film.ts` pairs a detail
 in the photograph with its intended position on screen. As the frame changes
 shape or the camera zooms, the crop follows that detail as far as the edges
-allow. Martin chose the sunlit blue banquette at Le Capri (57) to replace the
-mural. Its blue leads into the painted eyes of the closing portrait.
+allow. The proposed cut goes from the kitchen at Belle Époque (11) to a detail
+of brass lights in another home. Martin chose the sunlit blue banquette at
+Le Capri (57) and asked to remove the mural. The blue of the seat leads into
+the painted eyes of the closing portrait.
 Both eyes sit above the wordmark on wide screens.
 On narrow phones the crop favours the eye on the viewer’s right.
 
