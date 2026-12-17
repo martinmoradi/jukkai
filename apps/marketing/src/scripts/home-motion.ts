@@ -1,6 +1,68 @@
 import type { gsap as Gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+
+/**
+ * The introduction reads at the pace of the scroll: the statement inks in word
+ * by word, the portrait opens from a narrow window, the notes settle once.
+ */
+function animateIntroduction(gsap: typeof Gsap) {
+  gsap.registerPlugin(SplitText);
+  const introduction = document.querySelector<HTMLElement>(
+    '[data-introduction]',
+  )!;
+  const statement =
+    introduction.querySelector<HTMLElement>('[data-statement]')!;
+  // Words only, without labels: screen readers keep the sentence as written.
+  const split = SplitText.create(statement, { type: 'words', aria: 'none' });
+  gsap.fromTo(
+    split.words,
+    { opacity: 0.14 },
+    {
+      opacity: 1,
+      ease: 'none',
+      stagger: 0.12,
+      scrollTrigger: {
+        trigger: statement,
+        start: 'top 82%',
+        end: 'bottom 48%',
+        scrub: true,
+      },
+    },
+  );
+  const portrait = introduction.querySelector<HTMLElement>('[data-portrait]')!;
+  gsap
+    .timeline({
+      scrollTrigger: {
+        trigger: portrait,
+        start: 'top 96%',
+        end: 'center 52%',
+        scrub: true,
+      },
+      defaults: { duration: 1, ease: 'power2.out' },
+    })
+    .fromTo(
+      portrait,
+      { clipPath: 'inset(16% 24% 16% 24%)' },
+      { clipPath: 'inset(0% 0% 0% 0%)' },
+      0,
+    )
+    .fromTo(portrait.querySelector('img'), { scale: 1.3 }, { scale: 1 }, 0);
+  introduction
+    .querySelectorAll('[data-introduction-reveal]')
+    .forEach((note) => {
+      if (note.getBoundingClientRect().top < innerHeight) return;
+      gsap.from(note, {
+        y: 28,
+        opacity: 0,
+        duration: 1.1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: note, start: 'top 92%', once: true },
+      });
+    });
+  return () => split.revert();
+}
 
 function smoothHomeScroll(gsap: typeof Gsap) {
   const lenis = new Lenis({
@@ -62,8 +124,7 @@ export function animateHome(gsap: typeof Gsap) {
   const frames = document.querySelectorAll('[data-art-frame]');
   const motion = '(prefers-reduced-motion: no-preference)';
   media.add(motion, () => {
-    const rhyme = document.querySelector<HTMLElement>('[data-rhyme]')!;
-    const story = document.querySelector<HTMLElement>('[data-origin-story]')!;
+    const stopIntroduction = animateIntroduction(gsap);
     // Leaving the film: the room sinks behind the page and its title parts.
     gsap
       .timeline({
@@ -78,59 +139,6 @@ export function animateHome(gsap: typeof Gsap) {
       .to('[data-hero-film]', { yPercent: 22 }, 0)
       .to('[data-title-studio]', { xPercent: -14 }, 0)
       .to('[data-title-galerie]', { xPercent: 14 }, 0);
-    // Two glimpses of blue move in counterpoint, then settle for reading.
-    const opening = gsap.timeline({
-      scrollTrigger: {
-        trigger: rhyme,
-        start: 'top 95%',
-        end: 'center 48%',
-        scrub: 0.5,
-      },
-      defaults: { ease: 'power2.out', duration: 1 },
-    });
-    [...rhyme.children].forEach((line, i) => {
-      const detail = line.querySelector('[data-detail]')!;
-      opening
-        .from(line, { xPercent: i ? 13 : -13 }, i * 0.18)
-        .from(
-          detail,
-          { clipPath: i ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)' },
-          i * 0.18,
-        )
-        .from(line.querySelector('img'), { scale: 1.65 }, i * 0.18);
-    });
-    gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: story,
-          start: 'top 100%',
-          end: 'top 32%',
-          scrub: 0.45,
-        },
-      })
-      .from(
-        '[data-portrait]',
-        {
-          clipPath: 'inset(12% 37% 14% round 50%)',
-          duration: 1,
-          ease: 'power2.inOut',
-        },
-        0,
-      )
-      .from('[data-portrait] img', { scale: 1.3, duration: 1 }, 0)
-      .from(
-        story.querySelector('h3'),
-        { xPercent: -4, yPercent: 18, duration: 0.8 },
-        0.12,
-      );
-    gsap.from('[data-heart]', {
-      scale: 0.3,
-      rotation: -45,
-      opacity: 0,
-      duration: 1,
-      ease: 'back.out(2)',
-      scrollTrigger: { trigger: '[data-heart]', start: 'top 90%', once: true },
-    });
     const stroke = document.querySelector<SVGPathElement>('[data-stroke]')!;
     const length = stroke.getTotalLength();
     gsap.fromTo(
@@ -156,6 +164,7 @@ export function animateHome(gsap: typeof Gsap) {
           scrollTrigger: { trigger: heading, start: 'top 92%', once: true },
         });
       });
+    return stopIntroduction;
   });
   media.add(`(not ${wide}) and ${motion}`, () => {
     frames.forEach((frame) => {
