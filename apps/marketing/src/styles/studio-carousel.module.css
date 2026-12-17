@@ -5,9 +5,6 @@
   --gap: clamp(14px, 1.5625vw, 26px);
   --round: calc(var(--gap) * 0.4);
   --slide-ease: cubic-bezier(0.35, 0.35, 0, 1);
-  --ground: #201b1a;
-  color: #fff7e6;
-  background: var(--ground);
 }
 .stage {
   position: relative;
@@ -387,5 +384,8 @@
     transparent
   );
   opacity: calc(1 - var(--open) + var(--exit));
-  mask: url('../assets/studio/contours.svg') center/100% 100% no-repeat;
+  mask:
+    linear-gradient(transparent, black 14% 86%, transparent),
+    url('../assets/studio/contours.svg') center/100% 100% no-repeat;
+  mask-composite: intersect;
 }

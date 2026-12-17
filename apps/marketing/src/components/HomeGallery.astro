@@ -16,44 +16,75 @@ const [, stillLife, dogs] = GALERIE_IMAGES;
     <div class={styles.wall}>
       <div class={styles.hanging} data-hanging>
         <div class={styles.welcome}>
-          <p class={styles.label}>02 &nbsp; / &nbsp; À Châteaugiron</p>
           <h2 id='gallery-title'>La Galerie</h2>
-          <p class={styles.copy}>
-            Entrez, même pour un coup d’œil. Ici, une peinture peut vous arrêter
-            net, une sculpture vous faire rire. Et si l’une d’elles vous suit
-            encore en pensée le lendemain, parlons-en.
-          </p>
+          <div class={styles.copy}>
+            <p>
+              Crystelle a ouvert la Galerie à Châteaugiron pour qu’on puisse
+              pousser la porte en rentrant du marché, prendre un café et tomber
+              amoureux d’un tableau qu’on ne cherchait pas.
+            </p>
+            <p>
+              La beauté d’un geste, un regard qui vous suit, une drôle de façon
+              de prendre la lumière… Crystelle choisit chaque peinture, chaque
+              sculpture pour ce qu’elle a de singulier. Parmi les artistes
+              qu’elle vous fait découvrir, certains travaillent à deux pas, dans
+              la région rennaise.
+            </p>
+          </div>
         </div>
         <figure class={styles.object}>
-          <Image
-            src={stillLife.image}
-            alt={stillLife.alt}
-            widths={[480, 800, 1200]}
-            sizes='(max-width:760px) 68vw, 32vw'
-            width={960}
-            loading='lazy'
-          />
+          <div class={styles.reveal} data-art-frame>
+            <Image
+              src={stillLife.image}
+              alt={stillLife.alt}
+              widths={[480, 800, 1200]}
+              sizes='(max-width:760px) 68vw, 32vw'
+              width={960}
+              loading='lazy'
+            />
+          </div>
         </figure>
         <figure class={styles.canvas}>
-          <Image
-            src={HERO_ARTWORK.image}
-            alt={HERO_ARTWORK.alt}
-            widths={[640, 960, 1280, 1600]}
-            sizes='(max-width:760px) 84vw, 44vw'
-            width={1280}
-            loading='lazy'
-          />
+          <div class={styles.reveal} data-art-frame>
+            <Image
+              src={HERO_ARTWORK.image}
+              alt={HERO_ARTWORK.alt}
+              widths={[640, 960, 1280, 1600]}
+              sizes='(max-width:760px) 84vw, 44vw'
+              width={1280}
+              loading='lazy'
+            />
+          </div>
           <figcaption>{HERO_ARTWORK.caption}</figcaption>
         </figure>
+        <div class={styles.encounter}>
+          <p class={styles.question}>
+            On peut juste <em>regarder&nbsp;?</em>
+          </p>
+          <div class={styles.copy}>
+            <p>
+              Bien sûr. Approchez-vous de la toile. Vous voyez le relief de la
+              peinture, là, au coin de l’œil&nbsp;?
+            </p>
+            <p>
+              Si vous êtes curieux, on vous raconte comment l’artiste travaille.
+              Et si vous avez envie de repartir avec une œuvre, pour vous ou
+              pour offrir, on parle aussi simplement de prix, de pièces
+              originales et d’éditions numérotées.
+            </p>
+          </div>
+        </div>
         <figure class={styles.dogs}>
-          <Image
-            src={dogs.image}
-            alt={dogs.alt}
-            widths={[640, 960, 1280, 1600]}
-            sizes='(max-width:760px) 90vw, 50vw'
-            width={1280}
-            loading='lazy'
-          />
+          <div class={styles.reveal} data-art-frame>
+            <Image
+              src={dogs.image}
+              alt={dogs.alt}
+              widths={[640, 960, 1280, 1600]}
+              sizes='(max-width:760px) 90vw, 50vw'
+              width={1280}
+              loading='lazy'
+            />
+          </div>
           <figcaption>Deux sculptures et un habitué.</figcaption>
         </figure>
       </div>
