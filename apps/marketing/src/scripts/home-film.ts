@@ -19,6 +19,7 @@ export interface FilmShot extends Shot {
  */
 export function initHomeFilm(hero: HTMLElement) {
   const canvas = hero.querySelector('canvas')!;
+  const cue = hero.querySelector('a[href="#esprit"]')!;
   const shots = JSON.parse(canvas.dataset.shots!) as FilmShot[];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = (navigator as { connection?: { saveData?: boolean } })
@@ -137,10 +138,17 @@ export function initHomeFilm(hero: HTMLElement) {
   function tick(time: number) {
     raf = 0;
     if (!playing()) return;
-    // On slow graphics, hold the shot while the page itself is moving.
+    // On slow graphics, give scrolling and the cue's brief transitions priority.
+    // Its idle shimmer is a CSS animation and never holds the film.
     const moving = lastScroll !== window.scrollY;
     lastScroll = window.scrollY;
-    if (moving && frameTime > frames * slowFrame) {
+    if (
+      frameTime > frames * slowFrame &&
+      (moving ||
+        cue
+          .getAnimations({ subtree: true })
+          .some((a) => a instanceof CSSTransition))
+    ) {
       lastTime = 0;
       raf = requestAnimationFrame(tick);
       return;
