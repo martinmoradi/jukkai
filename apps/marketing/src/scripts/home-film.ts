@@ -104,9 +104,8 @@ export function initHomeFilm(hero: HTMLElement) {
     };
     // A held camera is never perfectly still.
     const sway = time / 1000;
-    const portrait = canvas.clientHeight > canvas.clientWidth;
     const view: View = {
-      centre: shot.centre[portrait ? 1 : 0],
+      framing: shot.framing,
       x: move('x', 0) + Math.sin(sway * 1.3) * 0.002,
       y: move('y', 0) + Math.sin(sway * 1.7 + 1) * 0.002,
       zoom: move('zoom', 1.05),

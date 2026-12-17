@@ -1,3 +1,5 @@
+import type { Shot } from '#/data/home-film-edit';
+
 /** Draws a photograph through a moving camera, using its depth map for parallax. */
 
 const VERTEX = `#version 300 es
@@ -97,7 +99,7 @@ export interface Picture {
 }
 
 export interface View {
-  centre: readonly [number, number];
+  framing: Shot['framing'];
   x: number;
   y: number;
   zoom: number;
@@ -105,6 +107,25 @@ export interface View {
   focus: number;
   aperture: number;
   exposure: number;
+}
+
+/** Place the subject at the requested screen position, stopping at the photo edges. */
+export function filmCrop(
+  photoAspect: number,
+  screenAspect: number,
+  zoom: number,
+  { subject, position }: Shot['framing'],
+) {
+  const cover = [
+    Math.min(1, screenAspect / photoAspect),
+    Math.min(1, photoAspect / screenAspect),
+  ];
+  const centre = subject.map((point, axis) => {
+    const span = cover[axis] / zoom;
+    const start = point - position[axis] * span;
+    return Math.max(0, Math.min(1 - span, start)) + span / 2;
+  });
+  return { cover, centre };
 }
 
 export function createFilmRenderer(canvas: HTMLCanvasElement) {
@@ -203,14 +224,12 @@ export function createFilmRenderer(canvas: HTMLCanvasElement) {
         canvas.height = height;
       }
       const screen = width / height;
-      const cover = [
-        Math.min(1, screen / picture.aspect),
-        Math.min(1, picture.aspect / screen),
-      ];
-      const centre = view.centre.map((point, axis) => {
-        const half = cover[axis] / view.zoom / 2;
-        return Math.min(1 - half, Math.max(half, point));
-      });
+      const { cover, centre } = filmCrop(
+        picture.aspect,
+        screen,
+        view.zoom,
+        view.framing,
+      );
       gl.viewport(0, 0, width, height);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, picture.photo);
