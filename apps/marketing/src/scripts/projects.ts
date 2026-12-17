@@ -1,23 +1,119 @@
-/** Keep every project and credit in the document until controls can take over. */
+/** Keep the progress ring and slide changes on a single, pausable clock. */
+function playback(track: HTMLElement, advance: () => void) {
+  const ring = track.querySelector<SVGCircleElement>('[data-ring]');
+  if (!ring?.animate || !window.IntersectionObserver) return;
+  const toggle = track.querySelector<HTMLButtonElement>('[data-play]')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const rewindDuration = 450;
+  const duration = 6000 + rewindDuration;
+  const clock = ring.animate(
+    [
+      { strokeDashoffset: 1, offset: rewindDuration / duration },
+      { strokeDashoffset: 0 },
+    ],
+    {
+      duration,
+      fill: 'both',
+    },
+  );
+  clock.pause();
+  let visible = false;
+  let paused = false;
+  let hover = false;
+  const sync = () => {
+    toggle.hidden = reduced.matches;
+    toggle.toggleAttribute('data-paused', paused);
+    toggle.setAttribute(
+      'aria-label',
+      paused ? 'Reprendre le défilement' : 'Suspendre le défilement',
+    );
+    const enabled = !reduced.matches && !paused;
+    track
+      .querySelector('[data-title]')!
+      .setAttribute('aria-live', enabled ? 'off' : 'polite');
+    if (enabled && visible && !hover && !document.hidden) clock.play();
+    else clock.pause();
+  };
+  clock.onfinish = () => {
+    if (!paused && !reduced.matches) advance();
+  };
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    sync();
+  });
+  track.addEventListener('focusin', (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target !== toggle &&
+      event.target.matches(':focus-visible')
+    ) {
+      paused = true;
+      sync();
+    }
+  });
+  track.querySelectorAll('button:not([data-play])').forEach((button) => {
+    button.addEventListener('mouseenter', () => {
+      hover = true;
+      sync();
+    });
+    button.addEventListener('mouseleave', () => {
+      hover = false;
+      sync();
+    });
+  });
+  new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.intersectionRatio >= 0.6;
+      sync();
+    },
+    { threshold: 0.6 },
+  ).observe(track.querySelector('[data-stage]')!);
+  reduced.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  sync();
+  return () => {
+    const offset = getComputedStyle(ring).strokeDashoffset;
+    (clock.effect as KeyframeEffect).setKeyframes([
+      { strokeDashoffset: offset },
+      { strokeDashoffset: 1, offset: rewindDuration / duration },
+      { strokeDashoffset: 0 },
+    ]);
+    clock.currentTime = 0;
+    sync();
+  };
+}
+
 export function initProjects() {
-  const track = document.querySelector<HTMLElement>('[data-projects]');
-  if (!track) return;
+  const element = document.querySelector<HTMLElement>('[data-projects]');
+  if (!element) return;
+  const track = element;
   const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
+  const labels = track.querySelectorAll('[data-lettering]');
   const title = track.querySelector<HTMLElement>('[data-title]')!;
   const counter = track.querySelector<HTMLElement>('[data-count]')!;
   let current = 0;
+  const rewind = playback(track, () => show(current + 1));
   function show(index: number) {
+    const previous = current;
     current = (index + slides.length) % slides.length;
+    track.dataset.direction = index < previous ? 'back' : 'forward';
     slides.forEach((slide, i) => {
+      const leaving = previous === i && i !== current;
+      slide.toggleAttribute('data-leaving', leaving);
       slide.toggleAttribute('data-active', i === current);
       slide.setAttribute('aria-hidden', String(i !== current));
+      labels[i]?.toggleAttribute('data-leaving', leaving);
+      labels[i]?.toggleAttribute('data-active', i === current);
     });
-    const caption = slides[current].querySelector('figcaption')!;
-    title.replaceChildren(
-      ...Array.from(caption.childNodes, (node) => node.cloneNode(true)),
-    );
-    counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    title.textContent = slides[current]
+      .querySelector('figcaption')!
+      .textContent.trim();
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    rewind?.();
   }
+  track.querySelectorAll<HTMLElement>('[data-pick]').forEach((tile) => {
+    tile.addEventListener('click', () => show(Number(tile.dataset.pick)));
+  });
   track
     .querySelector('[data-prev]')!
     .addEventListener('click', () => show(current - 1));
