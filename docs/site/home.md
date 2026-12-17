@@ -55,6 +55,7 @@ dark to suit the section. Revisit a menu when projects and professional spaces h
 On wide screens without touch input, the preview uses Lenis for wheel scrolling.
 GSAP follows that position directly through the collage and horizontal gallery.
 Small screens, touch devices and reduced motion keep native scrolling.
+When graphics are slow, the film holds its current shot during scrolling.
 
 On wide screens the collage opens into one project. The sequence advances
 automatically while in view, with pause and manual navigation. Reduced motion
