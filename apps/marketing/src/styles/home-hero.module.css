@@ -198,20 +198,25 @@
   stroke-width: 3.2;
   animation: shimmer 5.2s 2s linear infinite;
 }
-.cue:is(:hover, :focus-visible) circle:first-child {
-  opacity: 0.72;
-}
-.cue:is(:hover, :focus-visible) circle + circle {
-  opacity: 1;
-  fill-opacity: 0.13;
+/* Touch browsers can keep :hover latched when returning from the introduction. */
+@media (not (any-pointer: coarse)) {
+  .cue:is(:hover, :focus-visible) circle:first-child {
+    opacity: 0.72;
+  }
+  .cue:is(:hover, :focus-visible) circle + circle {
+    opacity: 1;
+    fill-opacity: 0.13;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cue:is(:hover, :focus-visible) circle:first-child {
+      transform: scale(1.05);
+    }
+    .cue:is(:hover, :focus-visible) g {
+      transform: translateY(4px);
+    }
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cue:is(:hover, :focus-visible) circle:first-child {
-    transform: scale(1.05);
-  }
-  .cue:is(:hover, :focus-visible) g {
-    transform: translateY(4px);
-  }
   .cue:active g {
     transform: translateY(6px);
   }
