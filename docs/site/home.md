@@ -36,9 +36,9 @@ The type scales with the viewport so the lower title shares a baseline with
 the byline. On phones up to 540px wide, the byline has its own row. The place
 is written as part of the name (« Jukkai by Crystelle Terrasson, à Châteaugiron… »)
 because on its own it read as a caption for the project in the picture.
-The title and arrow are unlinked. Two rings frame the down arrow beneath
-the navigation separator. A soft shimmer crosses the strokes independently
-of the film and stays off with reduced motion. Reduced motion, data saving,
+The title and arrow are unlinked. Two stationary rings frame the down arrow beneath
+the navigation separator. A faint gold shimmer travels down the arrow alone,
+independently of the film, and stays off with reduced motion. Reduced motion, data saving,
 slow graphics or no WebGL keep the first photo. Shot choices are an agent proposal from the unreviewed tier pass
 ([#157](https://github.com/martinmoradi/jukkai/issues/157)); the place line is a
 draft. AI video could later replace a shot.
