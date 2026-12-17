@@ -28,14 +28,14 @@ visitors to look, ask about a piece or buy it. The French remains a draft.
 from still photographs: ten short shots, cut so that a room and a work answer each
 other by colour or form (cobalt tiles and a cobalt bear, brass lights and a gold
 queen). Depth maps baked with `scripts/film-depth.py` give each photo a moving
-camera and a shifting focus; the edit lives in `src/data/home-film.ts`. Pointing at
-one half of the title keeps the film with that practice. The place is written as
+camera and a shifting focus; the edit lives in `src/data/home-film.ts`. In each
+corner the second line steps towards the centre, as in Martin's reference. The place is written as
 part of the name (« Jukkai by Crystelle Terrasson, à Châteaugiron… ») because on
-its own it read as a caption for the project in the picture. « Entrez » replaces
-the arrow. Reduced motion, data saving, slow graphics or no WebGL keep the first
+its own it read as a caption for the project in the picture. An arrow that is
+not a link continues the navigation's separator. Reduced motion, data saving, slow graphics or no WebGL keep the first
 photo. Shot choices are an agent proposal from the unreviewed tier pass
-([#157](https://github.com/martinmoradi/jukkai/issues/157)); the two lines of
-French are a draft. AI video could later replace a shot.
+([#157](https://github.com/martinmoradi/jukkai/issues/157)); the place line is a
+draft. AI video could later replace a shot.
 
 **Navigation in review.** The sticky header names both activities on desktop
 and uses shorter labels on small screens. The studio leads to the homepage
