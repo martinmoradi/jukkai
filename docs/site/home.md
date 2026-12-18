@@ -31,12 +31,29 @@ only appears where photographs meet on a seam.
 It opens with one sentence that says what Jukkai is: Crystelle's studio and
 the Galerie she always wanted, at the same address. « Dont elle a toujours
 rêvé » comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/README.md#exact-copy).
-Her name then parts around her portrait, the architect on one side and the
-founder on the other, with one short paragraph each. It is the relaxed ochre
-portrait from the September session, whose catalogue status is still
-« available »: its use here is provisional. The
-[oval seal](../../brand/marks/seal/README.md) is stamped on its corner, also
-as a proposal.
+
+The third pass is the agent's answer to Martin's review of the second
+(2026-12-18), and awaits his. He asked for the sentence to start at « Le
+studio », found it bland set flush left on plain paper, and showed two
+references: a centred sentence with
+photographs between its words, and a name set large over an off-centre
+portrait with short texts under it. He also found the sentence too close to
+the portrait, preferred the Galerie portrait to the ochre one, disliked the
+portrait in the middle with her name sliding out from under it, and noted
+that the two paragraphs read out of order.
+
+The sentence is now centred on a screen of its own, under the
+[oval seal](../../brand/marks/seal/README.md), which stands where « Jukkai,
+c'est » was. The seal is still a proposal. A small photograph follows each
+thing the sentence names: the coral reception after « Le studio », the blue
+bear after « la galerie d'art », and the Galerie room before « à la même
+adresse ». They are decorative and carry no claim. Her name then stands
+large, with « Terrasson » resting on the top edge of the Galerie portrait
+from the [Contact page](contact.md), set to the right. Her two roles sit
+beside it, and the two paragraphs follow under the photograph in reading
+order, the studio first. The name fades in and the portrait is uncovered
+once, without following the scroll position; the photograph then only
+drifts a little slower than the page. The ochre portrait is no longer used.
 
 Three convictions follow, as a ruled list. The studio's is the
 [philosophy line](../strategy/foundation.md#11-voice-and-public-french), with
