@@ -130,31 +130,6 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
   tabindex='-1'
   data-introduction>
   <div class={styles.opening}>
-    <svg
-      class:list={[styles.thread, styles.lead]}
-      viewBox='0 0 110 100'
-      preserveAspectRatio='none'
-      aria-hidden='true'>
-      <path
-        d='M0,0C0,30 40,20 64,34C94,51 90,82 58,89C38,93 16,97 0,100'
-        data-thread></path>
-    </svg>
-    <svg
-      class:list={[styles.thread, styles.leadPhone]}
-      viewBox='0 0 100 100'
-      preserveAspectRatio='none'
-      aria-hidden='true'>
-      <path d='M100,0C100,62 62,92 0,100' data-thread></path>
-    </svg>
-    <svg
-      class:list={[styles.thread, styles.run]}
-      viewBox='0 0 1600 1054'
-      preserveAspectRatio='none'
-      aria-hidden='true'>
-      <path
-        d='M800,0C640,28 470,10 310,36C190,56 50,190 135,325C251,451 400,590 640,640C856,685 1250,670 1360,830C1410,902 1340,985 1320,1054'
-        data-thread></path>
-    </svg>
     <Seal class={styles.seal} aria-hidden='true' data-seal />
     <h2 class={styles.statement} id='introduction-title'>
       {statement.map(({ text, dream, cut }) => {

@@ -7,30 +7,6 @@ const all = <T extends Element = HTMLElement>(
 ) => [...root.querySelectorAll<T>(query)];
 
 /**
- * A path in a stretched drawing keeps a constant stroke, so its dashes are
- * measured on screen. Returns 0 for a path that is not displayed.
- */
-function lengthOnScreen(path: SVGPathElement) {
-  const drawing = path.ownerSVGElement!;
-  const { width, height } = drawing.getBoundingClientRect();
-  const box = drawing.viewBox.baseVal;
-  const total = path.getTotalLength();
-  const steps = 120;
-  let length = 0;
-  let from = path.getPointAtLength(0);
-  for (let step = 1; step <= steps; step++) {
-    const to = path.getPointAtLength((total * step) / steps);
-    length += Math.hypot(
-      ((to.x - from.x) * width) / box.width,
-      ((to.y - from.y) * height) / box.height,
-    );
-    from = to;
-  }
-  // A little long, so the far end is never left undrawn.
-  return length * 1.02;
-}
-
-/**
  * The introduction is complete without this: every state set here is where an
  * element comes from, never where it rests. Call inside a gsap.matchMedia
  * context, which reverts the tweens; the returned function undoes the rest.
@@ -40,47 +16,28 @@ export function animateIntroduction(gsap: typeof Gsap) {
   const seam = document.querySelector<HTMLElement>('[data-seam]');
   if (!root || !seam) return;
 
-  // The thread is drawn from under the hero's arrow to the stamp, the stamp
-  // lands on it, then the thread runs on to the portrait while the sentence
-  // arrives a word at a time and the photographs open between the words.
+  // The stamp comes down, the sentence arrives a word at a time, then the
+  // photographs open between the words.
   const cuts = all(root, '[data-cut]');
-  const timeline = gsap
+  gsap
     .timeline({
       scrollTrigger: { trigger: root, start: 'top 94%', once: true },
     })
-    .from(
-      root.querySelector('[data-seal]'),
-      { scale: 1.6, duration: 0.36, ease: 'power3.in' },
-      0.55,
-    )
+    .from(root.querySelector('[data-seal]'), {
+      scale: 1.9,
+      rotation: -18,
+      duration: 0.42,
+      ease: 'power3.in',
+    })
     .from(
       root.querySelector('[data-seal]'),
       { autoAlpha: 0, duration: 0.2, ease: 'none' },
-      0.55,
-    );
-  let at = 0;
-  for (const path of all<SVGPathElement>(root, '[data-thread]')) {
-    const length = lengthOnScreen(path);
-    if (!length) continue;
-    const duration = at ? 2.6 : 0.9;
-    timeline.fromTo(
-      path,
-      { strokeDasharray: length, strokeDashoffset: length },
-      {
-        strokeDashoffset: 0,
-        duration,
-        ease: at ? 'power2.out' : 'power2.in',
-        clearProps: 'strokeDasharray,strokeDashoffset',
-      },
-      at,
-    );
-    at += duration;
-  }
-  timeline
+      0,
+    )
     .from(
       all(root, '[data-word]'),
       { yPercent: 128, duration: 1.3, ease: 'expo.out', stagger: 0.03 },
-      0.5,
+      0.2,
     )
     .fromTo(
       cuts,
@@ -91,12 +48,12 @@ export function animateIntroduction(gsap: typeof Gsap) {
         ease: 'power3.inOut',
         stagger: 0.16,
       },
-      0.85,
+      0.55,
     )
     .from(
       cuts.map((cut) => cut.querySelector('img')),
       { scale: 1.6, duration: 1.8, ease: 'power3.out', stagger: 0.16 },
-      0.85,
+      0.55,
     );
 
   // Her name settles, and her portrait is uncovered from the top.
