@@ -301,6 +301,7 @@ describe('published site', () => {
       'Laura Corbel',
     );
     expect(clean(introduction)).toContain('la Galerie');
+    expect(clean(introduction)).toContain('à Châteaugiron');
 
     // The pairings illustrate the text without introducing a second carousel.
     const pairs = introduction.querySelector('[data-pairs]')!;
@@ -314,8 +315,21 @@ describe('published site', () => {
     const practice = introduction.querySelector('[data-practice]')!;
     expect(clean(practice)).toContain('architectes d’intérieur diplômées');
     expect(clean(practice)).toContain('À Rennes et dans sa région');
-    expect(clean(practice)).toContain('particuliers et professionnels');
+    expect(clean(practice)).toContain(
+      'pour les particuliers comme pour les professionnels',
+    );
     expect(clean(practice)).toContain('Membre qualifiée de l’UNAID');
+    // The phrases in full ink can be read on their own.
+    expect([...practice.querySelectorAll('strong')].map(clean)).toEqual([
+      'À Rennes et dans sa région',
+      'pour les particuliers comme pour les professionnels.',
+      'elles partent de vos habitudes.',
+      'Son métier, elle l’exerce depuis bien plus longtemps.',
+    ]);
+    // The founding year stays hers, and the last words lead to her career.
+    const handoff = practice.lastElementChild!;
+    expect(clean(handoff)).toContain('Crystelle a fondé son studio en 2012.');
+    expect(clean(handoff)).toMatch(/depuis bien plus longtemps\.$/);
     const team = practice.querySelector('figure')!;
     expect(clean(team)).toContain('Laura et Rio');
     const photos = team.querySelectorAll('img[srcset]');
