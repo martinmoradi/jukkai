@@ -12,6 +12,8 @@
   background: var(--sheet);
 }
 .introduction {
+  --portrait: min(52vw, 1040px);
+  --overlap: calc(var(--portrait) * 0.28);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
 }
 .introduction img,
@@ -48,6 +50,7 @@
     calc(var(--lead) + var(--seal) * 240 / 168 + var(--pause));
   justify-items: center;
   padding-inline: var(--gutter);
+  padding-bottom: var(--overlap);
   color: var(--on-studio);
   text-align: center;
   background: var(--ink);
@@ -182,68 +185,53 @@
   object-position: 50% 21%;
 }
 
-/* Her name rests on the top edge of her portrait, among the works she
-   chose. The two sides of the house are then read in order beneath it. */
+/* Extend the charcoal behind the portrait so the cut falls below her face.
+   The opening's actual edge still tells the header when to change tone. */
 .founder {
-  --photo: min(54vw, 84svh);
-  --name: min(12vw, 22svh);
-  --step: calc(1.5 * var(--name));
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--photo);
-  padding: clamp(62px, 10svh, 130px) var(--gutter) 0;
+  grid-template-columns: var(--portrait) minmax(0, 1fr);
+  column-gap: min(6vw, 120px);
+  align-items: start;
+  max-width: 2000px;
+  padding-inline: var(--gutter);
+  margin-inline: auto;
 }
-.name {
-  position: relative;
-  z-index: 1;
-  grid-column: 1 / -1;
-  /* Brings the baseline of her surname down onto the photograph's edge. */
-  margin-bottom: -0.04em;
-  font:
-    400 var(--name) / 0.9 voyage,
-    Georgia,
-    serif;
-  letter-spacing: -0.04em;
+.picture {
+  margin-top: calc(-1 * var(--overlap));
 }
-.name span {
-  display: block;
+.picture img {
+  height: auto;
 }
-/* Her surname starts beside the photograph and ends above it. */
-.last {
-  margin-left: calc(100% - var(--photo) - var(--step));
-}
-.roles {
-  grid-area: 2 / 1;
-  margin: 1.5em 0 0 calc(100% - var(--step));
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.5em;
+  align-items: baseline;
+  margin-top: 16px;
   font-size: clamp(11px, 0.82vw, 14px);
   line-height: 1.5;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.picture {
-  position: relative;
-  grid-area: 2 / 2;
-  aspect-ratio: 4 / 3;
-  overflow: clip;
+.identity span {
+  color: var(--ink-soft);
+  text-transform: none;
+  letter-spacing: normal;
 }
-/* A little taller than its frame, to drift slower than the page. */
-.picture img {
-  position: absolute;
-  inset: -4% 0;
-  height: 108%;
-  transition: scale 1.6s var(--ease);
-}
-.stories {
-  display: grid;
-  grid-area: 3 / 2;
-  grid-template-columns: 1fr 1fr;
-  column-gap: clamp(24px, 3vw, 60px);
-  margin-top: clamp(18px, 1.5vw, 30px);
-  font-size: clamp(15px, 1.15vw, 20px);
+.story {
+  padding-top: clamp(32px, 4vw, 80px);
+  font-size: clamp(16px, 1.2vw, 20px);
   line-height: 1.55;
   text-wrap: pretty;
 }
-.stories p {
-  max-width: 30ch;
+.lead {
+  margin-bottom: 0.6em;
+  font: 200 clamp(31px, 3.5vw, 70px) / 1.12 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.story p {
+  max-width: 39ch;
 }
 
 /* Three lines she works by. The third is shown rather than explained. */
@@ -513,11 +501,6 @@
   background: var(--studio);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .picture:hover img {
-    scale: 1.035;
-  }
-}
 @media (max-width: 1100px) {
   .side {
     grid-column: 1 / -1;
@@ -565,38 +548,22 @@
   .cut {
     width: 2.9em;
   }
-  /* Too narrow for a column beside the portrait: everything stacks, and the
-     frame tightens on Crystelle. */
+  .introduction {
+    --portrait: calc(100vw - 2 * var(--gutter));
+  }
   .founder {
-    --photo: 100%;
-    --name: 21.5vw;
     grid-template-columns: minmax(0, 1fr);
-    padding-top: 8svh;
   }
-  .last {
-    margin-left: 0;
-    text-align: right;
+  .identity {
+    display: grid;
+    gap: 0;
+    margin-top: 12px;
   }
-  .picture {
-    grid-area: 2 / 1;
-    aspect-ratio: 1;
+  .story {
+    padding-top: 36px;
   }
-  .picture img {
-    object-position: 16% 50%;
-  }
-  .roles {
-    grid-area: 3 / 1;
-    margin: 14px 0 0;
-  }
-  .stories {
-    grid-area: 4 / 1;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.9em;
-    margin-top: 26px;
-    font-size: 16px;
-  }
-  .stories p {
-    max-width: 34ch;
+  .lead {
+    font-size: clamp(32px, 9.2vw, 48px);
   }
   .convictions {
     padding-block: 12svh 9svh;

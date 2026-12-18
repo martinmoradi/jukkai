@@ -34,43 +34,6 @@ export function animateIntroduction(gsap: typeof Gsap) {
 
   lightSentence(gsap, root);
 
-  // Her name settles, and her portrait is uncovered from the top.
-  const founder = root.querySelector<HTMLElement>('[data-founder]')!;
-  const portrait = founder.querySelector<HTMLElement>('[data-portrait]')!;
-  const image = portrait.querySelector('img');
-  gsap
-    .timeline({
-      scrollTrigger: { trigger: founder, start: 'top 90%', once: true },
-    })
-    .from(all(founder, '[data-name]'), {
-      y: 44,
-      autoAlpha: 0,
-      duration: 1.5,
-      ease: 'power3.out',
-      stagger: 0.14,
-    })
-    .fromTo(
-      portrait,
-      { clipPath: 'inset(0% 0% 100% 0%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'power3.inOut' },
-      0.2,
-    )
-    .from(image, { scale: 1.18, duration: 2.1, ease: 'power3.out' }, 0.2);
-  // Once uncovered, she drifts a little slower than the page.
-  gsap.fromTo(
-    image,
-    { yPercent: -3 },
-    {
-      yPercent: 3,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: portrait,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true,
-      },
-    },
-  );
   all(root, '[data-reveal]').forEach((text) => {
     gsap.from(text, {
       y: 26,
