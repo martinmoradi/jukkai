@@ -297,14 +297,15 @@ describe('published site', () => {
     expect(portraits[0].getAttribute('alt')).toContain('Crystelle Terrasson');
     expect(portraits[0].getAttribute('srcset')).toBeTruthy();
 
-    const team = clean(introduction.querySelector('[data-founder] + p')!);
-    expect(team).toContain('Laura Corbel');
-    expect(team).toContain('architectes d’intérieur diplômées');
-    expect(team).toContain('la Galerie');
+    expect(clean(introduction.querySelector('[data-founder] + p')!)).toContain(
+      'Laura Corbel',
+    );
+    expect(clean(introduction)).toContain('la Galerie');
 
     // The pairings illustrate the text without introducing a second carousel.
     const pairs = introduction.querySelector('[data-pairs]')!;
-    expect(pairs.getAttribute('aria-hidden')).toBe('true');
+    expect(pairs.getAttribute('role')).toBe('img');
+    expect(pairs.getAttribute('aria-label')).toContain('œuvres');
     expect(introduction.querySelector('input, button, [aria-live]')).toBeNull();
     expect(pairs.children).toHaveLength(3);
     for (const pair of pairs.children) {
@@ -313,8 +314,10 @@ describe('published site', () => {
     // Thirty years are Crystelle's own career, and lead into the studio.
     const dive = introduction.nextElementSibling!;
     const years = dive.querySelector('[data-years]')!;
-    expect(clean(years)).toContain('30 ans de métier');
-    expect(clean(years)).toContain('Crystelle Terrasson');
+    expect(clean(years)).toContain('architectes d’intérieur diplômées');
+    expect(clean(years)).toContain('À Rennes et dans sa région');
+    expect(clean(years)).toContain('particuliers et professionnels');
+    expect(clean(years)).toContain('Crystelle Terrasson, 30 ans de métier');
     expect(clean(years)).toContain('Membre qualifiée de l’UNAID');
     const studio = dive.nextElementSibling!;
     expect(studio.id).toBe('architecture');
