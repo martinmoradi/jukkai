@@ -48,9 +48,16 @@ on arrival at `#about`, with reduced motion or without scripts.
 
 **Portrait and colours in review (2026-12-18).** Martin asked for the whole
 [Galerie portrait](contact.md) to carry the visitor from charcoal to paper.
-The vertical split and the two moving halves are gone. In the reverse
-parallax trial, the photograph and caption rise together a little faster
-than the page as the visitor scrolls down. The crop stays fixed.
+The photograph and caption rise together a little faster than the page
+over charcoal. At Martin's request the lift now ends as the caption comes
+into view, keeping the space below it steady. The crop stays fixed.
+
+Martin chose the everyday-life draft (A) and asked to try the site's body
+sans for both paragraphs. Under the portrait, the first introduces Laura
+and the [team's qualifications](../strategy/foundation.md#2-public-claims-canon)
+before turning to the Galerie and the pleasure of living with a painting.
+The line about the plan and a bespoke piece of furniture is a copy proposal
+to make their work concrete, drawing on the [studio's examples](../reference/studioterrasson/prestations/content.md).
 
 In this proposal, « Un même regard. » answers « À la même adresse. ».
 Crystelle sits on the left of the photograph, a painted face on the right.
@@ -68,10 +75,13 @@ red pendant and a red bulldog. The two sides enter from opposite directions
 while the words stay still. The sequence pauses off screen. With reduced
 motion or without scripts, the portrait and the blue pair stay still.
 
-A separate passage opens on « 30 ans de métier », set large in the studio's ink
-and attributed to Crystelle. As the visitor scrolls, the page falls into the
-stroke of the zero until its ink fills the screen. That ink is the studio's
-ground, and « Le studio » is already in place beneath it. Martin pointed to a
+After the pairs, the second paragraph returns to the blue banquette, this
+time from the perspectives of the diner and the person serving the table.
+[Crystelle's UNAID qualification](architecture/missions.md) and name introduce
+her « 30 ans de métier ». As the visitor scrolls, the page falls into the
+stroke of the zero until its ink fills the screen. The project photographs
+follow immediately. « Le studio » sits in the opening of the collage on wide
+screens and over the photograph in the single-image layout. Martin pointed to a
 [years badge](https://markovskaia.ru/en/about/) and a
 [numeral that leads into projects](https://selemen.liqium.com/index.html) as
 references.
@@ -80,8 +90,8 @@ With reduced motion or without scripts, the thirty years lead into the
 studio without a zoom. `magazine/le-capri.webp` and
 `magazine/belle-epoque.webp` are no longer used by the homepage introduction.
 
-**Studio and Galerie in review.** The studio passage connects home and workplace examples to the choice between
-[design and a full mission](architecture/missions.md). The Galerie passage
+**Studio and Galerie in review.** The kitchen example now opens « Et chez vous ? »
+after the projects, leading to the choice between [design and a full mission](architecture/missions.md). The Galerie passage
 introduces Crystelle's selection, including artists from the region, and invites
 visitors to look, ask about a piece or buy it. The French remains a draft.
 
