@@ -208,13 +208,13 @@
 .identity span + span {
   color: var(--ink-soft);
 }
-/* Hatton makes the statements. Frama tells the rest at one size, on the
-   same centred axis either side of the paired photographs. */
+/* Hatton makes the statements. Frama tells the rest quietly at one text
+   size, on the same centred axis either side of the paired photographs. */
 .story,
 .practiceCopy {
-  max-width: 28em;
+  max-width: 31em;
   margin-inline: auto;
-  font: 500 clamp(21px, 2.15vw, 38px) / 1.29 var(--display);
+  font: 400 clamp(17px, 1.25vw, 24px) / 1.5 var(--sans);
   text-align: center;
   text-wrap: balance;
 }
@@ -254,7 +254,7 @@
   padding-top: var(--leap);
 }
 .practiceCopy p + p {
-  margin-top: 0.9em;
+  margin-top: 1em;
 }
 /* Laura and Rio appear under the paragraph that introduces her. */
 .team {
@@ -262,7 +262,7 @@
   gap: var(--hold);
   justify-items: center;
   margin-block: var(--step);
-  font: 300 clamp(16px, 1.45vw, 28px) / 1.26 var(--serif);
+  font: 300 clamp(16px, 1.25vw, 24px) / 1.26 var(--serif);
   letter-spacing: -0.02em;
 }
 .team div {
