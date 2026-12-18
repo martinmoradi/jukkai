@@ -24,13 +24,14 @@ supports helping returning visitors recognise the name. The wording and
 placement are proposals for the [transition period](../strategy/foundation.md#4-brand-and-name-architecture).
 The fuller story stays on the [Galerie page](galerie.md).
 
-In this trial the film gives way to charcoal. The two halves of the small
-title sit either side of the [oval seal](../../brand/marks/seal/README.md).
+In this trial the film gives way to charcoal. The small title sits closer
+to the film, with the [oval seal](../../brand/marks/seal/README.md) upright
+in white between the two names.
 The title stays lit while the centred introduction brightens as the visitor
 scrolls. The coral reception and painted eyes sit among the words as
 decorative details. Only « rêvé » is italic. « Dont elle a toujours rêvé »
 comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/README.md#exact-copy).
-« À la même adresse. » closes on a line of its own. The full text is lit
+« À la même adresse. » closes on its own line after a small gap. The full text is lit
 on arrival at `#about`, with reduced motion or without scripts.
 
 The Galerie's paper returns for Crystelle. Her name then stands
