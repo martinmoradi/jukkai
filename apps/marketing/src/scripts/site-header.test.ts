@@ -68,6 +68,14 @@ describe('site header', () => {
     expect(header().dataset.tone).toBe('split');
   });
 
+  it('follows a section that changes ground while it stays behind the buttons', async () => {
+    notify([{ target: section('story'), isIntersecting: true }]);
+    expect(header().dataset.tone).toBe('light');
+    section('story').dataset.headerTone = 'dark';
+    await Promise.resolve();
+    expect(header().dataset.tone).toBe('dark');
+  });
+
   it('tints itself with the footer at the end of the page', () => {
     notify([{ target: section('footer'), isIntersecting: true }]);
     expect(header().dataset.tone).toBe('dark');

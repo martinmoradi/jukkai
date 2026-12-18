@@ -6,27 +6,38 @@ export function initSiteHeader() {
     ...document.querySelectorAll<HTMLElement>('main > *, body > footer'),
   ];
   const visible = new Set<Element>();
+  // The area above the buttons' centre is excluded, so the first visible
+  // section in document order is the one behind them.
+  const follow = () => {
+    const current = sections.find((section) => visible.has(section));
+    if (!current) return;
+    header.dataset.tone = current.dataset.headerTone ?? 'light';
+    header.toggleAttribute(
+      'data-over-film',
+      current.hasAttribute('data-home-film'),
+    );
+    const ground = getComputedStyle(current).backgroundColor;
+    if (!ground || ground === 'transparent' || ground === 'rgba(0, 0, 0, 0)')
+      header.style.removeProperty('--ground');
+    else header.style.setProperty('--ground', ground);
+  };
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach(({ target, isIntersecting }) => {
         if (isIntersecting) visible.add(target);
         else visible.delete(target);
       });
-      // The area above the buttons' centre is excluded, so the first visible
-      // section in document order is the one behind them.
-      const current = sections.find((section) => visible.has(section));
-      if (!current) return;
-      header.dataset.tone = current.dataset.headerTone ?? 'light';
-      header.toggleAttribute(
-        'data-over-film',
-        current.hasAttribute('data-home-film'),
-      );
-      const ground = getComputedStyle(current).backgroundColor;
-      if (!ground || ground === 'transparent' || ground === 'rgba(0, 0, 0, 0)')
-        header.style.removeProperty('--ground');
-      else header.style.setProperty('--ground', ground);
+      follow();
     },
     { rootMargin: `-${header.offsetHeight / 2}px 0px 0px` },
+  );
+  // A held section can change ground while it stays behind the buttons.
+  const tones = new MutationObserver(follow);
+  sections.forEach((section) =>
+    tones.observe(section, {
+      attributes: true,
+      attributeFilter: ['data-header-tone'],
+    }),
   );
   sections.forEach((section) => observer.observe(section));
 }
