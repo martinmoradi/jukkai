@@ -139,7 +139,18 @@ Regular at that size and line height, never below 17px. This is close to
 the body copy under « Et chez vous ? » (1.3vw on 1.55). The snapshot
 caption shrinks to the same size. Martin then asked for a middle ground
 of about 24px: the paragraphs now use 1.67vw on a 1.42 line, never below
-18px, slightly tightened.
+18px. He then wanted them a little bolder. The fonts are static cuts, and
+Frama Text has nothing between Regular and Bold, so the paragraphs use
+Frama Medium, the only step available. A lighter in-between would need a
+variable Frama in the [font Set](../operations/fonts.md).
+
+**Line breaks (2026-12-18).** Martin asked for breaks that make semantic
+and visual sense. On screens wider than 760px each line holds one unit of
+sense, and most paragraphs taper towards their end. The three kinds of
+project take a line each and form their own paragraph. Phones rewrap the
+same words, with no-break spaces keeping short words attached; only the
+three kinds of project keep their lines there. The line choices are the
+agent's.
 
 **Spacing (2026-12-18).** Martin found the distances uneven. On paper the
 introduction now uses three: a caption under its picture (`--hold`),
