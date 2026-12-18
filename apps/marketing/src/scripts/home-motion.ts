@@ -69,7 +69,7 @@ export function animateHome(gsap: typeof Gsap) {
       narrow: `(max-width: 760px) and ${motion}`,
       wide: `(min-width: 761px) and ${motion}`,
     },
-    ({ conditions }) => animateIntroduction(gsap, Boolean(conditions?.narrow)),
+    () => animateIntroduction(gsap),
   );
   media.add(motion, () => {
     // Leaving the film: the room sinks behind the page and its title parts.

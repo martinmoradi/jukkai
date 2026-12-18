@@ -3,24 +3,40 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 
 import chiens from '#/assets/film/chiens.webp';
+import galerie from '#/assets/film/galerie.webp';
 import laque from '#/assets/film/laque-rouge.webp';
+import ours from '#/assets/film/ours-bleu.webp';
 import regard from '#/assets/film/portrait-bleu.webp';
 import reine from '#/assets/film/reine-doree.webp';
 import suspensions from '#/assets/film/suspensions-laiton.webp';
-import portrait from '#/assets/introduction/crystelle-ocre.webp';
 import Seal from '#/assets/jukkai-seal.svg';
+import portrait from '#/assets/magazine/crystelle-galerie.webp';
+import accueil from '#/assets/studio/accueil-corail.webp';
 import banquette from '#/assets/studio/banquette.webp';
 import styles from '#/styles/home-introduction.module.css';
 
 /**
- * What Jukkai is, in one sentence. Each word rises on its own, so the
- * sentence wraps freely at any width; a no-break space keeps a pair together.
+ * What Jukkai is, in one sentence, with a photograph set between the words
+ * after each thing it names: an interior, a work, then the room that holds
+ * both. Each word rises on its own, so the sentence wraps freely at any
+ * width; a no-break space keeps a pair together.
  */
 const statement = [
   {
-    text: 'Jukkai, c’est le studio d’architecture intérieure de Crystelle\u00A0Terrasson',
+    text: 'Le studio',
+    cut: { image: accueil, ratio: '3 / 2', focus: '50% 60%' },
   },
-  { text: 'et la galerie d’art dont elle a toujours rêvé,', dream: true },
+  { text: 'd’architecture intérieure de Crystelle\u00A0Terrasson' },
+  {
+    text: 'et la galerie d’art',
+    dream: true,
+    cut: { image: ours, ratio: '4 / 5', focus: '50% 30%' },
+  },
+  {
+    text: 'dont elle a toujours rêvé,',
+    dream: true,
+    cut: { image: galerie, ratio: '8 / 5', focus: '50% 50%' },
+  },
   { text: 'à la même\u00A0adresse.' },
 ];
 
@@ -113,55 +129,76 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
   aria-labelledby='introduction-title'
   tabindex='-1'
   data-introduction>
-  <h2 class={styles.statement} id='introduction-title'>
-    {statement.map(({ text, dream }) => {
-      const words = text.split(' ').map((word) => (
-        <>
-          <span class={styles.word}>
-            <span data-word>{word}</span>
-          </span>{' '}
-        </>
-      ));
-      return dream ? <em>{words}</em> : words;
-    })}
-  </h2>
+  <div class={styles.opening}>
+    <Seal class={styles.seal} aria-hidden='true' data-seal />
+    <h2 class={styles.statement} id='introduction-title'>
+      {statement.map(({ text, dream, cut }) => {
+        const phrase = (
+          <>
+            {text.split(' ').map((word) => (
+              <>
+                <span class={styles.word}>
+                  <span data-word>{word}</span>
+                </span>{' '}
+              </>
+            ))}
+            {cut && (
+              <>
+                <span
+                  class={styles.cut}
+                  style={{ '--ratio': cut.ratio }}
+                  data-cut>
+                  <Image
+                    src={cut.image}
+                    alt=''
+                    widths={[160, 240, 360, 480]}
+                    sizes='(max-width: 760px) 14vw, 9vw'
+                    width={240}
+                    style={{ objectPosition: cut.focus }}
+                    loading='lazy'
+                  />
+                </span>{' '}
+              </>
+            )}
+          </>
+        );
+        return dream ? <em>{phrase}</em> : phrase;
+      })}
+    </h2>
+  </div>
 
   <div class={styles.founder} data-founder>
     <h3 class={styles.name}>
-      <span class={styles.first}>
-        <span data-first>Crystelle</span>
-      </span>{' '}
-      <span class={styles.last}>
-        <span data-last>Terrasson</span>
+      <span data-name>Crystelle</span>{' '}
+      <span class={styles.last} data-name>
+        Terrasson
       </span>
     </h3>
-    <div class={styles.portrait}>
-      <div class={styles.picture} data-portrait>
-        <Image
-          src={portrait}
-          alt='Crystelle Terrasson, bras croisés et souriante, devant un mur ocre.'
-          widths={[360, 540, 720, 1080, 1440]}
-          sizes='(max-width: 760px) 62vw, 30vw'
-          width={1080}
-          loading='lazy'
-        />
-      </div>
-      <Seal class={styles.seal} aria-hidden='true' data-seal />
-    </div>
-    <p class:list={[styles.role, styles.studioRole]} data-reveal>
+    <p class={styles.roles} data-reveal>
       Architecte d’intérieur
-    </p>
-    <p class:list={[styles.role, styles.galerieRole]} data-reveal>
+      <br />
       Fondatrice de Jukkai
     </p>
-    <p class:list={[styles.story, styles.studioStory]} data-reveal>
-      Elle dessine des maisons, des restaurants, des bureaux. D’un côté de la
-      verrière, les plans de votre futur intérieur.
-    </p>
-    <p class:list={[styles.story, styles.galerieStory]} data-reveal>
-      Elle voulait aussi un lieu où l’on entre sans projet. De l’autre côté, les
-      œuvres qu’elle aime.
-    </p>
+    <div class={styles.picture} data-portrait>
+      <Image
+        src={portrait}
+        alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
+        widths={[640, 960, 1200, 1440, 1920]}
+        sizes='(max-width: 760px) 90vw, 56vw'
+        width={1440}
+        loading='lazy'
+      />
+    </div>
+    <div class={styles.stories}>
+      <p data-reveal>
+        Elle dessine des maisons, des restaurants, des bureaux. D’un côté de la
+        verrière, les plans de votre futur intérieur.
+      </p>
+      <p data-reveal>
+        Elle voulait aussi un lieu où l’on entre sans projet. De l’autre côté,
+        les œuvres qu’elle aime.
+      </p>
+    </div>
   </div>
 
   <div class={styles.convictions}>
