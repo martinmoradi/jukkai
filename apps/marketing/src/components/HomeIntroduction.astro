@@ -11,67 +11,28 @@ import portrait from '#/assets/magazine/crystelle-galerie.webp';
 import banquette from '#/assets/studio/banquette.webp';
 import styles from '#/styles/home-introduction.module.css';
 
-/**
- * The film's own pairs, held still: an interior on the studio's side of the
- * seam, a work from the Galerie on the other. `focus` keeps the rhyming
- * colour inside the upright crop.
- */
-const rhymes = [
-  {
-    word: 'bleu',
-    tint: '#2c6fb3',
-    interior: {
-      image: banquette,
-      line: 'Le velours d’une banquette',
-      alt: 'Un rayon de soleil sur le velours bleu d’une banquette de restaurant.',
-      focus: '45% 50%',
-    },
-    artwork: {
-      image: regard,
-      line: 'Le regard d’un portrait',
-      alt: 'Un visage peint en aplats vifs, aux yeux bleus.',
-      focus: '50% 30%',
-    },
-  },
-  {
-    word: 'or',
-    tint: '#ae7f14',
-    interior: {
-      image: suspensions,
-      line: 'Le laiton des suspensions',
-      alt: 'Des suspensions en laiton au-dessus du plan de travail d’une cuisine.',
-      focus: '50% 22%',
-    },
-    artwork: {
-      image: reine,
-      line: 'La couronne d’une reine',
-      alt: 'Une reine d’échecs dorée, couverte de dessins, sur un socle blanc.',
-      focus: '50% 30%',
-    },
-  },
-  {
-    word: 'rouge',
-    tint: 'var(--accent)',
-    interior: {
-      image: laque,
-      line: 'La laque d’une suspension',
-      alt: 'Une suspension cylindrique laquée de rouge.',
-      focus: '30% 50%',
-    },
-    artwork: {
-      image: chiens,
-      line: 'La robe d’un bouledogue',
-      alt: 'Deux bouledogues sculptés, l’un blanc, l’autre rouge, sous le regard d’un vrai chien.',
-      focus: '82% 60%',
-    },
-  },
+// Each half of the 4:3 portrait becomes a 2:3 photograph below it.
+// Keep the coloured detail in the crop, with the studio on the left.
+const pairs = [
+  [
+    { image: banquette, focus: '45% 50%' },
+    { image: regard, focus: '50% 30%' },
+  ],
+  [
+    { image: suspensions, focus: '50% 22%' },
+    { image: reine, focus: '50% 30%' },
+  ],
+  [
+    { image: laque, focus: '30% 50%' },
+    { image: chiens, focus: '82% 60%' },
+  ],
 ];
 
-/** A cropped landscape needs more pixels than the frame is wide. */
-const sizesFor = ({ width, height }: ImageMetadata) =>
-  width > height
-    ? '(max-width: 760px) 90vw, 50vw'
-    : '(max-width: 760px) 50vw, 30vw';
+// A landscape filling an upright half needs enough pixels for its height.
+const sizesFor = ({ width, height }: ImageMetadata) => {
+  const scale = Math.max(0.5, (0.75 * width) / height);
+  return `(max-width: 980px) min(${Math.ceil(92 * scale)}vw, ${Math.ceil(88 * scale)}vh), min(${Math.ceil(62 * scale)}vw, ${Math.ceil(88 * scale)}vh)`;
+};
 ---
 
 <section
@@ -79,7 +40,6 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
   id='about'
   aria-labelledby='introduction-title'
   tabindex='-1'
-  data-header-tone='split'
   data-introduction>
   <div class={styles.opening} data-header-tone='dark' data-opening>
     <p class:list={['section-label', styles.transition]} data-transition>
@@ -124,95 +84,51 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
   </div>
 
   <div class={styles.founder} data-founder>
-    <figure class={styles.picture}>
-      <div class={styles.portrait} data-portrait>
-        {/* One photograph in two leaves, so each side can move on its own. */}
-        <span class={styles.leaf} data-leaf>
-          <Image
-            src={portrait}
-            alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
-            widths={[640, 960, 1200, 1440, 1920, 2400]}
-            sizes='(max-width: 1100px) 92vw, min(62vw, 98vh)'
-            width={1440}
-            loading='lazy'
-          />
-        </span>
-        <span class={styles.leaf} data-leaf aria-hidden='true'>
-          <Image
-            src={portrait}
-            alt=''
-            widths={[640, 960, 1200, 1440, 1920, 2400]}
-            sizes='(max-width: 1100px) 92vw, min(62vw, 98vh)'
-            width={1440}
-            loading='lazy'
-          />
-        </span>
-      </div>
-      <figcaption class={styles.identity} data-identity>
-        Crystelle Terrasson
+    <figure data-portrait>
+      <Image
+        src={portrait}
+        alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
+        widths={[640, 960, 1200, 1440, 1920, 2400]}
+        sizes='(max-width: 980px) min(92vw, 88vh), min(62vw, 88vh)'
+        width={1440}
+        loading='lazy'
+      />
+      <figcaption class={styles.identity}>
+        <span class='section-label'>Crystelle Terrasson</span>
         <span>Architecte d’intérieur et fondatrice de Jukkai</span>
       </figcaption>
     </figure>
-    <blockquote class={styles.voice} data-voice>
-      <p>
-        «&nbsp;Mes couleurs sont{' '}
-        <span style='--tint: #2c6fb3'>le&nbsp;bleu</span>,{' '}
-        <span style='--tint: #7a4aa6'>le&nbsp;violet</span> et{' '}
-        <em style='--tint: #35307f'>l’indigo</em>.&nbsp;»
-      </p>
-    </blockquote>
+  </div>
+
+  <div class={styles.echo}>
+    <p class={styles.gaze}>
+      Un même <em>regard.</em>
+    </p>
+    <p class={styles.studio}>
+      Les lieux <span>qu’elle dessine</span>
+    </p>
+    <div class={styles.pairs} aria-hidden='true' data-pairs>
+      {pairs.map((pair) => (
+        <div class={styles.pair} data-pair>
+          {pair.map(({ image, focus }) => (
+            <Image
+              src={image}
+              alt=''
+              widths={[360, 540, 720, 1080, 1440, 1920]}
+              sizes={sizesFor(image)}
+              width={1080}
+              style={{ objectPosition: focus }}
+              loading='lazy'
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+    <p class={styles.gallery}>
+      Les œuvres <span>qu’elle choisit</span>
+    </p>
   </div>
 </section>
-<div class={styles.rhymes} data-header-tone='split' data-seam>
-  <fieldset class={styles.colours} aria-label='Choisir une couleur'>
-    {rhymes.map(({ word }, index) => (
-      <label>
-        <input
-          type='radio'
-          name='couleur'
-          value={word}
-          checked={index === 0}
-          aria-controls={`paire-${word}`}
-        />
-        <span>{word}</span>
-      </label>
-    ))}
-  </fieldset>
-  <div class={styles.pairs} aria-live='polite' data-pairs>
-    {rhymes.map(({ word, tint, interior, artwork }) => (
-      <div
-        class={styles.pair}
-        id={`paire-${word}`}
-        style={{ '--tint': tint }}
-        data-pair={word}>
-        {[interior, artwork].map(({ image, line, alt, focus }) => (
-          <figure>
-            <div class={styles.frame} data-frame>
-              <Image
-                src={image}
-                alt={alt}
-                widths={[360, 540, 720, 1080, 1440]}
-                sizes={sizesFor(image)}
-                width={1080}
-                style={{ objectPosition: focus }}
-                loading='lazy'
-              />
-            </div>
-            <figcaption>{line}</figcaption>
-          </figure>
-        ))}
-        <p class={styles.same}>
-          <span>
-            <span data-same>le même</span>
-          </span>{' '}
-          <em>
-            <span data-word>{word}.</span>
-          </em>
-        </p>
-      </div>
-    ))}
-  </div>
-</div>
 
 <div class={styles.dive} data-header-tone='light' data-dive>
   <div class={styles.stage} data-stage>

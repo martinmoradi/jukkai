@@ -62,12 +62,6 @@ describe('site header', () => {
     expect(header().style.getPropertyValue('--ground')).toBe('');
   });
 
-  it('passes a section’s own tone through, such as the introduction’s split ground', () => {
-    section('story').dataset.headerTone = 'split';
-    notify([{ target: section('story'), isIntersecting: true }]);
-    expect(header().dataset.tone).toBe('split');
-  });
-
   it('follows a section that changes ground while it stays behind the buttons', async () => {
     notify([{ target: section('story'), isIntersecting: true }]);
     expect(header().dataset.tone).toBe('light');
