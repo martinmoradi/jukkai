@@ -19,7 +19,7 @@ export interface FilmShot extends Shot {
  */
 export function initHomeFilm(hero: HTMLElement) {
   const canvas = hero.querySelector('canvas')!;
-  const cue = hero.querySelector('a[href="#esprit"]')!;
+  const cue = hero.querySelector('a[href="#about"]')!;
   const shots = JSON.parse(canvas.dataset.shots!) as FilmShot[];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = (navigator as { connection?: { saveData?: boolean } })

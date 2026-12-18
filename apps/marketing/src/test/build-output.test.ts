@@ -243,7 +243,7 @@ describe('published site', () => {
     expect(
       document.querySelector('h1')!.textContent.replace(/\s+/g, ' ').trim(),
     ).toBe('Architecture d’intérieur & Galerie d’art');
-    const cue = document.querySelector('[data-home-film] a[href="#esprit"]')!;
+    const cue = document.querySelector('[data-home-film] a[href="#about"]')!;
     expect(cue.getAttribute('aria-label')).toBe('Découvrir Jukkai');
     const introduction = document.querySelector(cue.getAttribute('href')!)!;
     expect(introduction.getAttribute('tabindex')).toBe('-1');
@@ -277,7 +277,7 @@ describe('published site', () => {
   it('introduces Jukkai in full before any script runs', async () => {
     const page = new JSDOM(await published('index.html'));
     const document = page.window.document;
-    const introduction = document.querySelector('#esprit')!;
+    const introduction = document.querySelector('#about')!;
     const clean = (element: Element) =>
       element.textContent.replace(/\s+/g, ' ').trim();
     expect(clean(introduction.querySelector('h2')!)).toBe(
@@ -292,7 +292,7 @@ describe('published site', () => {
       'Ici, on ne chuchote pas.',
       'Le même œil dessine les espaces et choisit les œuvres.',
     ]);
-    const seam = document.querySelector('#esprit + [data-seam]')!;
+    const seam = document.querySelector('#about + [data-seam]')!;
     expect(seam.getAttribute('data-header-tone')).toBe('split');
     const pairs = seam.querySelectorAll('[data-pair]');
     expect(pairs).toHaveLength(3);

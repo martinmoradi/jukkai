@@ -23,9 +23,9 @@ function smoothHomeScroll(gsap: typeof Gsap) {
 
   // Keep modified clicks, the skip link and header navigation native.
   const cue = document.querySelector<HTMLAnchorElement>(
-    '[data-home-film] a[href="#esprit"]',
+    '[data-home-film] a[href="#about"]',
   )!;
-  const introduction = document.getElementById('esprit')!;
+  const introduction = document.getElementById('about')!;
   const descend = (event: MouseEvent) => {
     if (
       event.defaultPrevented ||
