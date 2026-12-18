@@ -30,6 +30,42 @@ const pairs = [
   ],
 ];
 
+// One unit of sense per line on wide screens. Phones rewrap the same words,
+// so a no-break space keeps a short word with the one it introduces.
+const story = [
+  'Crystelle repense les lieux où\u00a0vous vivez et\u00a0travaillez.',
+  'Au cœur du studio, à\u00a0Châteaugiron, elle a ouvert la\u00a0Galerie',
+  'pour vous faire découvrir des artistes d’ici et\u00a0d’ailleurs.',
+  'Et\u00a0peut‑être ce tableau que vous aurez envie',
+  'de\u00a0retrouver\u00a0chaque\u00a0matin.',
+];
+const practice = {
+  range: [
+    'Une maison à\u00a0rénover,',
+    'un restaurant à\u00a0aménager,',
+    'des bureaux à\u00a0réveiller.',
+  ],
+  team: [
+    'À\u00a0Rennes et dans sa région, Crystelle et Laura\u00a0Corbel,',
+    'toutes deux architectes d’intérieur diplômées,',
+    'travaillent pour les particuliers',
+    'comme pour les professionnels.',
+  ],
+  habits: [
+    'Du plan d’ensemble au dessin d’un meuble sur mesure,',
+    'elles partent de vos habitudes.',
+    'Dans un restaurant, elles pensent autant',
+    'à\u00a0ceux qui s’installent sur la banquette',
+    'qu’à\u00a0ceux qui passent entre les tables,',
+    'un\u00a0plateau à la\u00a0main.',
+  ],
+  career: [
+    'Membre qualifiée de l’UNAID,',
+    'Crystelle a fondé son studio en\u00a02012.',
+    'Son\u00a0métier, elle l’exerce depuis bien plus\u00a0longtemps.',
+  ],
+};
+
 // A landscape filling an upright half needs enough pixels for its height.
 const sizesFor = ({ width, height }: ImageMetadata) => {
   const scale = Math.max(0.5, (0.75 * width) / height);
@@ -104,10 +140,11 @@ const sizesFor = ({ width, height }: ImageMetadata) => {
     </div>
 
     <p class={styles.story}>
-      Crystelle repense les&nbsp;lieux où&nbsp;vous vivez et&nbsp;travaillez. Au
-      cœur du studio, à&nbsp;Châteaugiron, elle a ouvert la&nbsp;Galerie pour
-      vous faire découvrir des artistes d’ici et d’ailleurs. Et&nbsp;peut‑être
-      ce tableau que vous aurez envie de retrouver chaque&nbsp;matin.
+      {story.map((line) => (
+        <>
+          <span class={styles.line}>{line}</span>{' '}
+        </>
+      ))}
     </p>
     <p class={styles.gaze}>
       Un même <em>regard.</em>
@@ -139,11 +176,19 @@ const sizesFor = ({ width, height }: ImageMetadata) => {
   </div>
 
   <div class={styles.practiceCopy} data-header-tone='light' data-practice>
+    <p class={styles.range}>
+      {practice.range.map((line) => (
+        <>
+          <span class={styles.line}>{line}</span>{' '}
+        </>
+      ))}
+    </p>
     <p>
-      Une maison à&nbsp;rénover, un restaurant à&nbsp;aménager, des bureaux
-      à&nbsp;réveiller. À&nbsp;Rennes et dans sa région, Crystelle et
-      Laura&nbsp;Corbel, toutes deux architectes d’intérieur diplômées,
-      travaillent pour les particuliers comme pour les professionnels.
+      {practice.team.map((line) => (
+        <>
+          <span class={styles.line}>{line}</span>{' '}
+        </>
+      ))}
     </p>
     <figure class={styles.team}>
       <div>
@@ -171,14 +216,18 @@ const sizesFor = ({ width, height }: ImageMetadata) => {
       </figcaption>
     </figure>
     <p>
-      Du plan d’ensemble au dessin d’un meuble sur mesure, elles partent de vos
-      habitudes. Dans un restaurant, elles pensent autant à ceux qui
-      s’installent sur la banquette qu’à ceux qui passent entre les tables,
-      un&nbsp;plateau à la&nbsp;main.
+      {practice.habits.map((line) => (
+        <>
+          <span class={styles.line}>{line}</span>{' '}
+        </>
+      ))}
     </p>
     <p>
-      Membre qualifiée de l’UNAID, Crystelle a fondé son studio en&nbsp;2012.
-      Son&nbsp;métier, elle l’exerce depuis bien plus&nbsp;longtemps.
+      {practice.career.map((line) => (
+        <>
+          <span class={styles.line}>{line}</span>{' '}
+        </>
+      ))}
     </p>
   </div>
 </section>
