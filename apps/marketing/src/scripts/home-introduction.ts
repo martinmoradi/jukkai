@@ -33,19 +33,19 @@ export function animateIntroduction(gsap: typeof Gsap) {
 
   lightSentence(gsap, root);
 
-  // Measure the slot in the page, so the movement of the entire figure
-  // never feeds back into the scroll distance or changes the photograph.
+  // Lift the portrait over charcoal, then settle it into its slot as the
+  // caption arrives. The gap to the paragraph stays fixed from there on.
   const drift = 14;
   gsap.fromTo(
     root.querySelector('[data-portrait]'),
     { yPercent: drift },
     {
-      yPercent: -drift,
-      ease: 'none',
+      yPercent: 0,
+      ease: 'sine.out',
       scrollTrigger: {
         trigger: root.querySelector('[data-founder]'),
         start: `top+=${drift}% bottom`,
-        end: `bottom-=${drift}% top`,
+        end: 'bottom bottom',
         scrub: true,
       },
     },
