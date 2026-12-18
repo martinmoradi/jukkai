@@ -245,12 +245,13 @@ describe('published site', () => {
     ).toBe('Architecture d’intérieur & Galerie d’art');
     const cue = document.querySelector('[data-home-film] a[href="#esprit"]')!;
     expect(cue.getAttribute('aria-label')).toBe('Découvrir Jukkai');
-    expect(document.querySelector('#esprit')!.getAttribute('tabindex')).toBe(
-      '-1',
-    );
-    expect(document.querySelector('#esprit')!.textContent).toContain(
-      'Studio Terrasson',
-    );
+    const introduction = document.querySelector(cue.getAttribute('href')!)!;
+    expect(introduction.getAttribute('tabindex')).toBe('-1');
+    const text = introduction.textContent.replace(/\s+/g, ' ');
+    expect(text).toContain('Crystelle Terrasson');
+    expect(text).toContain('studio d’architecture intérieure');
+    expect(text).toContain('galerie d’art');
+    expect(text).not.toContain('Studio Terrasson');
     const slides = document.querySelectorAll('#architecture [data-slide]');
     expect(slides).toHaveLength(7);
     const credits = document.querySelector('footer details')!;

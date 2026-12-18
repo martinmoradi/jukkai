@@ -1,193 +1,264 @@
-/*
- * An opening spread after the film: the name, one statement about the person,
- * then her portrait beside the place it describes. One scale, five steps:
- * label 13px, body, the eye line, the statement and the Voyage display.
- */
 .introduction {
-  --columns: repeat(12, minmax(0, 1fr));
-  --column-gap: clamp(16px, 2vw, 32px);
-
-  padding: clamp(96px, 11vw, 200px) var(--gutter) clamp(120px, 13vw, 240px);
-  /* Its own top padding clears the header without leaving a strip of film above it. */
+  padding-inline: var(--gutter);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
-  background: var(--paper);
+  background: #f8f6f0;
 }
-.name,
-.margin,
-.portrait figcaption {
-  font-size: 13px;
-  line-height: 1.5;
-  letter-spacing: 0.04em;
-}
-.name {
-  display: flex;
-  gap: 18px;
-  align-items: baseline;
-  text-transform: uppercase;
-}
-.name [lang='ja'] {
-  font-family: serif;
-  font-size: 20px;
-  letter-spacing: 0.12em;
-}
-.gloss {
-  margin-left: auto;
-  color: var(--ink-soft);
-  text-transform: none;
-  letter-spacing: 0;
-}
-.title {
-  --voyage-size: clamp(64px, 11vw, 200px);
-
-  margin-top: clamp(48px, 5.5vw, 104px);
-}
-
-/* The statement sits off the left edge; its margin note hangs in the first columns. */
-.chapter {
+/* The two photographs sit on the baseline, in the space between phrases. */
+.opening {
   display: grid;
-  grid-template-columns: var(--columns);
-  column-gap: var(--column-gap);
-  align-items: baseline;
-  margin-top: clamp(120px, 15vw, 280px);
+  gap: clamp(42px, 4vw, 86px);
+  align-content: center;
+  justify-items: center;
+  min-height: min(100svh, 105vw);
+  padding-block: max(100px, 10svh) max(80px, 9svh);
 }
-.margin {
-  grid-column: 1 / 3;
-  text-transform: uppercase;
+.seal {
+  width: auto;
+  height: clamp(50px, 4.2vw, 78px);
+  color: var(--accent);
 }
-.statement {
-  grid-column: 3 / 12;
-  font-family: var(--serif);
-  font-size: clamp(32px, 4vw, 72px);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  text-wrap: pretty;
+.voice {
+  font: 200 min(8.25vw, max(6.6vw, 14svh))/1.07 var(--serif);
+  letter-spacing: -0.035em;
 }
-.statement em {
-  font-weight: 200;
-}
-.together {
+.line {
+  display: flex;
+  gap: 0.21em;
+  align-items: center;
+  justify-content: center;
   white-space: nowrap;
 }
-
-/* Portrait wide on the left; the words share its height, the eye line closing on its lower edge. */
-.spread {
-  display: grid;
-  grid-template-columns: var(--columns);
-  column-gap: var(--column-gap);
-  margin-top: clamp(96px, 10vw, 184px);
+.line + .line {
+  margin-top: 0.04em;
 }
-.portrait {
-  grid-column: 1 / 8;
+.cut {
+  display: block;
+  width: 2em;
+  height: 0.83em;
+  margin-top: -0.17em;
+  overflow: clip;
 }
-.window {
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
+em .cut {
+  width: 1.52em;
 }
-.window img {
+.cut img,
+.portrait img,
+.room img,
+.door img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Her face sits left of centre; keep it in view if the frame ever tightens. */
-  object-position: 26% 40%;
 }
-.portrait figcaption {
-  display: flex;
-  gap: 16px;
-  justify-content: space-between;
-  margin-top: 16px;
+/* Hold the same grid through the portrait and across the change of paper. */
+.founder,
+.approach,
+.threshold {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 2vw;
+  align-items: start;
+  max-width: 1840px;
+  margin-inline: auto;
+  container-type: inline-size;
 }
-.portrait figcaption span + span {
-  color: var(--ink-soft);
+.founder {
+  padding-top: 5vw;
 }
-.words {
-  display: flex;
-  flex-direction: column;
-  grid-column: 9 / 13;
-  justify-content: space-between;
-  /* Stop short of the caption, so the eye line meets the photograph's lower edge. */
-  padding-bottom: calc(13px * 1.5 + 16px);
+.name {
+  z-index: 1;
+  grid-area: 1 / 1 / 2 / -1;
+  font:
+    400 14.5cqw/0.91 voyage,
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
 }
-.detail {
-  max-width: 30em;
-  font-size: clamp(17px, 1.25vw, 21px);
-  line-height: 1.6;
+.name span {
+  display: block;
+}
+.name span + span {
+  margin-left: 17cqw;
+}
+.role {
+  grid-area: 2 / 3 / 3 / 6;
+  margin-top: 3cqw;
+  font-size: clamp(12px, 1cqw, 17px);
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+.portrait {
+  grid-area: 2 / 6 / 4 / -1;
+  aspect-ratio: 4/3;
+  /* Set the surname into the wall above her head. */
+  margin-top: -2.1cqw;
+  overflow: clip;
+}
+.story,
+.example {
+  font-size: clamp(17px, 1.4cqw, 25px);
+  line-height: 1.55;
   text-wrap: pretty;
 }
-.eye {
-  margin-top: 2em;
-  font-family: var(--serif);
-  font-size: clamp(26px, 2.4vw, 42px);
-  font-weight: 300;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+.story {
+  grid-area: 3 / 2 / 4 / 6;
+  align-self: end;
+  max-width: 35ch;
+  padding-right: 2cqw;
+  margin-top: 4.5cqw;
 }
-.eye em {
-  font-weight: 200;
+.story p + p {
+  margin-top: 1em;
 }
-@media (max-width: 1100px) {
-  .words {
-    grid-column: 8 / 13;
+.approach {
+  padding-bottom: min(4.5vw, 90px);
+  margin-top: clamp(130px, 16vw, 330px);
+}
+.belief {
+  z-index: 1;
+  grid-area: 1 / 1 / 2 / -1;
+  font: 200 9.1cqw/0.99 var(--serif);
+  text-align: right;
+  letter-spacing: -0.04em;
+}
+.belief > * {
+  display: block;
+}
+.belief span:first-child {
+  margin-right: 12.8cqw;
+}
+.belief span + span {
+  margin-right: 5cqw;
+}
+.belief em {
+  margin-right: 17cqw;
+}
+.door {
+  grid-area: 2 / 1 / 3 / 5;
+  aspect-ratio: 0.74;
+  margin-top: -15cqw;
+  overflow: clip;
+}
+
+/* Start the studio background partway down the photograph. The header
+   follows the edge of this figure as it does the other chapters. */
+.threshold {
+  max-width: none;
+  padding-inline: max(var(--gutter), (100% - 1840px) / 2);
+  color: #fff7e6;
+  background: var(--studio-ground);
+}
+.room {
+  z-index: 1;
+  grid-area: 1 / 6 / 2 / -1;
+  aspect-ratio: 1.5;
+  margin-top: -22cqw;
+  overflow: clip;
+}
+.example {
+  grid-area: 1 / 2 / 2 / 6;
+  max-width: 32ch;
+  margin-top: 3cqw;
+}
+@media (max-width: 1140px) {
+  .story,
+  .example {
+    grid-column: 1/6;
+  }
+  .portrait {
+    align-self: stretch;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+  .portrait img {
+    object-position: 23% 50%;
+  }
+  .example {
+    padding-right: 1em;
   }
 }
-@media (max-width: 800px) {
-  .introduction {
-    --columns: repeat(6, minmax(0, 1fr));
-    --column-gap: 12px;
-
-    padding-block: 76px 96px;
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .voice {
+    font-size: 10vw;
+  }
+}
+@media (max-width: 760px) {
+  .opening {
+    gap: clamp(38px, 11vw, 70px);
+    min-height: min(94svh, 190vw);
+    padding-block: 108px 88px;
+  }
+  .voice {
+    font-size: min(15.2vw, 100px);
+    line-height: 1.08;
+  }
+  .line {
+    flex-wrap: wrap;
+    gap: 0.03em 0.22em;
+  }
+  .line + .line {
+    margin-top: 0.06em;
+  }
+  .verb {
+    width: 100%;
+    text-align: center;
+  }
+  .cut {
+    width: 2.55em;
+  }
+  em .cut {
+    width: 2.34em;
+  }
+  .founder {
+    padding-top: 14vw;
   }
   .name {
-    gap: 12px;
-    font-size: 12px;
+    font-size: 19.2cqw;
+    line-height: 0.97;
   }
-  .name [lang='ja'] {
-    font-size: 18px;
+  .name span + span {
+    margin-left: 10cqw;
   }
-  .gloss {
+  .portrait {
+    grid-area: 2/2/3/-1;
+    aspect-ratio: 4/3;
+    margin-top: -2.2cqw;
+  }
+  .role {
+    grid-area: 3/2/4/-1;
     font-size: 11px;
-    text-align: right;
-    text-wrap: balance;
   }
-  .title {
-    --voyage-size-mobile: 14.5vw;
-
-    margin-top: 44px;
-  }
-  .chapter {
-    row-gap: 20px;
-    margin-top: 96px;
-  }
-  .margin {
-    grid-column: 1 / -1;
-    font-size: 12px;
-  }
-  .statement {
-    grid-column: 1 / -1;
-    font-size: clamp(30px, 8vw, 42px);
-    line-height: 1.12;
-  }
-  .spread {
-    row-gap: 40px;
-    margin-top: 56px;
-  }
-  .portrait,
-  .words {
-    grid-column: 1 / -1;
-  }
-  .portrait figcaption {
-    flex-direction: column;
-    gap: 2px;
-    font-size: 12px;
-  }
-  .words {
+  .story {
+    grid-area: 4/1/5/-2;
     padding: 0;
+    margin-top: 12cqw;
   }
-  .detail {
-    font-size: 18px;
+  .approach {
+    padding-bottom: 10vw;
+    margin-top: 28vw;
   }
-  .eye {
-    font-size: clamp(26px, 7vw, 34px);
+  .belief {
+    font-size: 13cqw;
+    line-height: 1.04;
+  }
+  .belief span:first-child,
+  .belief span + span {
+    margin-right: 0;
+  }
+  .belief em {
+    margin-right: 8cqw;
+  }
+  .door {
+    grid-column: 1/6;
+    margin-top: -9cqw;
+  }
+  .room {
+    grid-column: 3/-1;
+    margin-top: -17cqw;
+  }
+  .example {
+    grid-area: 2/3/3/-1;
+    padding: 0;
+    margin-top: 7cqw;
   }
 }

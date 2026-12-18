@@ -46,7 +46,7 @@
   text-wrap: pretty;
 }
 .studio {
-  --ground: #201b1a;
+  --ground: var(--studio-ground);
   --accent-active: #ff855d;
   padding: clamp(86px, 9vw, 190px) 0;
   color: #fff7e6;
