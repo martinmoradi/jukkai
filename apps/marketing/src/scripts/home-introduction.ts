@@ -182,7 +182,7 @@ function animateYears(gsap: typeof Gsap, dive: HTMLElement) {
   const count = years.querySelector<HTMLElement>('[data-count]')!;
   const zero = count.querySelector<HTMLElement>('[data-zero]')!;
   const baseline = count.querySelector<HTMLElement>('[data-baseline]')!;
-  const legend = all(years, '[data-unit], [data-since]');
+  const legend = all(years, '[data-qualification], [data-unit]');
   dive.dataset.scroll = '';
 
   // The point the page falls into, and how far it must fall to see only ink.
