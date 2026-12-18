@@ -35,7 +35,7 @@
   align-content: center;
   justify-items: center;
   min-height: min(100svh, 93vw);
-  padding: calc(var(--header-height) + 3svh) var(--gutter) 9svh;
+  padding: calc(var(--header-height) + 2svh) var(--gutter) 14svh;
   color: var(--on-studio);
   text-align: center;
   background: var(--ink);
@@ -60,9 +60,8 @@
   height: clamp(46px, 4.35vw, 76px);
   aspect-ratio: 168 / 240;
   content: '';
-  background: #e85b41;
+  background: #fff;
   mask: url('../assets/jukkai-seal.svg') center / contain no-repeat;
-  rotate: -6deg;
 }
 .statement {
   display: grid;
@@ -80,7 +79,7 @@
   justify-content: center;
 }
 .address {
-  margin-top: 0.28em;
+  margin-top: 0.4em;
 }
 /* Leave the accents and the italic terminal clear of the mask. */
 .statement [data-light]:not([data-cut]) {
@@ -488,8 +487,8 @@
 }
 @media (max-width: 760px) {
   .opening {
-    min-height: min(86svh, 148vw);
-    padding-block: calc(var(--header-height) + 3.5svh) 9svh;
+    min-height: min(84svh, 144vw);
+    padding-bottom: 9svh;
   }
   .statement {
     font-size: 8.6vw;
