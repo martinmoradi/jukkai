@@ -25,6 +25,11 @@
   --clear: clamp(12px, 1.35vw, 22px);
   --lead: calc(var(--header-height) + clamp(16px, 3vw, 72px));
   --pause: clamp(30px, 5svh, 64px);
+  --drift: 0px;
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    /* The portrait enters 14% lower, adding to the gap below the sentence. */
+    --drift: calc(var(--picture) * 0.75 * 0.14);
+  }
   --seal: clamp(32px, 3.045vw, 54px);
   /* Match the hero arrow's even width so both centres round together. */
   @supports (width: round(1px, 2px)) {
@@ -33,7 +38,7 @@
   display: grid;
   grid-template-rows:
     var(--lead) auto auto
-    calc(var(--lead) + var(--seal) * 240 / 168 + var(--pause));
+    calc(var(--lead) + var(--seal) * 240 / 168 + var(--pause) - var(--drift));
   justify-items: center;
   padding-inline: var(--gutter);
   padding-bottom: var(--overlap);
@@ -195,18 +200,11 @@
 
 /* The diptych answers the portrait at exactly the same scale. */
 .echo {
-  --space: clamp(70px, min(10vw, 15svh), 200px);
   display: grid;
   grid-template-columns: 1fr var(--picture) 1fr;
   gap: clamp(32px, 5svh, 80px) clamp(22px, 2.4vw, 52px);
   align-items: center;
-  padding-block: var(--space) clamp(36px, 6svh, 92px);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .echo {
-    /* Leave room for the bottom edge of the moving portrait. */
-    padding-top: calc(var(--picture) * 0.105 + var(--space));
-  }
+  padding-block: clamp(70px, min(10vw, 15svh), 200px) clamp(36px, 6svh, 92px);
 }
 .gaze {
   grid-column: 1 / -1;
