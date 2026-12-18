@@ -44,6 +44,9 @@ comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/RE
 « À la même adresse. » closes on its own line after a small gap. The full text is lit
 on arrival at `#about`, with reduced motion or without scripts.
 
+The charcoal ends as far below the sentence as the sentence sits from the hero
+(Martin, 2026-12-18), so on tall screens the next section shows on arrival.
+
 The Galerie's paper returns for Crystelle. Her name then stands
 large, with « Terrasson » resting on the top edge of the Galerie portrait
 from the [Contact page](contact.md), set to the right. Her two roles sit
