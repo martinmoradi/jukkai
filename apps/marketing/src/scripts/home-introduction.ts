@@ -16,28 +16,50 @@ export function animateIntroduction(gsap: typeof Gsap) {
   const seam = document.querySelector<HTMLElement>('[data-seam]');
   if (!root || !seam) return;
 
-  // The stamp comes down, the sentence arrives a word at a time, then the
+  // The centre line comes down from the film, the stamp lands on it, the rule
+  // runs out to both edges, then the sentence arrives a word at a time and the
   // photographs open between the words.
   const cuts = all(root, '[data-cut]');
+  const [left, right] = all(root, '[data-level]');
   gsap
     .timeline({
       scrollTrigger: { trigger: root, start: 'top 94%', once: true },
     })
-    .from(root.querySelector('[data-seal]'), {
-      scale: 1.9,
-      rotation: -18,
-      duration: 0.42,
-      ease: 'power3.in',
+    .from(root.querySelector('[data-plumb]'), {
+      scaleY: 0,
+      transformOrigin: '50% 0%',
+      duration: 0.5,
+      ease: 'power2.in',
     })
     .from(
       root.querySelector('[data-seal]'),
+      { scale: 1.6, duration: 0.36, ease: 'power3.in' },
+      0.3,
+    )
+    .from(
+      root.querySelector('[data-seal]'),
       { autoAlpha: 0, duration: 0.2, ease: 'none' },
-      0,
+      0.3,
+    )
+    .from(
+      left,
+      {
+        scaleX: 0,
+        transformOrigin: '100% 50%',
+        duration: 1.4,
+        ease: 'expo.out',
+      },
+      0.62,
+    )
+    .from(
+      right,
+      { scaleX: 0, transformOrigin: '0% 50%', duration: 1.4, ease: 'expo.out' },
+      0.62,
     )
     .from(
       all(root, '[data-word]'),
       { yPercent: 128, duration: 1.3, ease: 'expo.out', stagger: 0.03 },
-      0.2,
+      0.5,
     )
     .fromTo(
       cuts,
@@ -48,12 +70,12 @@ export function animateIntroduction(gsap: typeof Gsap) {
         ease: 'power3.inOut',
         stagger: 0.16,
       },
-      0.55,
+      0.85,
     )
     .from(
       cuts.map((cut) => cut.querySelector('img')),
       { scale: 1.6, duration: 1.8, ease: 'power3.out', stagger: 0.16 },
-      0.55,
+      0.85,
     );
 
   // Her name settles, and her portrait is uncovered from the top.

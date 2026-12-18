@@ -130,7 +130,12 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
   tabindex='-1'
   data-introduction>
   <div class={styles.opening}>
-    <Seal class={styles.seal} aria-hidden='true' data-seal />
+    <div class={styles.mark} aria-hidden='true'>
+      <span class={styles.plumb} data-plumb></span>
+      <span class={styles.level} data-level></span>
+      <Seal class={styles.seal} data-seal />
+      <span class={styles.level} data-level></span>
+    </div>
     <h2 class={styles.statement} id='introduction-title'>
       {statement.map(({ text, dream, cut }) => {
         const phrase = (
