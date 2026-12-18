@@ -140,68 +140,70 @@ const sizesFor = ({ width, height }: ImageMetadata) => {
       ))}
     </div>
   </div>
+
+  <div class={styles.practiceCopy} data-header-tone='light' data-practice>
+    <p class={styles.scope}>
+      À Rennes et dans sa région, le studio accompagne particuliers et
+      professionnels.
+    </p>
+    <p>
+      Crystelle et Laura, toutes deux architectes d’intérieur diplômées,
+      rénovent des maisons et des appartements, aménagent des restaurants et des
+      bureaux. Du plan d’ensemble au dessin d’un meuble sur mesure, elles
+      partent de vos habitudes.
+    </p>
+    <p>
+      Dans un restaurant, elles pensent autant à ceux qui s’installent sur la
+      banquette qu’à ceux qui passent entre les tables, un plateau à
+      la&nbsp;main.
+    </p>
+    <p>
+      Membre qualifiée de l’UNAID, Crystelle&nbsp;Terrasson a fondé son studio
+      en&nbsp;2012.
+    </p>
+    <figure class={styles.team}>
+      <div>
+        <Image
+          src={laura}
+          alt='Laura Corbel, souriante, dans la lumière du soleil.'
+          widths={[120, 180, 240, 360, 540]}
+          sizes='clamp(min(26vw, 120px), 9vw, 180px)'
+          width={360}
+          loading='lazy'
+        />
+        <Image
+          src={rio}
+          alt='Rio, le chien du studio, endormi dans un fauteuil noir.'
+          widths={[96, 144, 192, 288, 432]}
+          sizes='clamp(min(21vw, 96px), 7vw, 144px)'
+          width={288}
+          loading='lazy'
+        />
+      </div>
+      <figcaption>
+        Laura et Rio,
+        <br />
+        <em>chacun à son poste</em>
+      </figcaption>
+    </figure>
+  </div>
 </section>
 
 <div class={styles.dive} data-header-tone='light' data-dive>
   <div class={styles.stage} data-stage>
-    <div class={styles.years} data-years>
-      <div class={styles.practiceCopy} data-practice>
-        <p class={styles.scope}>
-          À Rennes et dans sa région, le studio accompagne particuliers et
-          professionnels.
-        </p>
-        <p>
-          Crystelle et Laura, toutes deux architectes d’intérieur diplômées,
-          rénovent des maisons et des appartements, aménagent des restaurants et
-          des bureaux. Du plan d’ensemble au dessin d’un meuble sur mesure,
-          elles partent de vos habitudes.
-        </p>
-        <p>
-          Dans un restaurant, elles pensent autant à ceux qui s’installent sur
-          la banquette qu’à ceux qui passent entre les tables, un plateau à
-          la&nbsp;main.
-        </p>
-        <p>
-          Membre qualifiée de l’UNAID, Crystelle Terrasson a fondé son studio
-          en&nbsp;2012.
-        </p>
-        <figure class={styles.team}>
-          <div>
-            <Image
-              src={laura}
-              alt='Laura Corbel, souriante, dans la lumière du soleil.'
-              widths={[120, 180, 240, 360, 540]}
-              sizes='clamp(min(26vw, 120px), 9vw, 180px)'
-              width={360}
-              loading='lazy'
-            />
-            <Image
-              src={rio}
-              alt='Rio, le chien du studio, endormi dans un fauteuil noir.'
-              widths={[96, 144, 192, 288, 432]}
-              sizes='clamp(min(21vw, 96px), 7vw, 144px)'
-              width={288}
-              loading='lazy'
-            />
-          </div>
-          <figcaption>
-            Laura et Rio,
-            <br />
-            <em>chacun à son poste</em>
-          </figcaption>
-        </figure>
-      </div>
-      <p class={styles.career}>
-        <span class={styles.accessible}>Crystelle Terrasson, </span>
-        <span class={styles.count} data-count>
-          3<span data-zero>0</span>
-          <i class={styles.baseline} data-baseline></i>
-        </span>{' '}
-        <span class={styles.unit} data-unit>
-          ans de métier
-        </span>
-      </p>
-    </div>
+    <p class={styles.career}>
+      <span class={styles.accessible}>
+        Crystelle Terrasson, plus de 30 ans de métier
+      </span>
+      <span class={styles.count} aria-hidden='true' data-count>
+        3<span data-zero>0</span>
+        <span class={styles.plus}>+</span>
+        <i class={styles.baseline} data-baseline></i>
+      </span>{' '}
+      <span class={styles.unit} aria-hidden='true' data-unit>
+        ans de métier
+      </span>
+    </p>
     <span class={styles.ink} aria-hidden='true' data-ink></span>
   </div>
 </div>

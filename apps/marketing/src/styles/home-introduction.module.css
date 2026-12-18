@@ -210,13 +210,15 @@
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.story {
-  max-width: 35em;
-  margin: 1.4em auto 0;
-  font-size: clamp(18px, 1.5vw, 28px);
-  line-height: 1.45;
-  letter-spacing: -0.012em;
+.story,
+.practiceCopy {
+  max-width: 30em;
+  margin-inline: auto;
+  font: 500 clamp(21px, 2.15vw, 38px) / 1.29 var(--display);
   text-wrap: balance;
+}
+.story {
+  margin-top: 1.15em;
 }
 .gaze {
   margin-block: clamp(64px, 8vw, 160px) clamp(30px, 3.8vw, 80px);
@@ -244,36 +246,19 @@
   visibility: hidden;
 }
 
-/* Thirty years, set in the studio's own ink. */
-.dive {
-  position: relative;
-}
-.stage {
-  background: var(--sheet);
-}
-.years {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(40px, 6vw, 124px);
-  align-items: center;
-  width: min(86vw, 1760px);
-  padding-block: clamp(72px, 9vw, 184px);
-  margin-inline: auto;
-}
 .practiceCopy {
-  max-width: 39em;
-  font-size: clamp(17px, 1.42vw, 28px);
-  line-height: 1.45;
-  letter-spacing: -0.012em;
-  text-wrap: pretty;
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 2 * var(--gutter));
+  padding-block: clamp(72px, 9vw, 184px) 1em;
 }
 .scope {
-  font: 500 clamp(28px, 2.85vw, 58px) / 1.14 var(--display);
+  font-size: clamp(28px, 3.6vw, 66px);
+  line-height: 1.12;
   letter-spacing: -0.022em;
-  text-wrap: balance;
 }
 .practiceCopy p + p {
-  margin-top: 1.1em;
+  margin-top: 0.9em;
 }
 .team {
   display: flex;
@@ -300,9 +285,18 @@
   border: 0.15em solid var(--sheet);
   rotate: 7deg;
 }
+/* Let the number take the screen on its own before the zoom. */
+.dive {
+  position: relative;
+}
+.stage {
+  background: var(--sheet);
+}
 .career {
   display: grid;
+  align-content: center;
   justify-items: center;
+  padding-block: clamp(60px, 10svh, 140px);
 }
 .accessible {
   position: absolute;
@@ -315,11 +309,17 @@
   position: relative;
   display: block;
   font:
-    700 min(37vw, 58svh, 760px) / 0.8 voyage,
+    700 min(55vw, 68svh) / 0.8 voyage,
     Georgia,
     serif;
   color: var(--studio);
   letter-spacing: -0.02em;
+}
+.plus {
+  position: absolute;
+  top: 0;
+  left: 98%;
+  font: 300 0.32em / 1 var(--display);
 }
 /* Marks the baseline, to find the heart of the zero's stroke. */
 .baseline {
@@ -340,7 +340,9 @@
 /* The number zooms into the studio over less than a viewport of scroll. */
 .dive[data-scroll] {
   z-index: 1;
-  height: calc(var(--stage-height) + 80svh);
+  height: 180svh;
+  /* Let the snapshots scroll through the space above the number on tall phones. */
+  margin-top: clamp(-22svh, (100vw - 100svh) / 2, 0px);
   margin-bottom: -100svh;
   pointer-events: none;
   background: none;
@@ -355,14 +357,15 @@
 }
 .dive[data-scroll] .stage {
   position: sticky;
-  /* Let long copy scroll through before holding the numeral. */
-  top: min(0px, 100svh - var(--stage-height));
-  min-height: 100svh;
+  top: 0;
+  display: grid;
+  align-content: center;
+  height: 100svh;
   overflow: clip;
   pointer-events: auto;
 }
-.dive[data-scroll] .years {
-  padding-block: calc(var(--header-height) + 3svh) 6svh;
+.dive[data-scroll] .career {
+  padding-block: 0;
 }
 .dive[data-scroll] .ink {
   position: absolute;
@@ -386,15 +389,11 @@
   }
 }
 @media (max-width: 880px) {
-  .years {
-    grid-template-columns: 1fr;
-    width: min(100% - 2 * var(--gutter), 560px);
-  }
   .count {
-    font-size: min(64vw, 50svh);
+    font-size: min(64vw, 58svh);
   }
   .unit {
-    font-size: min(8.4vw, 48px);
+    font-size: min(8.4vw, 7svh, 48px);
   }
 }
 @media (max-width: 760px) {
