@@ -59,6 +59,17 @@ paragraphs on both sides of the paired photographs. The first turns to
 the Galerie and the pleasure of living with a painting. « Un même regard. »
 keeps the larger serif and answers « À la même adresse. ».
 
+**Typography and copy pass, agent proposal (2026-12-18).** Martin asked for
+a fresh pass on readability, story and personality between the film and the
+projects. Nothing below is approved French. Frama Medium stays, in two
+sizes: one sentence to remember per passage, then the detail. The detail
+is set in a quieter grey (`--quiet`, 5.1:1 on the sheet) so that a few
+phrases in full ink can be read on their own. The lead now names Crystelle
+once (« Avec Laura Corbel, Crystelle repense… ») because the title and the
+caption have just given her full name. Châteaugiron moves to the Galerie
+sentence, the place visitors actually walk into, and « de la région »
+becomes « d’ici ».
+
 The next frame echoes the portrait's proportions with a studio detail on
 the left and an artwork on the right. Martin suggested trying charcoal
 behind the pair alone. The visible captions are gone. An accessible
@@ -81,8 +92,20 @@ the account of the studio she founded in 2012. Martin asked to see the
 photographs of Laura and Rio in the page preview. The caption « Laura et
 Rio, chacun à son poste » is a proposal.
 
+In the agent's pass the range becomes the sentence to remember, one kind
+of project per line: « Une maison à rénover, un restaurant à aménager, des
+bureaux à réveiller. » It replaces « le studio accompagne particuliers et
+professionnels ». The service area and both kinds of client follow in full
+ink. « Appartements » now appears only in « Et chez vous ? ». « Elles
+partent de vos habitudes » shares a paragraph with the restaurant that
+illustrates it. The text hangs from one left edge with the snapshots beside
+the paragraph that names Laura; on phones they follow it. The passage ends
+on « Crystelle a fondé son studio en 2012. Son métier, elle l’exerce depuis
+bien plus longtemps. », which keeps the founding year apart from her career
+and lets the number answer.
+
 At Martin’s request, « 30+ ans de métier » stands on its own below the
-photographs. The plus reflects his clarification that Crystelle’s career
+passage. The plus reflects his clarification that Crystelle’s career
 spans more than thirty years. The page falls into the stroke of the zero
 until its ink fills the screen. The project photographs
 follow immediately. « Le studio » sits in the opening of the collage on wide
