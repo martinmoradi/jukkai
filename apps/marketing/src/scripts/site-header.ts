@@ -4,7 +4,14 @@ export function initSiteHeader() {
   if (!header || !window.IntersectionObserver) return;
   const sections = [
     ...document.querySelectorAll<HTMLElement>('main > *, body > footer'),
-  ];
+  ].flatMap((section) => {
+    // When the opening has its own ground, it takes precedence over
+    // the surrounding section until it leaves the header.
+    const lead = section.firstElementChild;
+    return lead instanceof HTMLElement && lead.hasAttribute('data-header-tone')
+      ? [lead, section]
+      : [section];
+  });
   const visible = new Set<Element>();
   // The area above the buttons' centre is excluded, so the first visible
   // section in document order is the one behind them.

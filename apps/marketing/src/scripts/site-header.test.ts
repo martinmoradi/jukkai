@@ -76,6 +76,21 @@ describe('site header', () => {
     expect(header().dataset.tone).toBe('dark');
   });
 
+  it('follows a dark opening onto the surrounding paper and back', () => {
+    section('story').innerHTML =
+      '<div id="lead" data-header-tone="dark"></div>';
+    initSiteHeader();
+    notify([
+      { target: section('story'), isIntersecting: true },
+      { target: section('lead'), isIntersecting: true },
+    ]);
+    expect(header().dataset.tone).toBe('dark');
+    notify([{ target: section('lead'), isIntersecting: false }]);
+    expect(header().dataset.tone).toBe('light');
+    notify([{ target: section('lead'), isIntersecting: true }]);
+    expect(header().dataset.tone).toBe('dark');
+  });
+
   it('tints itself with the footer at the end of the page', () => {
     notify([{ target: section('footer'), isIntersecting: true }]);
     expect(header().dataset.tone).toBe('dark');
