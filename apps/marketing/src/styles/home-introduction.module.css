@@ -1,137 +1,58 @@
-/* Two sheets share one page: the studio's dark ground on the left, the
-   Galerie's paper on the right. Their seam runs under the navigation
-   separator, and everything in the introduction hangs from it. */
+/* The introduction is written on the Galerie's paper. The studio's dark
+   ground only joins it where two photographs meet on a seam, then takes the
+   whole page through the thirty years that lead into the studio. */
 .introduction,
-.conviction {
+.seam {
   --studio: var(--studio-ground);
   --sheet: #f8f6f0;
   --on-studio: #fff7e6;
   --spine: clamp(10px, 1.5vw, 30px);
+  --rule: rgb(29 29 27 / 20%);
+  color: var(--ink);
+  /* The header reads this colour for its buttons. */
+  background: var(--sheet);
 }
 .introduction {
-  position: relative;
-  color: var(--ink);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
-  /* The header reads this colour for the buttons on the paper side. */
-  background: var(--sheet);
-  isolation: isolate;
-}
-.introduction::before,
-.veil {
-  position: absolute;
-  top: 0;
-  z-index: -1;
-  background: var(--studio);
-}
-.introduction::before {
-  bottom: 0;
-  left: 0;
-  width: 50%;
-  content: '';
-}
-/* Holds the paper back while the section arrives, so its sheet slides in. */
-.veil {
-  right: 0;
-  left: 50%;
-  height: 30svh;
-  transform: scaleY(0);
-  transform-origin: top;
 }
 .introduction img,
-.conviction img {
+.seam img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
-/* Her sentence takes the corners the film's title has just left. */
-.opening {
-  --voice: min(7vw, 13svh);
-  display: grid;
-  grid-template-rows: auto minmax(min-content, 1fr) auto;
-  min-height: max(100svh, 520px);
-  padding: calc(var(--header-height) + 6svh) var(--gutter) 8svh;
-}
-/* White under a difference blend reads ivory on the studio and ink on paper. */
-.voice,
-.name {
-  color: var(--on-studio);
-  mix-blend-mode: difference;
-}
-.voice {
-  display: grid;
-  grid-area: 1 / 1 / 4 / 2;
-  grid-template-rows: subgrid;
-  font: 200 var(--voice) / 1.02 var(--serif);
-  letter-spacing: -0.035em;
-}
-.drawn {
-  grid-row: 1;
-}
-.shown {
-  grid-row: 3;
-  justify-self: end;
-  text-align: right;
-}
-.line {
-  display: block;
-  /* Leave room for accents, descenders and the italic overhang. */
-  clip-path: inset(-0.24em -0.4em -0.3em);
-}
-.line > span {
-  display: block;
-}
-.drawn .line + .line {
-  margin-left: 0.86em;
-}
-.shown .line:first-child {
-  margin-right: 0.86em;
-}
-.sides {
-  display: grid;
-  grid-area: 2 / 1;
-  grid-template-columns: 1fr auto 1fr;
-  gap: clamp(14px, 2.2vw, 44px);
-  align-items: center;
-  align-self: center;
-  padding-block: 3svh;
-  font-size: clamp(13px, 1.05vw, 18px);
-  line-height: 1.4;
-}
-.sides p {
-  max-width: 21ch;
-  text-wrap: balance;
-}
-.sides p:first-child {
-  justify-self: end;
-  color: var(--on-studio);
-  text-align: right;
-}
-.sides strong,
 .role,
-.thesis,
-.case dt {
+.kicker,
+.side {
   font-size: clamp(11px, 0.82vw, 14px);
   font-weight: 400;
   line-height: 1.5;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.sides strong {
-  display: block;
-  margin-bottom: 0.5em;
+
+/* What Jukkai is, before anything else. */
+.statement {
+  max-width: 21.5em;
+  padding: calc(var(--header-height) + clamp(48px, 10svh, 130px)) var(--gutter)
+    0;
+  font: 200 clamp(29px, 4.25vw, 88px) / 1.09 var(--serif);
+  letter-spacing: -0.03em;
 }
-/* One stamp across both sheets, the way a tally seal binds two pages. */
-.seal {
-  width: auto;
-  height: clamp(72px, 7.4vw, 136px);
-  color: var(--accent);
-  rotate: -6deg;
+.word {
+  display: inline-block;
+  vertical-align: top;
+  /* Leave room for accents, descenders and the italic overhang. */
+  clip-path: inset(-0.24em -0.4em -0.3em);
+}
+.word > span {
+  display: inline-block;
 }
 
-/* Her name parts around her portrait, which opens out of the seam. */
+/* Her name parts around her portrait: the architect on one side, the
+   founder of the Galerie on the other. */
 .founder {
-  --portrait: min(27vw, 50svh);
+  --portrait: min(25vw, 50svh);
   --gap: 2vw;
   --name: calc(
     (100vw - 2 * var(--gutter) - var(--portrait) - 2 * var(--gap)) / 7.2
@@ -140,7 +61,7 @@
   grid-template-rows: auto auto 1fr auto auto;
   grid-template-columns: 1fr var(--portrait) 1fr;
   column-gap: var(--gap);
-  padding: clamp(50px, 9svh, 130px) var(--gutter) 0;
+  padding: clamp(44px, 8svh, 110px) var(--gutter) 0;
 }
 .name {
   display: grid;
@@ -178,11 +99,24 @@
   position: relative;
   z-index: 1;
   grid-area: 1 / 2 / -1 / 3;
+}
+.picture {
   aspect-ratio: 3 / 4;
   overflow: clip;
 }
-.portrait img {
+.picture img {
   transition: scale 1.6s var(--ease);
+}
+/* The house stamp, pressed on the corner of the print. */
+.seal {
+  position: absolute;
+  bottom: 7%;
+  left: 0;
+  width: auto;
+  height: clamp(64px, 6.4vw, 120px);
+  color: var(--accent);
+  rotate: -8deg;
+  translate: -52% 0;
 }
 .role {
   z-index: 1;
@@ -191,7 +125,6 @@
   grid-area: 2 / 1;
   justify-self: end;
   margin-top: 1.5em;
-  color: var(--on-studio);
 }
 .galerieRole {
   grid-area: 4 / 3;
@@ -199,7 +132,7 @@
 }
 .story {
   z-index: 1;
-  max-width: 31ch;
+  max-width: 29ch;
   font-size: clamp(16px, 1.25vw, 22px);
   line-height: 1.55;
   text-wrap: pretty;
@@ -207,7 +140,6 @@
 .studioStory {
   grid-area: 3 / 1 / 6 / 2;
   align-self: end;
-  color: var(--on-studio);
 }
 .galerieStory {
   grid-area: 1 / 3 / 4 / 4;
@@ -215,43 +147,88 @@
   margin-top: calc(var(--portrait) * 0.07);
 }
 
-/* One sentence folded over the seam: what Jukkai is. */
-.definition,
-.thesis,
-.same {
+/* Three lines she works by. The third is shown rather than explained. */
+.convictions {
+  padding: clamp(84px, 15svh, 200px) var(--gutter) clamp(70px, 11svh, 150px);
+}
+.kicker {
+  margin-bottom: clamp(16px, 1.6vw, 30px);
+}
+.beliefs {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.belief {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 2vw;
+  align-items: baseline;
+  padding-block: clamp(22px, 2.3vw, 44px);
 }
-.definition {
-  column-gap: calc(2 * var(--spine));
-  padding: clamp(110px, 22svh, 280px) var(--gutter) clamp(90px, 16svh, 210px);
-  font: 300 clamp(21px, 3.3vw, 66px) / 1.12 var(--serif);
-  letter-spacing: -0.025em;
+/* Drawn from the left as the line arrives. */
+.belief::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  content: '';
+  background: var(--rule);
+  transform: scaleX(var(--drawn, 1));
+  transform-origin: left;
+}
+.side {
+  grid-column: 1 / 3;
+}
+.side span {
+  margin-right: 0.9em;
+  opacity: 0.56;
+}
+.quote {
+  grid-column: 3 / 9;
+  font: 200 clamp(27px, 3.45vw, 70px) / 1.07 var(--serif);
+  letter-spacing: -0.03em;
   text-wrap: balance;
+  clip-path: inset(-0.2em -0.4em -0.3em);
 }
-.definition span:first-child {
-  justify-self: end;
-  max-width: 13.5em;
-  color: var(--on-studio);
-  text-align: right;
+.quote span {
+  display: block;
 }
-.definition span:last-child {
-  max-width: 12em;
+.note {
+  grid-column: 9 / 13;
+  font-size: clamp(15px, 1.15vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.next {
+  display: inline-block;
+  margin-left: 0.5em;
+  color: var(--accent);
 }
 
-/* Without scripts or with reduced motion, the three pairs simply follow. */
+/* Two sheets for as long as the photographs take: the studio's dark ground
+   on the left, the Galerie's paper on the right. Without scripts or with
+   reduced motion, the three pairs and the thirty years simply follow. */
+.seam {
+  position: relative;
+}
+.stage {
+  position: relative;
+  background: var(--sheet);
+}
 .rhymes {
   --frame: min(43svh, 50vw - var(--gutter));
   --same: min(10vw, 17svh);
-  padding-bottom: clamp(80px, 14svh, 180px);
+  position: relative;
+  padding-block: clamp(70px, 11svh, 150px);
+  isolation: isolate;
 }
-.thesis {
-  column-gap: calc(2 * var(--spine));
-  padding: 0 var(--gutter) clamp(18px, 2.6svh, 34px);
-}
-.thesis span:first-child {
-  color: var(--on-studio);
-  text-align: right;
+.page {
+  position: absolute;
+  inset: 0 50% 0 0;
+  z-index: -1;
+  background: var(--studio);
+  transform-origin: right;
 }
 .pairs {
   display: grid;
@@ -307,6 +284,8 @@
   opacity: 0.62;
 }
 .same {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   grid-column: 1 / -1;
   column-gap: 0.3em;
   margin-top: clamp(8px, 1.6svh, 18px);
@@ -328,110 +307,131 @@
   display: block;
 }
 
-/* With motion, the pairs share one stage that holds while they change. */
-.rhymes[data-scroll] {
-  height: calc(100svh + 210vh);
-  padding-bottom: 0;
+/* Thirty years, set in the studio's own ink. */
+.years {
+  display: grid;
+  justify-items: center;
+  padding: clamp(70px, 11svh, 150px) var(--gutter) clamp(84px, 14svh, 190px);
+  text-align: center;
 }
-.rhymes[data-scroll] .stage {
+.career {
+  display: grid;
+  justify-items: center;
+}
+.count {
+  position: relative;
+  display: block;
+  font:
+    700 min(46vw, 68svh) / 0.8 voyage,
+    Georgia,
+    serif;
+  color: var(--studio);
+  letter-spacing: -0.02em;
+}
+.window,
+.digits {
+  display: block;
+}
+/* Marks the baseline, to find the heart of the zero's stroke. */
+.baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+.unit {
+  margin-top: 0.5em;
+  font: 200 clamp(25px, 3.3vw, 66px) / 1.1 var(--serif);
+  font-style: italic;
+  letter-spacing: -0.03em;
+}
+.since {
+  max-width: 30ch;
+  margin-top: clamp(14px, 2.2svh, 28px);
+  font-size: clamp(15px, 1.15vw, 20px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.ink {
+  display: none;
+}
+
+/* With motion, one stage holds while the pairs change, then closes on the
+   thirty years and falls into their ink: the studio's ground. The studio
+   section slides underneath meanwhile, so the fall lands on its title. */
+.seam[data-scroll] {
+  z-index: 1;
+  height: calc(100svh + 215vh);
+  margin-bottom: -100svh;
+  pointer-events: none;
+  /* The stage paints the paper; the header falls back to its own grounds. */
+  background: none;
+}
+/* Ink behind the stage, for the last steps before the studio reaches the top. */
+.seam[data-scroll]::after {
+  position: absolute;
+  inset: auto 0 100svh;
+  z-index: -1;
+  height: 50vh;
+  content: '';
+  background: var(--studio);
+}
+.seam[data-scroll] .stage {
   position: sticky;
   top: 0;
+  height: 100svh;
+  overflow: clip;
+  pointer-events: auto;
+}
+.seam[data-scroll] :is(.rhymes, .years) {
+  position: absolute;
+  inset: 0;
   display: grid;
   align-content: center;
-  height: 100svh;
-  padding-top: var(--header-height);
+  padding-block: var(--header-height) 0;
 }
-.rhymes[data-scroll] .pairs {
+.seam[data-scroll] .years {
+  visibility: hidden;
+  padding-bottom: 2svh;
+}
+.seam[data-scroll] .pairs {
   gap: 0;
 }
-.rhymes[data-scroll] .pair {
+.seam[data-scroll] .pair {
   grid-area: 1 / 1;
 }
 /* Three identical lines would thicken each other. */
-.rhymes[data-scroll] .pair + .pair .same > span {
+.seam[data-scroll] .pair + .pair .same > span {
   visibility: hidden;
 }
-
-/* The paper ends here. Her rule, then one decision that proves it. */
-.conviction {
-  --belief: min(8.8vw, 18svh);
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 2vw;
-  padding: clamp(96px, 17svh, 230px) var(--gutter) clamp(70px, 9vw, 180px);
-  color: var(--on-studio);
-  background: var(--studio);
-}
-.belief {
-  grid-area: 1 / 1 / 2 / -1;
-  margin: 0;
-  font: 200 var(--belief) / 1.02 var(--serif);
-  letter-spacing: -0.04em;
-}
-.belief .line:nth-child(2) {
-  margin-left: 1.55em;
-}
-.belief em.line {
-  margin-left: 0.5em;
-}
-/* The photograph takes the place the last line leaves free. */
-.proof {
-  grid-area: 2 / 6 / 3 / -1;
-  margin-top: calc(-1.02 * var(--belief));
-}
-.view {
-  position: relative;
-}
-.room {
-  aspect-ratio: 3 / 2;
+.seam[data-scroll] .window {
   overflow: clip;
 }
-/* The same hand circles « vous ? » further down the page. */
-.loop {
+.seam[data-scroll] .ink {
   position: absolute;
-  top: 68%;
-  left: 50%;
-  width: 49%;
-  height: 36%;
-  overflow: visible;
-  color: #ff8a5c;
-  pointer-events: none;
-  stroke-width: 2.6;
-}
-.proof figcaption {
-  margin-top: 14px;
-  font-size: clamp(11px, 0.82vw, 13px);
-  line-height: 1.5;
-  opacity: 0.66;
-}
-.case {
-  grid-area: 2 / 1 / 3 / 5;
-  align-self: end;
-  margin: 0 0 calc(14px + 1.5em);
-}
-.case div {
-  padding-block: clamp(16px, 1.5vw, 28px);
-  border-top: 1px solid rgb(255 247 230 / 24%);
-}
-.case dt {
-  margin-bottom: 0.7em;
-  color: #ff8a5c;
-}
-.case dd {
-  margin: 0;
-  font: 300 clamp(19px, 1.75vw, 32px) / 1.22 var(--serif);
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  inset: 0;
+  display: block;
+  visibility: hidden;
+  background: var(--studio);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .portrait:hover img {
+  .picture:hover img {
     scale: 1.035;
   }
 }
 @media (max-width: 1100px) {
   .story {
     max-width: none;
+  }
+  .side {
+    grid-column: 1 / -1;
+    margin-bottom: 0.9em;
+  }
+  .quote {
+    grid-column: 1 / 9;
+  }
+  .note {
+    grid-column: 9 / 13;
   }
 }
 
@@ -457,31 +457,19 @@
   }
 }
 @media (max-width: 760px) {
-  .opening {
-    --voice: min(13.4vw, 9.6svh);
-    padding-top: calc(var(--header-height) + 4svh);
+  .statement {
+    padding-top: calc(var(--header-height) + 7svh);
+    font-size: 8.1vw;
+    line-height: 1.12;
   }
-  .drawn .line + .line {
-    margin-left: 0.5em;
-  }
-  .shown .line:first-child {
-    margin-right: 0.5em;
-  }
-  .sides p {
-    max-width: 15ch;
-  }
-  .seal {
-    height: 66px;
-  }
-  /* Too narrow for two columns of prose: her name crosses the seam, and the
-     paper takes the full width for the story. */
+  /* Too narrow for prose beside the portrait: her name crosses it instead. */
   .founder {
     --portrait: 60vw;
     --name: 19.6vw;
     grid-template-rows: none;
     grid-template-columns: 1fr 1fr;
-    column-gap: 0;
-    padding-top: 7svh;
+    column-gap: 6vw;
+    padding-top: 9svh;
   }
   .name {
     grid-area: 1 / 1 / 4 / -1;
@@ -506,41 +494,46 @@
     width: var(--portrait);
     margin-block: 0.14em;
   }
+  .seal {
+    height: 62px;
+  }
   .role {
     grid-row: 4;
-    margin: 20px var(--spine) 0;
+    margin: 30px 0 0;
   }
   .studioRole {
     grid-column: 1;
+    justify-self: start;
   }
   .galerieRole {
     grid-column: 2;
   }
   .story {
-    grid-column: 1 / -1;
-    justify-self: stretch;
-    padding-top: 1em;
-    margin: 0;
-    font-size: 17px;
-    color: inherit;
-    background: var(--sheet);
-    box-shadow: 0 0 0 100vmax var(--sheet);
-    clip-path: inset(0 -100vmax);
+    grid-row: 5;
+    margin: 0.7em 0 0;
+    font-size: 16px;
   }
   .studioStory {
-    grid-row: 5;
-    padding-top: 44px;
-    margin-top: 44px;
+    grid-column: 1;
   }
-  /* Overlap by a pixel so the studio's ground cannot show between them. */
   .galerieStory {
-    grid-row: 6;
-    padding-bottom: 48px;
-    margin-top: -1px;
+    grid-column: 2;
+    justify-self: start;
   }
-  .definition {
-    padding-block: 15svh 13svh;
-    font-size: 5.7vw;
+  .convictions {
+    padding-block: 12svh 9svh;
+  }
+  .belief {
+    display: block;
+    padding-block: 24px 28px;
+  }
+  .quote {
+    font-size: 8.4vw;
+  }
+  .note {
+    max-width: 34ch;
+    margin-top: 0.9em;
+    font-size: 16px;
   }
   .rhymes {
     --same: 12.2vw;
@@ -548,21 +541,13 @@
   .pair figcaption {
     font-size: 15px;
   }
-  .conviction {
-    --belief: 11.2vw;
-    display: block;
-    padding-block: 14svh 12svh;
+  .count {
+    font-size: min(64vw, 50svh);
   }
-  .belief .line:nth-child(2) {
-    margin-left: 0.9em;
+  .unit {
+    font-size: 8.4vw;
   }
-  .belief em.line {
-    margin-left: 3.4em;
-  }
-  .proof {
-    margin: 9vw calc(-1 * var(--gutter) + 12px) 0 9vw;
-  }
-  .case {
-    margin: 9vw 0 0;
+  .since {
+    font-size: 16px;
   }
 }

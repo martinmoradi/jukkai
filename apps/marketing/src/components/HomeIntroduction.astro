@@ -9,9 +9,40 @@ import reine from '#/assets/film/reine-doree.webp';
 import suspensions from '#/assets/film/suspensions-laiton.webp';
 import portrait from '#/assets/introduction/crystelle-ocre.webp';
 import Seal from '#/assets/jukkai-seal.svg';
-import kitchen from '#/assets/magazine/belle-epoque.webp';
 import banquette from '#/assets/studio/banquette.webp';
 import styles from '#/styles/home-introduction.module.css';
+
+/**
+ * What Jukkai is, in one sentence. Each word rises on its own, so the
+ * sentence wraps freely at any width; a no-break space keeps a pair together.
+ */
+const statement = [
+  {
+    text: 'Jukkai, c’est le studio d’architecture intérieure de Crystelle\u00A0Terrasson',
+  },
+  { text: 'et la galerie d’art dont elle a toujours rêvé,', dream: true },
+  { text: 'à la même\u00A0adresse.' },
+];
+
+/** One for each side of the house, and one that holds them together. */
+const convictions = [
+  {
+    side: 'Côté studio',
+    quote: ['Chaque contrainte est un terrain ', 'de jeu.'],
+    note: 'Un parquet à protéger dans la cuisine d’une maison des années\u00A030\u00A0? Un tapis, dessiné autour de l’îlot. En carreaux de ciment.',
+  },
+  {
+    side: 'Côté galerie',
+    quote: ['Ici, on ne ', 'chuchote pas.'],
+    note: 'Pas besoin de s’y connaître pour pousser la porte. Il suffit qu’un tableau vous ait fait faire demi-tour dans la rue. On regarde, on discute, on repart parfois avec un coup de cœur.',
+  },
+  {
+    side: 'Des deux côtés',
+    quote: ['Le même œil dessine les espaces et ', 'choisit les œuvres.'],
+    note: 'Démonstration en trois couleurs.',
+    next: true,
+  },
+];
 
 /**
  * The film's own pairs, held still: an interior on the studio's side of the
@@ -81,41 +112,19 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
   id='esprit'
   aria-labelledby='introduction-title'
   tabindex='-1'
-  data-header-tone='split'
   data-introduction>
-  <span class={styles.veil} aria-hidden='true' data-veil></span>
-
-  <div class={styles.opening}>
-    <h2 class={styles.voice} id='introduction-title'>
-      <span class={styles.drawn}>
-        <span class={styles.line}>
-          <span data-line>Les intérieurs,</span>
-        </span>{' '}
-        <span class={styles.line}>
-          <span data-line>je les dessine.</span>
-        </span>
-      </span>{' '}
-      <em class={styles.shown}>
-        <span class={styles.line}>
-          <span data-line>L’art,</span>
-        </span>{' '}
-        <span class={styles.line}>
-          <span data-line>je l’expose.</span>
-        </span>
-      </em>
-    </h2>
-    <div class={styles.sides}>
-      <p data-side>
-        <strong>Côté studio</strong>
-        Architecture d’intérieur, à&nbsp;Rennes et dans sa région.
-      </p>
-      <Seal class={styles.seal} aria-hidden='true' data-seal />
-      <p data-side>
-        <strong>Côté galerie</strong>
-        Peintures et sculptures, du mercredi au samedi.
-      </p>
-    </div>
-  </div>
+  <h2 class={styles.statement} id='introduction-title'>
+    {statement.map(({ text, dream }) => {
+      const words = text.split(' ').map((word) => (
+        <>
+          <span class={styles.word}>
+            <span data-word>{word}</span>
+          </span>{' '}
+        </>
+      ));
+      return dream ? <em>{words}</em> : words;
+    })}
+  </h2>
 
   <div class={styles.founder} data-founder>
     <h3 class={styles.name}>
@@ -126,15 +135,18 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
         <span data-last>Terrasson</span>
       </span>
     </h3>
-    <div class={styles.portrait} data-portrait>
-      <Image
-        src={portrait}
-        alt='Crystelle Terrasson, bras croisés et souriante, devant un mur ocre.'
-        widths={[360, 540, 720, 1080, 1440]}
-        sizes='(max-width: 760px) 62vw, 30vw'
-        width={1080}
-        loading='lazy'
-      />
+    <div class={styles.portrait}>
+      <div class={styles.picture} data-portrait>
+        <Image
+          src={portrait}
+          alt='Crystelle Terrasson, bras croisés et souriante, devant un mur ocre.'
+          widths={[360, 540, 720, 1080, 1440]}
+          sizes='(max-width: 760px) 62vw, 30vw'
+          width={1080}
+          loading='lazy'
+        />
+      </div>
+      <Seal class={styles.seal} aria-hidden='true' data-seal />
     </div>
     <p class:list={[styles.role, styles.studioRole]} data-reveal>
       Architecte d’intérieur
@@ -143,28 +155,48 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
       Fondatrice de Jukkai
     </p>
     <p class:list={[styles.story, styles.studioStory]} data-reveal>
-      Depuis trente ans, Crystelle dessine des intérieurs&nbsp;: des maisons,
-      des restaurants, des bureaux. D’un côté de la verrière, les plans de votre
-      futur intérieur.
+      Elle dessine des maisons, des restaurants, des bureaux. D’un côté de la
+      verrière, les plans de votre futur intérieur.
     </p>
     <p class:list={[styles.story, styles.galerieStory]} data-reveal>
-      Elle rêvait aussi d’un lieu où l’on entre sans projet. Juste parce qu’un
-      tableau vous a fait faire demi-tour dans la rue. De l’autre côté, les
+      Elle voulait aussi un lieu où l’on entre sans projet. De l’autre côté, les
       œuvres qu’elle aime.
     </p>
   </div>
 
-  <p class={styles.definition} data-definition>
-    <span>Jukkai, c’est son studio d’architecture intérieure</span>{' '}
-    <span>et sa galerie d’art, à&nbsp;la même adresse.</span>
-  </p>
-
-  <div class={styles.rhymes} data-rhymes>
-    <div class={styles.stage}>
-      <p class={styles.thesis}>
-        <span>Le même œil dessine les espaces</span>{' '}
-        <span>et choisit les œuvres.</span>
-      </p>
+  <div class={styles.convictions}>
+    <h3 class={styles.kicker} data-reveal>
+      Ses convictions
+    </h3>
+    <ol class={styles.beliefs}>
+      {convictions.map(({ side, quote: [plain, stressed], note, next }, i) => (
+        <li class={styles.belief} data-belief>
+          <p class={styles.side}>
+            <span>{String(i + 1).padStart(2, '0')}</span> {side}
+          </p>
+          <p class={styles.quote}>
+            <span data-quote>
+              {plain}
+              <em>{stressed}</em>
+            </span>
+          </p>
+          <p class={styles.note} data-note>
+            {note}
+            {next && (
+              <span class={styles.next} aria-hidden='true'>
+                ↓
+              </span>
+            )}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<div class={styles.seam} data-header-tone='split' data-seam>
+  <div class={styles.stage} data-stage>
+    <div class={styles.rhymes} data-rhymes>
+      <span class={styles.page} aria-hidden='true' data-page></span>
       <ol class={styles.pairs}>
         {rhymes.map(({ word, tint, interior, artwork }, index) => (
           <li class={styles.pair} style={{ '--tint': tint }} data-pair>
@@ -198,63 +230,25 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
         ))}
       </ol>
     </div>
+
+    <div class={styles.years} data-years>
+      <p class={styles.career}>
+        <span class={styles.count} data-count>
+          <span class={styles.window} data-window>
+            <span class={styles.digits} data-digits>
+              3<span data-zero>0</span>
+              <i class={styles.baseline} data-baseline></i>
+            </span>
+          </span>
+        </span>{' '}
+        <span class={styles.unit} data-unit>
+          ans de métier
+        </span>
+      </p>
+      <p class={styles.since} data-since>
+        Trente ans que Crystelle dessine des intérieurs. En voici quelques-uns.
+      </p>
+    </div>
+    <span class={styles.ink} aria-hidden='true' data-ink></span>
   </div>
-</section>
-<div class={styles.conviction} data-header-tone='dark' data-conviction>
-  <blockquote class={styles.belief}>
-    <p>
-      <span class={styles.line}>
-        <span data-line>Chaque contrainte</span>
-      </span>{' '}
-      <span class={styles.line}>
-        <span data-line>est un terrain</span>
-      </span>{' '}
-      <em class={styles.line}>
-        <span data-line>de jeu.</span>
-      </em>
-    </p>
-  </blockquote>
-  <figure class={styles.proof}>
-    <div class={styles.view}>
-      <div class={styles.room} data-room>
-        <Image
-          src={kitchen}
-          alt='Un tapis de carreaux de ciment longe l’îlot en noyer, face à la verrière.'
-          widths={[640, 960, 1440, 1800]}
-          sizes='(max-width: 760px) 92vw, 56vw'
-          width={1440}
-          loading='lazy'
-        />
-      </div>
-      <svg
-        class={styles.loop}
-        viewBox='0 0 310 134'
-        fill='none'
-        aria-hidden='true'
-        preserveAspectRatio='none'>
-        <path
-          data-loop
-          d='M253 11C156 -3 13 40 6 84C-2 137 185 142 267 96C348 50 292 -5 134 20C88 27 60 41 47 50'
-          stroke='currentColor'
-          stroke-linecap='round'
-          vector-effect='non-scaling-stroke'></path>
-      </svg>
-    </div>
-    <figcaption>
-      Une maison des années&nbsp;30. Photographie C.&nbsp;Ablain, architecte
-      T.&nbsp;Rocher.
-    </figcaption>
-  </figure>
-  <dl class={styles.case}>
-    <div data-reveal>
-      <dt>La contrainte</dt>
-      <dd>Protéger le parquet massif de la cuisine.</dd>
-    </div>
-    <div data-reveal>
-      <dt>Le jeu</dt>
-      <dd>
-        Un tapis, dessiné autour de l’îlot. En&nbsp;carreaux de&nbsp;ciment.
-      </dd>
-    </div>
-  </dl>
 </div>

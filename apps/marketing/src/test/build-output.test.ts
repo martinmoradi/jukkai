@@ -280,14 +280,21 @@ describe('published site', () => {
     const introduction = document.querySelector('#esprit')!;
     const clean = (element: Element) =>
       element.textContent.replace(/\s+/g, ' ').trim();
-    expect(introduction.getAttribute('data-header-tone')).toBe('split');
     expect(clean(introduction.querySelector('h2')!)).toBe(
-      'Les intérieurs, je les dessine. L’art, je l’expose.',
+      'Jukkai, c’est le studio d’architecture intérieure de Crystelle Terrasson et la galerie d’art dont elle a toujours rêvé, à la même adresse.',
     );
-    expect(clean(introduction)).toContain(
-      'Jukkai, c’est son studio d’architecture intérieure et sa galerie d’art, à la même adresse.',
-    );
-    const pairs = introduction.querySelectorAll('[data-pair]');
+    expect(
+      [...introduction.querySelectorAll('[data-belief]')].map((belief) =>
+        clean(belief.querySelector('[data-quote]')!),
+      ),
+    ).toEqual([
+      'Chaque contrainte est un terrain de jeu.',
+      'Ici, on ne chuchote pas.',
+      'Le même œil dessine les espaces et choisit les œuvres.',
+    ]);
+    const seam = document.querySelector('#esprit + [data-seam]')!;
+    expect(seam.getAttribute('data-header-tone')).toBe('split');
+    const pairs = seam.querySelectorAll('[data-pair]');
     expect(pairs).toHaveLength(3);
     expect([...pairs].map((pair) => clean(pair.querySelector('p')!))).toEqual([
       'le même bleu.',
@@ -298,11 +305,11 @@ describe('published site', () => {
       expect(pair.querySelectorAll('figure img[srcset]')).toHaveLength(2);
       expect(pair.querySelectorAll('figcaption')).toHaveLength(2);
     }
-    const conviction = document.querySelector('#esprit + [data-conviction]')!;
-    expect(clean(conviction.querySelector('blockquote')!)).toBe(
-      'Chaque contrainte est un terrain de jeu.',
-    );
-    expect(conviction.querySelectorAll('dl dt')).toHaveLength(2);
+    // Thirty years are Crystelle's own career, and lead into the studio.
+    const years = seam.querySelector('[data-years]')!;
+    expect(clean(years)).toContain('30 ans de métier');
+    expect(clean(years)).toContain('Crystelle');
+    expect(seam.nextElementSibling?.id).toBe('architecture');
     page.window.close();
   });
 
