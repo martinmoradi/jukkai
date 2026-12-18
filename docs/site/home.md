@@ -132,10 +132,17 @@ page falls into the zero. The quarter turn copies the reference; the
 numeral is smaller than before so the ring fits the screen. Both are the
 agent's choices, awaiting Martin's review.
 
+**Paragraph size, trial (2026-12-18).** Martin still found the paragraphs
+too big and bold. He pointed to a site whose text computes to 1.25vw on a
+1.875vw line, without being sure. The trial sets them in Frama Text
+Regular at that size and line height, never below 17px. This is close to
+the body copy under « Et chez vous ? » (1.3vw on 1.55). The snapshot
+caption shrinks to the same size.
+
 **Spacing (2026-12-18).** Martin found the distances uneven. On paper the
 introduction now uses three: a caption under its picture (`--hold`),
 things that belong together (`--step`), and one part of the story to the
-next (`--leap`). Paragraphs stay 0.9em apart. The charcoal around the
+next (`--leap`). Paragraphs sit one line apart. The charcoal around the
 title keeps its own symmetric spacing, described above.
 
 With reduced motion or without scripts, the badge shows its full ring and
