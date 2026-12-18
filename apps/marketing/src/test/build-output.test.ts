@@ -297,6 +297,24 @@ describe('published site', () => {
     expect(seam.getAttribute('data-header-tone')).toBe('split');
     const pairs = seam.querySelectorAll('[data-pair]');
     expect(pairs).toHaveLength(3);
+    const controls = [
+      ...seam.querySelectorAll<HTMLInputElement>(
+        'fieldset[aria-label] input[type="radio"]',
+      ),
+    ];
+    expect(controls.map((input) => input.value)).toEqual([
+      'bleu',
+      'or',
+      'rouge',
+    ]);
+    expect(controls.map((input) => input.checked)).toEqual([
+      true,
+      false,
+      false,
+    ]);
+    expect(
+      controls.map((input) => input.getAttribute('aria-controls')),
+    ).toEqual([...pairs].map((pair) => pair.id));
     expect([...pairs].map((pair) => clean(pair.querySelector('p')!))).toEqual([
       'le même bleu.',
       'le même or.',
@@ -307,10 +325,11 @@ describe('published site', () => {
       expect(pair.querySelectorAll('figcaption')).toHaveLength(2);
     }
     // Thirty years are Crystelle's own career, and lead into the studio.
-    const years = seam.querySelector('[data-years]')!;
+    const dive = seam.nextElementSibling!;
+    const years = dive.querySelector('[data-years]')!;
     expect(clean(years)).toContain('30 ans de métier');
     expect(clean(years)).toContain('Crystelle');
-    expect(seam.nextElementSibling?.id).toBe('architecture');
+    expect(dive.nextElementSibling?.id).toBe('architecture');
     page.window.close();
   });
 
