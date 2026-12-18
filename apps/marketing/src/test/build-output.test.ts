@@ -251,7 +251,7 @@ describe('published site', () => {
     expect(text).toContain('Crystelle Terrasson');
     expect(text).toContain('studio d’architecture intérieure');
     expect(text).toContain('galerie d’art');
-    expect(text).not.toContain('Studio Terrasson');
+    expect(text.match(/Studio Terrasson/g)).toHaveLength(1);
     const slides = document.querySelectorAll('#architecture [data-slide]');
     expect(slides).toHaveLength(7);
     const credits = document.querySelector('footer details')!;
@@ -280,9 +280,15 @@ describe('published site', () => {
     const introduction = document.querySelector('#about')!;
     const clean = (element: Element) =>
       element.textContent.replace(/\s+/g, ' ').trim();
-    expect(clean(introduction.querySelector('h2')!)).toBe(
-      'Le studio d’architecture intérieure de Crystelle Terrasson et la galerie d’art dont elle a toujours rêvé, à la même adresse.',
+    expect(clean(introduction.querySelector('.section-label')!)).toBe(
+      'Studio Terrasson devient Jukkai',
     );
+    expect(clean(introduction.querySelector('h2')!)).toBe(
+      'Le studio d’architecture intérieure de Crystelle Terrasson et la galerie d’art dont elle a toujours rêvé. À la même adresse.',
+    );
+    expect([...introduction.querySelectorAll('h2 em')].map(clean)).toEqual([
+      'rêvé',
+    ]);
     expect(
       [...introduction.querySelectorAll('[data-belief]')].map((belief) =>
         clean(belief.querySelector('[data-quote]')!),
