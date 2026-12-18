@@ -2,6 +2,8 @@ import type { gsap as Gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
+import { animateIntroduction } from './home-introduction';
+
 function smoothHomeScroll(gsap: typeof Gsap) {
   const lenis = new Lenis({
     // Let a wheel gesture cover 90% of its distance in about half a second.
@@ -61,6 +63,14 @@ export function animateHome(gsap: typeof Gsap) {
     '((min-width: 1024px) and (min-height: 600px) and (not (any-pointer: coarse)))';
   const frames = document.querySelectorAll('[data-art-frame]');
   const motion = '(prefers-reduced-motion: no-preference)';
+  // First, because its held stage changes the height of the page below.
+  media.add(
+    {
+      narrow: `(max-width: 760px) and ${motion}`,
+      wide: `(min-width: 761px) and ${motion}`,
+    },
+    ({ conditions }) => animateIntroduction(gsap, Boolean(conditions?.narrow)),
+  );
   media.add(motion, () => {
     // Leaving the film: the room sinks behind the page and its title parts.
     gsap
