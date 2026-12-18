@@ -53,10 +53,11 @@ over charcoal. At Martin's request the lift now ends as the caption comes
 into view, keeping the space below it steady. The crop stays fixed.
 
 Martin chose the everyday-life draft (A), then asked for a stronger, more
-readable paragraph. The new trial sets a short sentence introducing Laura in
-Frama Medium. A smaller paragraph in Frama Text turns to the Galerie and the
-pleasure of living with a painting. « Un même regard. » keeps the larger serif
-and answers « À la même adresse. ».
+readable paragraph. Martin pointed to Apple’s larger, heavier body copy.
+The trial uses Frama Medium for the introduction to Laura and for the
+paragraphs on both sides of the paired photographs. The first turns to
+the Galerie and the pleasure of living with a painting. « Un même regard. »
+keeps the larger serif and answers « À la même adresse. ».
 
 The next frame echoes the portrait's proportions with a studio detail on
 the left and an artwork on the right. Martin suggested trying charcoal
@@ -67,8 +68,8 @@ works featured in those interiors.
 Martin asked for the pairs to change on their own, without holding the
 scroll or asking visitors to choose a colour. The blue banquette and
 painted eyes give way to brass pendants and a gold chess queen, then to a
-red pendant and a red bulldog. The two sides enter from opposite directions
-while the words stay still. The sequence pauses off screen. With reduced
+red pendant and a red bulldog. The two sides enter from opposite directions.
+The sequence pauses off screen. With reduced
 motion or without scripts, the portrait and the blue pair stay still.
 
 After the pairs Martin wanted the range of work, clients and service area
@@ -76,12 +77,14 @@ to be clear. The draft keeps the restaurant example and describes the
 [studio's work](architecture/index.md) around Rennes. The furniture detail
 draws on the [old prestations page](../reference/studioterrasson/prestations/content.md).
 [Crystelle's UNAID qualification](architecture/missions.md) now appears in
-the account of the studio she founded in 2012. Her « 30 ans de métier »
-sit beside the text on wide screens and below it on smaller ones.
-Small photographs of Laura and Rio are an open idea for Martin to review.
+the account of the studio she founded in 2012. Martin asked to see the
+photographs of Laura and Rio in the page preview. The caption « Laura et
+Rio, chacun à son poste » is a proposal.
 
-The passage scrolls as far as needed to read the copy before the page falls into the
-stroke of the zero until its ink fills the screen. The project photographs
+At Martin’s request, « 30+ ans de métier » stands on its own below the
+photographs. The plus reflects his clarification that Crystelle’s career
+spans more than thirty years. The page falls into the stroke of the zero
+until its ink fills the screen. The project photographs
 follow immediately. « Le studio » sits in the opening of the collage on wide
 screens and over the photograph in the single-image layout. Martin pointed to a
 [years badge](https://markovskaia.ru/en/about/) and a
