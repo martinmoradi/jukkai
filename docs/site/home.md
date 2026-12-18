@@ -28,6 +28,13 @@ In this trial the film gives way to charcoal. The small title sits closer
 to the film, with the [oval seal](../../brand/marks/seal/README.md) upright
 in white between the two names. It shares the arrow’s vertical axis
 where the arrow is centred. On phones the arrow stays beside the byline.
+Martin asked for hairlines around the title that draw as the visitor scrolls,
+like those on [Selemen](https://selemen.liqium.com/index.html) (2026-12-18).
+One rises from the seal towards the arrow while two run from the names to the
+margins. They draw together once, in a second, when the title is 150px inside
+the screen. On phones a single rule opens from its centre below the title.
+The layout is the agent's proposal, awaiting Martin's review. An earlier rule
+beside the seal, on paper, had left him unconvinced.
 The title stays lit while the centred introduction brightens as the visitor
 scrolls. Martin chose a close-up of the banquette’s blue velvet to echo
 the painted eyes beside the Galerie. The coral reception stays in the
