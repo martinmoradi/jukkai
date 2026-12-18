@@ -107,19 +107,6 @@
   --surface: var(--ink);
   --foreground: var(--paper);
 }
-/* Over the introduction the separator continues as the seam between the
-   studio's ground and the Galerie's paper, so each button matches its side. */
-.header[data-tone='split'] .activities .button:first-child {
-  --surface: var(--ink);
-  --foreground: var(--paper);
-  --ground: var(--studio-ground);
-  --glass: color-mix(in srgb, var(--ground) 86%, white);
-  --tint: color-mix(in srgb, var(--glass) 76%, transparent);
-  --rim: rgb(255 255 255 / 22%);
-}
-.header[data-tone='split'] .activities::before {
-  opacity: 0;
-}
 .accessibleLabel {
   position: absolute;
   width: 1px;

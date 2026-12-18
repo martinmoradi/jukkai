@@ -292,49 +292,21 @@ describe('published site', () => {
     expect(clean(introduction.querySelector('figcaption')!)).toContain(
       'Crystelle Terrasson',
     );
-    expect(introduction.querySelector('figure img[srcset]')).not.toBeNull();
-    // The portrait is one photograph in two leaves: only one is described.
-    const leaves = [...introduction.querySelectorAll('[data-leaf] img')];
-    expect(leaves.map((leaf) => Boolean(leaf.getAttribute('alt')))).toEqual([
-      true,
-      false,
-    ]);
-    expect(clean(introduction.querySelector('blockquote')!)).toBe(
-      '« Mes couleurs sont le bleu, le violet et l’indigo. »',
-    );
-    const seam = document.querySelector('#about + [data-seam]')!;
-    expect(seam.getAttribute('data-header-tone')).toBe('split');
-    const pairs = seam.querySelectorAll('[data-pair]');
-    expect(pairs).toHaveLength(3);
-    const controls = [
-      ...seam.querySelectorAll<HTMLInputElement>(
-        'fieldset[aria-label] input[type="radio"]',
-      ),
-    ];
-    expect(controls.map((input) => input.value)).toEqual([
-      'bleu',
-      'or',
-      'rouge',
-    ]);
-    expect(controls.map((input) => input.checked)).toEqual([
-      true,
-      false,
-      false,
-    ]);
-    expect(
-      controls.map((input) => input.getAttribute('aria-controls')),
-    ).toEqual([...pairs].map((pair) => pair.id));
-    expect([...pairs].map((pair) => clean(pair.querySelector('p')!))).toEqual([
-      'le même bleu.',
-      'le même or.',
-      'le même rouge.',
-    ]);
-    for (const pair of pairs) {
-      expect(pair.querySelectorAll('figure img[srcset]')).toHaveLength(2);
-      expect(pair.querySelectorAll('figcaption')).toHaveLength(2);
+    const portraits = introduction.querySelectorAll('figure img');
+    expect(portraits).toHaveLength(1);
+    expect(portraits[0].getAttribute('alt')).toContain('Crystelle Terrasson');
+    expect(portraits[0].getAttribute('srcset')).toBeTruthy();
+
+    // The pairings illustrate the text without introducing a second carousel.
+    const pairs = introduction.querySelector('[data-pairs]')!;
+    expect(pairs.getAttribute('aria-hidden')).toBe('true');
+    expect(introduction.querySelector('input, button, [aria-live]')).toBeNull();
+    expect(pairs.children).toHaveLength(3);
+    for (const pair of pairs.children) {
+      expect(pair.querySelectorAll('img[alt=""][srcset]')).toHaveLength(2);
     }
     // Thirty years are Crystelle's own career, and lead into the studio.
-    const dive = seam.nextElementSibling!;
+    const dive = introduction.nextElementSibling!;
     const years = dive.querySelector('[data-years]')!;
     expect(clean(years)).toContain('30 ans de métier');
     expect(clean(years)).toContain('Crystelle');
