@@ -13,8 +13,9 @@ const all = <T extends Element = HTMLElement>(
  */
 export function animateIntroduction(gsap: typeof Gsap) {
   const root = document.querySelector<HTMLElement>('[data-introduction]');
+  const seam = document.querySelector<HTMLElement>('[data-seam]');
   const dive = document.querySelector<HTMLElement>('[data-dive]');
-  if (!root || !dive) return;
+  if (!root || !seam || !dive) return;
 
   // The hairlines leave the title together, once, at an even pace.
   gsap.fromTo(
@@ -34,11 +35,59 @@ export function animateIntroduction(gsap: typeof Gsap) {
 
   lightSentence(gsap, root);
 
-  // Keep the frame fixed against the change of paper. At its highest
-  // point the crop leaves a little space above Crystelle’s hair.
-  const portrait = root.querySelector<HTMLElement>('[data-portrait]')!;
+  animatePortrait(gsap, root.querySelector<HTMLElement>('[data-founder]')!);
+  const settlePairs = animatePairs(gsap, seam);
+  const settleYears = animateYears(gsap, dive);
+  return () => {
+    settlePairs();
+    settleYears();
+  };
+}
+
+/**
+ * The portrait's two leaves slide along the seam and lock into one picture
+ * as it reaches the middle of the screen, while the Galerie's paper rises
+ * behind it faster than the page.
+ */
+function animatePortrait(gsap: typeof Gsap, founder: HTMLElement) {
+  const portrait = founder.querySelector<HTMLElement>('[data-portrait]')!;
+  const [studio, gallery] = all(portrait, '[data-leaf]');
+  const slip = () => portrait.offsetHeight * 0.08;
+  const arrival = {
+    trigger: portrait,
+    start: 'top bottom',
+    end: 'center 62%',
+    scrub: true,
+    invalidateOnRefresh: true,
+  };
   gsap.fromTo(
-    portrait.querySelector('img'),
+    studio,
+    { y: slip },
+    { y: 0, ease: 'sine.out', scrollTrigger: arrival },
+  );
+  gsap.fromTo(
+    gallery,
+    { y: () => -slip() },
+    { y: 0, ease: 'sine.out', scrollTrigger: arrival },
+  );
+  gsap.fromTo(
+    founder,
+    { '--veil': 1 },
+    {
+      '--veil': 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: portrait,
+        start: 'top bottom',
+        end: 'top 15%',
+        scrub: true,
+      },
+    },
+  );
+  // Both photographs scale from the seam, so the leaves stay in register.
+  // At its highest point the crop leaves a little space above her hair.
+  gsap.fromTo(
+    all(portrait, 'img'),
     { yPercent: -5, scale: 1.052, transformOrigin: 'top center' },
     {
       yPercent: 0,
@@ -51,8 +100,180 @@ export function animateIntroduction(gsap: typeof Gsap) {
       },
     },
   );
+  // Her name and her words catch up with the picture.
+  for (const [query, lag] of [
+    ['[data-identity]', 28],
+    ['[data-voice]', 64],
+  ] as const) {
+    const line = founder.querySelector(query);
+    gsap.fromTo(
+      line,
+      { y: lag },
+      {
+        y: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: portrait,
+          start: 'bottom bottom',
+          end: 'bottom 62%',
+          scrub: true,
+        },
+      },
+    );
+  }
+}
 
-  return animateYears(gsap, dive);
+/**
+ * The first pair opens out of the seam as it scrolls in. Choosing a colour
+ * then crosses the pairs: the interior rises as the work comes down, and
+ * back the other way. Nothing here holds the scroll.
+ */
+function animatePairs(gsap: typeof Gsap, seam: HTMLElement) {
+  const stage = seam.querySelector<HTMLElement>('[data-pairs]')!;
+  const inputs = all<HTMLInputElement>(seam, 'input[type="radio"]');
+  const pairs = all(stage, '[data-pair]').map((pair) => ({
+    root: pair,
+    frames: all(pair, '[data-frame]'),
+    images: all(pair, '[data-frame] img'),
+    captions: all(pair, 'figcaption'),
+    same: pair.querySelector<HTMLElement>('[data-same]')!,
+    word: pair.querySelector<HTMLElement>('[data-word]')!,
+  }));
+  let current = Math.max(
+    0,
+    inputs.findIndex((input) => input.checked),
+  );
+  stage.dataset.crossing = '';
+  pairs.forEach(({ root }, index) => {
+    if (index !== current) root.style.visibility = 'hidden';
+  });
+
+  gsap
+    .timeline({
+      scrollTrigger: {
+        trigger: stage,
+        start: 'top 92%',
+        end: 'top 34%',
+        scrub: true,
+      },
+    })
+    .fromTo(
+      stage,
+      { '--open': 0 },
+      { '--open': 1, duration: 0.8, ease: 'power2.inOut' },
+      0,
+    )
+    .fromTo(
+      stage,
+      { '--zoom': 1.24 },
+      { '--zoom': 1, duration: 1, ease: 'power1.out' },
+      0,
+    )
+    .fromTo(
+      stage,
+      { '--rise': 0 },
+      { '--rise': 1, duration: 0.45, ease: 'power2.out' },
+      0.47,
+    )
+    .fromTo(
+      stage,
+      { '--rise-word': 0 },
+      { '--rise-word': 1, duration: 0.45, ease: 'power2.out' },
+      0.55,
+    )
+    .fromTo(
+      stage,
+      { '--captions': 0 },
+      { '--captions': 1, duration: 0.35, ease: 'none' },
+      0.6,
+    );
+
+  // The charcoal lingers below the pairs, then withdraws ahead of the page.
+  gsap.fromTo(
+    seam,
+    { '--hang': 1 },
+    {
+      '--hang': 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: seam,
+        start: 'bottom bottom',
+        end: 'bottom 60%',
+        scrub: true,
+      },
+    },
+  );
+
+  let crossing: gsap.core.Timeline | undefined;
+  const cross = () => {
+    const to = inputs.findIndex((input) => input.checked);
+    if (to < 0 || to === current) return;
+    // A second choice lands the first one before it leaves.
+    crossing?.progress(1);
+    const previous = pairs[current];
+    const next = pairs[to];
+    // Later colours arrive from below on the studio's side; earlier ones return.
+    const way = to > current ? 1 : -1;
+    const [rising, falling] = way > 0 ? [0, 1] : [1, 0];
+    current = to;
+    gsap.set(next.root, { visibility: 'visible', zIndex: 1 });
+    // « le même » stays in place: only its colour changes.
+    gsap.set(next.same, { visibility: 'hidden' });
+    crossing = gsap
+      .timeline({
+        defaults: { duration: 0.95, ease: 'power3.inOut' },
+        onComplete: () => {
+          previous.root.style.visibility = 'hidden';
+          // Each pair keeps its tint on its own element.
+          gsap.set(next.root, { clearProps: 'visibility,zIndex' });
+          for (const { root: _, ...parts } of [previous, next])
+            gsap.set(Object.values(parts).flat(), { clearProps: 'all' });
+          crossing = undefined;
+        },
+      })
+      .fromTo(
+        next.frames[rising],
+        { clipPath: 'inset(100% 0% 0% 0%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)' },
+        0,
+      )
+      .fromTo(
+        next.frames[falling],
+        { clipPath: 'inset(0% 0% 100% 0%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)' },
+        0,
+      )
+      .fromTo(next.images[rising], { yPercent: 16 }, { yPercent: 0 }, 0)
+      .fromTo(next.images[falling], { yPercent: -16 }, { yPercent: 0 }, 0)
+      .to(previous.images[rising], { yPercent: -12 }, 0)
+      .to(previous.images[falling], { yPercent: 12 }, 0)
+      .to(
+        previous.word,
+        { yPercent: -135 * way, duration: 0.45, ease: 'power2.in' },
+        0,
+      )
+      .fromTo(
+        next.word,
+        { yPercent: 135 * way },
+        { yPercent: 0, duration: 0.6, ease: 'power3.out' },
+        0.36,
+      )
+      .to(previous.captions, { opacity: 0, duration: 0.25, ease: 'none' }, 0)
+      .fromTo(
+        next.captions,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.4, ease: 'none' },
+        0.5,
+      );
+  };
+  inputs.forEach((input) => input.addEventListener('change', cross));
+
+  return () => {
+    inputs.forEach((input) => input.removeEventListener('change', cross));
+    crossing?.progress(1).kill();
+    pairs.forEach(({ root }) => root.style.removeProperty('visibility'));
+    delete stage.dataset.crossing;
+  };
 }
 
 // Keep the furthest point read even when matchMedia rebuilds the timeline.

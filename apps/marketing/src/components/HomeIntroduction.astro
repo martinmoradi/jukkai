@@ -79,6 +79,7 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
   id='about'
   aria-labelledby='introduction-title'
   tabindex='-1'
+  data-header-tone='split'
   data-introduction>
   <div class={styles.opening} data-header-tone='dark' data-opening>
     <p class:list={['section-label', styles.transition]} data-transition>
@@ -122,33 +123,44 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
     </h2>
   </div>
 
-  <div class={styles.founder}>
+  <div class={styles.founder} data-founder>
     <figure class={styles.picture}>
       <div class={styles.portrait} data-portrait>
-        <Image
-          src={portrait}
-          alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
-          widths={[640, 960, 1200, 1440, 1920]}
-          sizes='(max-width: 760px) 92vw, min(52vw, 1040px)'
-          width={1440}
-          loading='lazy'
-        />
+        {/* One photograph in two leaves, so each side can move on its own. */}
+        <span class={styles.leaf} data-leaf>
+          <Image
+            src={portrait}
+            alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
+            widths={[640, 960, 1200, 1440, 1920, 2400]}
+            sizes='(max-width: 1100px) 92vw, min(62vw, 98vh)'
+            width={1440}
+            loading='lazy'
+          />
+        </span>
+        <span class={styles.leaf} data-leaf aria-hidden='true'>
+          <Image
+            src={portrait}
+            alt=''
+            widths={[640, 960, 1200, 1440, 1920, 2400]}
+            sizes='(max-width: 1100px) 92vw, min(62vw, 98vh)'
+            width={1440}
+            loading='lazy'
+          />
+        </span>
       </div>
-      <figcaption class={styles.identity}>
+      <figcaption class={styles.identity} data-identity>
         Crystelle Terrasson
         <span>Architecte d’intérieur et fondatrice de Jukkai</span>
       </figcaption>
     </figure>
-    <div class={styles.story}>
-      <h3 class={styles.lead}>
-        «&nbsp;Mes couleurs sont le&nbsp;bleu, le&nbsp;violet et{' '}
-        <em>l’indigo</em>.&nbsp;»
-      </h3>
+    <blockquote class={styles.voice} data-voice>
       <p>
-        Au Capri, à Fougères, le soleil découpe une bande de bleu sur le velours
-        d’une banquette. À la galerie, ce bleu vous regarde droit dans les yeux.
+        «&nbsp;Mes couleurs sont{' '}
+        <span style='--tint: #2c6fb3'>le&nbsp;bleu</span>,{' '}
+        <span style='--tint: #7a4aa6'>le&nbsp;violet</span> et{' '}
+        <em style='--tint: #35307f'>l’indigo</em>.&nbsp;»
       </p>
-    </div>
+    </blockquote>
   </div>
 </section>
 <div class={styles.rhymes} data-header-tone='split' data-seam>
@@ -166,7 +178,7 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
       </label>
     ))}
   </fieldset>
-  <div class={styles.pairs} aria-live='polite'>
+  <div class={styles.pairs} aria-live='polite' data-pairs>
     {rhymes.map(({ word, tint, interior, artwork }) => (
       <div
         class={styles.pair}
@@ -175,7 +187,7 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
         data-pair={word}>
         {[interior, artwork].map(({ image, line, alt, focus }) => (
           <figure>
-            <div class={styles.frame}>
+            <div class={styles.frame} data-frame>
               <Image
                 src={image}
                 alt={alt}
@@ -190,7 +202,12 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
           </figure>
         ))}
         <p class={styles.same}>
-          <span>le même</span> <em>{word}.</em>
+          <span>
+            <span data-same>le même</span>
+          </span>{' '}
+          <em>
+            <span data-word>{word}.</span>
+          </em>
         </p>
       </div>
     ))}
