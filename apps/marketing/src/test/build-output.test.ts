@@ -297,6 +297,11 @@ describe('published site', () => {
     expect(portraits[0].getAttribute('alt')).toContain('Crystelle Terrasson');
     expect(portraits[0].getAttribute('srcset')).toBeTruthy();
 
+    const team = clean(introduction.querySelector('[data-founder] + p')!);
+    expect(team).toContain('Laura Corbel');
+    expect(team).toContain('architectes d’intérieur diplômées');
+    expect(team).toContain('la Galerie');
+
     // The pairings illustrate the text without introducing a second carousel.
     const pairs = introduction.querySelector('[data-pairs]')!;
     expect(pairs.getAttribute('aria-hidden')).toBe('true');
@@ -309,8 +314,11 @@ describe('published site', () => {
     const dive = introduction.nextElementSibling!;
     const years = dive.querySelector('[data-years]')!;
     expect(clean(years)).toContain('30 ans de métier');
-    expect(clean(years)).toContain('Crystelle');
-    expect(dive.nextElementSibling?.id).toBe('architecture');
+    expect(clean(years)).toContain('Crystelle Terrasson');
+    expect(clean(years)).toContain('Membre qualifiée de l’UNAID');
+    const studio = dive.nextElementSibling!;
+    expect(studio.id).toBe('architecture');
+    expect(studio.querySelector('h2 + [data-projects]')).not.toBeNull();
     page.window.close();
   });
 
