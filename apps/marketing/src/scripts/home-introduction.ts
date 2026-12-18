@@ -16,6 +16,22 @@ export function animateIntroduction(gsap: typeof Gsap) {
   const seam = document.querySelector<HTMLElement>('[data-seam]');
   if (!root || !seam) return;
 
+  // The hairlines leave the title together, once, at an even pace.
+  gsap.fromTo(
+    root.querySelector('[data-opening]'),
+    { '--drawn': 0 },
+    {
+      '--drawn': 1,
+      duration: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: root.querySelector('[data-transition]'),
+        start: 'bottom bottom-=150',
+        once: true,
+      },
+    },
+  );
+
   // Light follows the reading order. The arrow and direct fragment both
   // land on the fully lit sentence, without pinning the page.
   const title = root.querySelector('h2')!;

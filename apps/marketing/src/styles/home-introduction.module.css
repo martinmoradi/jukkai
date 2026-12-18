@@ -29,31 +29,87 @@
   letter-spacing: 0.08em;
 }
 
-/* The seal and the change of name stay lit above the introduction. */
+/* The seal and the change of name stay lit above the introduction. The outer
+   rows centre them, and give the upright hairline its height. */
 .opening {
+  --hairline: rgb(255 247 230 / 32%);
+  --clear: clamp(12px, 1.35vw, 22px);
   display: grid;
-  align-content: center;
+  grid-template-rows:
+    calc(var(--header-height) + 2svh) minmax(0, 1fr) auto auto
+    minmax(0, 1fr) 20svh;
   justify-items: center;
   min-height: min(100svh, 93vw);
-  padding: calc(var(--header-height) + 2svh) var(--gutter) 20svh;
+  padding-inline: var(--gutter);
   color: var(--on-studio);
   text-align: center;
   background: var(--ink);
 }
+/* Hairlines leave the title: one rises from the seal towards the hero's arrow,
+   the others run from the two names to the margins. */
+.opening::before,
+.transition span:first-child::before,
+.transition span:last-child::after {
+  content: '';
+  background: var(--hairline);
+}
+.opening::before {
+  position: relative;
+  left: 50%;
+  grid-row: 1 / 3;
+  justify-self: start;
+  width: 1px;
+  margin-bottom: var(--clear);
+  transform: scaleY(var(--drawn, 1));
+  transform-origin: bottom;
+  /* Fall on the same pixels as the header's separator. */
+  translate: -50% 0;
+}
+.transition span:first-child::before,
+.transition span:last-child::after {
+  flex: 1;
+  height: 1px;
+  transform: scaleX(var(--drawn, 1));
+  transform-origin: right;
+}
+.transition span:last-child::after {
+  transform-origin: left;
+}
 .transition {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
+  grid-row: 3;
   column-gap: clamp(6px, 1.35vw, 22px);
   align-items: center;
   width: 100%;
   margin-bottom: clamp(30px, 5svh, 64px);
   color: var(--ivory);
 }
+.transition span {
+  display: flex;
+  gap: var(--clear);
+  align-items: center;
+}
 .transition span:first-child {
+  justify-content: end;
   text-align: right;
 }
 .transition span:last-child {
   text-align: left;
+}
+/* The names leave no room beside them on phones, so the rule passes below. */
+@media (max-width: 540px) {
+  .transition {
+    position: relative;
+  }
+  .transition span:first-child::before,
+  .transition span:last-child::after {
+    position: absolute;
+    inset: calc(100% + var(--clear)) 50% auto 0;
+  }
+  .transition span:last-child::after {
+    inset-inline: 50% 0;
+  }
 }
 .transition::before {
   grid-area: 1 / 2;
@@ -70,6 +126,7 @@
 .statement {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-row: 4;
   justify-items: center;
   width: min(13.6em, 100%);
   font: 200 clamp(29px, min(5.1vw, 8.85svh), 104px) / 1.16 var(--serif);
