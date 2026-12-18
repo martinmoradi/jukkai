@@ -221,10 +221,6 @@
 .story {
   margin-top: var(--leap);
 }
-/* Wide screens break where the sense does. */
-.line {
-  display: block;
-}
 .gaze {
   margin-block: var(--leap) var(--step);
   font: 200 clamp(42px, min(6.6vw, 10svh), 128px) / 1.1 var(--serif);
@@ -428,20 +424,5 @@
   }
   .gaze {
     font-size: 10vw;
-  }
-  .story,
-  .practiceCopy {
-    max-width: 21em;
-  }
-  .line {
-    display: inline;
-  }
-  /* The three kinds of project keep a line each. */
-  .range .line {
-    display: block;
-  }
-  /* Too many lines to balance on a phone, so at least avoid a stray last one. */
-  .story {
-    text-wrap: pretty;
   }
 }
