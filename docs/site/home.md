@@ -42,9 +42,16 @@ the portrait, preferred the Galerie portrait to the ochre one, disliked the
 portrait in the middle with her name sliding out from under it, and noted
 that the two paragraphs read out of order.
 
-The sentence is now centred on a screen of its own, under the
+The sentence is now centred under the
 [oval seal](../../brand/marks/seal/README.md), which stands where « Jukkai,
-c'est » was. The seal is still a proposal. A small photograph follows each
+c'est » was. The seal is still a proposal. Martin then brought the sentence
+up close under the hero, and asked to try a line of continuity because the
+paper felt empty (2026-12-18): the header's separator and the hero's arrow
+already share the page's centre, so a hairline now comes down from the foot
+of the hero to the seal, which stands upright on a rule running to both edges
+of the screen. This is a trial awaiting his review. On phones the arrow sits
+to the right and the header has no separator, so the hairline continues
+nothing there. A small photograph follows each
 thing the sentence names: the coral reception after « Le studio », the blue
 bear after « la galerie d'art », and the Galerie room before « à la même
 adresse ». They are decorative and carry no claim. Her name then stands
