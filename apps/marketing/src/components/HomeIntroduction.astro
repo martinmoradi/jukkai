@@ -7,7 +7,9 @@ import laque from '#/assets/film/laque-rouge.webp';
 import regard from '#/assets/film/portrait-bleu.webp';
 import reine from '#/assets/film/reine-doree.webp';
 import suspensions from '#/assets/film/suspensions-laiton.webp';
+import laura from '#/assets/laura-soleil.webp';
 import portrait from '#/assets/magazine/crystelle-galerie.webp';
+import rio from '#/assets/magazine/rio-chair.webp';
 import banquette from '#/assets/studio/banquette.webp';
 import styles from '#/styles/home-introduction.module.css';
 
@@ -163,6 +165,31 @@ const sizesFor = ({ width, height }: ImageMetadata) => {
           Membre qualifiée de l’UNAID, Crystelle Terrasson a fondé son studio
           en&nbsp;2012.
         </p>
+        <figure class={styles.team}>
+          <div>
+            <Image
+              src={laura}
+              alt='Laura Corbel, souriante, dans la lumière du soleil.'
+              widths={[120, 180, 240, 360, 540]}
+              sizes='clamp(min(26vw, 120px), 9vw, 180px)'
+              width={360}
+              loading='lazy'
+            />
+            <Image
+              src={rio}
+              alt='Rio, le chien du studio, endormi dans un fauteuil noir.'
+              widths={[96, 144, 192, 288, 432]}
+              sizes='clamp(min(21vw, 96px), 7vw, 144px)'
+              width={288}
+              loading='lazy'
+            />
+          </div>
+          <figcaption>
+            Laura et Rio,
+            <br />
+            <em>chacun à son poste</em>
+          </figcaption>
+        </figure>
       </div>
       <p class={styles.career}>
         <span class={styles.accessible}>Crystelle Terrasson, </span>
