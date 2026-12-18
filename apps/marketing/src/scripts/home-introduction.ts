@@ -7,9 +7,8 @@ const all = <T extends Element = HTMLElement>(
 ) => [...root.querySelectorAll<T>(query)];
 
 /**
- * The introduction is complete without this: every state set here is where an
- * element comes from, never where it rests. Call inside a gsap.matchMedia
- * context, which reverts the tweens; the returned function undoes the rest.
+ * The static page shows the whole portrait and the blue pair. The enclosing
+ * gsap.matchMedia context restores them when reduced motion is enabled.
  */
 export function animateIntroduction(gsap: typeof Gsap) {
   const root = document.querySelector<HTMLElement>('[data-introduction]');
@@ -52,7 +51,46 @@ export function animateIntroduction(gsap: typeof Gsap) {
     },
   );
 
+  animatePairs(gsap, root.querySelector<HTMLElement>('[data-pairs]')!);
   return animateYears(gsap, dive);
+}
+
+/** Uncover the studio from below and the artwork from above. Only the
+ * incoming photographs move, leaving the previous pair intact underneath. */
+function animatePairs(gsap: typeof Gsap, stage: HTMLElement) {
+  const pairs = all(stage, '[data-pair]');
+  const sequence = gsap.timeline({
+    repeat: -1,
+    scrollTrigger: {
+      trigger: stage,
+      start: 'top bottom',
+      end: 'bottom top',
+      toggleActions: 'play pause resume pause',
+    },
+  });
+
+  pairs.forEach((current, index) => {
+    const next = pairs[(index + 1) % pairs.length];
+    sequence
+      .set(next, { visibility: 'visible', zIndex: 1 }, '+=2.8')
+      .fromTo(
+        all(next, 'img'),
+        {
+          clipPath: (side: number) =>
+            side ? 'inset(0% 0% 90% 0%)' : 'inset(90% 0% 0% 0%)',
+          yPercent: (side: number) => (side ? -10 : 10),
+        },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          yPercent: 0,
+          duration: 1.5,
+          ease: 'power2.inOut',
+          immediateRender: false,
+        },
+      )
+      .set(current, { visibility: 'hidden' })
+      .set(next, { zIndex: 0 });
+  });
 }
 
 // Keep the furthest point read even when matchMedia rebuilds the timeline.
