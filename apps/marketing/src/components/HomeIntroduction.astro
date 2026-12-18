@@ -8,7 +8,6 @@ import regard from '#/assets/film/portrait-bleu.webp';
 import reine from '#/assets/film/reine-doree.webp';
 import suspensions from '#/assets/film/suspensions-laiton.webp';
 import portrait from '#/assets/magazine/crystelle-galerie.webp';
-import accueil from '#/assets/studio/accueil-corail.webp';
 import banquette from '#/assets/studio/banquette.webp';
 import styles from '#/styles/home-introduction.module.css';
 
@@ -111,11 +110,11 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
         <span data-light>d’architecture intérieure</span>{' '}
         <span class={styles.cut} data-light data-cut='studio'>
           <Image
-            src={accueil}
+            src={portrait}
             alt=''
-            widths={[160, 240, 360, 480, 720, 960]}
-            sizes='(max-width: 760px) 27vw, min(19vw, 380px)'
-            width={480}
+            widths={[960, 1440, 1920, 2400]}
+            sizes='(max-width: 760px) 200vw, min(140vw, 2400px)'
+            width={2400}
             loading='lazy'
           />
         </span>{' '}
