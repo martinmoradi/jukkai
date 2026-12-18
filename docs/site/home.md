@@ -25,7 +25,7 @@ This version is the agent's second pass, awaiting Martin's review. Martin found
 the first one, split down the middle from end to end, too long and overbearing
 for what it said (2026-12-18). He kept the idea of the split and asked for her
 values and experience, and for a gentler path from the film to the projects.
-`#esprit` is now written on the Galerie's paper, and the studio's dark ground
+`#about` is now written on the Galerie's paper, and the studio's dark ground
 only appears where photographs meet on a seam.
 
 It opens with one sentence that says what Jukkai is: Crystelle's studio and
@@ -117,7 +117,7 @@ The type scales with the viewport so the lower title shares a baseline with
 the byline. On phones up to 540px wide, the byline has its own row. The place
 is written as part of the name (« Jukkai by Crystelle Terrasson, à Châteaugiron… »)
 because on its own it read as a caption for the project in the picture.
-The title stays unlinked. The circular arrow links to the introduction (`#esprit`).
+The title stays unlinked. The circular arrow links to the introduction (`#about`).
 At rest, both rings stay still while a glint of gold runs down the arrow.
 On hover or keyboard focus the outer ring opens slightly and the arrow dips.
 Both rings stay transparent so the photograph remains visible through them.
