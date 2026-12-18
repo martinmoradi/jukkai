@@ -34,17 +34,15 @@
    under the house stamp, with photographs set between its words. */
 .opening {
   display: grid;
-  align-content: center;
   justify-items: center;
-  min-height: 100svh;
-  padding: calc(var(--header-height) + clamp(36px, 6svh, 90px)) var(--gutter)
-    clamp(36px, 6svh, 90px);
+  padding: calc(var(--header-height) + 16px) var(--gutter)
+    clamp(64px, 12svh, 150px);
   text-align: center;
 }
 .seal {
   width: auto;
   height: clamp(58px, 5.4vw, 104px);
-  margin-bottom: clamp(26px, 4.6svh, 60px);
+  margin-bottom: 20px;
   color: var(--accent);
   rotate: -6deg;
 }
@@ -444,9 +442,6 @@
   }
 }
 @media (max-width: 760px) {
-  .opening {
-    min-height: 88svh;
-  }
   .statement {
     font-size: 8.6vw;
     line-height: 1.18;

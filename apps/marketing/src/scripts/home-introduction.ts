@@ -21,7 +21,7 @@ export function animateIntroduction(gsap: typeof Gsap) {
   const cuts = all(root, '[data-cut]');
   gsap
     .timeline({
-      scrollTrigger: { trigger: root, start: 'top 58%', once: true },
+      scrollTrigger: { trigger: root, start: 'top 94%', once: true },
     })
     .from(root.querySelector('[data-seal]'), {
       scale: 1.9,
@@ -62,7 +62,7 @@ export function animateIntroduction(gsap: typeof Gsap) {
   const image = portrait.querySelector('img');
   gsap
     .timeline({
-      scrollTrigger: { trigger: founder, start: 'top 70%', once: true },
+      scrollTrigger: { trigger: founder, start: 'top 90%', once: true },
     })
     .from(all(founder, '[data-name]'), {
       y: 44,
