@@ -46,36 +46,28 @@ comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/RE
 « À la même adresse. » closes on its own line after a small gap. The full text is lit
 on arrival at `#about`, with reduced motion or without scripts.
 
-**Portrait trial (2026-12-18).** The portrait starts as far below the sentence
-as the sentence sits from the hero, keeping the space Martin chose. Martin
-suggested trying a photograph across the two backgrounds. The charcoal
-continues behind the top third of the Galerie portrait from the
-[Contact page](contact.md), ending below Crystelle’s face. The photograph
-stays still. Her name and roles sit in its caption. « Elle voulait aussi un
-lieu où l’on entre sans projet » opens a short passage on paper beside the
-photograph, underneath on phones. The layout and French are proposals.
+**Portrait and colours trial (2026-12-18).** The portrait starts as far
+below the sentence as the sentence sits from the hero, keeping the space
+Martin chose. He liked the overlap and asked for parallax. The charcoal
+continues behind the top third of the [Galerie portrait](contact.md),
+ending below Crystelle’s face. The frame stays still while the photograph
+drifts slightly inside it. Her name and roles sit in its caption.
 
-Three convictions follow, as a ruled list. The studio's is the
-[philosophy line](../strategy/foundation.md#11-voice-and-public-french), with
-the cement tiles drawn around the island at
-[Belle Époque](../reference/studioterrasson/particulier--belle-epoque/content.md#text-content)
-as its example. The Galerie's is « Ici, on ne chuchote pas », from the printed
-ads, with a note that nobody needs to know about art to push the door. The
-third is the [vision](../strategy/foundation.md#10-proof-bank) (« Le même œil
-dessine les espaces et choisit les œuvres »), and the page shows it instead of
-explaining it.
+« Mes couleurs sont le bleu, le violet et l’indigo » is Crystelle’s line
+from the [Studio Terrasson homepage](../reference/studioterrasson/home/content.md#L89).
+Its use here and the words connecting Le Capri to the painted eyes are
+proposals. The passage sits on paper beside the photograph, underneath on
+phones. Martin wants the numbered convictions removed, with their ideas
+revisited near the relevant subjects.
 
-Three pairs are then held in place on screen while the visitor scrolls, on a
-ground split for as long as they last. Each sets an interior beside a work
-from the Galerie, joined by a colour: the blue of the banquette and of the
-painted eyes, the gold of brass pendants and of a chess queen, the red of a
-lacquered pendant and of a bulldog. They are the film's own pairs. They
-illustrate the vision and make no claim about past projects. The captions name
-what is seen, without titles, artists or prices.
-The blue pair now repeats the introduction. Revisit it when reviewing
-this part of the page.
+Martin asked for a shorter passage through the paired photographs, without
+holding the scroll. The blue banquette and the painted eyes from the
+introduction meet on the split ground. Visitors can choose gold (brass
+pendants and a chess queen) or red (a lacquered pendant and a bulldog) in
+the same space. The pairs suggest how Crystelle sees interiors and art,
+without claiming that the works featured in those projects.
 
-The seam then closes on « 30 ans de métier », set large in the studio's ink
+A separate passage opens on « 30 ans de métier », set large in the studio's ink
 and attributed to Crystelle. As the visitor scrolls, the page falls into the
 stroke of the zero until its ink fills the screen. That ink is the studio's
 ground, and « Le studio » is already in place beneath it. Martin pointed to a
@@ -83,9 +75,9 @@ ground, and « Le studio » is already in place beneath it. Martin pointed to a
 [numeral that leads into projects](https://selemen.liqium.com/index.html) as
 references.
 
-All the words and photographs are present without scripts. Reduced motion
-shows the three pairs one after the other, then the thirty years, then the
-studio. The French is a draft for Crystelle. `magazine/le-capri.webp` and
+The colour choices work without scripts and with reduced motion. In both
+cases the portrait stays still and the thirty years lead into the studio
+without a zoom. The French is a draft for Crystelle. `magazine/le-capri.webp` and
 `magazine/belle-epoque.webp` are no longer used by the homepage introduction.
 
 **Studio and Galerie in review.** The studio passage connects home and workplace examples to the choice between
@@ -135,8 +127,8 @@ section until its page exists. The call link stays in place through the Galerie
 passage. The header has no background. The logo, without its byline, shows
 the negative of what passes behind it; each button carries its own glass, light or
 dark to suit the section. Over the pairs each activity's button takes the
-tone of its own side, and the buttons change with the ground as the seam
-closes and the ink spreads. Revisit a menu when projects and professional spaces have destinations.
+tone of its own side. Both return to paper below the photographs and
+change together as the zero fills the screen. Revisit a menu when projects and professional spaces have destinations.
 
 On wide screens without touch input, the preview uses Lenis to ease wheel
 scrolling over a longer glide while preserving the distance of each gesture.
