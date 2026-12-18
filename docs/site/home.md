@@ -46,45 +46,27 @@ comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/RE
 « À la même adresse. » closes on its own line after a small gap. The full text is lit
 on arrival at `#about`, with reduced motion or without scripts.
 
-**Portrait and colours trial (2026-12-18).** The portrait starts as far
-below the sentence as the sentence sits from the hero, keeping the space
-Martin chose. He liked the overlap and asked for parallax. He then found
-the text beside the portrait generic and the portrait boxed in, and the
-dark half behind the pairs odd once it no longer moved.
+**Portrait and colours in review (2026-12-18).** Martin asked for the whole
+[Galerie portrait](contact.md) to carry the visitor from charcoal to paper.
+The vertical split and the two moving halves are gone. The photograph and
+caption move together, a little slower than the page. The full composition
+stays fixed inside the frame as the horizontal edge passes behind it.
 
-**One seam (agent's proposal, awaiting Martin's review).** Below the
-sentence the page opens along its centre line, the one the header's
-separator and the seal's hairline already draw. The studio's charcoal
-continues on the left and the Galerie's paper begins on the right. This
-split ground now runs from the portrait to the end of the pairs, so the
-charcoal no longer returns as a separate block.
+In this proposal, « Un même regard. » answers « À la même adresse. ».
+Crystelle sits on the left of the photograph, a painted face on the right.
+The next frame repeats those proportions with a studio detail on the left
+(« Les lieux qu’elle dessine ») and a work from the Galerie on the right
+(« Les œuvres qu’elle choisit »). These are visual associations. They make
+no claim that the works featured in those interiors. The French is a draft
+for Crystelle. Martin wants the numbered convictions removed, with their
+ideas revisited near the relevant subjects.
 
-The [Galerie portrait](contact.md) sits across the seam: Crystelle on the
-studio's side, the works on the Galerie's. It is one photograph in two
-halves. As it scrolls in, her half rises and the works come down until
-they lock into one picture near the middle of the screen. The paper rises
-behind it faster than the page and stops below her face, where the
-charcoal used to end. The photograph still drifts slightly inside its frame.
-
-Her name and roles sit under the portrait on the studio's side. On the
-Galerie's side, « Mes couleurs sont le bleu, le violet et l’indigo » is
-Crystelle's line from the
-[Studio Terrasson homepage](../reference/studioterrasson/home/content.md#L89),
-with each colour set in its own tint. Using her line here is a proposal.
-The sentence connecting Le Capri to the painted eyes is gone: the captions
-of the blue pair already say it. Martin wants the numbered convictions
-removed, with their ideas revisited near the relevant subjects.
-
-Martin asked for a shorter passage through the paired photographs, without
-holding the scroll. The blue banquette and the painted eyes from the
-introduction open out of the seam as they scroll in. Visitors can choose
-gold (brass pendants and a chess queen) or red (a lacquered pendant and a
-bulldog) in the same space. Choosing a colour brings back the crossing
-Martin liked: the interior rises as the work comes down, and the colour
-word changes behind « le même ». It plays once per choice and never holds
-the page. The pairs suggest how Crystelle sees interiors and art, without
-claiming that the works featured in those projects. Her line names blue,
-violet and indigo while the pairs show blue, gold and red: an open point.
+Martin asked for the pairs to change on their own, without holding the
+scroll or asking visitors to choose a colour. The blue banquette and
+painted eyes give way to brass pendants and a gold chess queen, then to a
+red pendant and a red bulldog. The two sides enter from opposite directions
+while the words stay still. The sequence pauses off screen. With reduced
+motion or without scripts, the portrait and the blue pair stay still.
 
 A separate passage opens on « 30 ans de métier », set large in the studio's ink
 and attributed to Crystelle. As the visitor scrolls, the page falls into the
@@ -94,9 +76,8 @@ ground, and « Le studio » is already in place beneath it. Martin pointed to a
 [numeral that leads into projects](https://selemen.liqium.com/index.html) as
 references.
 
-The colour choices work without scripts and with reduced motion. In both
-cases the portrait is whole and still, the pairs change at once, and the
-thirty years lead into the studio without a zoom. The French is a draft for Crystelle. `magazine/le-capri.webp` and
+With reduced motion or without scripts, the thirty years lead into the
+studio without a zoom. `magazine/le-capri.webp` and
 `magazine/belle-epoque.webp` are no longer used by the homepage introduction.
 
 **Studio and Galerie in review.** The studio passage connects home and workplace examples to the choice between
@@ -145,9 +126,9 @@ and uses shorter labels on small screens. The studio leads to the homepage
 section until its page exists. The call link stays in place through the Galerie
 passage. The header has no background. The logo, without its byline, shows
 the negative of what passes behind it; each button carries its own glass, light or
-dark to suit the section. From the portrait to the end of the pairs each
-activity's button takes the tone of its own side. Both return to paper
-below the photographs and change together as the zero fills the screen. Revisit a menu when projects and professional spaces have destinations.
+dark to suit the section. The buttons change together when the charcoal
+gives way to paper behind the portrait, then again as the zero fills the
+screen. Revisit a menu when projects and professional spaces have destinations.
 
 On wide screens without touch input, the preview uses Lenis to ease wheel
 scrolling over a longer glide while preserving the distance of each gesture.
