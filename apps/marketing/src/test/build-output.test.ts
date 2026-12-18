@@ -274,6 +274,38 @@ describe('published site', () => {
     page.window.close();
   });
 
+  it('introduces Jukkai in full before any script runs', async () => {
+    const page = new JSDOM(await published('index.html'));
+    const document = page.window.document;
+    const introduction = document.querySelector('#esprit')!;
+    const clean = (element: Element) =>
+      element.textContent.replace(/\s+/g, ' ').trim();
+    expect(introduction.getAttribute('data-header-tone')).toBe('split');
+    expect(clean(introduction.querySelector('h2')!)).toBe(
+      'Les intérieurs, je les dessine. L’art, je l’expose.',
+    );
+    expect(clean(introduction)).toContain(
+      'Jukkai, c’est son studio d’architecture intérieure et sa galerie d’art, à la même adresse.',
+    );
+    const pairs = introduction.querySelectorAll('[data-pair]');
+    expect(pairs).toHaveLength(3);
+    expect([...pairs].map((pair) => clean(pair.querySelector('p')!))).toEqual([
+      'le même bleu.',
+      'le même or.',
+      'le même rouge.',
+    ]);
+    for (const pair of pairs) {
+      expect(pair.querySelectorAll('figure img[srcset]')).toHaveLength(2);
+      expect(pair.querySelectorAll('figcaption')).toHaveLength(2);
+    }
+    const conviction = document.querySelector('#esprit + [data-conviction]')!;
+    expect(clean(conviction.querySelector('blockquote')!)).toBe(
+      'Chaque contrainte est un terrain de jeu.',
+    );
+    expect(conviction.querySelectorAll('dl dt')).toHaveLength(2);
+    page.window.close();
+  });
+
   it('keeps the glass navigation blurred in Safari before version 18', async () => {
     const page = new JSDOM(await published('index.html'));
     const sheets = [
