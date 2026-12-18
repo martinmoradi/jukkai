@@ -59,16 +59,20 @@ paragraphs on both sides of the paired photographs. The first turns to
 the Galerie and the pleasure of living with a painting. « Un même regard. »
 keeps the larger serif and answers « À la même adresse. ».
 
-**Typography and copy pass, agent proposal (2026-12-18).** Martin asked for
-a fresh pass on readability, story and personality between the film and the
-projects. Nothing below is approved French. Frama Medium stays, in two
-sizes: one sentence to remember per passage, then the detail. The detail
-is set in a quieter grey (`--quiet`, 5.1:1 on the sheet) so that a few
-phrases in full ink can be read on their own. The lead now names Crystelle
-once (« Avec Laura Corbel, Crystelle repense… ») because the title and the
+**Typography and copy pass (2026-12-18).** Martin asked for a fresh pass
+on readability, story and personality between the film and the projects.
+The agent first tried large Frama sentences above grey paragraphs with
+phrases in full ink. Martin rejected the grey, and found the large Frama
+competing with Hatton, which makes the statements. He decided that Frama
+tells the rest at one size, with no heading of its own, centred on both
+sides of the paired photographs. He likes the redrafted French. It stays
+a draft until he reviews it on the preview.
+
+The first paragraph now opens on « Crystelle repense les lieux où vous
+vivez et travaillez. » and names her once, because the title and the
 caption have just given her full name. Châteaugiron moves to the Galerie
 sentence, the place visitors actually walk into, and « de la région »
-becomes « d’ici ».
+becomes « d’ici ». At Martin's request Laura is no longer named here.
 
 The next frame echoes the portrait's proportions with a studio detail on
 the left and an artwork on the right. Martin suggested trying charcoal
@@ -92,17 +96,22 @@ the account of the studio she founded in 2012. Martin asked to see the
 photographs of Laura and Rio in the page preview. The caption « Laura et
 Rio, chacun à son poste » is a proposal.
 
-In the agent's pass the range becomes the sentence to remember, one kind
-of project per line: « Une maison à rénover, un restaurant à aménager, des
-bureaux à réveiller. » It replaces « le studio accompagne particuliers et
-professionnels ». The service area and both kinds of client follow in full
-ink. « Appartements » now appears only in « Et chez vous ? ». « Elles
-partent de vos habitudes » shares a paragraph with the restaurant that
-illustrates it. The text hangs from one left edge with the snapshots beside
-the paragraph that names Laura; on phones they follow it. The passage ends
-on « Crystelle a fondé son studio en 2012. Son métier, elle l’exerce depuis
-bien plus longtemps. », which keeps the founding year apart from her career
-and lets the number answer.
+The second passage opens on the range, « Une maison à rénover, un
+restaurant à aménager, des bureaux à réveiller. », in place of « le studio
+accompagne particuliers et professionnels ». The service area and both
+kinds of client follow in the same paragraph, which introduces Laura
+Corbel by name. Her photograph and Rio's sit directly below it.
+« Appartements » now appears only in « Et chez vous ? ». « Elles partent de
+vos habitudes » shares a paragraph with the restaurant that illustrates
+it. The passage ends on « Crystelle a fondé son studio en 2012. Son métier,
+elle l’exerce depuis bien plus longtemps. », which keeps the founding year
+apart from her career and lets the number answer.
+
+Martin wondered about a band of images between this passage and the
+number, without weakening the projects that follow. Open. The agent
+advises against reusing project photographs there and suggests working
+material instead (plans, sketches, samples), which the curated assets do
+not hold yet.
 
 At Martin’s request, « 30+ ans de métier » stands on its own below the
 passage. The plus reflects his clarification that Crystelle’s career
