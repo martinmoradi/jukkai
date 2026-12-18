@@ -28,8 +28,10 @@ In this trial the film gives way to charcoal. The small title sits closer
 to the film, with the [oval seal](../../brand/marks/seal/README.md) upright
 in white between the two names.
 The title stays lit while the centred introduction brightens as the visitor
-scrolls. The coral reception and painted eyes sit among the words as
-decorative details. Only « rêvé » is italic. « Dont elle a toujours rêvé »
+scrolls. A detail of Crystelle’s portrait echoes the painted eyes beside
+the Galerie. Both appear together in the full photograph below. This trial
+keeps the coral reception in the project carousel, where it reads as a
+client’s space. Only « rêvé » is italic. « Dont elle a toujours rêvé »
 comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/README.md#exact-copy).
 « À la même adresse. » closes on its own line after a small gap. The full text is lit
 on arrival at `#about`, with reduced motion or without scripts.
