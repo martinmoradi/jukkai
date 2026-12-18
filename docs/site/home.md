@@ -137,7 +137,9 @@ too big and bold. He pointed to a site whose text computes to 1.25vw on a
 1.875vw line, without being sure. The trial sets them in Frama Text
 Regular at that size and line height, never below 17px. This is close to
 the body copy under « Et chez vous ? » (1.3vw on 1.55). The snapshot
-caption shrinks to the same size.
+caption shrinks to the same size. Martin then asked for a middle ground
+of about 24px: the paragraphs now use 1.67vw on a 1.42 line, never below
+18px, slightly tightened.
 
 **Spacing (2026-12-18).** Martin found the distances uneven. On paper the
 introduction now uses three: a caption under its picture (`--hold`),
