@@ -52,21 +52,17 @@ The photograph and caption rise together a little faster than the page
 over charcoal. At Martin's request the lift now ends as the caption comes
 into view, keeping the space below it steady. The crop stays fixed.
 
-Martin chose the everyday-life draft (A) and asked to try the site's body
-sans for both paragraphs. Under the portrait, the first introduces Laura
-and the [team's qualifications](../strategy/foundation.md#2-public-claims-canon)
-before turning to the Galerie and the pleasure of living with a painting.
-The line about the plan and a bespoke piece of furniture is a copy proposal
-to make their work concrete, drawing on the [studio's examples](../reference/studioterrasson/prestations/content.md).
+Martin chose the everyday-life draft (A), then asked for a stronger, more
+readable paragraph. The new trial sets a short sentence introducing Laura in
+Frama Medium. A smaller paragraph in Frama Text turns to the Galerie and the
+pleasure of living with a painting. « Un même regard. » keeps the larger serif
+and answers « À la même adresse. ».
 
-In this proposal, « Un même regard. » answers « À la même adresse. ».
-Crystelle sits on the left of the photograph, a painted face on the right.
-The next frame repeats those proportions with a studio detail on the left
-(« Les lieux qu’elle dessine ») and a work from the Galerie on the right
-(« Les œuvres qu’elle choisit »). These are visual associations. They make
-no claim that the works featured in those interiors. The French is a draft
-for Crystelle. Martin wants the numbered convictions removed, with their
-ideas revisited near the relevant subjects.
+The next frame echoes the portrait's proportions with a studio detail on
+the left and an artwork on the right. Martin suggested trying charcoal
+behind the pair alone. The visible captions are gone. An accessible
+description explains the colour associations without implying that the
+works featured in those interiors.
 
 Martin asked for the pairs to change on their own, without holding the
 scroll or asking visitors to choose a colour. The blue banquette and
@@ -75,10 +71,16 @@ red pendant and a red bulldog. The two sides enter from opposite directions
 while the words stay still. The sequence pauses off screen. With reduced
 motion or without scripts, the portrait and the blue pair stay still.
 
-After the pairs, the second paragraph returns to the blue banquette, this
-time from the perspectives of the diner and the person serving the table.
-[Crystelle's UNAID qualification](architecture/missions.md) and name introduce
-her « 30 ans de métier ». As the visitor scrolls, the page falls into the
+After the pairs Martin wanted the range of work, clients and service area
+to be clear. The draft keeps the restaurant example and describes the
+[studio's work](architecture/index.md) around Rennes. The furniture detail
+draws on the [old prestations page](../reference/studioterrasson/prestations/content.md).
+[Crystelle's UNAID qualification](architecture/missions.md) now appears in
+the account of the studio she founded in 2012. Her « 30 ans de métier »
+sit beside the text on wide screens and below it on smaller ones.
+Small photographs of Laura and Rio are an open idea for Martin to review.
+
+The passage scrolls as far as needed to read the copy before the page falls into the
 stroke of the zero until its ink fills the screen. The project photographs
 follow immediately. « Le studio » sits in the opening of the collage on wide
 screens and over the photograph in the single-image layout. Martin pointed to a
@@ -137,8 +139,8 @@ section until its page exists. The call link stays in place through the Galerie
 passage. The header has no background. The logo, without its byline, shows
 the negative of what passes behind it; each button carries its own glass, light or
 dark to suit the section. The buttons change together when the charcoal
-gives way to paper behind the portrait, then again as the zero fills the
-screen. Revisit a menu when projects and professional spaces have destinations.
+gives way to paper behind the portrait, follow the charcoal strip and return to
+paper before the zero fills the screen. Revisit a menu when projects and professional spaces have destinations.
 
 On wide screens without touch input, the preview uses Lenis to ease wheel
 scrolling over a longer glide while preserving the distance of each gesture.
