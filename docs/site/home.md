@@ -17,43 +17,23 @@ the studio project carousel, then a Galerie invitation. The magazine experience
 moves to the [Galerie page](galerie.md). The studio leads to a phone conversation
 through [Contact](contact.md). The Galerie leads to hours and directions.
 
-**Introduction in review.** Martin wants the space after the film to explain
-Jukkai in the present tense. The name story and the change from Studio Terrasson
-stay on the [Galerie page](galerie.md) for now.
+**Introduction in review.** Martin asked to try a small « Studio Terrasson
+devient Jukkai » title above the explanation of Jukkai (2026-12-18).
+The [old site's search data](../research/seo-runs/001-010.md#8-studio-terrasson-gsc--what-already-attracts-search-visits)
+supports helping returning visitors recognise the name. The wording and
+placement are proposals for the [transition period](../strategy/foundation.md#4-brand-and-name-architecture).
+The fuller story stays on the [Galerie page](galerie.md).
 
-This version is the agent's second pass, awaiting Martin's review. Martin found
-the first one, split down the middle from end to end, too long and overbearing
-for what it said (2026-12-18). He kept the idea of the split and asked for her
-values and experience, and for a gentler path from the film to the projects.
-`#about` is now written on the Galerie's paper, and the studio's dark ground
-only appears where photographs meet on a seam.
+In this trial the film gives way to charcoal. The two halves of the small
+title sit either side of the [oval seal](../../brand/marks/seal/README.md).
+The title stays lit while the centred introduction brightens as the visitor
+scrolls. The coral reception and painted eyes sit among the words as
+decorative details. Only « rêvé » is italic. « Dont elle a toujours rêvé »
+comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/README.md#exact-copy).
+« À la même adresse. » closes on a line of its own. The full text is lit
+on arrival at `#about`, with reduced motion or without scripts.
 
-It opens with one sentence that says what Jukkai is: Crystelle's studio and
-the Galerie she always wanted, at the same address. « Dont elle a toujours
-rêvé » comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/README.md#exact-copy).
-
-The third pass is the agent's answer to Martin's review of the second
-(2026-12-18), and awaits his. He asked for the sentence to start at « Le
-studio », found it bland set flush left on plain paper, and showed two
-references: a centred sentence with
-photographs between its words, and a name set large over an off-centre
-portrait with short texts under it. He also found the sentence too close to
-the portrait, preferred the Galerie portrait to the ochre one, disliked the
-portrait in the middle with her name sliding out from under it, and noted
-that the two paragraphs read out of order.
-
-The sentence is now centred under the
-[oval seal](../../brand/marks/seal/README.md), which stands where « Jukkai,
-c'est » was. The seal is still a proposal. Martin brought the sentence
-up close under the film. On 2026-12-18 he asked to remove the red hairline
-to the portrait and was unconvinced by the earlier rules around the seal.
-The seal stands alone again. How to guide the eye across the paper as the
-visitor scrolls remains open.
-
-A small photograph follows each
-thing the sentence names: the coral reception after « Le studio », the blue
-bear after « la galerie d'art », and the Galerie room before « à la même
-adresse ». They are decorative and carry no claim. Her name then stands
+The Galerie's paper returns for Crystelle. Her name then stands
 large, with « Terrasson » resting on the top edge of the Galerie portrait
 from the [Contact page](contact.md), set to the right. Her two roles sit
 beside it, and the two paragraphs follow under the photograph in reading
