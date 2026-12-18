@@ -5,8 +5,8 @@
 
 ## Goal and segment
 
-Tell the Jukkai story: how an interior architect's practice became a place that also
-holds a Galerie, and what Jukkai does. Architecture stays the commercial centre inside
+Show what brings an interior architecture studio and a Galerie together at
+Jukkai today. Architecture stays the commercial centre inside
 that story ([foundation §5](../strategy/foundation.md#5-center-of-gravity-the-two-layers-and-the-open-ia-seam)),
 then each visitor is routed to the page that answers their question. All segments
 pass through here; it is mainly the referral visitor who heard a name and searched for it.
@@ -17,18 +17,25 @@ the studio project carousel, then a Galerie invitation. The magazine experience
 moves to the [Galerie page](galerie.md). The studio leads to a phone conversation
 through [Contact](contact.md). The Galerie leads to hours and directions.
 
-**Design proposal.** The introduction (`#esprit`) follows the film as an
-opening spread in three beats: the name (述懐, « Délivrer ce que le cœur
-gardait »), Crystelle and the move from Studio Terrasson to Jukkai, then her
-portrait beside the studio and the Galerie, with the vision line « Le même œil
-dessine les espaces et choisit les œuvres ». Missions and the team stay with the
-studio passage. Martin preferred the magazine edition's introduction, so its
-words return with a new layout. Crystelle disliked the window-light portrait;
-the Galerie portrait from Contact replaces it. The statement darkens word by
-word as it scrolls into view, and the portrait opens from a narrow window.
-With reduced motion everything is static. The Galerie page still repeats the
-name heading until its own introduction is written. The studio
-passage connects home and workplace examples to the choice between
+**Introduction in review.** Martin wants the space after the film to explain
+Jukkai in the present tense. The name story and the change from Studio Terrasson
+stay on the [Galerie page](galerie.md) for now.
+
+The proposal opens `#esprit` with the line Martin wrote and Crystelle chose
+for [Mlle Adèle](../../brand/campaigns/mlle-adele-2026-12/README.md#headline-variants-v08).
+Its use here and the [oval seal](../../brand/marks/seal/README.md) are proposals.
+Photographs of Le Capri and the Galerie open between the words. Crystelle's name
+meets the Galerie portrait from Contact, which widens to show the works around
+her. The story places the visitor on either side of the glass at Châteaugiron.
+
+The [studio philosophy](../strategy/foundation.md#11-voice-and-public-french)
+leads into a specific decision at
+[Belle Époque](../reference/studioterrasson/particulier--belle-epoque/content.md#text-content).
+The view through the door gives way to the kitchen and the tiles protecting
+the parquet. The photograph crosses onto the studio's dark background.
+All the words and photographs are present without motion.
+
+**Studio and Galerie in review.** The studio passage connects home and workplace examples to the choice between
 [design and a full mission](architecture/missions.md). The Galerie passage
 introduces Crystelle's selection, including artists from the region, and invites
 visitors to look, ask about a piece or buy it. The French remains a draft.
@@ -99,8 +106,8 @@ ce qui me concerne ? »
 
 ## What it must prove
 
-- **Continuity:** Studio Terrasson continues as Jukkai. It is not a closed practice
-  and not a career change.
+- **Continuity:** visitors who know Crystelle recognise her and see her
+  interior architecture practice at work today.
 - **The practice is the core:** interior architecture is current, substantial and
   responsible, not an aside next to the art.
 - **The Galerie is real and open,** and belongs to the same eye (vision only).
