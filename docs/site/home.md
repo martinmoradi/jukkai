@@ -21,42 +21,53 @@ through [Contact](contact.md). The Galerie leads to hours and directions.
 Jukkai in the present tense. The name story and the change from Studio Terrasson
 stay on the [Galerie page](galerie.md) for now.
 
-This version is an agent proposal awaiting Martin's review. Its idea is one
-eye at work on both sides of a seam. `#esprit` is split down the middle at
-every width: the studio's dark ground on the left, the Galerie's paper on the
-right. The seam continues the separator between the two activities in the
-header.
+This version is the agent's second pass, awaiting Martin's review. Martin found
+the first one, split down the middle from end to end, too long and overbearing
+for what it said (2026-12-18). He kept the idea of the split and asked for her
+values and experience, and for a gentler path from the film to the projects.
+`#esprit` is now written on the Galerie's paper, and the studio's dark ground
+only appears where photographs meet on a seam.
 
-It opens with the line Martin wrote and Crystelle chose for
-[Mlle Adèle](../../brand/campaigns/mlle-adele-2026-12/README.md#headline-variants-v08),
-set like the film's title: the drawing on the studio's side, the showing on
-the Galerie's. The [oval seal](../../brand/marks/seal/README.md) is stamped
-across the seam. Both uses remain proposals.
+It opens with one sentence that says what Jukkai is: Crystelle's studio and
+the Galerie she always wanted, at the same address. « Dont elle a toujours
+rêvé » comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/README.md#exact-copy).
+Her name then parts around her portrait, the architect on one side and the
+founder on the other, with one short paragraph each. It is the relaxed ochre
+portrait from the September session, whose catalogue status is still
+« available »: its use here is provisional. The
+[oval seal](../../brand/marks/seal/README.md) is stamped on its corner, also
+as a proposal.
 
-Crystelle's portrait then opens from the seam, her first name on one side and
-her surname on the other, with one short paragraph for each activity. It is
-the relaxed ochre portrait from the September session, whose catalogue status
-is still « available »: its use here is provisional. One sentence, folded over
-the seam, defines Jukkai as her studio and her Galerie at the same address.
+Three convictions follow, as a ruled list. The studio's is the
+[philosophy line](../strategy/foundation.md#11-voice-and-public-french), with
+the cement tiles drawn around the island at
+[Belle Époque](../reference/studioterrasson/particulier--belle-epoque/content.md#text-content)
+as its example. The Galerie's is « Ici, on ne chuchote pas », from the printed
+ads, with a note that nobody needs to know about art to push the door. The
+third is the [vision](../strategy/foundation.md#10-proof-bank) (« Le même œil
+dessine les espaces et choisit les œuvres »), and the page shows it instead of
+explaining it.
 
-Three pairs follow, held in place on screen while the visitor scrolls. Each
-sets an interior beside a work from the Galerie, joined by a colour: the blue
-of the banquette and of the painted eyes, the gold of brass pendants and of a
-chess queen, the red of a lacquered pendant and of a bulldog. They are the
-film's own pairs. They illustrate the
-[vision](../strategy/foundation.md#10-proof-bank) (« Le même œil dessine les
-espaces et choisit les œuvres ») and make no claim about past projects. The
-captions name what is seen, without titles, artists or prices.
+Three pairs are then held in place on screen while the visitor scrolls, on a
+ground split for as long as they last. Each sets an interior beside a work
+from the Galerie, joined by a colour: the blue of the banquette and of the
+painted eyes, the gold of brass pendants and of a chess queen, the red of a
+lacquered pendant and of a bulldog. They are the film's own pairs. They
+illustrate the vision and make no claim about past projects. The captions name
+what is seen, without titles, artists or prices.
 
-The [studio philosophy](../strategy/foundation.md#11-voice-and-public-french)
-closes the introduction on the studio's ground, with a specific decision at
-[Belle Époque](../reference/studioterrasson/particulier--belle-epoque/content.md#text-content):
-the cement tiles drawn around the island to protect the parquet. A hand-drawn
-loop circles them in the photograph.
+The seam then closes on « 30 ans de métier », set large in the studio's ink
+and attributed to Crystelle. As the visitor scrolls, the page falls into the
+stroke of the zero until its ink fills the screen. That ink is the studio's
+ground, and « Le studio » is already in place beneath it. Martin pointed to a
+[years badge](https://markovskaia.ru/en/about/) and a
+[numeral that leads into projects](https://selemen.liqium.com/index.html) as
+references.
 
 All the words and photographs are present without scripts. Reduced motion
-shows the three pairs one after the other. The French is a draft for
-Crystelle. `magazine/le-capri.webp` is no longer used by any page.
+shows the three pairs one after the other, then the thirty years, then the
+studio. The French is a draft for Crystelle. `magazine/le-capri.webp` and
+`magazine/belle-epoque.webp` are no longer used by the homepage introduction.
 
 **Studio and Galerie in review.** The studio passage connects home and workplace examples to the choice between
 [design and a full mission](architecture/missions.md). The Galerie passage
@@ -104,8 +115,9 @@ and uses shorter labels on small screens. The studio leads to the homepage
 section until its page exists. The call link stays in place through the Galerie
 passage. The header has no background. The logo, without its byline, shows
 the negative of what passes behind it; each button carries its own glass, light or
-dark to suit the section. Over the introduction each activity's button takes
-the tone of its own side. Revisit a menu when projects and professional spaces have destinations.
+dark to suit the section. Over the pairs each activity's button takes the
+tone of its own side, and the buttons change with the ground as the seam
+closes and the ink spreads. Revisit a menu when projects and professional spaces have destinations.
 
 On wide screens without touch input, the preview uses Lenis to ease wheel
 scrolling over a longer glide while preserving the distance of each gesture.
