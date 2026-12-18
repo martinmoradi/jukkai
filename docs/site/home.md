@@ -48,9 +48,9 @@ on arrival at `#about`, with reduced motion or without scripts.
 
 **Portrait and colours in review (2026-12-18).** Martin asked for the whole
 [Galerie portrait](contact.md) to carry the visitor from charcoal to paper.
-The vertical split and the two moving halves are gone. The photograph and
-caption move together, a little slower than the page. The full composition
-stays fixed inside the frame as the horizontal edge passes behind it.
+The vertical split and the two moving halves are gone. In the reverse
+parallax trial, the photograph and caption rise together a little faster
+than the page as the visitor scrolls down. The crop stays fixed.
 
 In this proposal, « Un même regard. » answers « À la même adresse. ».
 Crystelle sits on the left of the photograph, a painted face on the right.

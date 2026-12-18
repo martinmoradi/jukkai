@@ -38,14 +38,14 @@ export function animateIntroduction(gsap: typeof Gsap) {
   const drift = 14;
   gsap.fromTo(
     root.querySelector('[data-portrait]'),
-    { yPercent: -drift },
+    { yPercent: drift },
     {
-      yPercent: drift,
+      yPercent: -drift,
       ease: 'none',
       scrollTrigger: {
         trigger: root.querySelector('[data-founder]'),
-        start: `top-=${drift}% bottom`,
-        end: `bottom+=${drift}% top`,
+        start: `top+=${drift}% bottom`,
+        end: `bottom-=${drift}% top`,
         scrub: true,
       },
     },
