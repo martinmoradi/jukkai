@@ -2,6 +2,11 @@
 .dive {
   --studio: var(--studio-ground);
   --sheet: #f8f6f0;
+  /* Three distances set the rhythm: a caption under its picture, things that
+     belong together, and one part of the story to the next. */
+  --hold: clamp(12px, 1.1vw, 20px);
+  --step: clamp(30px, 3.8vw, 80px);
+  --leap: clamp(64px, 8vw, 160px);
   color: var(--ink);
   background: var(--sheet);
 }
@@ -196,7 +201,7 @@
   gap: 0.3em 1em;
   align-items: baseline;
   justify-content: space-between;
-  margin-top: clamp(12px, 1.1vw, 20px);
+  margin-top: var(--hold);
   font-size: clamp(13px, 1vw, 18px);
   line-height: 1.45;
 }
@@ -214,10 +219,10 @@
   text-wrap: balance;
 }
 .story {
-  margin-top: clamp(44px, 5vw, 104px);
+  margin-top: var(--leap);
 }
 .gaze {
-  margin-block: clamp(64px, 8vw, 160px) clamp(30px, 3.8vw, 80px);
+  margin-block: var(--leap) var(--step);
   font: 200 clamp(42px, min(6.6vw, 10svh), 128px) / 1.1 var(--serif);
   letter-spacing: -0.035em;
 }
@@ -246,7 +251,7 @@
   position: relative;
   z-index: 2;
   width: calc(100% - 2 * var(--gutter));
-  padding-block: clamp(72px, 9vw, 184px) 1em;
+  padding-top: var(--leap);
 }
 .practiceCopy p + p {
   margin-top: 0.9em;
@@ -254,9 +259,9 @@
 /* Laura and Rio appear under the paragraph that introduces her. */
 .team {
   display: grid;
-  gap: 1.1em;
+  gap: var(--hold);
   justify-items: center;
-  margin-block: 1.5em 1.7em;
+  margin-block: var(--step);
   font: 300 clamp(16px, 1.45vw, 28px) / 1.26 var(--serif);
   letter-spacing: -0.02em;
 }
