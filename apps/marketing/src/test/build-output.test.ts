@@ -319,6 +319,12 @@ describe('published site', () => {
     expect(clean(years)).toContain('particuliers et professionnels');
     expect(clean(years)).toContain('Crystelle Terrasson, 30 ans de métier');
     expect(clean(years)).toContain('Membre qualifiée de l’UNAID');
+    const team = years.querySelector('figure')!;
+    expect(clean(team)).toContain('Laura et Rio');
+    const photos = team.querySelectorAll('img[srcset]');
+    expect(photos).toHaveLength(2);
+    expect(photos[0].getAttribute('alt')).toContain('Laura Corbel');
+    expect(photos[1].getAttribute('alt')).toContain('Rio');
     const studio = dive.nextElementSibling!;
     expect(studio.id).toBe('architecture');
     expect(studio.querySelector('h2 + [data-projects]')).not.toBeNull();

@@ -943,6 +943,16 @@
       "height": 6600,
       "person": "laura",
       "photographer": null,
+      "websiteInputs": [
+        {
+          "appPath": "apps/marketing/src/assets/laura-soleil.webp",
+          "input": "media/portraits/laura/portrait-laura-soleil-01/exports/portrait-laura-soleil-01.jpg",
+          "inputSha256": "1e4edf771c7b7852bcfb8082cb4c1fae57b0791e0ea799509124b631481c5cfa",
+          "sha256": "280691f77dd0e6d1f4617eebf08af59e694c738180d0f64d47e73f9d32a0c78c",
+          "width": 640,
+          "height": 800
+        }
+      ],
       "captureOriginals": [
         "photoshoot-09-09-26/Laura/PXL_20260909_151458176.RAW-01.COVER.jpg",
         "photoshoot-09-09-26/Laura/PXL_20260909_151458176.RAW-02.ORIGINAL.dng"
