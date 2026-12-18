@@ -109,11 +109,10 @@
   translate: 0 -0.1em;
 }
 .practice .cut img {
-  /* The same portrait appears in full below. Hold her eyes in the crop. */
-  --gaze: 17.5% 17.8%;
-  object-position: var(--gaze);
-  transform: scale(8);
-  transform-origin: var(--gaze);
+  --velvet: 35% 41%;
+  object-position: var(--velvet);
+  transform: scale(1.62);
+  transform-origin: var(--velvet);
 }
 .cut[data-cut='gallery'] img {
   object-position: 50% 21%;
