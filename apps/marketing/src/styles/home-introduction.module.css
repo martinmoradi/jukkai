@@ -33,18 +33,45 @@
 /* What Jukkai is, before anything else: one sentence, centred on the sheet
    under the house stamp, with photographs set between its words. */
 .opening {
+  --lead: calc(var(--header-height) + 16px);
   display: grid;
   justify-items: center;
-  padding: calc(var(--header-height) + 16px) var(--gutter)
-    clamp(64px, 12svh, 150px);
+  padding: var(--lead) var(--gutter) clamp(64px, 12svh, 150px);
   text-align: center;
+}
+/* The header's separator and the hero's arrow share the page's centre line.
+   It carries on down the sheet to the stamp, which sits on a rule running to
+   both edges of the screen. */
+.mark {
+  --clear: clamp(10px, 1vw, 18px);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--clear);
+  align-items: center;
+  justify-self: stretch;
+  margin: 0 calc(-1 * var(--gutter)) clamp(30px, 2.6vw, 46px);
+}
+.plumb,
+.level {
+  background: var(--ink);
+  opacity: 0.4;
+}
+.plumb {
+  position: absolute;
+  bottom: calc(100% + var(--clear));
+  left: 50%;
+  width: 1px;
+  height: calc(var(--lead) - var(--clear));
+  translate: -50% 0;
+}
+.level {
+  height: 1px;
 }
 .seal {
   width: auto;
   height: clamp(58px, 5.4vw, 104px);
-  margin-bottom: 20px;
   color: var(--accent);
-  rotate: -6deg;
 }
 .statement {
   max-width: 13.4em;
