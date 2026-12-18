@@ -212,16 +212,18 @@
    size, on the same centred axis either side of the paired photographs. */
 .story,
 .practiceCopy {
-  max-width: 29em;
+  max-width: 34em;
   margin-inline: auto;
-  font: 400 clamp(18px, 1.67vw, 32px) / 1.42 var(--sans);
+  font: 500 clamp(18px, 1.67vw, 32px) / 1.42 var(--display);
   text-align: center;
-  /* The text cut is spaced for small sizes. */
-  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 .story {
   margin-top: var(--leap);
+}
+/* Wide screens break where the sense does. */
+.line {
+  display: block;
 }
 .gaze {
   margin-block: var(--leap) var(--step);
@@ -426,5 +428,20 @@
   }
   .gaze {
     font-size: 10vw;
+  }
+  .story,
+  .practiceCopy {
+    max-width: 21em;
+  }
+  .line {
+    display: inline;
+  }
+  /* The three kinds of project keep a line each. */
+  .range .line {
+    display: block;
+  }
+  /* Too many lines to balance on a phone, so at least avoid a stray last one. */
+  .story {
+    text-wrap: pretty;
   }
 }
