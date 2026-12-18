@@ -292,7 +292,7 @@ describe('published site', () => {
     expect(clean(introduction.querySelector('figcaption')!)).toContain(
       'Crystelle Terrasson',
     );
-    const portraits = introduction.querySelectorAll('figure img');
+    const portraits = introduction.querySelectorAll('[data-founder] img');
     expect(portraits).toHaveLength(1);
     expect(portraits[0].getAttribute('alt')).toContain('Crystelle Terrasson');
     expect(portraits[0].getAttribute('srcset')).toBeTruthy();
@@ -311,20 +311,24 @@ describe('published site', () => {
     for (const pair of pairs.children) {
       expect(pair.querySelectorAll('img[alt=""][srcset]')).toHaveLength(2);
     }
-    // Thirty years are Crystelle's own career, and lead into the studio.
-    const dive = introduction.nextElementSibling!;
-    const years = dive.querySelector('[data-years]')!;
-    expect(clean(years)).toContain('architectes d’intérieur diplômées');
-    expect(clean(years)).toContain('À Rennes et dans sa région');
-    expect(clean(years)).toContain('particuliers et professionnels');
-    expect(clean(years)).toContain('Crystelle Terrasson, 30 ans de métier');
-    expect(clean(years)).toContain('Membre qualifiée de l’UNAID');
-    const team = years.querySelector('figure')!;
+    const practice = introduction.querySelector('[data-practice]')!;
+    expect(clean(practice)).toContain('architectes d’intérieur diplômées');
+    expect(clean(practice)).toContain('À Rennes et dans sa région');
+    expect(clean(practice)).toContain('particuliers et professionnels');
+    expect(clean(practice)).toContain('Membre qualifiée de l’UNAID');
+    const team = practice.querySelector('figure')!;
     expect(clean(team)).toContain('Laura et Rio');
     const photos = team.querySelectorAll('img[srcset]');
     expect(photos).toHaveLength(2);
     expect(photos[0].getAttribute('alt')).toContain('Laura Corbel');
     expect(photos[1].getAttribute('alt')).toContain('Rio');
+
+    // The standalone number refers to Crystelle's career, not the studio's age.
+    const dive = introduction.nextElementSibling!;
+    expect(clean(dive)).toContain(
+      'Crystelle Terrasson, plus de 30 ans de métier',
+    );
+    expect(clean(dive.querySelector('[data-count]')!)).toBe('30+');
     const studio = dive.nextElementSibling!;
     expect(studio.id).toBe('architecture');
     expect(studio.querySelector('h2 + [data-projects]')).not.toBeNull();

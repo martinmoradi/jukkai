@@ -178,17 +178,15 @@ function zeroStroke(weight: string, family: string) {
 /** Only the numeral holds. The studio is already beneath it. */
 function animateYears(gsap: typeof Gsap, dive: HTMLElement) {
   const stage = dive.querySelector<HTMLElement>('[data-stage]')!;
-  const years = dive.querySelector<HTMLElement>('[data-years]')!;
-  const count = years.querySelector<HTMLElement>('[data-count]')!;
+  const count = stage.querySelector<HTMLElement>('[data-count]')!;
   const zero = count.querySelector<HTMLElement>('[data-zero]')!;
   const baseline = count.querySelector<HTMLElement>('[data-baseline]')!;
-  const legend = all(years, '[data-practice], [data-unit]');
+  const unit = stage.querySelector<HTMLElement>('[data-unit]')!;
   dive.dataset.scroll = '';
 
   // The point the page falls into, and how far it must fall to see only ink.
   const fall = { x: 0, y: 0, scale: 30 };
   const measure = () => {
-    dive.style.setProperty('--stage-height', `${stage.clientHeight}px`);
     const { fontWeight, fontFamily, fontSize } = getComputedStyle(count);
     const size = parseFloat(fontSize);
     const stroke = zeroStroke(fontWeight, fontFamily);
@@ -199,7 +197,7 @@ function animateYears(gsap: typeof Gsap, dive: HTMLElement) {
     const reach =
       stage.clientWidth * Math.cos(lean) + stage.clientHeight * Math.sin(lean);
     fall.x = stage.clientWidth / 2 - (count.offsetLeft + originX);
-    fall.y = stage.clientHeight - innerHeight / 2 - (count.offsetTop + originY);
+    fall.y = stage.clientHeight / 2 - (count.offsetTop + originY);
     fall.scale = Math.min(64, (1.4 * reach) / (stroke.width * size));
     gsap.set(count, { transformOrigin: `${originX}px ${originY}px` });
   };
@@ -209,8 +207,7 @@ function animateYears(gsap: typeof Gsap, dive: HTMLElement) {
   const timeline = gsap.timeline({
     scrollTrigger: {
       trigger: dive,
-      // Pin the final screen of the passage, even when the copy runs longer.
-      start: 'bottom 180%',
+      start: 'top top',
       end: 'bottom bottom',
       scrub: true,
       invalidateOnRefresh: true,
@@ -222,7 +219,7 @@ function animateYears(gsap: typeof Gsap, dive: HTMLElement) {
     },
   });
   timeline
-    .to(legend, { autoAlpha: 0, duration: 0.25, ease: 'none' }, 0)
+    .to(unit, { autoAlpha: 0, duration: 0.25, ease: 'none' }, 0)
     .to(
       count,
       {
@@ -263,7 +260,6 @@ function animateYears(gsap: typeof Gsap, dive: HTMLElement) {
 
   return () => {
     live = false;
-    dive.style.removeProperty('--stage-height');
     dive.dataset.headerTone = 'light';
     delete dive.dataset.scroll;
   };
