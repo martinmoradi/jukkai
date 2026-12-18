@@ -26,7 +26,8 @@ The fuller story stays on the [Galerie page](galerie.md).
 
 In this trial the film gives way to charcoal. The small title sits closer
 to the film, with the [oval seal](../../brand/marks/seal/README.md) upright
-in white between the two names.
+in white between the two names. It shares the arrow’s vertical axis
+where the arrow is centred. On phones the arrow stays beside the byline.
 The title stays lit while the centred introduction brightens as the visitor
 scrolls. Martin chose a close-up of the banquette’s blue velvet to echo
 the painted eyes beside the Galerie. The coral reception stays in the
