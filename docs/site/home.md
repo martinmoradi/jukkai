@@ -46,16 +46,14 @@ comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/RE
 « À la même adresse. » closes on its own line after a small gap. The full text is lit
 on arrival at `#about`, with reduced motion or without scripts.
 
-The charcoal ends as far below the sentence as the sentence sits from the hero
-(Martin, 2026-12-18), so on tall screens the next section shows on arrival.
-
-The Galerie's paper returns for Crystelle. Her name then stands
-large, with « Terrasson » resting on the top edge of the Galerie portrait
-from the [Contact page](contact.md), set to the right. Her two roles sit
-beside it, and the two paragraphs follow under the photograph in reading
-order, the studio first. The name fades in and the portrait is uncovered
-once, without following the scroll position; the photograph then only
-drifts a little slower than the page. The ochre portrait is no longer used.
+**Portrait trial (2026-12-18).** The portrait starts as far below the sentence
+as the sentence sits from the hero, keeping the space Martin chose. Martin
+suggested trying a photograph across the two backgrounds. The charcoal
+continues behind the top third of the Galerie portrait from the
+[Contact page](contact.md), ending below Crystelle’s face. The photograph
+stays still. Her name and roles sit in its caption. « Elle voulait aussi un
+lieu où l’on entre sans projet » opens a short passage on paper beside the
+photograph, underneath on phones. The layout and French are proposals.
 
 Three convictions follow, as a ruled list. The studio's is the
 [philosophy line](../strategy/foundation.md#11-voice-and-public-french), with
