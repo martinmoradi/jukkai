@@ -275,6 +275,31 @@
 .practiceCopy p + p {
   margin-top: 1.1em;
 }
+.team {
+  display: flex;
+  gap: clamp(18px, 3vw, 56px);
+  align-items: center;
+  margin-top: 2em;
+  font: 300 clamp(16px, 1.6vw, 30px) / 1.26 var(--serif);
+  letter-spacing: -0.02em;
+}
+.team div {
+  display: flex;
+  align-items: center;
+}
+.team img {
+  width: clamp(min(26vw, 120px), 9vw, 180px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  box-shadow: 0 3px 6px #0001;
+  rotate: -6deg;
+}
+.team img + img {
+  width: clamp(min(21vw, 96px), 7vw, 144px);
+  margin: 1.6em 0 0 -0.7em;
+  border: 0.15em solid var(--sheet);
+  rotate: 7deg;
+}
 .career {
   display: grid;
   justify-items: center;
