@@ -59,6 +59,12 @@
   content: '';
   background: linear-gradient(transparent 35%, #110905aa 90%);
 }
+/* The studio title sits on the photo only in the single-image layout. */
+.track[data-ready]:not([data-scroll]) .arch::after {
+  background:
+    linear-gradient(#110905a6 0 140px, transparent 62%),
+    linear-gradient(transparent 35%, #110905aa 90%);
+}
 .track[data-ready] .controls {
   --diameter: clamp(54px, min(6.875vw, 11svh), 104px);
   position: absolute;
