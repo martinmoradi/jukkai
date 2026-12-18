@@ -66,6 +66,16 @@
       "captureOriginals": [
         "photoshoot-09-09-26/Crystelle/Orange/PXL_20260909_130757766.RAW-02.ORIGINAL.dng",
         "photoshoot-09-09-26/Crystelle/Orange/PXL_20260909_130757766.RAW-01.COVER.jpg"
+      ],
+      "websiteInputs": [
+        {
+          "appPath": "apps/marketing/src/assets/introduction/crystelle-ocre.webp",
+          "input": "media/portraits/crystelle/02-relaxed-portrait/exports/02-relaxed-portrait.jpg",
+          "inputSha256": "5a2cae95b69a7c8699c64f1c17f3b28e291d0e57bdecdd7cf257af3300467bd6",
+          "sha256": "dedfa10f4c31437eb36bbb904da67637345905ba36d603fb42ddb5eec08c9713",
+          "width": 1800,
+          "height": 2400
+        }
       ]
     },
     {
