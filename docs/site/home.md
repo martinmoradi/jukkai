@@ -35,8 +35,10 @@ margins. They draw together once, in a second, when the title is 150px inside
 the screen. On phones a single rule opens from its centre below the title.
 The layout is the agent's proposal, awaiting Martin's review. An earlier rule
 beside the seal, on paper, had left him unconvinced.
-The title stays lit while the centred introduction brightens as the visitor
-scrolls. Martin chose a close-up of the banquette’s blue velvet to echo
+The title stays lit while the centred introduction brightens once per page
+load. Each word and photograph stays lit as the visitor scrolls back up.
+Scrolling down resumes the reveal where it left off.
+Martin chose a close-up of the banquette’s blue velvet to echo
 the painted eyes beside the Galerie. The coral reception stays in the
 project carousel, where it reads as a client’s space.
 Only « rêvé » is italic. « Dont elle a toujours rêvé »
