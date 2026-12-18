@@ -83,41 +83,44 @@ const sizesFor = ({ width, height }: ImageMetadata) => {
     </h2>
   </div>
 
-  <div class={styles.founder} data-founder>
-    <figure data-portrait>
-      <Image
-        src={portrait}
-        alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
-        widths={[640, 960, 1200, 1440, 1920, 2400]}
-        sizes='(max-width: 980px) min(92vw, 88vh), min(62vw, 88vh)'
-        width={1440}
-        loading='lazy'
-      />
-      <figcaption class={styles.identity}>
-        <span class='section-label'>Crystelle Terrasson</span>
-        <span>Architecte d’intérieur et fondatrice de Jukkai</span>
-      </figcaption>
-    </figure>
-  </div>
+  <div class={styles.paper} data-header-tone='light'>
+    <div class={styles.founder} data-founder>
+      <figure data-portrait>
+        <Image
+          src={portrait}
+          alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
+          widths={[640, 960, 1200, 1440, 1920, 2400]}
+          sizes='(max-width: 980px) min(92vw, 88vh), min(62vw, 88vh)'
+          width={1440}
+          loading='lazy'
+        />
+        <figcaption class={styles.identity}>
+          <span class='section-label'>Crystelle Terrasson</span>
+          <span>Architecte d’intérieur et fondatrice de Jukkai</span>
+        </figcaption>
+      </figure>
+    </div>
 
-  <p class={styles.paragraph}>
-    À Châteaugiron, près de Rennes, Crystelle fait équipe avec
-    Laura&nbsp;Corbel. Toutes deux architectes d’intérieur diplômées, elles
-    partent de vos habitudes pour repenser les lieux où vous vivez et
-    travaillez, du plan d’ensemble au dessin d’un meuble sur mesure. Au cœur du
-    studio, Crystelle a ouvert la Galerie pour vous faire découvrir des artistes
-    de la région et d’ailleurs. Et&nbsp;peut-être ce tableau que vous aurez
-    envie de retrouver chaque&nbsp;matin.
-  </p>
-
-  <div class={styles.echo}>
+    <p class={styles.lead}>
+      À Châteaugiron, Crystelle&nbsp;Terrasson et Laura&nbsp;Corbel repensent
+      les&nbsp;lieux où&nbsp;vous vivez et travaillez.
+    </p>
+    <p class={styles.story}>
+      Au cœur du studio, Crystelle a ouvert la Galerie pour vous faire découvrir
+      des artistes de la région et d’ailleurs. Et&nbsp;peut‑être ce tableau que
+      vous aurez envie de retrouver chaque&nbsp;matin.
+    </p>
     <p class={styles.gaze}>
       Un même <em>regard.</em>
     </p>
-    <p class={styles.studio}>
-      Les lieux <span>qu’elle dessine</span>
-    </p>
-    <div class={styles.pairs} aria-hidden='true' data-pairs>
+  </div>
+
+  <div class={styles.echo} data-header-tone='dark'>
+    <div
+      class={styles.pairs}
+      role='img'
+      aria-label='Les lieux que Crystelle dessine et les œuvres qu’elle choisit, associés par couleur.'
+      data-pairs>
       {pairs.map((pair) => (
         <div class={styles.pair} data-pair>
           {pair.map(({ image, focus }) => (
@@ -134,26 +137,35 @@ const sizesFor = ({ width, height }: ImageMetadata) => {
         </div>
       ))}
     </div>
-    <p class={styles.gallery}>
-      Les œuvres <span>qu’elle choisit</span>
-    </p>
   </div>
-
-  <p class={styles.paragraph}>
-    Quand elles dessinent un restaurant, Crystelle et Laura pensent autant à
-    ceux qui s’installent sur la banquette de velours bleu qu’à ceux qui passent
-    entre les tables, un plateau à la&nbsp;main.
-  </p>
 </section>
 
 <div class={styles.dive} data-header-tone='light' data-dive>
   <div class={styles.stage} data-stage>
     <div class={styles.years} data-years>
-      <p class={styles.qualification} data-qualification>
-        <span class='section-label'>Crystelle Terrasson</span>
-        <span>Membre qualifiée de l’UNAID</span>
-      </p>
+      <div class={styles.practiceCopy} data-practice>
+        <p class={styles.scope}>
+          À Rennes et dans sa région, le studio accompagne particuliers et
+          professionnels.
+        </p>
+        <p>
+          Crystelle et Laura, toutes deux architectes d’intérieur diplômées,
+          rénovent des maisons et des appartements, aménagent des restaurants et
+          des bureaux. Du plan d’ensemble au dessin d’un meuble sur mesure,
+          elles partent de vos habitudes.
+        </p>
+        <p>
+          Dans un restaurant, elles pensent autant à ceux qui s’installent sur
+          la banquette qu’à ceux qui passent entre les tables, un plateau à
+          la&nbsp;main.
+        </p>
+        <p>
+          Membre qualifiée de l’UNAID, Crystelle Terrasson a fondé son studio
+          en&nbsp;2012.
+        </p>
+      </div>
       <p class={styles.career}>
+        <span class={styles.accessible}>Crystelle Terrasson, </span>
         <span class={styles.count} data-count>
           3<span data-zero>0</span>
           <i class={styles.baseline} data-baseline></i>
