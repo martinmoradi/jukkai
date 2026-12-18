@@ -293,6 +293,15 @@ describe('published site', () => {
       'Crystelle Terrasson',
     );
     expect(introduction.querySelector('figure img[srcset]')).not.toBeNull();
+    // The portrait is one photograph in two leaves: only one is described.
+    const leaves = [...introduction.querySelectorAll('[data-leaf] img')];
+    expect(leaves.map((leaf) => Boolean(leaf.getAttribute('alt')))).toEqual([
+      true,
+      false,
+    ]);
+    expect(clean(introduction.querySelector('blockquote')!)).toBe(
+      '« Mes couleurs sont le bleu, le violet et l’indigo. »',
+    );
     const seam = document.querySelector('#about + [data-seam]')!;
     expect(seam.getAttribute('data-header-tone')).toBe('split');
     const pairs = seam.querySelectorAll('[data-pair]');

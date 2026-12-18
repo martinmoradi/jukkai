@@ -1,5 +1,6 @@
-/* The film continues through the first sentence. Crystelle appears on
-   the Galerie's paper, then the two grounds meet at the seam. */
+/* The film continues through the first sentence. Below it the page opens
+   along one seam: the studio's charcoal on the left, the Galerie's paper on
+   the right. Crystelle's portrait and the paired photographs sit across it. */
 .introduction,
 .rhymes,
 .dive {
@@ -7,13 +8,21 @@
   --sheet: #f8f6f0;
   --on-studio: #fff7e6;
   --spine: clamp(10px, 1.5vw, 30px);
+  /* What stands beside the seam keeps this distance from it. */
+  --margin: clamp(14px, 1.6vw, 30px);
   color: var(--ink);
   /* The header reads this colour for its buttons. */
   background: var(--sheet);
 }
 .introduction {
-  --portrait: min(52vw, 1040px);
-  --overlap: calc(var(--portrait) * 0.28);
+  /* One leaf of the portrait, two wide by three tall. */
+  --leaf: min(31vw, 49svh);
+  /* Whole pixels keep the two leaves flush. */
+  @supports (width: round(down, 1px, 1px)) {
+    --leaf: round(down, min(31vw, 49svh), 1px);
+  }
+  /* The charcoal stays behind the top third, ending below Crystelle's face. */
+  --overlap: calc(var(--leaf) * 0.5);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
 }
 .introduction img,
@@ -176,66 +185,108 @@
   object-position: 50% 21%;
 }
 
-/* Extend the charcoal behind the portrait so the cut falls below her face.
-   The opening's actual edge still tells the header when to change tone. */
+/* The portrait climbs into the charcoal, whose actual edge still tells the
+   header when to change tone. From that edge down, the ground is split. */
 .founder {
+  position: relative;
   display: grid;
-  grid-template-columns: var(--portrait) minmax(0, 1fr);
-  column-gap: min(6vw, 120px);
-  align-items: start;
-  max-width: 2000px;
-  padding-inline: var(--gutter);
-  padding-bottom: clamp(72px, 8vw, 150px);
-  margin-inline: auto;
+  grid-template-columns: 1fr var(--leaf) var(--leaf) 1fr;
+  row-gap: clamp(18px, 1.7vw, 32px);
+  padding-bottom: clamp(64px, 11svh, 150px);
+  margin-top: calc(-1 * var(--overlap));
+  background: linear-gradient(to right, var(--ink) 50%, var(--sheet) 50%) 0
+    var(--overlap) no-repeat;
+}
+/* Charcoal the paper pushes away as it rises behind the portrait. At rest
+   there is none. */
+.founder::before {
+  position: absolute;
+  inset: var(--overlap) 0 auto 50%;
+  height: var(--leaf);
+  content: '';
+  background: var(--ink);
+  transform: scaleY(var(--veil, 0));
+  transform-origin: top;
 }
 .picture {
-  margin-top: calc(-1 * var(--overlap));
+  position: relative;
+  display: grid;
+  grid-area: 1 / 2 / 3 / 4;
+  grid-template: subgrid / subgrid;
 }
 .portrait {
+  display: flex;
+  grid-column: 1 / -1;
+}
+/* Each leaf shows its own half of the same photograph. */
+.leaf {
+  flex: 1;
+  aspect-ratio: 2 / 3;
   overflow: clip;
 }
-.portrait img {
-  height: auto;
+.introduction .leaf img {
+  width: 200%;
+  max-width: none;
 }
+.leaf + .leaf img {
+  margin-left: -100%;
+}
+/* Her name answers from the studio's side, her words from the Galerie's. */
 .identity {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3em 1.5em;
-  align-items: baseline;
-  margin-top: 16px;
+  display: grid;
+  gap: 0.2em;
+  place-self: first baseline end;
+  padding-right: var(--margin);
   font-size: clamp(11px, 0.82vw, 14px);
   line-height: 1.5;
+  color: var(--on-studio);
+  text-align: right;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 .identity span {
-  color: var(--ink-soft);
+  max-width: 24ch;
+  color: rgb(255 247 230 / 68%);
   text-transform: none;
   letter-spacing: normal;
+  text-wrap: balance;
 }
-.story {
-  padding-top: clamp(32px, 4vw, 80px);
-  font-size: clamp(16px, 1.2vw, 20px);
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-.lead {
-  margin-bottom: 0.6em;
-  font: 200 clamp(31px, 3.5vw, 70px) / 1.12 var(--serif);
+.voice {
+  position: relative;
+  grid-area: 2 / 3 / auto / -1;
+  align-self: first baseline;
+  max-width: 11.5em;
+  padding-left: var(--margin);
+  margin: 0;
+  font: 200 clamp(24px, 3vw, 60px) / 1.12 var(--serif);
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.story p {
-  max-width: 39ch;
+.voice :is(span, em) {
+  color: var(--tint);
 }
 
 /* One diptych in normal flow. Native radios work with no script or motion. */
 .rhymes {
   --frame: min(36svh, 29vw);
   --same: min(9vw, 15svh);
+  position: relative;
+  /* Above the thirty years, which the charcoal overhangs as it withdraws. */
+  z-index: 2;
   display: grid;
-  padding-block: clamp(44px, 6svh, 98px) clamp(28px, 4svh, 64px);
-  background: linear-gradient(to right, var(--studio) 50%, var(--sheet) 50%);
+  padding-block: clamp(20px, 3svh, 48px) clamp(28px, 4svh, 64px);
+  background: linear-gradient(to right, var(--ink) 50%, var(--sheet) 50%);
+}
+/* Charcoal that lingers below the seam, then withdraws ahead of the page.
+   At rest there is none. */
+.rhymes::after {
+  position: absolute;
+  inset: 100% 50% auto 0;
+  height: 22svh;
+  content: '';
+  background: var(--ink);
+  transform: scaleY(var(--hang, 0));
+  transform-origin: top;
 }
 .colours {
   display: flex;
@@ -281,12 +332,15 @@
   grid-template-rows: auto auto;
   grid-row: 1;
 }
+/* With motion, the script shows and hides the pairs as they cross. */
 .colours:has([value='bleu']:checked)
-  + .pairs
+  + .pairs:not([data-crossing])
   [data-pair]:not([data-pair='bleu']),
-.colours:has([value='or']:checked) + .pairs [data-pair]:not([data-pair='or']),
+.colours:has([value='or']:checked)
+  + .pairs:not([data-crossing])
+  [data-pair]:not([data-pair='or']),
 .colours:has([value='rouge']:checked)
-  + .pairs
+  + .pairs:not([data-crossing])
   [data-pair]:not([data-pair='rouge']) {
   visibility: hidden;
 }
@@ -329,9 +383,22 @@
   position: absolute;
   inset: 0;
 }
+/* The first pair opens out of the seam as it scrolls in. */
+.pairs[data-crossing] .frame {
+  clip-path: inset(0 0 0 calc((1 - var(--open, 1)) * 100%));
+}
+.pairs[data-crossing] figure + figure .frame {
+  clip-path: inset(0 calc((1 - var(--open, 1)) * 100%) 0 0);
+}
+.pairs[data-crossing] .frame img {
+  scale: var(--zoom, 1);
+}
+.pairs[data-crossing] figcaption {
+  opacity: var(--captions, 1);
+}
 .pair figcaption {
   max-width: 9.5em;
-  padding-inline: clamp(14px, 1.6vw, 30px);
+  padding-inline: var(--margin);
   margin-bottom: -0.2em;
   font: 300 clamp(15px, 1.5vw, 28px) / 1.14 var(--serif);
   color: var(--on-studio);
@@ -352,9 +419,25 @@
   font: 200 var(--same) / 1.04 var(--serif);
   letter-spacing: -0.04em;
 }
-.same > span {
+.same > :first-child {
   justify-self: end;
   color: var(--on-studio);
+}
+/* Words rise from behind their line. The padding leaves the circumflex
+   and the italic terminal clear of the mask. */
+.same > * {
+  padding: 0.16em 0.12em;
+  margin: -0.16em -0.12em;
+  overflow: clip;
+}
+.same > * > span {
+  display: block;
+}
+.pairs[data-crossing] [data-same] {
+  translate: 0 calc((1 - var(--rise, 1)) * 135%);
+}
+.pairs[data-crossing] [data-word] {
+  translate: 0 calc((1 - var(--rise-word, 1)) * 135%);
 }
 .same em {
   color: var(--tint);
@@ -447,6 +530,16 @@
 
 /* Too upright for captions beside the frames: they return underneath. */
 @media (max-width: 1100px), (max-aspect-ratio: 4 / 3) {
+  /* The portrait takes the width the page allows, as the pairs do. */
+  .introduction {
+    --leaf: min(50vw - var(--gutter), 49svh);
+    @supports (width: round(down, 1px, 1px)) {
+      --leaf: round(down, min(50vw - var(--gutter), 49svh), 1px);
+    }
+  }
+  .voice {
+    font-size: clamp(22px, 4.2vw, 44px);
+  }
   .rhymes {
     --frame: min(40svh, 50vw - var(--gutter));
   }
@@ -478,22 +571,8 @@
   .cut {
     width: 2.9em;
   }
-  .introduction {
-    --portrait: calc(100vw - 2 * var(--gutter));
-  }
-  .founder {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .identity {
-    display: grid;
-    gap: 0;
-    margin-top: 12px;
-  }
-  .story {
-    padding-top: 36px;
-  }
-  .lead {
-    font-size: clamp(32px, 9.2vw, 48px);
+  .voice {
+    font-size: clamp(22px, 6.4vw, 34px);
   }
   .rhymes {
     --same: 12.2vw;
