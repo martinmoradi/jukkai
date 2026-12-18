@@ -22,6 +22,9 @@
   letter-spacing: -0.035em;
 }
 .line {
+  --closed: 0;
+  --frame: 2em;
+
   display: flex;
   gap: 0.21em;
   align-items: center;
@@ -33,13 +36,23 @@
 }
 .cut {
   display: block;
-  width: 2em;
-  height: 0.83em;
-  margin-top: -0.17em;
-  overflow: clip;
+  width: var(--frame);
+  height: 0.79em;
+  margin-top: -0.21em;
+  clip-path: inset(0 calc(100% * var(--closed)) 0 0);
+}
+/* Slide the words and the crop together, without reflowing the heading. */
+span.line .cut ~ span {
+  translate: calc(-1 * var(--frame) * var(--closed));
+}
+em.line {
+  --frame: 1.52em;
 }
 em .cut {
-  width: 1.52em;
+  clip-path: inset(0 0 0 calc(100% * var(--closed)));
+}
+em.line > span:first-child {
+  translate: calc(var(--frame) * var(--closed));
 }
 .cut img,
 .portrait img,
@@ -75,6 +88,7 @@ em .cut {
 }
 .name span {
   display: block;
+  width: fit-content;
 }
 .name span + span {
   margin-left: 17cqw;
@@ -177,38 +191,49 @@ em .cut {
     padding-right: 1em;
   }
 }
-@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+@media (orientation: landscape) and (max-height: 500px) {
+  .opening {
+    gap: 24px;
+    padding-block: 86px 32px;
+  }
+  .voice {
+    font-size: min(9vw, 14svh);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
   .voice {
     font-size: 10vw;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px) and (max-aspect-ratio: 4/5) {
   .opening {
     gap: clamp(38px, 11vw, 70px);
-    min-height: min(94svh, 190vw);
+    min-height: 96svh;
     padding-block: 108px 88px;
   }
   .voice {
-    font-size: min(15.2vw, 100px);
+    font-size: min(15.2vw, 11.6svh, 100px);
     line-height: 1.08;
   }
   .line {
+    --frame: 2.55em;
+
     flex-wrap: wrap;
     gap: 0.03em 0.22em;
   }
   .line + .line {
     margin-top: 0.06em;
   }
-  .verb {
+  span.line .cut ~ .verb {
     width: 100%;
     text-align: center;
+    translate: none;
   }
-  .cut {
-    width: 2.55em;
+  em.line {
+    --frame: 2.34em;
   }
-  em .cut {
-    width: 2.34em;
-  }
+}
+@media (max-width: 760px) {
   .founder {
     padding-top: 14vw;
   }

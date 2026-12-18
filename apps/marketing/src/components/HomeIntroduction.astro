@@ -19,8 +19,8 @@ import styles from '#/styles/home-introduction.module.css';
     <Seal class={styles.seal} aria-hidden='true' />
     <h2 class={styles.voice} id='introduction-title'>
       <span class={styles.line}>Les intérieurs,</span>{' '}
-      <span class={styles.line}>
-        <span class={styles.cut} data-detail>
+      <span class={styles.line} data-phrase>
+        <span class={styles.cut}>
           <Image
             src={restaurant}
             alt=''
@@ -32,9 +32,9 @@ import styles from '#/styles/home-introduction.module.css';
         </span>
         <span>je les</span> <span class={styles.verb}>dessine.</span>
       </span>{' '}
-      <em class={styles.line}>
+      <em class={styles.line} data-phrase>
         <span>L’art,</span>{' '}
-        <span class={styles.cut} data-detail>
+        <span class={styles.cut}>
           <Image
             src={galerie}
             alt=''
@@ -50,7 +50,7 @@ import styles from '#/styles/home-introduction.module.css';
   </div>
 
   <div class={styles.founder}>
-    <h3 class={styles.name}>
+    <h3 class={styles.name} data-founder>
       <span>Crystelle</span> <span>Terrasson</span>
     </h3>
     <p class={styles.role}>
@@ -83,11 +83,11 @@ import styles from '#/styles/home-introduction.module.css';
   </div>
 
   <div class={styles.approach}>
-    <h3 class={styles.belief}>
+    <h3 class={styles.belief} data-belief>
       <span>Chaque contrainte</span> <span>est un terrain</span>{' '}
       <em>de jeu.</em>
     </h3>
-    <div class={styles.door} data-interior>
+    <div class={styles.door} data-door>
       <Image
         src={door}
         alt='À travers la porte vitrée, on aperçoit la cuisine.'
@@ -100,7 +100,7 @@ import styles from '#/styles/home-introduction.module.css';
   </div>
 </section>
 <figure class={styles.threshold} data-header-tone='dark'>
-  <div class={styles.room} data-interior>
+  <div class={styles.room} data-room>
     <Image
       src={kitchen}
       alt='Un tapis de carreaux de ciment longe l’îlot en noyer, face à la verrière.'

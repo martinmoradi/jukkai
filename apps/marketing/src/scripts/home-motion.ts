@@ -2,6 +2,87 @@ import type { gsap as Gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
+function animateIntroduction(gsap: typeof Gsap) {
+  // CSS pairs each image edge with its phrase, including the phone line breaks.
+  gsap.fromTo(
+    '#esprit [data-phrase]',
+    { '--closed': 1 },
+    {
+      '--closed': 0,
+      stagger: 0.21,
+      duration: 0.6,
+      ease: 'power1.inOut',
+      scrollTrigger: {
+        trigger: '#esprit',
+        start: 'top 51%',
+        end: 'top top',
+        scrub: true,
+      },
+    },
+  );
+
+  const name = document.querySelector<HTMLElement>('[data-founder]')!;
+  const portrait = document.querySelector<HTMLElement>('[data-portrait]')!;
+  // The name settles across the top of the photograph. Start on Crystelle,
+  // then widen the frame to include the works at her side.
+  gsap
+    .timeline({
+      scrollTrigger: {
+        trigger: name,
+        start: 'top 89%',
+        endTrigger: portrait,
+        end: 'top 42%',
+        scrub: true,
+      },
+      defaults: { ease: 'power1.inOut', duration: 1 },
+    })
+    .from(name.firstElementChild, { xPercent: 12 }, 0)
+    .from(name.lastElementChild, { xPercent: -14 }, 0.14)
+    .fromTo(
+      portrait,
+      { clipPath: 'inset(0% 54% 0% 0%)' },
+      { clipPath: 'inset(0% 0% 0% 0%)' },
+      0.6,
+    )
+    .from(
+      portrait.querySelector('img'),
+      { scale: 1.22, transformOrigin: '22% 8%' },
+      0.6,
+    );
+
+  const belief = document.querySelector<HTMLElement>('[data-belief]')!;
+  gsap.from(belief.children, {
+    y: '0.28em',
+    opacity: 0.46,
+    stagger: 0.26,
+    ease: 'power1.out',
+    scrollTrigger: {
+      trigger: belief,
+      start: 'top 96%',
+      end: 'bottom 75%',
+      scrub: true,
+    },
+  });
+
+  // Through the glass, then back out from the tiles around the island.
+  for (const [frame, origin] of [
+    ['[data-door]', '52% 38%'],
+    ['[data-room]', '85% 98%'],
+  ]) {
+    gsap.from(`${frame} img`, {
+      scale: 1.2,
+      transformOrigin: origin,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: frame,
+        start: 'top bottom',
+        end: 'bottom 74%',
+        scrub: true,
+      },
+    });
+  }
+}
+
 function smoothHomeScroll(gsap: typeof Gsap) {
   const lenis = new Lenis({
     // Let a wheel gesture cover 90% of its distance in about half a second.
@@ -62,6 +143,7 @@ export function animateHome(gsap: typeof Gsap) {
   const frames = document.querySelectorAll('[data-art-frame]');
   const motion = '(prefers-reduced-motion: no-preference)';
   media.add(motion, () => {
+    animateIntroduction(gsap);
     // Leaving the film: the room sinks behind the page and its title parts.
     gsap
       .timeline({
