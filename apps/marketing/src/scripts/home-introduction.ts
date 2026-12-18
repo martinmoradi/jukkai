@@ -32,35 +32,7 @@ export function animateIntroduction(gsap: typeof Gsap) {
     },
   );
 
-  // Light follows the reading order. The arrow and direct fragment both
-  // land on the fully lit sentence, without pinning the page.
-  const title = root.querySelector('h2')!;
-  // The studio photo changes line on phones. Follow its CSS order.
-  const parts = all(title, '[data-light]').sort(
-    (a, b) =>
-      Number(getComputedStyle(a).order) - Number(getComputedStyle(b).order),
-  );
-  const reading = gsap.timeline({
-    scrollTrigger: {
-      trigger: title,
-      start: 'top 80%',
-      endTrigger: root,
-      end: 'top top',
-      scrub: true,
-    },
-  });
-  for (const [index, part] of parts.entries()) {
-    reading.fromTo(
-      part,
-      { '--unread': '100%' },
-      {
-        '--unread': '0%',
-        duration: Math.max(5, part.textContent.trim().length),
-        ease: 'none',
-      },
-      index ? '>-1.5' : 0,
-    );
-  }
+  lightSentence(gsap, root);
 
   // Her name settles, and her portrait is uncovered from the top.
   const founder = root.querySelector<HTMLElement>('[data-founder]')!;
@@ -140,6 +112,46 @@ export function animateIntroduction(gsap: typeof Gsap) {
   });
 
   return animateSeam(gsap, seam);
+}
+
+// Keep the furthest point read even when matchMedia rebuilds the timeline.
+let readingProgress = 0;
+
+function lightSentence(gsap: typeof Gsap, root: HTMLElement) {
+  if (readingProgress === 1) return;
+  const title = root.querySelector('h2')!;
+  // The studio photo changes line on phones. Follow its CSS order.
+  const parts = all(title, '[data-light]').sort(
+    (a, b) =>
+      Number(getComputedStyle(a).order) - Number(getComputedStyle(b).order),
+  );
+  const reading = gsap.timeline({ paused: true });
+  for (const [index, part] of parts.entries()) {
+    reading.fromTo(
+      part,
+      { '--unread': '100%' },
+      {
+        '--unread': '0%',
+        duration: Math.max(5, part.textContent.trim().length),
+        ease: 'none',
+      },
+      index ? '>-1.5' : 0,
+    );
+  }
+  reading.progress(readingProgress);
+  // The arrow and direct fragment both land on the fully lit sentence.
+  ScrollTrigger.create({
+    trigger: title,
+    start: 'top 80%',
+    endTrigger: root,
+    end: 'top top',
+    once: true,
+    onUpdate: ({ progress }) => {
+      if (progress <= readingProgress) return;
+      readingProgress = progress;
+      reading.progress(progress);
+    },
+  });
 }
 
 /** How far the falling numeral leans, in degrees. */
