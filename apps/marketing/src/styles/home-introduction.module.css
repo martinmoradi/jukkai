@@ -31,16 +31,22 @@
 
 /* The seal and the change of name stay lit above the introduction. The first
    row sets their distance from the hero, and the upright hairline's height.
-   Spare height falls below the sentence, so it never pushes them down. */
+   The charcoal then runs as far below the sentence as it does above it. */
 .opening {
   --hairline: rgb(255 247 230 / 32%);
   --clear: clamp(12px, 1.35vw, 22px);
+  --lead: calc(var(--header-height) + clamp(16px, 3vw, 72px));
+  --pause: clamp(30px, 5svh, 64px);
+  --seal: clamp(32px, 3.045vw, 54px);
+  /* Match the hero arrow's even width so both centres round together. */
+  @supports (width: round(1px, 2px)) {
+    --seal: clamp(32px, round(3.045vw, 2px), 54px);
+  }
   display: grid;
   grid-template-rows:
-    calc(var(--header-height) + clamp(16px, 3vw, 72px)) auto auto
-    minmax(20svh, 1fr);
+    var(--lead) auto auto
+    calc(var(--lead) + var(--seal) * 240 / 168 + var(--pause));
   justify-items: center;
-  min-height: min(100svh, 93vw);
   padding-inline: var(--gutter);
   color: var(--on-studio);
   text-align: center;
@@ -83,7 +89,7 @@
   column-gap: clamp(6px, 1.35vw, 22px);
   align-items: center;
   width: 100%;
-  margin-bottom: clamp(30px, 5svh, 64px);
+  margin-bottom: var(--pause);
   color: var(--ivory);
 }
 .transition span {
@@ -114,11 +120,7 @@
 }
 .transition::before {
   grid-area: 1 / 2;
-  width: clamp(32px, 3.045vw, 54px);
-  /* Match the hero arrow's even width so both centres round together. */
-  @supports (width: round(1px, 2px)) {
-    width: clamp(32px, round(3.045vw, 2px), 54px);
-  }
+  width: var(--seal);
   aspect-ratio: 168 / 240;
   content: '';
   background: #fff;
@@ -551,10 +553,6 @@
   }
 }
 @media (max-width: 760px) {
-  .opening {
-    min-height: min(84svh, 144vw);
-    padding-bottom: 11svh;
-  }
   .statement {
     font-size: 8.6vw;
     line-height: 1.24;
