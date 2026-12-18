@@ -297,11 +297,11 @@ describe('published site', () => {
     expect(portraits[0].getAttribute('alt')).toContain('Crystelle Terrasson');
     expect(portraits[0].getAttribute('srcset')).toBeTruthy();
 
-    expect(clean(introduction.querySelector('[data-founder] + p')!)).toContain(
-      'Laura Corbel',
-    );
-    expect(clean(introduction)).toContain('la Galerie');
-    expect(clean(introduction)).toContain('à Châteaugiron');
+    // The first paragraph stays with Crystelle and the Galerie.
+    const story = clean(introduction.querySelector('[data-founder] + p')!);
+    expect(story).toContain('Crystelle repense les lieux');
+    expect(story).toContain('à Châteaugiron, elle a ouvert la Galerie');
+    expect(story).not.toContain('Laura');
 
     // The pairings illustrate the text without introducing a second carousel.
     const pairs = introduction.querySelector('[data-pairs]')!;
@@ -319,18 +319,13 @@ describe('published site', () => {
       'pour les particuliers comme pour les professionnels',
     );
     expect(clean(practice)).toContain('Membre qualifiée de l’UNAID');
-    // The phrases in full ink can be read on their own.
-    expect([...practice.querySelectorAll('strong')].map(clean)).toEqual([
-      'À Rennes et dans sa région',
-      'pour les particuliers comme pour les professionnels.',
-      'elles partent de vos habitudes.',
-      'Son métier, elle l’exerce depuis bien plus longtemps.',
-    ]);
     // The founding year stays hers, and the last words lead to her career.
     const handoff = practice.lastElementChild!;
     expect(clean(handoff)).toContain('Crystelle a fondé son studio en 2012.');
     expect(clean(handoff)).toMatch(/depuis bien plus longtemps\.$/);
+    // Laura is introduced by name in the paragraph her photograph follows.
     const team = practice.querySelector('figure')!;
+    expect(clean(team.previousElementSibling!)).toContain('Laura Corbel');
     expect(clean(team)).toContain('Laura et Rio');
     const photos = team.querySelectorAll('img[srcset]');
     expect(photos).toHaveLength(2);

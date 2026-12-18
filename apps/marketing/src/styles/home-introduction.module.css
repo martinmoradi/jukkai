@@ -2,8 +2,6 @@
 .dive {
   --studio: var(--studio-ground);
   --sheet: #f8f6f0;
-  /* Running copy, at 5.1:1 on the sheet. */
-  --quiet: #6b6962;
   color: var(--ink);
   background: var(--sheet);
 }
@@ -205,33 +203,18 @@
 .identity span + span {
   color: var(--ink-soft);
 }
-/* One voice in two sizes: a sentence to remember, then the detail. The detail
-   steps back so the phrases in full ink can be read on their own. */
-.lead,
-.scope {
-  /* The longest of the three clauses below still fits a 320px screen. */
-  font: 500 clamp(min(29px, 7.4vw), 4.1vw, 78px) / 1.08 var(--display);
-  letter-spacing: -0.03em;
-}
-.lead {
-  max-width: 16em;
-  margin: clamp(44px, 5vw, 104px) auto 0;
-  text-wrap: balance;
-}
+/* Hatton makes the statements. Frama tells the rest at one size, on the
+   same centred axis either side of the paired photographs. */
 .story,
 .practiceCopy {
-  font: 500 clamp(20px, 2.05vw, 37px) / 1.3 var(--display);
-  color: var(--quiet);
-  letter-spacing: -0.014em;
-}
-.story {
-  max-width: 27em;
-  margin: 1.1em auto 0;
+  max-width: 28em;
+  margin-inline: auto;
+  font: 500 clamp(21px, 2.15vw, 38px) / 1.29 var(--display);
+  text-align: center;
   text-wrap: balance;
 }
-.introduction strong {
-  font-weight: inherit;
-  color: var(--ink);
+.story {
+  margin-top: clamp(44px, 5vw, 104px);
 }
 .gaze {
   margin-block: clamp(64px, 8vw, 160px) clamp(30px, 3.8vw, 80px);
@@ -259,44 +242,22 @@
   visibility: hidden;
 }
 
-/* The practical passage hangs from one left edge, with the snapshots in the
-   margin beside the paragraph that names Laura. */
 .practiceCopy {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 25em) auto;
-  column-gap: clamp(28px, 5vw, 104px);
-  justify-content: center;
-  padding: clamp(72px, 9vw, 184px) var(--gutter) 1em;
-  text-wrap: pretty;
+  width: calc(100% - 2 * var(--gutter));
+  padding-block: clamp(72px, 9vw, 184px) 1em;
 }
-.practiceCopy p {
-  grid-column: 1;
-  margin-top: 0.85em;
+.practiceCopy p + p {
+  margin-top: 0.9em;
 }
-.practiceCopy .scope {
-  grid-column: 1 / -1;
-  margin: 0 0 0.2em;
-  color: var(--ink);
-}
-.scope span {
-  display: block;
-}
-/* The last words are answered by the number below. */
-.practiceCopy .handoff {
-  margin-top: 1.7em;
-}
+/* Laura and Rio appear under the paragraph that introduces her. */
 .team {
   display: grid;
-  grid-row: 2 / span 2;
-  grid-column: 2;
   gap: 1.1em;
-  align-self: center;
   justify-items: center;
+  margin-block: 1.5em 1.7em;
   font: 300 clamp(16px, 1.45vw, 28px) / 1.26 var(--serif);
-  color: var(--ink);
-  text-align: center;
   letter-spacing: -0.02em;
 }
 .team div {
@@ -304,14 +265,14 @@
   align-items: center;
 }
 .team img {
-  width: clamp(min(26vw, 120px), 9vw, 180px);
+  width: clamp(min(30vw, 130px), 11vw, 210px);
   aspect-ratio: 4 / 5;
   object-fit: cover;
   box-shadow: 0 3px 6px #0001;
   rotate: -6deg;
 }
 .team img + img {
-  width: clamp(min(21vw, 96px), 7vw, 144px);
+  width: clamp(min(24vw, 104px), 8.6vw, 168px);
   margin: 1.6em 0 0 -0.7em;
   border: 0.15em solid var(--sheet);
   rotate: 7deg;
@@ -442,18 +403,5 @@
   }
   .gaze {
     font-size: 10vw;
-  }
-  /* On phones the snapshots follow the paragraph that names Laura. */
-  .practiceCopy {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .team {
-    grid-template-columns: auto 1fr;
-    grid-row: auto;
-    grid-column: 1;
-    gap: clamp(18px, 5vw, 40px);
-    place-items: center start;
-    margin-top: 1.5em;
-    text-align: left;
   }
 }
