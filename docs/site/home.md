@@ -123,8 +123,23 @@ screens and over the photograph in the single-image layout. Martin pointed to a
 [numeral that leads into projects](https://selemen.liqium.com/index.html) as
 references.
 
-With reduced motion or without scripts, the thirty years lead into the
-studio without a zoom. `magazine/le-capri.webp` and
+Martin then asked for the number to hold on screen while a circle is
+quickly drawn around it, like a badge, and for it to turn as the page
+zooms in, as Selemen's « 80 » does (2026-12-18). The ring is drawn once,
+in 0.7 s, when the badge reaches its place. A short stretch of scroll
+holds it there. The whole badge then turns a quarter clockwise while the
+page falls into the zero. The quarter turn copies the reference; the
+numeral is smaller than before so the ring fits the screen. Both are the
+agent's choices, awaiting Martin's review.
+
+**Spacing (2026-12-18).** Martin found the distances uneven. On paper the
+introduction now uses three: a caption under its picture (`--hold`),
+things that belong together (`--step`), and one part of the story to the
+next (`--leap`). Paragraphs stay 0.9em apart. The charcoal around the
+title keeps its own symmetric spacing, described above.
+
+With reduced motion or without scripts, the badge shows its full ring and
+leads into the studio without a zoom. `magazine/le-capri.webp` and
 `magazine/belle-epoque.webp` are no longer used by the homepage introduction.
 
 **Studio and Galerie in review.** The kitchen example now opens « Et chez vous ? »
