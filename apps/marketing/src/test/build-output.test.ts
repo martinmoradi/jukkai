@@ -289,15 +289,10 @@ describe('published site', () => {
     expect([...introduction.querySelectorAll('h2 em')].map(clean)).toEqual([
       'rêvé',
     ]);
-    expect(
-      [...introduction.querySelectorAll('[data-belief]')].map((belief) =>
-        clean(belief.querySelector('[data-quote]')!),
-      ),
-    ).toEqual([
-      'Chaque contrainte est un terrain de jeu.',
-      'Ici, on ne chuchote pas.',
-      'Le même œil dessine les espaces et choisit les œuvres.',
-    ]);
+    expect(clean(introduction.querySelector('figcaption')!)).toContain(
+      'Crystelle Terrasson',
+    );
+    expect(introduction.querySelector('figure img[srcset]')).not.toBeNull();
     const seam = document.querySelector('#about + [data-seam]')!;
     expect(seam.getAttribute('data-header-tone')).toBe('split');
     const pairs = seam.querySelectorAll('[data-pair]');

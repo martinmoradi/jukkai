@@ -34,45 +34,23 @@ export function animateIntroduction(gsap: typeof Gsap) {
 
   lightSentence(gsap, root);
 
-  all(root, '[data-reveal]').forEach((text) => {
-    gsap.from(text, {
-      y: 26,
-      autoAlpha: 0,
-      duration: 1.2,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: text, start: 'top 90%', once: true },
-    });
-  });
-
-  // Each conviction is ruled, then written.
-  all(root, '[data-belief]').forEach((belief) => {
-    gsap
-      .timeline({
-        scrollTrigger: { trigger: belief, start: 'top 88%', once: true },
-      })
-      .fromTo(
-        belief,
-        { '--drawn': 0 },
-        { '--drawn': 1, duration: 1.5, ease: 'power3.inOut' },
-        0,
-      )
-      .from(
-        belief.querySelector('[data-quote]'),
-        { yPercent: 112, duration: 1.4, ease: 'expo.out' },
-        0.12,
-      )
-      .from(
-        [belief.firstElementChild, belief.querySelector('[data-note]')],
-        {
-          y: 16,
-          autoAlpha: 0,
-          duration: 1.1,
-          stagger: 0.14,
-          ease: 'power3.out',
-        },
-        0.4,
-      );
-  });
+  // Keep the frame fixed against the change of paper. At its highest
+  // point the crop leaves a little space above Crystelle’s hair.
+  const portrait = root.querySelector<HTMLElement>('[data-portrait]')!;
+  gsap.fromTo(
+    portrait.querySelector('img'),
+    { yPercent: -5, scale: 1.052, transformOrigin: 'top center' },
+    {
+      yPercent: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: portrait,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      },
+    },
+  );
 
   return animateSeam(gsap, seam);
 }
