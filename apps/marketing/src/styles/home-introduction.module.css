@@ -282,18 +282,40 @@
   border: 0.15em solid var(--sheet);
   rotate: 7deg;
 }
-/* Let the number take the screen on its own before the zoom. */
+/* Thirty years in a ring, like a badge, on a screen of their own. */
 .dive {
+  --badge: min(100svh - var(--header-height) - 8svh, 86vw);
   position: relative;
 }
 .stage {
+  padding-block: var(--leap);
   background: var(--sheet);
 }
 .career {
+  position: relative;
   display: grid;
-  align-content: center;
+  place-content: center;
   justify-items: center;
-  padding-block: clamp(60px, 10svh, 140px);
+  width: var(--badge);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  color: var(--studio);
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  /* Draw from the top, clockwise. */
+  rotate: -90deg;
+}
+.ring circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--undrawn, 0);
 }
 .accessible {
   position: absolute;
@@ -305,11 +327,12 @@
 .count {
   position: relative;
   display: block;
+  /* Centre the numeral with its plus, not the numeral alone. */
+  margin-right: 0.12em;
   font:
-    700 min(55vw, 68svh) / 0.8 voyage,
+    700 calc(var(--badge) * 0.47) / 0.8 voyage,
     Georgia,
     serif;
-  color: var(--studio);
   letter-spacing: -0.02em;
 }
 .plus {
@@ -326,20 +349,23 @@
 }
 .unit {
   margin-top: 0.5em;
-  font: 200 clamp(25px, 3.3vw, 66px) / 1.1 var(--serif);
+  font: 200 calc(var(--badge) * 0.07) / 1.1 var(--serif);
   font-style: italic;
+  color: var(--ink);
   letter-spacing: -0.03em;
 }
 .ink {
   display: none;
 }
 
-/* The number zooms into the studio over less than a viewport of scroll. */
+/* The badge holds while its ring is drawn, then the page falls into the zero.
+   On tall screens the last words overlap the stage, so they stay one leap
+   above the ring. */
 .dive[data-scroll] {
+  --ring-top: calc((100svh + var(--header-height) - var(--badge)) / 2);
   z-index: 1;
-  height: 180svh;
-  /* Let the last words scroll through the space above the number on tall phones. */
-  margin-top: clamp(-22svh, (100vw - 100svh) / 2, 0px);
+  height: 206svh;
+  margin-top: calc(-1 * max(0px, var(--ring-top) - var(--leap)));
   margin-bottom: -100svh;
   pointer-events: none;
   background: none;
@@ -358,11 +384,9 @@
   display: grid;
   align-content: center;
   height: 100svh;
+  padding-block: var(--header-height) 0;
   overflow: clip;
   pointer-events: auto;
-}
-.dive[data-scroll] .career {
-  padding-block: 0;
 }
 .dive[data-scroll] .ink {
   position: absolute;
@@ -383,14 +407,6 @@
     align-items: center;
     font-size: 12px;
     text-align: center;
-  }
-}
-@media (max-width: 880px) {
-  .count {
-    font-size: min(64vw, 58svh);
-  }
-  .unit {
-    font-size: min(8.4vw, 7svh, 48px);
   }
 }
 @media (max-width: 760px) {
