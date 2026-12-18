@@ -96,16 +96,12 @@ the account of the studio she founded in 2012. Martin asked to see the
 photographs of Laura and Rio in the page preview. The caption « Laura et
 Rio, chacun à son poste » is a proposal.
 
-The second passage opens on the range, « Une maison à rénover, un
-restaurant à aménager, des bureaux à réveiller. », in place of « le studio
-accompagne particuliers et professionnels ». The service area and both
-kinds of client follow in the same paragraph, which introduces Laura
-Corbel by name. Her photograph and Rio's sit directly below it.
-« Appartements » now appears only in « Et chez vous ? ». « Elles partent de
-vos habitudes » shares a paragraph with the restaurant that illustrates
-it. The passage ends on « Crystelle a fondé son studio en 2012. Son métier,
-elle l’exerce depuis bien plus longtemps. », which keeps the founding year
-apart from her career and lets the number answer.
+The revised draft introduces Crystelle and Laura Corbel through the houses,
+restaurants and offices they work on around Rennes. Laura's photograph and
+Rio's sit directly below the paragraph. « Elles partent de vos habitudes »
+leads into the restaurant example, from the guests lingering on the banquette
+to the people serving them. The last two sentences distinguish the studio's
+founding in 2012 from Crystelle's longer career, leading into the number below.
 
 Martin wondered about a band of images between this passage and the
 number, without weakening the projects that follow. Open. The agent
@@ -144,13 +140,12 @@ Frama Text has nothing between Regular and Bold, so the paragraphs use
 Frama Medium, the only step available. A lighter in-between would need a
 variable Frama in the [font Set](../operations/fonts.md).
 
-**Line breaks (2026-12-18).** Martin asked for breaks that make semantic
-and visual sense. On screens wider than 760px each line holds one unit of
-sense, and most paragraphs taper towards their end. The three kinds of
-project take a line each and form their own paragraph. Phones rewrap the
-same words, with no-break spaces keeping short words attached; only the
-three kinds of project keep their lines there. The line choices are the
-agent's.
+**Copy and line breaks in review (2026-12-18).** Martin found that breaking
+each phrase onto its own line made the paragraphs read like haiku. The new
+draft gives the painting its own sentence and folds the three kinds of
+project into the introduction to Laura. The centred paragraphs wrap freely
+at every width, with nonbreaking spaces keeping names and short phrases
+together.
 
 **Spacing (2026-12-18).** Martin found the distances uneven. On paper the
 introduction now uses three: a caption under its picture (`--hold`),
