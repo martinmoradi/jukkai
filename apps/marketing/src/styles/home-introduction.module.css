@@ -1,7 +1,8 @@
 /* The film continues through the first sentence. Crystelle appears on
    the Galerie's paper, then the two grounds meet at the seam. */
 .introduction,
-.seam {
+.rhymes,
+.dive {
   --studio: var(--studio-ground);
   --sheet: #f8f6f0;
   --on-studio: #fff7e6;
@@ -16,7 +17,7 @@
   scroll-margin-top: calc(-1 * var(--anchor-offset));
 }
 .introduction img,
-.seam img {
+.rhymes img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -228,40 +229,84 @@
   max-width: 39ch;
 }
 
-/* Two sheets for as long as the photographs take: the studio's dark ground
-   on the left, the Galerie's paper on the right. Without scripts or with
-   reduced motion, the three pairs and the thirty years simply follow. */
-.seam {
-  position: relative;
-}
-.stage {
-  position: relative;
-  background: var(--sheet);
-}
+/* One diptych in normal flow. Native radios work with no script or motion. */
 .rhymes {
-  --frame: min(43svh, 50vw - var(--gutter));
-  --same: min(10vw, 17svh);
+  --frame: min(36svh, 29vw);
+  --same: min(9vw, 15svh);
+  display: grid;
+  padding-block: clamp(44px, 6svh, 98px) clamp(28px, 4svh, 64px);
+  background: linear-gradient(to right, var(--studio) 50%, var(--sheet) 50%);
+}
+.colours {
+  display: flex;
+  gap: clamp(0px, 0.8vw, 18px);
+  padding: 0;
+  margin: clamp(12px, 2svh, 28px) 0 0 max(50%, 50% + 0.15 * var(--same) - 10px);
+  border: 0;
+}
+.colours label {
   position: relative;
-  padding-block: clamp(70px, 11svh, 150px);
-  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: clamp(5px, 1vw, 10px);
+  font-size: clamp(13px, 1.1vw, 18px);
+  text-transform: capitalize;
+  letter-spacing: 0.03em;
 }
-.page {
+.colours input {
   position: absolute;
-  inset: 0 50% 0 0;
-  z-index: -1;
-  background: var(--studio);
-  transform-origin: right;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
 }
+.colours input:focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+.colours label:hover span {
+  color: var(--ink-soft);
+}
+.colours input:checked + span {
+  text-decoration: underline;
+  text-underline-offset: 0.45em;
+}
+/* Shared rows reserve space for the longest caption when switching. */
 .pairs {
   display: grid;
-  gap: clamp(90px, 16svh, 200px);
-  padding: 0;
-  margin: 0;
-  list-style: none;
+  grid-template-rows: auto auto;
+  grid-row: 1;
+}
+.colours:has([value='bleu']:checked)
+  + .pairs
+  [data-pair]:not([data-pair='bleu']),
+.colours:has([value='or']:checked) + .pairs [data-pair]:not([data-pair='or']),
+.colours:has([value='rouge']:checked)
+  + .pairs
+  [data-pair]:not([data-pair='rouge']) {
+  visibility: hidden;
 }
 .pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-area: 1 / 1 / -1;
+  grid-template-rows: subgrid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@supports not selector(:has(:checked)) {
+  .colours {
+    display: none;
+  }
+  .pairs {
+    gap: 48px;
+  }
+  .pair {
+    grid-area: auto;
+    grid-template-rows: auto;
+  }
 }
 .pair figure {
   display: flex;
@@ -285,8 +330,6 @@
   inset: 0;
 }
 .pair figcaption {
-  display: grid;
-  gap: 0.55em;
   max-width: 9.5em;
   padding-inline: clamp(14px, 1.6vw, 30px);
   margin-bottom: -0.2em;
@@ -300,11 +343,6 @@
   color: inherit;
   text-align: left;
 }
-.pair figcaption span {
-  font: 400 clamp(10px, 0.72vw, 12px) / 1 var(--sans);
-  letter-spacing: 0.08em;
-  opacity: 0.62;
-}
 .same {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -314,9 +352,6 @@
   font: 200 var(--same) / 1.04 var(--serif);
   letter-spacing: -0.04em;
 }
-.same > * {
-  clip-path: inset(-0.06em -0.4em -0.26em);
-}
 .same > span {
   justify-self: end;
   color: var(--on-studio);
@@ -324,12 +359,13 @@
 .same em {
   color: var(--tint);
 }
-.same span span,
-.same em span {
-  display: block;
-}
-
 /* Thirty years, set in the studio's own ink. */
+.dive {
+  position: relative;
+}
+.stage {
+  background: var(--sheet);
+}
 .years {
   display: grid;
   justify-items: center;
@@ -349,10 +385,6 @@
     serif;
   color: var(--studio);
   letter-spacing: -0.02em;
-}
-.window,
-.digits {
-  display: block;
 }
 /* Marks the baseline, to find the heart of the zero's stroke. */
 .baseline {
@@ -377,58 +409,35 @@
   display: none;
 }
 
-/* With motion, one stage holds while the pairs change, then closes on the
-   thirty years and falls into their ink: the studio's ground. The studio
-   section slides underneath meanwhile, so the fall lands on its title. */
-.seam[data-scroll] {
+/* The number zooms into the studio over less than a viewport of scroll. */
+.dive[data-scroll] {
   z-index: 1;
-  height: calc(100svh + 215vh);
+  height: 180svh;
   margin-bottom: -100svh;
   pointer-events: none;
-  /* The stage paints the paper; the header falls back to its own grounds. */
   background: none;
 }
-/* Ink behind the stage, for the last steps before the studio reaches the top. */
-.seam[data-scroll]::after {
+.dive[data-scroll]::after {
   position: absolute;
   inset: auto 0 100svh;
   z-index: -1;
-  height: 50vh;
+  height: 24svh;
   content: '';
   background: var(--studio);
 }
-.seam[data-scroll] .stage {
+.dive[data-scroll] .stage {
   position: sticky;
   top: 0;
+  display: grid;
+  align-content: center;
   height: 100svh;
   overflow: clip;
   pointer-events: auto;
 }
-.seam[data-scroll] :is(.rhymes, .years) {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-content: center;
-  padding-block: var(--header-height) 0;
+.dive[data-scroll] .years {
+  padding-block: var(--header-height) 2svh;
 }
-.seam[data-scroll] .years {
-  visibility: hidden;
-  padding-bottom: 2svh;
-}
-.seam[data-scroll] .pairs {
-  gap: 0;
-}
-.seam[data-scroll] .pair {
-  grid-area: 1 / 1;
-}
-/* Three identical lines would thicken each other. */
-.seam[data-scroll] .pair + .pair .same > span {
-  visibility: hidden;
-}
-.seam[data-scroll] .window {
-  overflow: clip;
-}
-.seam[data-scroll] .ink {
+.dive[data-scroll] .ink {
   position: absolute;
   inset: 0;
   display: block;
@@ -450,7 +459,6 @@
     align-items: start;
   }
   .pair figcaption {
-    gap: 0.4em;
     max-width: none;
     padding-inline: var(--spine);
     margin: 10px 0 0;

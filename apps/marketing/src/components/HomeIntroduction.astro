@@ -141,62 +141,69 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
     </figure>
     <div class={styles.story}>
       <h3 class={styles.lead}>
-        Le bleu, le violet, <em>l’indigo.</em>
+        «&nbsp;Mes couleurs sont le&nbsp;bleu, le&nbsp;violet et{' '}
+        <em>l’indigo</em>.&nbsp;»
       </h3>
       <p>
-        Ce sont les couleurs de Crystelle. Le bleu, vous l’avez déjà vu. Dans le
-        velours d’une banquette, puis dans les yeux d’un portrait.
+        Au Capri, à Fougères, le soleil découpe une bande de bleu sur le velours
+        d’une banquette. À la galerie, ce bleu vous regarde droit dans les yeux.
       </p>
     </div>
   </div>
 </section>
-<div class={styles.seam} data-header-tone='split' data-seam>
-  <div class={styles.stage} data-stage>
-    <div class={styles.rhymes} data-rhymes>
-      <span class={styles.page} aria-hidden='true' data-page></span>
-      <ol class={styles.pairs}>
-        {rhymes.map(({ word, tint, interior, artwork }, index) => (
-          <li class={styles.pair} style={{ '--tint': tint }} data-pair>
-            {[interior, artwork].map(({ image, line, alt, focus }) => (
-              <figure>
-                <div class={styles.frame} data-frame>
-                  <Image
-                    src={image}
-                    alt={alt}
-                    widths={[360, 540, 720, 1080, 1440]}
-                    sizes={sizesFor(image)}
-                    width={1080}
-                    style={{ objectPosition: focus }}
-                    loading='lazy'
-                  />
-                </div>
-                <figcaption data-caption>
-                  <span>{String(index + 1).padStart(2, '0')}</span> {line}
-                </figcaption>
-              </figure>
-            ))}
-            <p class={styles.same}>
-              <span>
-                <span data-same>le même</span>
-              </span>{' '}
-              <em>
-                <span data-word>{word}.</span>
-              </em>
-            </p>
-          </li>
+<div class={styles.rhymes} data-header-tone='split' data-seam>
+  <fieldset class={styles.colours} aria-label='Choisir une couleur'>
+    {rhymes.map(({ word }, index) => (
+      <label>
+        <input
+          type='radio'
+          name='couleur'
+          value={word}
+          checked={index === 0}
+          aria-controls={`paire-${word}`}
+        />
+        <span>{word}</span>
+      </label>
+    ))}
+  </fieldset>
+  <div class={styles.pairs} aria-live='polite'>
+    {rhymes.map(({ word, tint, interior, artwork }) => (
+      <div
+        class={styles.pair}
+        id={`paire-${word}`}
+        style={{ '--tint': tint }}
+        data-pair={word}>
+        {[interior, artwork].map(({ image, line, alt, focus }) => (
+          <figure>
+            <div class={styles.frame}>
+              <Image
+                src={image}
+                alt={alt}
+                widths={[360, 540, 720, 1080, 1440]}
+                sizes={sizesFor(image)}
+                width={1080}
+                style={{ objectPosition: focus }}
+                loading='lazy'
+              />
+            </div>
+            <figcaption>{line}</figcaption>
+          </figure>
         ))}
-      </ol>
-    </div>
+        <p class={styles.same}>
+          <span>le même</span> <em>{word}.</em>
+        </p>
+      </div>
+    ))}
+  </div>
+</div>
 
+<div class={styles.dive} data-header-tone='light' data-dive>
+  <div class={styles.stage} data-stage>
     <div class={styles.years} data-years>
       <p class={styles.career}>
         <span class={styles.count} data-count>
-          <span class={styles.window} data-window>
-            <span class={styles.digits} data-digits>
-              3<span data-zero>0</span>
-              <i class={styles.baseline} data-baseline></i>
-            </span>
-          </span>
+          3<span data-zero>0</span>
+          <i class={styles.baseline} data-baseline></i>
         </span>{' '}
         <span class={styles.unit} data-unit>
           ans de métier
