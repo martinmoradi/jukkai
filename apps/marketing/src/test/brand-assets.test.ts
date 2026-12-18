@@ -21,6 +21,15 @@ describe('committed brand exports', () => {
     },
   );
 
+  it('keeps the homepage seal identical to its brand master', async () => {
+    const [master, appCopy] = await Promise.all([
+      readFile('../../brand/marks/seal/seal-oval.svg', 'utf8'),
+      readFile('src/assets/jukkai-seal.svg', 'utf8'),
+    ]);
+
+    expect(appCopy).toBe(master);
+  });
+
   it('keeps the sphere identical to its brand master', async () => {
     const [master, appCopy] = await Promise.all([
       readFile('../../brand/logo/circle_logo_master.svg', 'utf8'),
