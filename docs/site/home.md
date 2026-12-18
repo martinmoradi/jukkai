@@ -21,19 +21,42 @@ through [Contact](contact.md). The Galerie leads to hours and directions.
 Jukkai in the present tense. The name story and the change from Studio Terrasson
 stay on the [Galerie page](galerie.md) for now.
 
-The proposal opens `#esprit` with the line Martin wrote and Crystelle chose
-for [Mlle Adèle](../../brand/campaigns/mlle-adele-2026-12/README.md#headline-variants-v08).
-Its use here and the [oval seal](../../brand/marks/seal/README.md) are proposals.
-Photographs of Le Capri and the Galerie open between the words. Crystelle's name
-meets the Galerie portrait from Contact, which widens to show the works around
-her. The story places the visitor on either side of the glass at Châteaugiron.
+This version is an agent proposal awaiting Martin's review. Its idea is one
+eye at work on both sides of a seam. `#esprit` is split down the middle at
+every width: the studio's dark ground on the left, the Galerie's paper on the
+right. The seam continues the separator between the two activities in the
+header.
+
+It opens with the line Martin wrote and Crystelle chose for
+[Mlle Adèle](../../brand/campaigns/mlle-adele-2026-12/README.md#headline-variants-v08),
+set like the film's title: the drawing on the studio's side, the showing on
+the Galerie's. The [oval seal](../../brand/marks/seal/README.md) is stamped
+across the seam. Both uses remain proposals.
+
+Crystelle's portrait then opens from the seam, her first name on one side and
+her surname on the other, with one short paragraph for each activity. It is
+the relaxed ochre portrait from the September session, whose catalogue status
+is still « available »: its use here is provisional. One sentence, folded over
+the seam, defines Jukkai as her studio and her Galerie at the same address.
+
+Three pairs follow, held in place on screen while the visitor scrolls. Each
+sets an interior beside a work from the Galerie, joined by a colour: the blue
+of the banquette and of the painted eyes, the gold of brass pendants and of a
+chess queen, the red of a lacquered pendant and of a bulldog. They are the
+film's own pairs. They illustrate the
+[vision](../strategy/foundation.md#10-proof-bank) (« Le même œil dessine les
+espaces et choisit les œuvres ») and make no claim about past projects. The
+captions name what is seen, without titles, artists or prices.
 
 The [studio philosophy](../strategy/foundation.md#11-voice-and-public-french)
-leads into a specific decision at
-[Belle Époque](../reference/studioterrasson/particulier--belle-epoque/content.md#text-content).
-The view through the door gives way to the kitchen and the tiles protecting
-the parquet. The photograph crosses onto the studio's dark background.
-All the words and photographs are present without motion.
+closes the introduction on the studio's ground, with a specific decision at
+[Belle Époque](../reference/studioterrasson/particulier--belle-epoque/content.md#text-content):
+the cement tiles drawn around the island to protect the parquet. A hand-drawn
+loop circles them in the photograph.
+
+All the words and photographs are present without scripts. Reduced motion
+shows the three pairs one after the other. The French is a draft for
+Crystelle. `magazine/le-capri.webp` is no longer used by any page.
 
 **Studio and Galerie in review.** The studio passage connects home and workplace examples to the choice between
 [design and a full mission](architecture/missions.md). The Galerie passage
@@ -81,7 +104,8 @@ and uses shorter labels on small screens. The studio leads to the homepage
 section until its page exists. The call link stays in place through the Galerie
 passage. The header has no background. The logo, without its byline, shows
 the negative of what passes behind it; each button carries its own glass, light or
-dark to suit the section. Revisit a menu when projects and professional spaces have destinations.
+dark to suit the section. Over the introduction each activity's button takes
+the tone of its own side. Revisit a menu when projects and professional spaces have destinations.
 
 On wide screens without touch input, the preview uses Lenis to ease wheel
 scrolling over a longer glide while preserving the distance of each gesture.
