@@ -11,54 +11,76 @@ const all = <T extends Element = HTMLElement>(
  * element comes from, never where it rests. Call inside a gsap.matchMedia
  * context, which reverts the tweens; the returned function undoes the rest.
  */
-export function animateIntroduction(gsap: typeof Gsap, narrow: boolean) {
+export function animateIntroduction(gsap: typeof Gsap) {
   const root = document.querySelector<HTMLElement>('[data-introduction]');
   const seam = document.querySelector<HTMLElement>('[data-seam]');
   if (!root || !seam) return;
 
-  // The sentence arrives a word at a time, at reading pace.
-  gsap.from(all(root, '[data-word]'), {
-    yPercent: 128,
-    duration: 1.3,
-    ease: 'expo.out',
-    stagger: 0.03,
-    scrollTrigger: { trigger: root, start: 'top 58%', once: true },
-  });
+  // The stamp comes down, the sentence arrives a word at a time, then the
+  // photographs open between the words.
+  const cuts = all(root, '[data-cut]');
+  gsap
+    .timeline({
+      scrollTrigger: { trigger: root, start: 'top 58%', once: true },
+    })
+    .from(root.querySelector('[data-seal]'), {
+      scale: 1.9,
+      rotation: -18,
+      duration: 0.42,
+      ease: 'power3.in',
+    })
+    .from(
+      root.querySelector('[data-seal]'),
+      { autoAlpha: 0, duration: 0.2, ease: 'none' },
+      0,
+    )
+    .from(
+      all(root, '[data-word]'),
+      { yPercent: 128, duration: 1.3, ease: 'expo.out', stagger: 0.03 },
+      0.2,
+    )
+    .fromTo(
+      cuts,
+      { clipPath: 'inset(0% 50% 0% 50%)' },
+      {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 1.2,
+        ease: 'power3.inOut',
+        stagger: 0.16,
+      },
+      0.55,
+    )
+    .from(
+      cuts.map((cut) => cut.querySelector('img')),
+      { scale: 1.6, duration: 1.8, ease: 'power3.out', stagger: 0.16 },
+      0.55,
+    );
 
-  // Her portrait opens from its middle, and her name comes out from under it.
+  // Her name settles, and her portrait is uncovered from the top.
   const founder = root.querySelector<HTMLElement>('[data-founder]')!;
   const portrait = founder.querySelector<HTMLElement>('[data-portrait]')!;
-  const first = founder.querySelector('[data-first]');
-  const last = founder.querySelector('[data-last]');
-  const opening = gsap
+  const image = portrait.querySelector('img');
+  gsap
     .timeline({
-      scrollTrigger: {
-        trigger: portrait,
-        start: 'top 92%',
-        end: narrow ? 'top 30%' : 'center 56%',
-        scrub: true,
-      },
-      defaults: { ease: 'none', duration: 1 },
+      scrollTrigger: { trigger: founder, start: 'top 70%', once: true },
+    })
+    .from(all(founder, '[data-name]'), {
+      y: 44,
+      autoAlpha: 0,
+      duration: 1.5,
+      ease: 'power3.out',
+      stagger: 0.14,
     })
     .fromTo(
       portrait,
-      { clipPath: 'inset(0% 50% 0% 50%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut' },
-      0,
+      { clipPath: 'inset(0% 0% 100% 0%)' },
+      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'power3.inOut' },
+      0.2,
     )
-    .from(portrait.querySelector('img'), { scale: 1.32, duration: 1.5 }, 0);
-  if (narrow)
-    opening
-      .from(first, { yPercent: 118, ease: 'power2.out', duration: 0.6 }, 0)
-      .from(last, { yPercent: -118, ease: 'power2.out', duration: 0.6 }, 0.7);
-  else
-    opening
-      // Wait for the photograph's edges: they are what the letters slip under.
-      .from(first, { xPercent: 104, ease: 'power2.out', duration: 0.9 }, 0.92)
-      .from(last, { xPercent: -104, ease: 'power2.out', duration: 0.9 }, 1.04);
-  // Once open, she drifts a little slower than the page.
+    .from(image, { scale: 1.18, duration: 2.1, ease: 'power3.out' }, 0.2);
+  // Once uncovered, she drifts a little slower than the page.
   gsap.fromTo(
-    portrait.querySelector('img'),
+    image,
     { yPercent: -3 },
     {
       yPercent: 3,
@@ -71,22 +93,6 @@ export function animateIntroduction(gsap: typeof Gsap, narrow: boolean) {
       },
     },
   );
-  // The stamp comes down once the print is on the page.
-  gsap
-    .timeline({
-      scrollTrigger: { trigger: portrait, start: 'center 58%', once: true },
-    })
-    .from(founder.querySelector('[data-seal]'), {
-      scale: 1.9,
-      rotation: -18,
-      duration: 0.42,
-      ease: 'power3.in',
-    })
-    .from(
-      founder.querySelector('[data-seal]'),
-      { autoAlpha: 0, duration: 0.2, ease: 'none' },
-      0,
-    );
   all(root, '[data-reveal]').forEach((text) => {
     gsap.from(text, {
       y: 26,

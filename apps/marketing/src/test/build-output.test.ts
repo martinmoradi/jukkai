@@ -281,7 +281,7 @@ describe('published site', () => {
     const clean = (element: Element) =>
       element.textContent.replace(/\s+/g, ' ').trim();
     expect(clean(introduction.querySelector('h2')!)).toBe(
-      'Jukkai, c’est le studio d’architecture intérieure de Crystelle Terrasson et la galerie d’art dont elle a toujours rêvé, à la même adresse.',
+      'Le studio d’architecture intérieure de Crystelle Terrasson et la galerie d’art dont elle a toujours rêvé, à la même adresse.',
     );
     expect(
       [...introduction.querySelectorAll('[data-belief]')].map((belief) =>

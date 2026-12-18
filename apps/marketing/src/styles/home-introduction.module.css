@@ -21,7 +21,6 @@
   height: 100%;
   object-fit: cover;
 }
-.role,
 .kicker,
 .side {
   font-size: clamp(11px, 0.82vw, 14px);
@@ -31,13 +30,29 @@
   letter-spacing: 0.08em;
 }
 
-/* What Jukkai is, before anything else. */
+/* What Jukkai is, before anything else: one sentence, centred on the sheet
+   under the house stamp, with photographs set between its words. */
+.opening {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100svh;
+  padding: calc(var(--header-height) + clamp(36px, 6svh, 90px)) var(--gutter)
+    clamp(36px, 6svh, 90px);
+  text-align: center;
+}
+.seal {
+  width: auto;
+  height: clamp(58px, 5.4vw, 104px);
+  margin-bottom: clamp(26px, 4.6svh, 60px);
+  color: var(--accent);
+  rotate: -6deg;
+}
 .statement {
-  max-width: 21.5em;
-  padding: calc(var(--header-height) + clamp(48px, 10svh, 130px)) var(--gutter)
-    0;
-  font: 200 clamp(29px, 4.25vw, 88px) / 1.09 var(--serif);
+  max-width: 13.4em;
+  font: 200 clamp(29px, min(5.1vw, 9.2svh), 104px) / 1.15 var(--serif);
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 .word {
   display: inline-block;
@@ -48,103 +63,78 @@
 .word > span {
   display: inline-block;
 }
+/* As tall as a capital, so a photograph sits in the line like a word. */
+.cut {
+  display: inline-block;
+  height: 0.92em;
+  aspect-ratio: var(--ratio);
+  margin-inline: 0.06em;
+  overflow: clip;
+  vertical-align: -0.13em;
+}
 
-/* Her name parts around her portrait: the architect on one side, the
-   founder of the Galerie on the other. */
+/* Her name rests on the top edge of her portrait, among the works she
+   chose. The two sides of the house are then read in order beneath it. */
 .founder {
-  --portrait: min(25vw, 50svh);
-  --gap: 2vw;
-  --name: calc(
-    (100vw - 2 * var(--gutter) - var(--portrait) - 2 * var(--gap)) / 7.2
-  );
+  --photo: min(54vw, 84svh);
+  --name: min(12vw, 22svh);
+  --step: calc(1.5 * var(--name));
   display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
-  grid-template-columns: 1fr var(--portrait) 1fr;
-  column-gap: var(--gap);
-  padding: clamp(44px, 8svh, 110px) var(--gutter) 0;
+  grid-template-columns: minmax(0, 1fr) var(--photo);
+  padding: clamp(30px, 6svh, 90px) var(--gutter) 0;
 }
 .name {
-  display: grid;
-  grid-area: 1 / 1 / -1 / -1;
-  grid-template-rows: subgrid;
-  grid-template-columns: subgrid;
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  /* Brings the baseline of her surname down onto the photograph's edge. */
+  margin-bottom: -0.04em;
   font:
     400 var(--name) / 0.9 voyage,
     Georgia,
     serif;
   letter-spacing: -0.04em;
 }
-.first,
-.last {
-  /* The letters come out from under the photograph's edge. */
-  --mask: -0.42em;
-}
-.first {
-  grid-area: 1 / 1;
-  justify-self: end;
-  margin-top: calc(var(--portrait) * 0.07);
-  clip-path: inset(var(--mask) calc(-1 * var(--gap)) var(--mask) -1em);
-}
-.last {
-  grid-area: 5 / 3;
-  justify-self: start;
-  margin-bottom: calc(var(--portrait) * 0.05);
-  clip-path: inset(var(--mask) -1em var(--mask) calc(-1 * var(--gap)));
-}
-.first span,
-.last span {
+.name span {
   display: block;
 }
-.portrait {
-  position: relative;
-  z-index: 1;
-  grid-area: 1 / 2 / -1 / 3;
+/* Her surname starts beside the photograph and ends above it. */
+.last {
+  margin-left: calc(100% - var(--photo) - var(--step));
+}
+.roles {
+  grid-area: 2 / 1;
+  margin: 1.5em 0 0 calc(100% - var(--step));
+  font-size: clamp(11px, 0.82vw, 14px);
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 .picture {
-  aspect-ratio: 3 / 4;
+  position: relative;
+  grid-area: 2 / 2;
+  aspect-ratio: 4 / 3;
   overflow: clip;
 }
+/* A little taller than its frame, to drift slower than the page. */
 .picture img {
+  position: absolute;
+  inset: -4% 0;
+  height: 108%;
   transition: scale 1.6s var(--ease);
 }
-/* The house stamp, pressed on the corner of the print. */
-.seal {
-  position: absolute;
-  bottom: 7%;
-  left: 0;
-  width: auto;
-  height: clamp(64px, 6.4vw, 120px);
-  color: var(--accent);
-  rotate: -8deg;
-  translate: -52% 0;
-}
-.role {
-  z-index: 1;
-}
-.studioRole {
-  grid-area: 2 / 1;
-  justify-self: end;
-  margin-top: 1.5em;
-}
-.galerieRole {
-  grid-area: 4 / 3;
-  margin-bottom: 0.5em;
-}
-.story {
-  z-index: 1;
-  max-width: 29ch;
-  font-size: clamp(16px, 1.25vw, 22px);
+.stories {
+  display: grid;
+  grid-area: 3 / 2;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(24px, 3vw, 60px);
+  margin-top: clamp(18px, 1.5vw, 30px);
+  font-size: clamp(15px, 1.15vw, 20px);
   line-height: 1.55;
   text-wrap: pretty;
 }
-.studioStory {
-  grid-area: 3 / 1 / 6 / 2;
-  align-self: end;
-}
-.galerieStory {
-  grid-area: 1 / 3 / 4 / 4;
-  justify-self: end;
-  margin-top: calc(var(--portrait) * 0.07);
+.stories p {
+  max-width: 30ch;
 }
 
 /* Three lines she works by. The third is shown rather than explained. */
@@ -420,9 +410,6 @@
   }
 }
 @media (max-width: 1100px) {
-  .story {
-    max-width: none;
-  }
   .side {
     grid-column: 1 / -1;
     margin-bottom: 0.9em;
@@ -457,68 +444,45 @@
   }
 }
 @media (max-width: 760px) {
+  .opening {
+    min-height: 88svh;
+  }
   .statement {
-    padding-top: calc(var(--header-height) + 7svh);
-    font-size: 8.1vw;
-    line-height: 1.12;
+    font-size: 8.6vw;
+    line-height: 1.18;
   }
-  /* Too narrow for prose beside the portrait: her name crosses it instead. */
+  /* Too narrow for a column beside the portrait: everything stacks, and the
+     frame tightens on Crystelle. */
   .founder {
-    --portrait: 60vw;
-    --name: 19.6vw;
-    grid-template-rows: none;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 6vw;
-    padding-top: 9svh;
-  }
-  .name {
-    grid-area: 1 / 1 / 4 / -1;
-  }
-  .first,
-  .last {
-    grid-column: 1 / -1;
-    margin: 0;
-    clip-path: inset(var(--mask) -0.5em);
-  }
-  .first {
-    grid-row: 1;
-    justify-self: start;
+    --photo: 100%;
+    --name: 21.5vw;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 2svh;
   }
   .last {
-    grid-row: 3;
-    justify-self: end;
+    margin-left: 0;
+    text-align: right;
   }
-  .portrait {
-    grid-area: 2 / 1 / 3 / -1;
-    justify-self: center;
-    width: var(--portrait);
-    margin-block: 0.14em;
+  .picture {
+    grid-area: 2 / 1;
+    aspect-ratio: 1;
   }
-  .seal {
-    height: 62px;
+  .picture img {
+    object-position: 16% 50%;
   }
-  .role {
-    grid-row: 4;
-    margin: 30px 0 0;
+  .roles {
+    grid-area: 3 / 1;
+    margin: 14px 0 0;
   }
-  .studioRole {
-    grid-column: 1;
-    justify-self: start;
-  }
-  .galerieRole {
-    grid-column: 2;
-  }
-  .story {
-    grid-row: 5;
-    margin: 0.7em 0 0;
+  .stories {
+    grid-area: 4 / 1;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.9em;
+    margin-top: 26px;
     font-size: 16px;
   }
-  .studioStory {
-    grid-column: 1;
-  }
-  .galerieStory {
-    grid-column: 2;
-    justify-self: start;
+  .stories p {
+    max-width: 34ch;
   }
   .convictions {
     padding-block: 12svh 9svh;
