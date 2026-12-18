@@ -185,16 +185,19 @@ const sizesFor = ({ width, height }: ImageMetadata) => {
 
 <div class={styles.dive} data-header-tone='light' data-dive>
   <div class={styles.stage} data-stage>
-    <p class={styles.career}>
+    <p class={styles.career} data-badge>
       <span class={styles.accessible}>
         Crystelle Terrasson, plus de 30 ans de métier
       </span>
+      <svg class={styles.ring} aria-hidden='true' focusable='false'>
+        <circle cx='50%' cy='50%' r='50%' pathLength='1' data-ring></circle>
+      </svg>
       <span class={styles.count} aria-hidden='true' data-count>
         3<span data-zero>0</span>
         <span class={styles.plus}>+</span>
         <i class={styles.baseline} data-baseline></i>
       </span>{' '}
-      <span class={styles.unit} aria-hidden='true' data-unit>
+      <span class={styles.unit} aria-hidden='true'>
         ans de métier
       </span>
     </p>

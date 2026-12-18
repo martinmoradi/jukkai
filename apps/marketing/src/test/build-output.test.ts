@@ -338,6 +338,12 @@ describe('published site', () => {
       'Crystelle Terrasson, plus de 30 ans de métier',
     );
     expect(clean(dive.querySelector('[data-count]')!)).toBe('30+');
+    // The ring is decoration, drawn in full before any script runs.
+    const badge = dive.querySelector('[data-badge]')!;
+    expect(clean(badge)).toMatch(/30\+ ans de métier$/);
+    expect(
+      badge.querySelector('svg[aria-hidden="true"] [data-ring]'),
+    ).not.toBeNull();
     const studio = dive.nextElementSibling!;
     expect(studio.id).toBe('architecture');
     expect(studio.querySelector('h2 + [data-projects]')).not.toBeNull();
