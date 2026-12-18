@@ -46,12 +46,17 @@ The sentence is now centred under the
 [oval seal](../../brand/marks/seal/README.md), which stands where « Jukkai,
 c'est » was. The seal is still a proposal. Martin then brought the sentence
 up close under the hero, and asked to try a line of continuity because the
-paper felt empty (2026-12-18): the header's separator and the hero's arrow
-already share the page's centre, so a hairline now comes down from the foot
-of the hero to the seal, which stands upright on a rule running to both edges
-of the screen. This is a trial awaiting his review. On phones the arrow sits
-to the right and the header has no separator, so the hairline continues
-nothing there. A small photograph follows each
+paper felt empty (2026-12-18). A first trial, a straight hairline down to the
+seal and a rule to both edges of the screen, dressed the page but left him
+unconvinced: it cut empty rectangles out of the top of the sheet. He pointed
+to the curved hairline that runs down [The Obsidian Assembly](https://obsidianassembly.com/)
+as a detail that guides the eye. The second trial is one red thread: it leaves
+the foot of the hero under the arrow, passes behind the upright seal, goes
+round the sentence and comes down onto the top edge of the portrait. Up to
+760px wide, where the sentence fills the screen, it stops at the seal, and on
+phones it starts under the arrow on the right. The sentence sits a little
+lower to give it room. The red and the route are the agent's proposals,
+awaiting Martin's review. A small photograph follows each
 thing the sentence names: the coral reception after « Le studio », the blue
 bear after « la galerie d'art », and the Galerie room before « à la même
 adresse ». They are decorative and carry no claim. Her name then stands
