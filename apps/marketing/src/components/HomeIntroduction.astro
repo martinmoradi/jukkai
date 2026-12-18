@@ -11,26 +11,6 @@ import portrait from '#/assets/magazine/crystelle-galerie.webp';
 import banquette from '#/assets/studio/banquette.webp';
 import styles from '#/styles/home-introduction.module.css';
 
-/** One for each side of the house, and one that holds them together. */
-const convictions = [
-  {
-    side: 'Côté studio',
-    quote: ['Chaque contrainte est un terrain ', 'de jeu.'],
-    note: 'Un parquet à protéger dans la cuisine d’une maison des années\u00A030\u00A0? Un tapis, dessiné autour de l’îlot. En carreaux de ciment.',
-  },
-  {
-    side: 'Côté galerie',
-    quote: ['Ici, on ne ', 'chuchote pas.'],
-    note: 'Pas besoin de s’y connaître pour pousser la porte. Il suffit qu’un tableau vous ait fait faire demi-tour dans la rue. On regarde, on discute, on repart parfois avec un coup de cœur.',
-  },
-  {
-    side: 'Des deux côtés',
-    quote: ['Le même œil dessine les espaces et ', 'choisit les œuvres.'],
-    note: 'Démonstration en trois couleurs.',
-    next: true,
-  },
-];
-
 /**
  * The film's own pairs, held still: an interior on the studio's side of the
  * seam, a work from the Galerie on the other. `focus` keeps the rhyming
@@ -144,14 +124,16 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
 
   <div class={styles.founder}>
     <figure class={styles.picture}>
-      <Image
-        src={portrait}
-        alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
-        widths={[640, 960, 1200, 1440, 1920]}
-        sizes='(max-width: 760px) 92vw, min(52vw, 1040px)'
-        width={1440}
-        loading='lazy'
-      />
+      <div class={styles.portrait} data-portrait>
+        <Image
+          src={portrait}
+          alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
+          widths={[640, 960, 1200, 1440, 1920]}
+          sizes='(max-width: 760px) 92vw, min(52vw, 1040px)'
+          width={1440}
+          loading='lazy'
+        />
+      </div>
       <figcaption class={styles.identity}>
         Crystelle Terrasson
         <span>Architecte d’intérieur et fondatrice de Jukkai</span>
@@ -159,43 +141,13 @@ const sizesFor = ({ width, height }: ImageMetadata) =>
     </figure>
     <div class={styles.story}>
       <h3 class={styles.lead}>
-        Elle voulait aussi un lieu où l’on entre <em>sans projet.</em>
+        Le bleu, le violet, <em>l’indigo.</em>
       </h3>
       <p>
-        Au studio, Crystelle dessine des maisons, des restaurants, des bureaux.
-        Dans la galerie, on peut pousser la porte pour un tableau aperçu depuis
-        la rue.
+        Ce sont les couleurs de Crystelle. Le bleu, vous l’avez déjà vu. Dans le
+        velours d’une banquette, puis dans les yeux d’un portrait.
       </p>
     </div>
-  </div>
-
-  <div class={styles.convictions}>
-    <h3 class={styles.kicker} data-reveal>
-      Ses convictions
-    </h3>
-    <ol class={styles.beliefs}>
-      {convictions.map(({ side, quote: [plain, stressed], note, next }, i) => (
-        <li class={styles.belief} data-belief>
-          <p class={styles.side}>
-            <span>{String(i + 1).padStart(2, '0')}</span> {side}
-          </p>
-          <p class={styles.quote}>
-            <span data-quote>
-              {plain}
-              <em>{stressed}</em>
-            </span>
-          </p>
-          <p class={styles.note} data-note>
-            {note}
-            {next && (
-              <span class={styles.next} aria-hidden='true'>
-                ↓
-              </span>
-            )}
-          </p>
-        </li>
-      ))}
-    </ol>
   </div>
 </section>
 <div class={styles.seam} data-header-tone='split' data-seam>
