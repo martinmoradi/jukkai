@@ -1,6 +1,5 @@
-/* The introduction is written on the Galerie's paper. The studio's dark
-   ground only joins it where two photographs meet on a seam, then takes the
-   whole page through the thirty years that lead into the studio. */
+/* The film continues through the first sentence. Crystelle appears on
+   the Galerie's paper, then the two grounds meet at the seam. */
 .introduction,
 .seam {
   --studio: var(--studio-ground);
@@ -30,45 +29,91 @@
   letter-spacing: 0.08em;
 }
 
-/* What Jukkai is, before anything else: one sentence, centred on the sheet
-   under the house stamp, with photographs set between its words. */
+/* The seal and the change of name stay lit above the introduction. */
 .opening {
   display: grid;
+  align-content: center;
   justify-items: center;
-  padding: calc(var(--header-height) + 16px) var(--gutter)
-    clamp(64px, 12svh, 150px);
+  min-height: min(100svh, 93vw);
+  padding: calc(var(--header-height) + 3svh) var(--gutter) 9svh;
+  color: var(--on-studio);
   text-align: center;
+  background: var(--ink);
 }
-.seal {
-  width: auto;
-  height: clamp(58px, 5.4vw, 104px);
-  margin-bottom: 20px;
-  color: var(--accent);
+.transition {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  column-gap: clamp(6px, 1.35vw, 22px);
+  align-items: center;
+  width: 100%;
+  margin-bottom: clamp(30px, 5svh, 64px);
+  color: var(--ivory);
+}
+.transition span:first-child {
+  text-align: right;
+}
+.transition span:last-child {
+  text-align: left;
+}
+.transition::before {
+  grid-area: 1 / 2;
+  height: clamp(46px, 4.35vw, 76px);
+  aspect-ratio: 168 / 240;
+  content: '';
+  background: #e85b41;
+  mask: url('../assets/jukkai-seal.svg') center / contain no-repeat;
   rotate: -6deg;
 }
 .statement {
-  max-width: 13.4em;
-  font: 200 clamp(29px, min(5.1vw, 9.2svh), 104px) / 1.15 var(--serif);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: min(13.6em, 100%);
+  font: 200 clamp(29px, min(5.1vw, 8.85svh), 104px) / 1.16 var(--serif);
   letter-spacing: -0.03em;
-  text-wrap: balance;
 }
-.word {
+.practice {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.21em;
+  align-items: center;
+  justify-content: center;
+}
+.address {
+  margin-top: 0.28em;
+}
+/* Leave the accents and the italic terminal clear of the mask. */
+.statement [data-light]:not([data-cut]) {
   display: inline-block;
-  vertical-align: top;
-  /* Leave room for accents, descenders and the italic overhang. */
-  clip-path: inset(-0.24em -0.4em -0.3em);
+  padding: 0.26em 0.15em;
+  margin: -0.26em -0.15em;
 }
-.word > span {
-  display: inline-block;
+/* Each phrase brightens from left to right with a feathered leading edge. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .statement [data-light] {
+    mask-image: linear-gradient(90deg, black 34%, rgb(0 0 0 / 42%) 66%);
+    mask-position: var(--unread, 0%) 0;
+    mask-size: 300% 100%;
+  }
 }
-/* As tall as a capital, so a photograph sits in the line like a word. */
+/* Photographs take the height of the capitals. */
 .cut {
   display: inline-block;
-  height: 0.92em;
-  aspect-ratio: var(--ratio);
-  margin-inline: 0.06em;
+  width: 3.42em;
+  height: 0.86em;
+  margin-inline: 0.07em;
   overflow: clip;
-  vertical-align: -0.13em;
+  vertical-align: -0.095em;
+}
+.practice .cut {
+  margin-inline: 0;
+  translate: 0 -0.1em;
+}
+.practice .cut img {
+  object-position: 50% 60%;
+}
+.cut[data-cut='gallery'] img {
+  object-position: 50% 21%;
 }
 
 /* Her name rests on the top edge of her portrait, among the works she
@@ -79,7 +124,7 @@
   --step: calc(1.5 * var(--name));
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--photo);
-  padding: clamp(30px, 6svh, 90px) var(--gutter) 0;
+  padding: clamp(62px, 10svh, 130px) var(--gutter) 0;
 }
 .name {
   position: relative;
@@ -442,9 +487,21 @@
   }
 }
 @media (max-width: 760px) {
+  .opening {
+    min-height: min(86svh, 148vw);
+    padding-block: calc(var(--header-height) + 3.5svh) 9svh;
+  }
   .statement {
     font-size: 8.6vw;
-    line-height: 1.18;
+    line-height: 1.24;
+  }
+  /* On small screens the studio photograph fits beside Le studio. */
+  .practice > :first-child,
+  .practice .cut {
+    order: -1;
+  }
+  .cut {
+    width: 2.9em;
   }
   /* Too narrow for a column beside the portrait: everything stacks, and the
      frame tightens on Crystelle. */
@@ -452,7 +509,7 @@
     --photo: 100%;
     --name: 21.5vw;
     grid-template-columns: minmax(0, 1fr);
-    padding-top: 2svh;
+    padding-top: 8svh;
   }
   .last {
     margin-left: 0;

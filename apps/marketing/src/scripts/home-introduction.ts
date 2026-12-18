@@ -16,45 +16,35 @@ export function animateIntroduction(gsap: typeof Gsap) {
   const seam = document.querySelector<HTMLElement>('[data-seam]');
   if (!root || !seam) return;
 
-  // The stamp comes down, the sentence arrives a word at a time, then the
-  // photographs open between the words.
-  const cuts = all(root, '[data-cut]');
-  gsap
-    .timeline({
-      scrollTrigger: { trigger: root, start: 'top 94%', once: true },
-    })
-    .from(root.querySelector('[data-seal]'), {
-      scale: 1.9,
-      rotation: -18,
-      duration: 0.42,
-      ease: 'power3.in',
-    })
-    .from(
-      root.querySelector('[data-seal]'),
-      { autoAlpha: 0, duration: 0.2, ease: 'none' },
-      0,
-    )
-    .from(
-      all(root, '[data-word]'),
-      { yPercent: 128, duration: 1.3, ease: 'expo.out', stagger: 0.03 },
-      0.2,
-    )
-    .fromTo(
-      cuts,
-      { clipPath: 'inset(0% 50% 0% 50%)' },
+  // Light follows the reading order. The arrow and direct fragment both
+  // land on the fully lit sentence, without pinning the page.
+  const title = root.querySelector('h2')!;
+  // The studio photo changes line on phones. Follow its CSS order.
+  const parts = all(title, '[data-light]').sort(
+    (a, b) =>
+      Number(getComputedStyle(a).order) - Number(getComputedStyle(b).order),
+  );
+  const reading = gsap.timeline({
+    scrollTrigger: {
+      trigger: title,
+      start: 'top 80%',
+      endTrigger: root,
+      end: 'top top',
+      scrub: true,
+    },
+  });
+  for (const [index, part] of parts.entries()) {
+    reading.fromTo(
+      part,
+      { '--unread': '100%' },
       {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        duration: 1.2,
-        ease: 'power3.inOut',
-        stagger: 0.16,
+        '--unread': '0%',
+        duration: Math.max(5, part.textContent.trim().length),
+        ease: 'none',
       },
-      0.55,
-    )
-    .from(
-      cuts.map((cut) => cut.querySelector('img')),
-      { scale: 1.6, duration: 1.8, ease: 'power3.out', stagger: 0.16 },
-      0.55,
+      index ? '>-1.5' : 0,
     );
+  }
 
   // Her name settles, and her portrait is uncovered from the top.
   const founder = root.querySelector<HTMLElement>('[data-founder]')!;
