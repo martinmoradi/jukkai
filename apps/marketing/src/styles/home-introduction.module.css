@@ -35,7 +35,7 @@
   align-content: center;
   justify-items: center;
   min-height: min(100svh, 93vw);
-  padding: calc(var(--header-height) + 2svh) var(--gutter) 14svh;
+  padding: calc(var(--header-height) + 2svh) var(--gutter) 20svh;
   color: var(--on-studio);
   text-align: center;
   background: var(--ink);
@@ -57,7 +57,11 @@
 }
 .transition::before {
   grid-area: 1 / 2;
-  height: clamp(46px, 4.35vw, 76px);
+  width: clamp(32px, 3.045vw, 54px);
+  /* Match the hero arrow's even width so both centres round together. */
+  @supports (width: round(1px, 2px)) {
+    width: clamp(32px, round(3.045vw, 2px), 54px);
+  }
   aspect-ratio: 168 / 240;
   content: '';
   background: #fff;
@@ -491,7 +495,7 @@
 @media (max-width: 760px) {
   .opening {
     min-height: min(84svh, 144vw);
-    padding-bottom: 9svh;
+    padding-bottom: 11svh;
   }
   .statement {
     font-size: 8.6vw;
