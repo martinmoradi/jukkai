@@ -212,10 +212,12 @@
    size, on the same centred axis either side of the paired photographs. */
 .story,
 .practiceCopy {
-  max-width: 31em;
+  max-width: 29em;
   margin-inline: auto;
-  font: 400 clamp(17px, 1.25vw, 24px) / 1.5 var(--sans);
+  font: 400 clamp(18px, 1.67vw, 32px) / 1.42 var(--sans);
   text-align: center;
+  /* The text cut is spaced for small sizes. */
+  letter-spacing: -0.012em;
   text-wrap: balance;
 }
 .story {
