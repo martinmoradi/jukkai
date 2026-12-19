@@ -14,7 +14,7 @@
   margin-inline: auto;
 }
 .spread figcaption,
-.source a {
+.source span {
   font-size: clamp(13px, 1vw, 17px);
   line-height: 1.5;
   text-wrap: pretty;
@@ -93,26 +93,14 @@
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
-.source a {
-  display: inline-flex;
-  gap: 0.36em;
-  align-items: center;
-}
-.source a:hover,
 .answers a:hover {
   color: var(--accent-active);
 }
-.source svg {
-  width: 1.25em;
-}
-.client,
-.partner {
+.voices figure {
+  grid-column: 1/8;
   margin-top: var(--step);
 }
-.client {
-  grid-column: 1/8;
-}
-.partner {
+.voices figure + figure {
   grid-column: 8/-1;
   margin-top: calc(3 * var(--step));
 }
@@ -123,7 +111,7 @@
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.partner blockquote {
+.voices figure + figure blockquote {
   font-size: clamp(26px, 2.85vw, 60px);
 }
 .voices em {
@@ -131,6 +119,7 @@
 }
 .voices figcaption {
   color: var(--ink-soft);
+  text-wrap: balance;
 }
 .contact {
   display: grid;
@@ -224,7 +213,7 @@
   .answers {
     margin-top: var(--step);
   }
-  .partner {
+  .voices figure + figure {
     width: 83%;
     margin-top: calc(1.6 * var(--step));
     margin-left: auto;

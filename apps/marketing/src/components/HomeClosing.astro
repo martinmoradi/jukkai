@@ -2,13 +2,12 @@
 import { Image } from 'astro:assets';
 
 import kitchen from '#/assets/budget/carrelage.webp';
-import Arrow from '#/components/Arrow.astro';
 import EditorialButton from '#/components/EditorialButton.astro';
 import { homeReviews } from '#/data/home-reviews';
 import styles from '#/styles/home-closing.module.css';
 
-const houzz =
-  'https://www.houzz.fr/professionnels/architecte-d-interieur/studio-crystelle-terrasson-pfvwfr-pf~1385271770';
+const googleReviews =
+  'https://www.google.com/maps/place//data=!4m4!3m3!1s0x480f27338aabc8af:0x84ba7ff07c868be!9m1!1b1';
 ---
 
 <section
@@ -69,13 +68,11 @@ const houzz =
         <h2 id='voices-title' class='section-label'>
           Leurs mots
         </h2>
-        <a href={houzz}>
-          Avis du Studio Terrasson sur Houzz <Arrow diagonal />
-        </a>
+        <span>Avis publiés sur Google</span>
       </div>
-      {homeReviews.map(({ role, before, emphasis, after, credit }) => (
-        <figure class={styles[role]}>
-          <blockquote cite={houzz}>
+      {homeReviews.map(({ before, emphasis, after, credit }) => (
+        <figure>
+          <blockquote cite={googleReviews}>
             «&nbsp;{before} <em>{emphasis}</em> {after}&nbsp;»
           </blockquote>
           <figcaption>{credit}</figcaption>
