@@ -24,7 +24,7 @@ const pairs = [
     { image: reine, focus: '50% 30%' },
   ],
   [
-    { image: laque, focus: '30% 91%' },
+    { image: laque, focus: '30% 96%' },
     { image: chiens, focus: '100% 60%' },
   ],
 ];
@@ -33,10 +33,10 @@ const pairs = [
 const sizesFor = ({ width, height }: ImageMetadata, side: number) => {
   const aspect = width / height;
   const small = side
-    ? Math.max(0.36, 0.54 * aspect)
+    ? Math.max(0.36, 0.52 * aspect)
     : Math.max(0.59, 0.45 * aspect);
   const large = side
-    ? Math.max(0.24, 0.33 * aspect)
+    ? Math.max(0.24, 0.35 * aspect)
     : Math.max(0.41, 0.3 * aspect);
   return `(max-width: 760px) ${Math.ceil(92 * small)}vw, min(${Math.ceil(94 * large)}vw, ${Math.ceil(172 * large)}vh, ${Math.ceil(1960 * large)}px)`;
 };

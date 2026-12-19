@@ -276,7 +276,7 @@
 }
 .frame:last-child {
   width: 24%;
-  height: 72%;
+  height: 76%;
 }
 
 /* Keep the team and career story above the sticky badge until the zoom. */
@@ -494,7 +494,7 @@
   }
   .frame:last-child {
     width: 36%;
-    height: 67%;
+    height: 65%;
   }
   .practiceCopy {
     margin-top: 2.75em;
