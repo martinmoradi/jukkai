@@ -1,10 +1,10 @@
+import glass from '#/assets/film/cuisine-verriere.webp';
 import reception from '#/assets/studio/accueil-corail.webp';
 import seats from '#/assets/studio/assises.webp';
-import capri from '#/assets/studio/banquette.webp';
 import games from '#/assets/studio/billard.webp';
-import kitchen from '#/assets/studio/claustra.webp';
+import kitchen from '#/assets/studio/ilot.webp';
 import swings from '#/assets/studio/salon-suspendu.webp';
-import glass from '#/assets/studio/verriere.webp';
+import capri from '#/assets/studio/table-zellige.webp';
 
 export const slides = [
   {
@@ -21,8 +21,9 @@ export const slides = [
   },
   {
     image: kitchen,
+    position: '38% center',
     title: 'Une cuisine ouverte',
-    alt: 'Un claustra en bois sombre sépare le salon de la cuisine baignée de lumière.',
+    alt: 'Des suspensions en laiton au-dessus d’un îlot blanc dans une cuisine noire et bois.',
     credit: 'C. Ablain',
   },
   {
@@ -39,14 +40,15 @@ export const slides = [
   },
   {
     image: glass,
+    position: '86% center',
     title: 'Une verrière intérieure',
-    alt: 'Une porte vitrée noire dans un encadrement mouluré ouvre sur la cuisine.',
+    alt: 'Un îlot en bois face à la verrière qui donne sur le jardin.',
     credit: 'C. Ablain · Architecte T. Rocher',
   },
   {
     image: capri,
     title: 'Le restaurant Le Capri',
-    alt: 'Un rayon de soleil sur le velours bleu de la banquette.',
+    alt: 'Une chaise rose et une table dressée contre un mur de carreaux bleu profond.',
     credit: 'Julie Brichet',
   },
 ];
