@@ -35,35 +35,41 @@ margins. They draw together once, in a second, when the title is 150px inside
 the screen. On phones a single rule opens from its centre below the title.
 The layout is the agent's proposal, awaiting Martin's review. An earlier rule
 beside the seal, on paper, had left him unconvinced.
-The title stays lit while the centred introduction brightens once per page
+The title stays lit while the introduction brightens once per page
 load. Each word and photograph stays lit as the visitor scrolls back up.
 Scrolling down resumes the reveal where it left off.
 Martin chose a close-up of the banquette’s blue velvet to echo
 the painted eyes beside the Galerie. The coral reception stays in the
 project carousel, where it reads as a client’s space.
-Only « rêvé » is italic. « Dont elle a toujours rêvé »
+In the opening sentence only « rêvé » is italic. « Dont elle a toujours rêvé »
 comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/README.md#exact-copy).
 « À la même adresse. » closes on its own line after a small gap. The full text is lit
 on arrival at `#about`, with reduced motion or without scripts.
 
 **About layout in review (2026-12-19).** Martin found the centred layout
-too safe and the first attempt at alternating columns too literal. He wants
-the paired photographs to stay in sync. The following layout and the
-« Au studio » heading are the agent's proposal for review.
+too safe, the first staggered layout too literal and the next pass cramped,
+with awkward alignments. He wants more purposeful use of space and the two
+photographs to stay in sync. The following is the agent's proposal after
+looking at his five examples and [Ronn Square](https://ronnsquare.fr/adn-equipe/).
+The French draft is unchanged in this pass.
 
-The [Galerie portrait](contact.md) crosses from charcoal to paper on the
-right. The whole photograph rises a little faster than the page and settles
-as its bottom comes into view. Its crop stays fixed. Crystelle’s name and
-role now introduce the paragraph on the left. On phones they follow the
-photograph. « Un même regard. » answers « À la même adresse. » in the
-space between a wide studio detail and an upright artwork. Paper continues
-behind both images. On phones the words sit above the studio detail,
-alongside the artwork.
+On wide screens the opening sentence starts one column in from the left.
+« À la même adresse. » starts at the seventh column, as do the paragraphs
+on paper. The [Galerie portrait](contact.md) crosses from charcoal to paper
+on the left. The whole photograph rises a little faster than the page and
+settles as its bottom comes into view. Its crop stays fixed. Crystelle’s name
+and role sit below the portrait. The space between her and the copy stays open.
 
-« Au studio » brings the project examples and the two architects back
-into focus. The three paragraphs read down one column, with Laura and Rio
-on the left. On phones the photographs follow Laura's introduction with
-their caption alongside them.
+« Un même » spans the studio photograph and « regard. » the artwork.
+Between the words, each half of a drawn iris takes its colour from one
+photograph. Both prints share the same top and bottom edges. The portraits
+of Crystelle, Laura and Rio are in black and white to let the colours of
+the studio and the Galerie stand out.
+
+« Au studio » sits opposite the paragraph introducing both architects.
+Laura and Rio share the width of Crystelle’s portrait, with their caption
+below. On phones the portraits still share a left edge. Each paragraph
+starts one column in, and the prints move closer together under the eye.
 
 Martin chose the everyday-life draft (A), then asked for a stronger, more
 readable paragraph. Martin pointed to Apple’s larger, heavier body copy.
@@ -74,14 +80,14 @@ a painting.
 on readability, story and personality between the film and the projects.
 The agent first tried large Frama sentences above grey paragraphs with
 phrases in full ink. Martin rejected the grey, and found the large Frama
-competing with Hatton, which makes the statements. The new trial keeps
-Frama at one size for the paragraphs and uses Hatton for both subheadings.
+competing with Hatton, which makes the statements. The December 18 trial
+kept Frama at one size for the paragraphs and used Hatton for both subheadings.
 Martin likes the redrafted French. It stays
 a draft until he reviews it on the preview.
 
 The first paragraph now opens on « Crystelle repense les lieux où vous
 vivez et travaillez. » and names her once, because the title and the
-subheading have just given her full name. Châteaugiron moves to the Galerie
+portrait caption have just given her full name. Châteaugiron moves to the Galerie
 sentence, the place visitors actually walk into, and « de la région »
 becomes « d’ici ». At Martin's request Laura is no longer named here.
 
@@ -141,10 +147,11 @@ uses a full-screen layer for the zoom, but the badge shares the page with
 the copy. The scroll from the start of the hold to the projects is now
 72% of a viewport, down from 106%.
 
-**Paragraph size, trial (2026-12-19).** Above 760px the paragraphs keep
-Martin's preferred Frama Medium, here at 1.48vw (18–32px) on a 1.46 line
-to fit the narrower measure. Up to 760px they use Frama Text Regular at
-17px on a 26px line.
+**Paragraph size, trial (2026-12-19).** The first paragraph about Crystelle
+and the one introducing both architects use Hatton, at 2.75% of the layout
+width (at least 25px). Up to 760px they use 6.1vw (22–36px). The restaurant
+example and career details use Frama Text Regular at 17–28px, in a narrower
+column on wide screens. Martin previously preferred Frama Medium for body copy.
 
 **Spacing and line breaks (2026-12-18).** Martin found the distances uneven
 and felt that breaking each phrase onto its own line read like haiku.
