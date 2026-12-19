@@ -306,7 +306,16 @@ describe('published site', () => {
     expect(
       document.querySelector('#architecture a[href="/projets/"]'),
     ).not.toBeNull();
-    expect(document.querySelector('[data-invitation] a')).toBeNull();
+    const invitation = document.querySelector(
+      '#architecture #invitation[data-invitation]',
+    )!;
+    expect(clean(invitation.querySelector('h3')!)).toBe('Et chez vous ?');
+    expect(clean(invitation.querySelector('p')!)).toBe(
+      'Pas besoin d’avoir tout décidé. Racontez-nous ce que vous aimeriez changer.',
+    );
+    expect(
+      invitation.querySelector('a[href="/contact/#appel"]'),
+    ).not.toBeNull();
     expect(
       document.querySelector('#galerie, #ouverture, [data-walk]'),
     ).toBeNull();
@@ -314,18 +323,35 @@ describe('published site', () => {
     page.window.close();
   });
 
-  it('explains responsibilities and fees before the reviews, invitation to call and FAQ', async () => {
+  it('explains why and how the studio works between the two invitations to call', async () => {
     const page = new JSDOM(await published('index.html'));
     const main = page.window.document.querySelector('main')!;
     // querySelectorAll returns matches in reading order, independent of selector order.
     const journey = [
       ...main.querySelectorAll(
-        '#missions, #budget, blockquote, a[href="/contact/#appel"], #questions',
+        '#pourquoi, #missions, #budget, blockquote, a[href="/contact/#appel"], #questions',
       ),
     ];
-    expect(journey).toHaveLength(4 + homeReviews.length);
-    const [process, budget] = journey;
-    const [call, questions] = journey.slice(-2);
+    expect(journey).toHaveLength(6 + homeReviews.length);
+    const [invitation, why, process, budget] = journey;
+    const [closing, questions] = journey.slice(-2);
+    for (const call of [invitation, closing]) {
+      expect(call.getAttribute('href')).toBe('/contact/#appel');
+      expect(call.getAttribute('aria-label')).toBe(
+        'Convenir d’un premier appel',
+      );
+      expect(call.closest('[inert]')).toBeNull();
+    }
+    expect(why.id).toBe('pourquoi');
+    expect(clean(why.querySelector('h2')!)).toBe(
+      'Pourquoi faire appel à une architecte d’intérieur ?',
+    );
+    expect([...why.querySelectorAll('h3')].map(clean)).toEqual([
+      'Faut-il vraiment agrandir ?',
+      'Et le parquet, qui le reprend ?',
+      'Comment s’isoler sans s’enfermer ?',
+    ]);
+    expect(why.querySelectorAll('h3 + p')).toHaveLength(3);
     expect(process.id).toBe('missions');
     expect(process.querySelectorAll('h3')).toHaveLength(4);
     expect(clean(process)).toContain('lettre de mission');
@@ -338,7 +364,7 @@ describe('published site', () => {
       homeReviews.length ? 'Avis publiés sur Google' : undefined,
     );
     expect(main.querySelector('[aria-labelledby="voices-title"] a')).toBeNull();
-    for (const [index, quote] of journey.slice(2, -2).entries()) {
+    for (const [index, quote] of journey.slice(4, -2).entries()) {
       const { before, emphasis, after, credit } = homeReviews[index];
       expect(quote.getAttribute('cite')).toBe(
         'https://www.google.com/maps/place//data=!4m4!3m3!1s0x480f27338aabc8af:0x84ba7ff07c868be!9m1!1b1',
@@ -347,7 +373,6 @@ describe('published site', () => {
       expect(clean(quote.querySelector('em')!)).toBe(emphasis);
       expect(quote.nextElementSibling?.textContent).toBe(credit);
     }
-    expect(call.getAttribute('href')).toBe('/contact/#appel');
     expect(
       questions.querySelectorAll('details > summary').length,
     ).toBeGreaterThan(0);

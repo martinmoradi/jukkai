@@ -1,6 +1,10 @@
+.invitation {
+  --question-size: clamp(42px, min(7.8vw, 13svh), 160px);
+  scroll-margin-top: calc(-1 * var(--anchor-offset));
+}
 .invitation h3 {
   font-family: var(--serif);
-  font-size: clamp(42px, min(7.8vw, 13svh), 160px);
+  font-size: var(--question-size);
   font-weight: 200;
   line-height: 1.12;
   letter-spacing: -0.035em;
@@ -27,7 +31,6 @@
   --ground: var(--studio-ground);
   --accent-active: #ff855d;
   position: relative;
-  padding-bottom: clamp(86px, 9vw, 190px);
   color: #fff7e6;
   scroll-margin-top: calc(-1 * var(--anchor-offset));
   background: var(--ground);
@@ -84,24 +87,40 @@
 .portfolio:is(:hover, :focus-visible) svg {
   translate: 0.12em -0.12em;
 }
-.invitation {
-  position: relative;
+.call {
   display: grid;
-  gap: clamp(42px, 5vw, 110px);
-  align-content: start;
+  gap: clamp(28px, 4svh, 56px);
+  align-content: center;
   justify-items: center;
-  padding: clamp(86px, 9.5vw, 225px) var(--gutter) 0;
+  min-height: 67svh;
+  padding: max(var(--header-height), 6svh) 4vw;
   text-align: center;
 }
 .invitation p {
   max-width: 31em;
-  font-size: clamp(19px, 1.85vw, 40px);
+  font-size: clamp(18px, 1.65vw, 32px);
   line-height: 1.45;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.studio:has([data-projects][data-scroll]) .invitation {
-  /* At the circle's first stop, leave room for the link below the sticky header. */
-  min-height: 76svh;
-  padding-top: min(9.5vw, 10svh, 225px);
+.invitation p span {
+  display: block;
+}
+/* Keep the fragment target in normal flow. The paper covers the sticky
+   screen over exactly the same distance as its extra travel. */
+.studio:has([data-projects][data-scroll]) {
+  margin-bottom: -100svh;
+
+  .invitation::after {
+    display: block;
+    height: 100svh;
+    content: '';
+  }
+  .call {
+    position: sticky;
+    top: 0;
+    align-content: start;
+    min-height: 100svh;
+    padding-block: calc(39.9svh - var(--question-size) * 0.56) 8svh;
+  }
 }

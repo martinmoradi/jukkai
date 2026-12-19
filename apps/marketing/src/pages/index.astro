@@ -1,9 +1,11 @@
 ---
 import Arrow from '#/components/Arrow.astro';
+import EditorialButton from '#/components/EditorialButton.astro';
 import HomeClosing from '#/components/HomeClosing.astro';
 import HomeHero from '#/components/HomeHero.astro';
 import HomeIntroduction from '#/components/HomeIntroduction.astro';
 import HomeProcess from '#/components/HomeProcess.astro';
+import HomeWhy from '#/components/HomeWhy.astro';
 import StudioCarousel from '#/components/StudioCarousel.astro';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
 import styles from '#/styles/home.module.css';
@@ -26,28 +28,36 @@ import styles from '#/styles/home.module.css';
     <a class={styles.portfolio} href='/projets/'>
       Voir les réalisations <Arrow diagonal />
     </a>
-    <div class={styles.invitation} data-invitation>
-      <h3>
-        Et chez{' '}
-        <em>
-          vous&nbsp;?
-          <svg viewBox='0 0 310 134' fill='none' aria-hidden='true'>
-            <path
-              data-stroke
-              d='M253 11C156 -3 13 40 6 84C-2 137 185 142 267 96C348 50 292 -5 134 20C88 27 60 41 47 50'
-              stroke='currentColor'
-              stroke-width='2.4'
-              stroke-linecap='round'
-            />
-          </svg>
-        </em>
-      </h3>
-      <p>
-        Vous êtes huit dans la cuisine. Il y a deux&nbsp;chaises. Et personne
-        n’a envie de passer au&nbsp;salon.
-      </p>
+    <div id='invitation' class={styles.invitation} data-invitation>
+      <div class={styles.call}>
+        <h3>
+          Et chez{' '}
+          <em>
+            vous&nbsp;?
+            <svg viewBox='0 0 310 134' fill='none' aria-hidden='true'>
+              <path
+                data-stroke
+                d='M253 11C156 -3 13 40 6 84C-2 137 185 142 267 96C348 50 292 -5 134 20C88 27 60 41 47 50'
+                stroke='currentColor'
+                stroke-width='2.4'
+                stroke-linecap='round'
+              />
+            </svg>
+          </em>
+        </h3>
+        <p>
+          Pas besoin d’avoir tout décidé.{' '}
+          <span>Racontez-nous ce que vous aimeriez changer.</span>
+        </p>
+        <EditorialButton
+          href='/contact/#appel'
+          label='Convenir d’un premier appel'
+          tone='ivory'
+        />
+      </div>
     </div>
   </section>
+  <HomeWhy />
   <HomeProcess />
   <HomeClosing />
 </EditorialLayout>
