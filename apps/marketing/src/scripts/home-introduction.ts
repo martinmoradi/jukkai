@@ -50,7 +50,7 @@ export function animateIntroduction(gsap: typeof Gsap) {
     },
   );
 
-  animatePairs(gsap, root.querySelector<HTMLElement>('[data-pairs]')!);
+  animatePairs(gsap, root);
   return animateYears(
     gsap,
     dive,
@@ -60,7 +60,9 @@ export function animateIntroduction(gsap: typeof Gsap) {
 
 /** Uncover the studio from below and the artwork from above. Only the
  * incoming photographs move, leaving the previous pair intact underneath. */
-function animatePairs(gsap: typeof Gsap, stage: HTMLElement) {
+function animatePairs(gsap: typeof Gsap, root: HTMLElement) {
+  const stage = root.querySelector<HTMLElement>('[data-pairs]')!;
+  const iris = all<SVGPathElement>(root, '[data-iris]');
   const pairs = all(stage, '[data-pair]');
   const sequence = gsap.timeline({ paused: true, repeat: -1 });
 
@@ -85,10 +87,11 @@ function animatePairs(gsap: typeof Gsap, stage: HTMLElement) {
 
   pairs.forEach((current, index) => {
     const next = pairs[(index + 1) % pairs.length];
+    const frames = all(next, '[data-colour]');
     sequence
       .set(next, { visibility: 'visible', zIndex: 1 }, '+=2.8')
       .fromTo(
-        all(next, 'img'),
+        all(next, '[data-wipe]'),
         {
           clipPath: (side: number) =>
             side ? 'inset(0% 0% 90% 0%)' : 'inset(90% 0% 0% 0%)',
@@ -101,6 +104,15 @@ function animatePairs(gsap: typeof Gsap, stage: HTMLElement) {
           ease: 'power2.inOut',
           immediateRender: false,
         },
+      )
+      .to(
+        iris,
+        {
+          fill: (side: number) => frames[side].dataset.colour!,
+          duration: 1.5,
+          ease: 'power2.inOut',
+        },
+        '<',
       )
       .set(current, { visibility: 'hidden' })
       .set(next, { zIndex: 0 });
