@@ -289,16 +289,21 @@ describe('published site', () => {
     expect([...introduction.querySelectorAll('h2 em')].map(clean)).toEqual([
       'rêvé',
     ]);
-    expect(clean(introduction.querySelector('figcaption')!)).toContain(
+    expect([...introduction.querySelectorAll('h3')].map(clean)).toEqual([
       'Crystelle Terrasson',
-    );
+      'Au studio',
+    ]);
     const portraits = introduction.querySelectorAll('[data-founder] img');
     expect(portraits).toHaveLength(1);
     expect(portraits[0].getAttribute('alt')).toContain('Crystelle Terrasson');
     expect(portraits[0].getAttribute('srcset')).toBeTruthy();
 
     // The first paragraph stays with Crystelle and the Galerie.
-    const story = clean(introduction.querySelector('[data-founder] + p')!);
+    const profile = introduction.querySelector('h3')!.parentElement!;
+    expect(clean(profile.querySelector('.section-label')!)).toBe(
+      'Architecte d’intérieur et fondatrice de Jukkai',
+    );
+    const story = clean(profile.querySelector('p:last-child')!);
     expect(story).toContain('Crystelle repense les lieux');
     expect(story).toContain('sa Galerie à Châteaugiron');
     expect(story).toContain('retrouver chaque matin');
