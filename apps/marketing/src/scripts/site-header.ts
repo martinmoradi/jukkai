@@ -6,6 +6,9 @@ export function initSiteHeader() {
   if (!header || !window.IntersectionObserver) return;
   const studio = document.getElementById('architecture');
   const invitation = studio?.querySelector<HTMLElement>('[data-invitation]');
+  const portfolio = invitation?.querySelector<HTMLAnchorElement>(
+    'a[href="/projets/"]',
+  );
   const call = invitation?.querySelector<HTMLAnchorElement>(callSelector);
   const duplicate = header.querySelector<HTMLAnchorElement>(callSelector);
   const paper = document.getElementById('pourquoi');
@@ -42,6 +45,11 @@ export function initSiteHeader() {
 
       const covered = edge < bottom;
       const fullyVisible = !covered && top >= height && bottom <= innerHeight;
+      if (portfolio)
+        portfolio.toggleAttribute(
+          'inert',
+          edge < portfolio.getBoundingClientRect().bottom,
+        );
       duplicate.toggleAttribute(
         'inert',
         fullyVisible && document.activeElement !== duplicate,

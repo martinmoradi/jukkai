@@ -17,6 +17,7 @@ function showInvitation() {
   studio.innerHTML = `
     <div id="projects" data-projects></div>
     <div id="invitation" data-invitation>
+      <a id="portfolio" href="/projets/">Voir les réalisations</a>
       <a id="call" href="/contact/#appel">Convenir d’un premier appel</a>
     </div>`;
   studio.insertAdjacentHTML(
@@ -168,6 +169,21 @@ describe('site header', () => {
     place(300, 400);
     expect(call).not.toHaveAttribute('inert');
     expect(duplicate).toHaveAttribute('inert');
+  });
+
+  it('keeps the projects link reachable until the paper covers it and restores it on reversal', () => {
+    const { call, place } = showInvitation();
+    const portfolio = section('portfolio');
+    vi.spyOn(portfolio, 'getBoundingClientRect').mockReturnValue(
+      new DOMRect(0, 320, 200, 44),
+    );
+    place(600, 500);
+    expect(call).toHaveAttribute('inert');
+    expect(portfolio).not.toHaveAttribute('inert');
+    place(600, 363);
+    expect(portfolio).toHaveAttribute('inert');
+    place(600, 364);
+    expect(portfolio).not.toHaveAttribute('inert');
   });
 
   it('keeps focus on an available call link when the paper covers the invitation', () => {
