@@ -98,12 +98,16 @@ Martin asked for the pairs to change on their own, without holding the
 scroll or asking visitors to choose a colour. The blue banquette and
 painted eyes give way to brass pendants and a gold chess queen, then to a
 red pendant and a red bulldog. The two sides enter from opposite directions.
+At Martin’s request, colour sweeps from left to right across « passion »
+and « regard » as the photographs change. Both words cycle from blue to
+gold to red and back to blue. Each sweep lasts 1.5 seconds, matching
+the reveal of the incoming pair.
 Martin wants visitors scrolling slowly to see blue first. In this trial
 the 2.8-second hold starts when the entire pair is in view with 10% of
 the screen to spare below it. The sequence pauses above the screen.
 Scrolling back up resets it to blue once the pair is fully below the
 screen. With reduced motion or without scripts, the portrait and the
-blue pair stay still.
+blue pair stay still and both words stay blue.
 
 After the pairs Martin wanted the range of work, clients and service area
 to be clear. The draft keeps the restaurant example and describes the
