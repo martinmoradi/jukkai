@@ -1,0 +1,138 @@
+.collection {
+  --spread: min(100vw - 2 * var(--gutter), 2200px);
+  --space: clamp(72px, 8vw, 162px);
+  width: var(--spread);
+  padding-block: calc(var(--header-height) + 5vw) var(--space);
+  margin-inline: auto;
+}
+.collection h1 {
+  margin-bottom: 0.35em;
+  font: 200 calc(var(--spread) * 0.128) / 1.04 var(--serif);
+  text-align: center;
+  letter-spacing: -0.05em;
+}
+.project {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--photo-gap);
+  align-items: start;
+  padding-top: clamp(20px, 2.4vw, 52px);
+  margin-bottom: var(--space);
+  border-top: 1px solid var(--line);
+}
+.project img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--photo-radius);
+}
+.room {
+  grid-area: 1 / 1 / 3 / 9;
+  aspect-ratio: 1.35;
+}
+/* The Capri scooter sits at the right of a wide photograph. */
+.project:first-of-type .room {
+  object-position: 82% center;
+}
+.caption,
+.detail {
+  grid-column: 9 / -1;
+  padding-left: 2vw;
+}
+.project:nth-of-type(even) .room {
+  grid-column: 5 / -1;
+}
+.project:nth-of-type(even) :is(.caption, .detail) {
+  grid-column: 1 / 5;
+  padding-right: 2vw;
+  padding-left: 0;
+}
+.caption h2 {
+  margin-block: 0.47em 0.37em;
+  font: 300 calc(var(--spread) * 0.038) / 1.05 var(--serif);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.caption p:last-child {
+  font-size: clamp(17px, 1.42vw, 30px);
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.detail {
+  display: flex;
+  gap: var(--photo-gap);
+  align-items: flex-end;
+  align-self: end;
+  justify-content: space-between;
+  font-size: clamp(13px, 1vw, 20px);
+  white-space: nowrap;
+}
+.detail img {
+  width: 61%;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px var(--gutter);
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--space);
+  border-top: 1px solid var(--line);
+}
+.next a:first-child {
+  display: inline-flex;
+  gap: 0.6em;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-body);
+}
+.next a:first-child:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.next svg {
+  width: 1em;
+}
+@media (max-width: 1000px) {
+  .room {
+    aspect-ratio: 1;
+  }
+}
+@media (max-width: 760px) {
+  .collection {
+    padding-top: calc(var(--header-height) + 12vw);
+  }
+  .collection h1 {
+    margin-bottom: 0.58em;
+    font-size: 15vw;
+  }
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .room {
+    aspect-ratio: 1.4;
+  }
+  .project :is(.caption, .detail),
+  .project:nth-of-type(even) :is(.caption, .detail) {
+    width: 100%;
+    padding-inline: 0;
+  }
+  .caption h2 {
+    font-size: clamp(35px, 9.2vw, 54px);
+  }
+  .caption p:last-child {
+    max-width: 38ch;
+    font-size: var(--text-body);
+  }
+  .detail {
+    flex-direction: row-reverse;
+  }
+  .detail img {
+    width: calc(50% - var(--photo-gap) / 2);
+  }
+}
