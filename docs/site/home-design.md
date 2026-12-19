@@ -46,9 +46,12 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   document the current selection. The [image tiers](https://github.com/martinmoradi/jukkai/issues/157)
   remain provisional. Reduced motion keeps the opening still, blue pair, full
   introduction and badge, with manual carousel controls and no pause.
-- The carousel leads to Réalisations. The invitation opens a question without
-  asking for a call. Four views of SECIB’s reception accompany the process.
+- The carousel leads to Réalisations. The invitation observes how guests
+  gravitate to the kitchen. It leaves the reason open for the first conversation.
+  Four views of SECIB’s reception accompany the process.
   The [Belle Époque kitchen](../reference/studioterrasson/particulier--belle-epoque/content.md)
   returns from another angle (19). Moving the sink is a hypothetical choice.
-- Two 2015 Houzz excerpts give a client’s and an architecture practice’s
-  perspectives. The first-call invitation follows, then practical questions.
+- Two Google reviews replace the Houzz selection in the preview. E. M.
+  describes staying involved in decisions and P. M. recalls returning for a
+  second project. The first-call invitation follows, then practical questions.
+  [Source checks and Martin’s review](home.md#open-gaps) are tracked on Home.
