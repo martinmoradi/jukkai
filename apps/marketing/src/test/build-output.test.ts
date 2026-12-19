@@ -91,36 +91,38 @@ describe('published site', () => {
     page.window.close();
   });
 
-  it.each(['index.html', 'galerie/index.html', 'contact/index.html'])(
-    'describes one factual public identity in %s',
-    async (file) => {
-      const page = new JSDOM(await published(file));
-      const scripts = page.window.document.querySelectorAll(
-        'script[type="application/ld+json"]',
-      );
-      expect(scripts).toHaveLength(1);
-      const data = JSON.parse(scripts[0].textContent);
-      const organizations = data['@graph'].filter(
-        (node: { '@type': string }) => node['@type'] === 'Organization',
-      );
-      expect(organizations).toHaveLength(1);
-      expect(organizations[0]).toMatchObject({
-        name: 'Jukkai by Crystelle Terrasson',
-        url: 'https://jukkai.fr/',
-        telephone: CRYSTELLE.phoneTel,
-        email: CRYSTELLE.email,
-        address: {
-          streetAddress: CRYSTELLE.address.street,
-          addressLocality: CRYSTELLE.address.locality,
-        },
-        founder: { name: 'Crystelle Terrasson' },
-      });
-      expect(organizations[0]).not.toHaveProperty('sameAs');
-      expect(organizations[0]).not.toHaveProperty('openingHours');
-      expect(organizations[0]).not.toHaveProperty('legalName');
-      page.window.close();
-    },
-  );
+  it.each([
+    'index.html',
+    'projets/index.html',
+    'galerie/index.html',
+    'contact/index.html',
+  ])('describes one factual public identity in %s', async (file) => {
+    const page = new JSDOM(await published(file));
+    const scripts = page.window.document.querySelectorAll(
+      'script[type="application/ld+json"]',
+    );
+    expect(scripts).toHaveLength(1);
+    const data = JSON.parse(scripts[0].textContent);
+    const organizations = data['@graph'].filter(
+      (node: { '@type': string }) => node['@type'] === 'Organization',
+    );
+    expect(organizations).toHaveLength(1);
+    expect(organizations[0]).toMatchObject({
+      name: 'Jukkai by Crystelle Terrasson',
+      url: 'https://jukkai.fr/',
+      telephone: CRYSTELLE.phoneTel,
+      email: CRYSTELLE.email,
+      address: {
+        streetAddress: CRYSTELLE.address.street,
+        addressLocality: CRYSTELLE.address.locality,
+      },
+      founder: { name: 'Crystelle Terrasson' },
+    });
+    expect(organizations[0]).not.toHaveProperty('sameAs');
+    expect(organizations[0]).not.toHaveProperty('openingHours');
+    expect(organizations[0]).not.toHaveProperty('legalName');
+    page.window.close();
+  });
 
   it('ships responsive artwork frames with a static opening and optional playback', async () => {
     const page = new JSDOM(await published('galerie/index.html'));
@@ -182,12 +184,14 @@ describe('published site', () => {
       'https://jukkai.fr/',
       'https://jukkai.fr/contact/',
       'https://jukkai.fr/galerie/',
+      'https://jukkai.fr/projets/',
     ]);
     sitemap.window.close();
   });
 
   it.each([
     ['index.html', 'https://jukkai.fr/'],
+    ['projets/index.html', 'https://jukkai.fr/projets/'],
     ['galerie/index.html', 'https://jukkai.fr/galerie/'],
     ['contact/index.html', 'https://jukkai.fr/contact/'],
   ])(
@@ -224,15 +228,26 @@ describe('published site', () => {
         document.querySelector('a[href="mailto:ct@jukkai.fr"]'),
       ).not.toBeNull();
       expect(html).not.toMatch(/octobre 2026|Bientôt, les portes/i);
-      const text = document
-        .querySelector('main')!
-        .textContent.replace(/\s+/g, ' ');
-      expect(text).toContain('10 h 30 – 12 h 30 et 14 h – 18 h');
+      expect(
+        document.querySelector('footer a[href="/galerie/#ouverture"]'),
+      ).not.toBeNull();
 
       for (const image of document.querySelectorAll('img')) {
         expect(image.hasAttribute('alt')).toBe(true);
       }
       expect(html).not.toContain('fonts.martinmoradi.com');
+      page.window.close();
+    },
+  );
+
+  it.each(['galerie/index.html', 'contact/index.html'])(
+    'publishes the visit hours in %s',
+    async (file) => {
+      const page = new JSDOM(await published(file));
+      const text = page.window.document
+        .querySelector('main')!
+        .textContent.replace(/\s+/g, ' ');
+      expect(text).toContain('10 h 30 – 12 h 30 et 14 h – 18 h');
       page.window.close();
     },
   );
@@ -265,12 +280,52 @@ describe('published site', () => {
       expect(slide.querySelector('img')!.getAttribute('srcset')).toBeTruthy();
     }
     expect(
-      document.querySelector('#architecture a[href="/contact/#appel"]'),
+      document.querySelector('#architecture a[href="/projets/"]'),
     ).not.toBeNull();
+    expect(document.querySelector('[data-invitation] a')).toBeNull();
     expect(
-      document.querySelector('#galerie a[href="/galerie/"]'),
-    ).not.toBeNull();
-    expect(document.querySelector('#galerie [data-maps-link]')).not.toBeNull();
+      document.querySelector('#galerie, #ouverture, [data-walk]'),
+    ).toBeNull();
+    expect(document.querySelector('footer a[href="/galerie/"]')).not.toBeNull();
+    page.window.close();
+  });
+
+  it('explains responsibilities and fees before the reviews, invitation to call and FAQ', async () => {
+    const page = new JSDOM(await published('index.html'));
+    const main = page.window.document.querySelector('main')!;
+    // querySelectorAll returns matches in reading order, independent of selector order.
+    const journey = main.querySelectorAll(
+      '#missions, #budget, blockquote, a[href="/contact/#appel"], #questions',
+    );
+    expect(journey).toHaveLength(6);
+    const [process, budget, client, partner, call, questions] = journey;
+    expect(process.id).toBe('missions');
+    expect(process.querySelectorAll('h3')).toHaveLength(4);
+    expect(process.textContent.replace(/\s+/g, ' ')).toContain(
+      'lettre de mission',
+    );
+    expect(budget.id).toBe('budget');
+    expect(budget.textContent.replace(/\s+/g, ' ')).toContain(
+      '12 à 16 % du montant estimé des travaux hors taxes',
+    );
+    const source = main.querySelector('a[href^="https://www.houzz.fr/"]')!;
+    expect(source.textContent).toContain('Houzz');
+    for (const quote of [client, partner]) {
+      expect(quote.getAttribute('cite')).toBe(source.getAttribute('href'));
+      expect(
+        quote.closest('figure')?.querySelector('figcaption')?.textContent,
+      ).toContain('2015');
+    }
+    expect(client.textContent.replace(/\s+/g, ' ')).toContain(
+      'jamais osé faire seuls',
+    );
+    expect(partner.textContent.replace(/\s+/g, ' ')).toContain(
+      'un vrai plus pour nous',
+    );
+    expect(call.getAttribute('href')).toBe('/contact/#appel');
+    expect(
+      questions.querySelectorAll('details > summary').length,
+    ).toBeGreaterThan(0);
     page.window.close();
   });
 
@@ -366,6 +421,23 @@ describe('published site', () => {
     page.window.close();
   });
 
+  it('pairs each réalisation with a second view, clear credits and a route back to the studio', async () => {
+    const page = new JSDOM(await published('projets/index.html'));
+    const main = page.window.document.querySelector('main')!;
+    const projects = main.querySelectorAll('article');
+    expect(projects.length).toBeGreaterThan(1);
+    for (const project of projects) {
+      expect(project.querySelector('h2')?.textContent).toBeTruthy();
+      expect(
+        project.querySelectorAll('img[srcset]:not([alt=""])'),
+      ).toHaveLength(2);
+      expect(project.textContent).toMatch(/© (C\. Ablain|Julie Brichet)/);
+    }
+    expect(main.querySelector('a[href="/#missions"]')).not.toBeNull();
+    expect(main.querySelector('a[href="/contact/#appel"]')).not.toBeNull();
+    page.window.close();
+  });
+
   it('keeps the glass navigation blurred in Safari before version 18', async () => {
     const page = new JSDOM(await published('index.html'));
     const sheets = [
@@ -405,6 +477,7 @@ describe('published site', () => {
 
   it.each([
     ['index.html', '/contact/#appel'],
+    ['projets/index.html', '/contact/#appel'],
     ['galerie/index.html', '#ouverture'],
     ['contact/index.html', '#appel'],
   ])(
@@ -424,7 +497,7 @@ describe('published site', () => {
 
   it('resolves every editorial page link and fragment', async () => {
     const pages = new Map<string, JSDOM>();
-    for (const path of ['/', '/galerie/', '/contact/']) {
+    for (const path of ['/', '/projets/', '/galerie/', '/contact/']) {
       const url = new URL(path, 'https://jukkai.fr/');
       pages.set(
         path,
