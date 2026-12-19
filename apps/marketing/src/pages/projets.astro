@@ -20,11 +20,14 @@ const projects = [
     title: 'Le Capri',
     story:
       'Un scooter garé au-dessus de la banquette. Le rose de sa carrosserie se glisse à table, sur les chaises, au milieu de tout ce bleu.',
-    room: restaurant,
-    roomAlt:
-      'Un scooter rose au mur de la salle du Capri, à côté du bar éclairé.',
-    detail: table,
-    detailAlt: 'Une chaise rose pâle contre les carreaux bleu nuit du bar.',
+    room: {
+      src: restaurant,
+      alt: 'Un scooter rose au mur de la salle du Capri, à côté du bar éclairé.',
+    },
+    detail: {
+      src: table,
+      alt: 'Une chaise rose pâle contre les carreaux bleu nuit du bar.',
+    },
     credit: 'Julie Brichet',
   },
   {
@@ -32,38 +35,44 @@ const projects = [
     title: 'Une cuisine pour recevoir',
     story:
       'Le temps d’un dîner, l’îlot devient une grande table. Au-dessus, le plafond habillé de bois réchauffe la cuisine noire et blanche. Il accueille les suspensions et dissimule la hotte.',
-    room: kitchen,
-    roomAlt:
-      'Un long îlot blanc bordé de chaises hautes dans une cuisine ouverte.',
-    detail: lights,
-    detailAlt:
-      'Des suspensions en laiton à différentes hauteurs sous le plafond en bois.',
+    room: {
+      src: kitchen,
+      alt: 'Un long îlot blanc bordé de chaises hautes dans une cuisine ouverte.',
+    },
+    detail: {
+      src: lights,
+      alt: 'Des suspensions en laiton à différentes hauteurs sous le plafond en bois.',
+    },
     credit: 'C. Ablain',
   },
   {
     category: 'Tiers-lieu · Rennes',
-    title: 'À l’ombre d’un poteau',
+    title: 'Un salon autour d’un poteau',
     story:
       'Au milieu du salon, un poteau se prend pour un arbre. Des branches de bois se déploient au plafond. À ses pieds, on hésite entre un pouf et une balançoire.',
-    room: lounge,
-    roomAlt:
-      'Des assises suspendues et des poufs colorés autour du poteau central.',
-    detail: tree,
-    detailAlt:
-      'Au sommet du poteau, des découpes de bois et de vert dessinent un feuillage.',
+    room: {
+      src: lounge,
+      alt: 'Des assises suspendues et des poufs colorés autour du poteau central.',
+    },
+    detail: {
+      src: tree,
+      alt: 'Au sommet du poteau, des découpes de bois et de vert dessinent un feuillage.',
+    },
     credit: 'Julie Brichet',
   },
   {
-    category: 'Maison · Salon et salle de jeux',
-    title: 'Voir rouge',
+    category: 'Maison · Voir rouge',
+    title: 'Du salon au billard',
     story:
       'Deux miroirs prolongent la forêt du salon de part et d’autre du panoramique. Le rouge des feuillages gagne le sol, descend l’escalier et file jusqu’au tapis de billard.',
-    room: livingRoom,
-    roomAlt:
-      'Un sous-bois aux couleurs d’automne occupe un mur entier du salon.',
-    detail: billiards,
-    detailAlt:
-      'Le rouge du sol se retrouve sur le billard au pied de l’escalier.',
+    room: {
+      src: livingRoom,
+      alt: 'Un sous-bois aux couleurs d’automne occupe un mur entier du salon.',
+    },
+    detail: {
+      src: billiards,
+      alt: 'Le rouge du sol se retrouve sur le billard au pied de l’escalier.',
+    },
     credit: 'C. Ablain',
   },
 ];
@@ -74,42 +83,37 @@ const projects = [
   description='De Rennes à Fougères, découvrez quatre projets d’architecture d’intérieur de Jukkai by Crystelle Terrasson, anciennement Studio Crystelle Terrasson.'>
   <div class={styles.collection} data-header-tone='light'>
     <h1>Réalisations</h1>
-    {projects.map(
-      (
-        { category, title, story, room, roomAlt, detail, detailAlt, credit },
-        index,
-      ) => (
-        <article class={styles.project}>
+    {projects.map(({ category, title, story, room, detail, credit }, index) => (
+      <article class={styles.project}>
+        <Image
+          class={styles.room}
+          src={room.src}
+          alt={room.alt}
+          widths={[480, 720, 960, 1280, 1640, 2048, room.src.width]}
+          sizes='(max-width: 760px) 92vw, min(58vw, 1340px)'
+          width={1640}
+          loading={index === 0 ? 'eager' : 'lazy'}
+          quality={84}
+        />
+        <div class={styles.caption}>
+          <p class='section-label'>{category}</p>
+          <h2>{title}</h2>
+          <p>{story}</p>
+        </div>
+        <div class={styles.detail}>
           <Image
-            class={styles.room}
-            src={room}
-            alt={roomAlt}
-            widths={[480, 720, 960, 1280, 1640, 2048, room.width]}
-            sizes='(max-width: 760px) 92vw, min(58vw, 1340px)'
-            width={1640}
-            loading={index === 0 ? 'eager' : 'lazy'}
+            src={detail.src}
+            alt={detail.alt}
+            widths={[240, 360, 540, 720, 960, 1280]}
+            sizes='(max-width: 760px) 46vw, min(20vw, 460px)'
+            width={720}
+            loading='lazy'
             quality={84}
           />
-          <div class={styles.caption}>
-            <p class='section-label'>{category}</p>
-            <h2>{title}</h2>
-            <p>{story}</p>
-          </div>
-          <div class={styles.detail}>
-            <Image
-              src={detail}
-              alt={detailAlt}
-              widths={[240, 360, 540, 720, 960, 1280]}
-              sizes='(max-width: 760px) 46vw, min(20vw, 460px)'
-              width={720}
-              loading='lazy'
-              quality={84}
-            />
-            <p>© {credit}</p>
-          </div>
-        </article>
-      ),
-    )}
+          <p>© {credit}</p>
+        </div>
+      </article>
+    ))}
     <nav class={styles.next} aria-label='Le studio'>
       <a href='/#missions'>
         Les missions du studio <Arrow diagonal />
