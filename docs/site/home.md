@@ -54,8 +54,8 @@ into view, keeping the space below it steady. The crop stays fixed.
 
 Martin chose the everyday-life draft (A), then asked for a stronger, more
 readable paragraph. Martin pointed to Apple’s larger, heavier body copy.
-The trial uses Frama Medium for the introduction to Laura and for the
-paragraphs on both sides of the paired photographs. The first turns to
+The desktop trial uses Frama Medium for the introduction to Laura and for
+the paragraphs on both sides of the paired photographs. The first turns to
 the Galerie and the pleasure of living with a painting. « Un même regard. »
 keeps the larger serif and answers « À la même adresse. ».
 
@@ -100,8 +100,12 @@ the account of the studio she founded in 2012. Martin asked to see the
 photographs of Laura and Rio in the page preview. The caption « Laura et
 Rio, chacun à son poste » is a proposal.
 
-The revised draft introduces Crystelle and Laura Corbel through the houses,
-restaurants and offices they work on around Rennes. Laura's photograph and
+**Shorter copy in review (2026-12-19).** Martin asked to explore a lighter
+read on mobile. The agent's draft pairs what Crystelle does for interiors
+with how she selects art. It keeps the painting you want to see every
+morning. The paragraph introducing Crystelle and Laura Corbel names the houses,
+restaurants and offices they work on around Rennes, leaving the two audiences
+implicit in those examples. Laura's photograph and
 Rio's sit directly below the paragraph. « Elles partent de vos habitudes »
 leads into the restaurant example, from the guests lingering on the banquette
 to the people serving them. The last two sentences distinguish the studio's
@@ -132,17 +136,11 @@ page falls into the zero. The quarter turn copies the reference; the
 numeral is smaller than before so the ring fits the screen. Both are the
 agent's choices, awaiting Martin's review.
 
-**Paragraph size, trial (2026-12-18).** Martin still found the paragraphs
-too big and bold. He pointed to a site whose text computes to 1.25vw on a
-1.875vw line, without being sure. The trial sets them in Frama Text
-Regular at that size and line height, never below 17px. This is close to
-the body copy under « Et chez vous ? » (1.3vw on 1.55). The snapshot
-caption shrinks to the same size. Martin then asked for a middle ground
-of about 24px: the paragraphs now use 1.67vw on a 1.42 line, never below
-18px. He then wanted them a little bolder. The fonts are static cuts, and
-Frama Text has nothing between Regular and Bold, so the paragraphs use
-Frama Medium, the only step available. A lighter in-between would need a
-variable Frama in the [font Set](../operations/fonts.md).
+**Paragraph size, trial (2026-12-19).** Above 760px the paragraphs keep
+Martin's preferred Frama Medium at 1.67vw (18–32px) on a 1.42 line.
+Up to 760px the agent proposes Frama Text Regular at 17px on a 26px
+line. This keeps the distance between lines almost unchanged while
+lightening the longer blocks of centred text.
 
 **Copy and line breaks in review (2026-12-18).** Martin found that breaking
 each phrase onto its own line made the paragraphs read like haiku. The new
