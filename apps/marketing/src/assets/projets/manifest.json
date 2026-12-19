@@ -1,0 +1,29 @@
+{
+  "source": "media/projects/manifest.csv on Storage, keyed by SHA-256 to protect client names",
+  "images": [
+    {
+      "file": "scooter.webp",
+      "sourceSha256": "3d57f597b5a68da772f7c669c5bf3eacbddaba53b1d64f6a5266ebdf245d4828",
+      "sha256": "3c9090edd5407e9e5a4cc94031d46b59c92a478df522117add02af7aadec2c3b",
+      "dimensions": "2450x1378"
+    },
+    {
+      "file": "cuisine.webp",
+      "sourceSha256": "eab86d80f81a2bb24887a968aa6b321fb2aa5faf616ed6662759e6096d83f217",
+      "sha256": "8f7cd95d91258ab2fbcb4e2e972e1b48e92b24e81ac7abae66c01020bc49ac2d",
+      "dimensions": "2450x1633"
+    },
+    {
+      "file": "salon.webp",
+      "sourceSha256": "2ef6fde37266f6046e80442a6fabca559f589c1be076238dcf5af0dc1d63b012",
+      "sha256": "dfac27d162d95f622e206125a52f4784cdcc243a54626b0d8ae210ba7455a038",
+      "dimensions": "2450x1378"
+    },
+    {
+      "file": "panoramique.webp",
+      "sourceSha256": "49386cd3efbae23c07e7c597dbe517d52f8ba6e1ef89007eb709081899ea5ea3",
+      "sha256": "470c85e48588831b892b89d18841db0061dcbe46ed4bf6143bb97868e9e4e6bf",
+      "dimensions": "2450x1633"
+    }
+  ]
+}

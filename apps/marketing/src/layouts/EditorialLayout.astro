@@ -120,8 +120,8 @@ const structuredData = {
         const internalVisit =
           navigation?.type !== 'reload' &&
           previous?.origin === location.origin &&
-          ['/', '/galerie', '/galerie/', '/contact', '/contact/'].includes(
-            previous.pathname,
+          ['/', '/projets', '/galerie', '/contact'].includes(
+            previous.pathname.replace(/\/$/, '') || '/',
           ) &&
           previous.pathname !== location.pathname;
         const historyVisit = navigation?.type === 'back_forward';
