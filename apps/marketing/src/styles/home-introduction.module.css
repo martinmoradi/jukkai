@@ -16,6 +16,12 @@
   --overlap: calc(var(--picture) * 0.32);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
 }
+.cut,
+.founder img,
+.pairs,
+.team img {
+  border-radius: var(--photo-radius);
+}
 .cut img,
 .pair img {
   width: 100%;

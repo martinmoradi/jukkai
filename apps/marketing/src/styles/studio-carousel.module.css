@@ -2,8 +2,7 @@
   --open: 1;
   --exit: 0;
   --travel-down: 1;
-  --gap: clamp(14px, 1.5625vw, 26px);
-  --round: calc(var(--gap) * 0.4);
+  --gap: var(--photo-gap);
   --slide-ease: cubic-bezier(0.35, 0.35, 0, 1);
 }
 .stage {
@@ -25,6 +24,7 @@
 .track:not([data-ready]) figure img {
   height: auto;
   margin-bottom: 20px;
+  border-radius: var(--photo-radius);
 }
 .collage,
 .controls,
@@ -41,7 +41,7 @@
 }
 .window {
   overflow: hidden;
-  border-radius: var(--round);
+  border-radius: var(--photo-radius);
   isolation: isolate;
 }
 .track[data-ready] figure {
@@ -308,7 +308,7 @@
   overflow: hidden;
   background: transparent;
   border: none;
-  border-radius: var(--round);
+  border-radius: var(--photo-radius);
   transform: translate(
     calc(var(--open) * var(--x)),
     calc(var(--open) * var(--y))
@@ -356,14 +356,14 @@
 .track[data-scroll] .window {
   --edge-x: calc((25% + var(--gap) / 4) * (1 - var(--open)));
   --edge-y: calc((30% - var(--gap) / 1.5) * (1 - var(--open)) + var(--gap));
-  clip-path: inset(var(--edge-y) var(--edge-x) round var(--round));
+  clip-path: inset(var(--edge-y) var(--edge-x) round var(--photo-radius));
 }
 .track[data-scroll] .arch {
   --side: calc((41.6667% + var(--gap) / 2.5) * var(--exit));
-  --radius: calc(8.33vw * var(--exit) + var(--round));
+  --radius: calc(8.33vw * var(--exit) + var(--photo-radius));
   clip-path: inset(
     calc(50% * var(--exit) + var(--gap)) var(--side) var(--gap) round
-      var(--radius) var(--radius) var(--round) var(--round)
+      var(--radius) var(--radius) var(--photo-radius) var(--photo-radius)
   );
   scale: calc(0.75 + var(--open) / 4);
 }

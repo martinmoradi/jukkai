@@ -22,6 +22,8 @@
   --statement-leading: 1.14;
   --statement-tracking: -0.025em;
   --gutter: clamp(20px, 4vw, 80px);
+  --photo-gap: clamp(14px, 1.5625vw, 26px);
+  --photo-radius: calc(var(--photo-gap) * 0.4);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--sans);
   font-weight: 400;

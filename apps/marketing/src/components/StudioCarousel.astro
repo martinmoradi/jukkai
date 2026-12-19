@@ -12,21 +12,28 @@ import styles from '#/styles/studio-carousel.module.css';
   aria-label='Réalisations du studio'>
   <div class={styles.stage} data-stage>
     <div class={styles.collage} data-collage>
-      {slides.slice(1).map(({ image, title }, i) => (
+      {slides.slice(1).map(({ image, title, position }, i) => (
         <button
           type='button'
           aria-label={`Voir le projet · ${title}`}
           data-pick={i + 1}>
-          <Image src={image} alt='' width={640} loading='lazy' />
+          <Image
+            src={image}
+            style={{ 'object-position': position }}
+            alt=''
+            width={640}
+            loading='lazy'
+          />
         </button>
       ))}
     </div>
     <div class={styles.window}>
       <div class={styles.arch}>
-        {slides.map(({ image, title, alt }, index) => (
+        {slides.map(({ image, title, alt, position }, index) => (
           <figure data-slide data-active={index === 0 || undefined}>
             <Image
               src={image}
+              style={{ 'object-position': position }}
               widths={[640, 960, 1440, image.width]}
               sizes='(max-width: 760px) 140vw, 100vw'
               width={image.width}
