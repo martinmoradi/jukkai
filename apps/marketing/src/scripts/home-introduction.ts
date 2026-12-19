@@ -59,14 +59,25 @@ export function animateIntroduction(gsap: typeof Gsap) {
  * incoming photographs move, leaving the previous pair intact underneath. */
 function animatePairs(gsap: typeof Gsap, stage: HTMLElement) {
   const pairs = all(stage, '[data-pair]');
-  const sequence = gsap.timeline({
-    repeat: -1,
-    scrollTrigger: {
-      trigger: stage,
-      start: 'top bottom',
-      end: 'bottom top',
-      toggleActions: 'play pause resume pause',
+  const sequence = gsap.timeline({ paused: true, repeat: -1 });
+
+  // Give blue its full hold once both photographs are comfortably in view.
+  ScrollTrigger.create({
+    trigger: stage,
+    start: 'bottom 90%',
+    end: 'bottom top',
+    onToggle: ({ isActive }) => {
+      if (isActive) sequence.play();
     },
+  });
+
+  // Let a wipe finish if the visitor scrolls back up. Restore blue out of sight.
+  ScrollTrigger.create({
+    trigger: stage,
+    start: 'top bottom',
+    end: 'bottom top',
+    onLeave: () => sequence.pause(),
+    onLeaveBack: () => sequence.pause(0),
   });
 
   pairs.forEach((current, index) => {
