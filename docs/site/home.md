@@ -11,11 +11,12 @@ that story ([foundation §5](../strategy/foundation.md#5-center-of-gravity-the-t
 then each visitor is routed to the page that answers their question. All segments
 pass through here; it is mainly the referral visitor who heard a name and searched for it.
 
-**In review ([#179](https://github.com/martinmoradi/jukkai/pull/179)).**
-Martin requested a diagonal heading linking the two activities, an introduction,
-the studio project carousel, then a Galerie invitation. The magazine experience
-moves to the [Galerie page](galerie.md). The studio leads to a phone conversation
-through [Contact](contact.md). The Galerie leads to hours and directions.
+**In review ([#179](https://github.com/martinmoradi/jukkai/pull/179), 2026-12-19).**
+Martin asked to try the [Architecture](architecture/index.md) explanation on Home.
+The film, portrait and colour pairings introduce both activities. From the
+carousel onward, the page follows a potential studio client. [Réalisations](projets/index.md)
+has a curated index. The former second Galerie passage gives way to the studio
+story. [Galerie](galerie.md) keeps the magazine experience and visit details.
 
 **Introduction in review.** Martin asked to try a small « Studio Terrasson
 devient Jukkai » title above the explanation of Jukkai (2026-12-18).
@@ -85,11 +86,9 @@ kept Frama at one size for the paragraphs and used Hatton for both subheadings.
 Martin likes the redrafted French. It stays
 a draft until he reviews it on the preview.
 
-The first paragraph now opens on « Crystelle repense les lieux où vous
-vivez et travaillez. » and names her once, because the title and the
-portrait caption have just given her full name. Châteaugiron moves to the Galerie
-sentence, the place visitors actually walk into, and « de la région »
-becomes « d’ici ». At Martin's request Laura is no longer named here.
+In that trial the paragraph opened on « Crystelle repense les lieux où vous
+vivez et travaillez. » and named her once. At Martin's request Laura is
+introduced later in the studio passage.
 
 An accessible description explains the colour associations without
 implying that the works featured in those interiors.
@@ -109,24 +108,13 @@ Scrolling back up resets it to blue once the pair is fully below the
 screen. With reduced motion or without scripts, the portrait and the
 blue pair stay still and both words stay blue.
 
-After the pairs Martin wanted the range of work, clients and service area
-to be clear. The draft keeps the restaurant example and describes the
-[studio's work](architecture/index.md) around Rennes. The furniture detail
-draws on the [old prestations page](../reference/studioterrasson/prestations/content.md).
-[Crystelle's UNAID qualification](architecture/missions.md) now appears in
-the account of the studio she founded in 2012. Martin asked to see the
-photographs of Laura and Rio in the page preview. The caption « Laura et
-Rio, chacun à son poste » is a proposal.
-
-**Shorter copy in review (2026-12-19).** Martin asked to explore a lighter
-read on mobile. The agent's draft pairs what Crystelle does for interiors
-with how she selects art. It keeps the painting you want to see every
-morning. The paragraph introducing Crystelle and Laura Corbel names the houses,
-restaurants and offices they work on around Rennes, leaving the two audiences
-implicit in those examples. « Elles partent de vos habitudes »
-leads into the restaurant example, from the guests lingering on the banquette
-to the people serving them. The last two sentences distinguish the studio's
-founding in 2012 from Crystelle's longer career, leading into the number below.
+**Copy in review (2026-12-19).** The colour of the banquette connects
+Crystelle’s eye for art with her work as an interior architect. The restaurant
+example then asks us to consider the people serving between the tables.
+The draft draws on [Crystelle’s interview](../research/discovery-transcript.md#bloc-1--le-studio-et-qui-elle-est).
+It introduces Crystelle and Laura Corbel through the houses, restaurants and
+offices they work on around Rennes. [Crystelle's UNAID qualification](architecture/missions.md)
+and the studio’s founding in 2012 lead into her longer career.
 
 **Badge trial (2026-12-19).** Martin asked whether the badge could join
 the end of the studio story while keeping the zoom into the projects.
@@ -170,10 +158,18 @@ With reduced motion or without scripts, the badge shows its full ring and
 leads into the studio without a zoom. `magazine/le-capri.webp` and
 `magazine/belle-epoque.webp` are no longer used by the homepage introduction.
 
-**Studio and Galerie in review.** The kitchen example now opens « Et chez vous ? »
-after the projects, leading to the choice between [design and a full mission](architecture/missions.md). The Galerie passage
-introduces Crystelle's selection, including artists from the region, and invites
-visitors to look, ask about a piece or buy it. The French remains a draft.
+**After the carousel, in review.** « Et chez vous ? » invites visitors to
+rethink the relative sizes of a kitchen and a living room. The draft uses four
+views of the SECIB reception to explain [mission scope](architecture/missions.md),
+including where design can end and what site follow-up adds. The [Belle Époque
+kitchen](../reference/studioterrasson/particulier--belle-epoque/content.md)
+returns from another angle (photo 19) to introduce [budget and fees](architecture/budget-et-honoraires.md).
+The plumbing choice is illustrative. The real budget case remains open in
+[#146](https://github.com/martinmoradi/jukkai/issues/146).
+
+Two short [Studio Terrasson reviews on Houzz](https://www.houzz.fr/professionnels/architecte-d-interieur/studio-crystelle-terrasson-pfvwfr-pf~1385271770)
+from 2015 give a client’s and an architecture practice’s perspectives. The
+[first call](contact.md) invitation follows, then practical questions.
 
 **Opening in review.** The title sits in two opposite corners over a film made
 from still photographs. Martin wanted to try alternating interior design and
@@ -212,18 +208,18 @@ slow graphics or no WebGL keep the first photo. Shot choices are an agent propos
 draft. AI video could later replace a shot.
 
 **Navigation in review.** The sticky header names both activities on desktop
-and uses shorter labels on small screens. The studio leads to the homepage
-section until its page exists. The call link stays in place through the Galerie
-passage. The header has no background. The logo, without its byline, shows
+and uses shorter labels on small screens. The studio leads to `/#architecture`.
+The carousel and footer link to `/projets/`. The call link stays in place.
+The header has no background. The logo, without its byline, shows
 the negative of what passes behind it; each button carries its own glass, light or
 dark to suit the section. The buttons change together when the charcoal
 gives way to paper behind the portrait and again as the zero fills the
-screen. Revisit a menu when projects and professional spaces have destinations.
+screen.
 
 On wide screens without touch input, the preview uses Lenis to ease wheel
 scrolling over a longer glide. The first approach to « Et chez vous ? »
 is the one place that can stop a gesture early.
-GSAP follows that position directly through the collage and horizontal gallery.
+GSAP follows that position directly through the collage.
 Small screens, touch devices and reduced motion keep native scrolling.
 When graphics are slow, the film holds its current shot during scrolling
 and while the arrow responds to hover or keyboard focus.
@@ -242,19 +238,16 @@ and the complete collage together for half a screen of scrolling before
 the first project expands.
 
 Martin wants the invitation to pause only on the first downward pass,
-before the light background of the Galerie appears. The trial stops the
+before the light background of the missions appears. The trial stops the
 wheel glide for the 0.9 seconds it takes to circle « vous ». The question
 sits 40% down the screen, or lower when a tall window would show the
-Galerie. Scrolling up releases the hold immediately. Subsequent passes
+next section. Scrolling up releases the hold immediately. Subsequent passes
 scroll freely, with the circle drawn. The pause adds no page height.
 
 On wide screens the collage opens into one project. The sequence advances
 automatically while in view, with pause and manual navigation. Reduced motion
-keeps it manual. The horizontal artwork passage becomes a vertical edit on
-touch screens, small screens and with reduced motion. Martin confirmed the
-project photography credits can sit discreetly in the footer.
-The draft leaves the FAQ and reviews out pending a useful question or
-a verified excerpt. The S/A image choices are provisional
+keeps it manual. Martin confirmed the project photography credits can sit
+discreetly in the footer. The S/A image choices are provisional
 ([#157](https://github.com/martinmoradi/jukkai/issues/157)).
 
 ## Visitor question
@@ -295,7 +288,8 @@ ce qui me concerne ? »
 
 - Martin reviews the French, photographs, credits and interaction design on the
   preview. See [#164](https://github.com/martinmoradi/jukkai/issues/164) for the broader design study.
-- The [Architecture page](architecture/index.md) and project pages come later.
+- Martin reviews the page split. A standalone [Architecture page](architecture/index.md)
+  is deferred in this trial. Individual project stories come later.
 - Call booking remains open. See [Contact](contact.md).
-- Review excerpts need exact, source-checked wording from the Google profile
-  ([§10](../strategy/foundation.md#10-proof-bank)).
+- Martin reviews the Houzz selection before publication. Google review excerpts
+  still need exact, source-checked wording ([§10](../strategy/foundation.md#10-proof-bank)).

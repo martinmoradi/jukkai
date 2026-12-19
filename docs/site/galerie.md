@@ -1,7 +1,7 @@
 # Galerie
 
 **Status:** dedicated page in review ([#179](https://github.com/martinmoradi/jukkai/pull/179)).
-**URL:** `/galerie/`. **Last reviewed:** 2026-12-17.
+**URL:** `/galerie/`. **Last reviewed:** 2026-12-19.
 
 ## Goal and segment
 
@@ -12,6 +12,9 @@ not an architecture segment. For architecture clients it is a halo, never a
 cross-sell ([§7](../strategy/foundation.md#7-offer-architecture)).
 
 The draft carries over the magazine film, story, artwork viewer and portrait.
+The [homepage preview](home.md) introduces the Galerie in the film and portrait,
+with a direct route to visits in the footer. Martin wants to revisit the full
+Galerie experience after the homepage.
 On this page the preview keeps a visit shortcut in the sticky header. It leads
 to hours, the address and directions at `/galerie/#ouverture`. The visit details follow [current delivery](../operations/current-delivery.md) and
 [#162](https://github.com/martinmoradi/jukkai/issues/162).
