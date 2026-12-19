@@ -121,6 +121,7 @@
 }
 .reveal {
   overflow: clip;
+  border-radius: var(--photo-radius);
 }
 .hanging img {
   width: 100%;

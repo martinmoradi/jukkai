@@ -2,18 +2,6 @@
   "source": "media/projects/manifest.csv on Storage, keyed by SHA-256 to protect client names",
   "images": [
     {
-      "file": "claustra.webp",
-      "sourceSha256": "f8aa7de002a5e98b83d6eec078752a467883750997b770a4f62b304150ebfad2",
-      "sha256": "3923187d2d00a58961606871b9ac7f3c41158a3d96ea0ca2b690cf6f88c68b08",
-      "dimensions": "2560x1707"
-    },
-    {
-      "file": "verriere.webp",
-      "sourceSha256": "6025920910fcd10c648f3cd2a88413f319c974d484b166c59f780256970c46a4",
-      "sha256": "756b2c3d0aa17783e9600273ecc80aeb60c79d836700fdf4969425c78dcf3ac2",
-      "dimensions": "1707x2560"
-    },
-    {
       "file": "accueil-corail.webp",
       "sourceSha256": "3138cd07350152b31b3d462551ab2e049000d69ed123537eb42e9f1f9030d77d",
       "sha256": "23076b6dca341e13d074cddd5e9ba62dc49a8513c22f7615f6f747ac45b62ac6",
@@ -42,6 +30,18 @@
       "sourceSha256": "0291873b07d7f35736f876e4b953331c88c8521b7322c40c05dc2c28dcd21841",
       "sha256": "a7239fde8cf61df6fa9846c098111efa7a7f4c39ba323ba8b0880de2296c5fc3",
       "dimensions": "1707x2560"
+    },
+    {
+      "file": "ilot.webp",
+      "sourceSha256": "519bc6a34cda5d6f1437aec3ba3caad764f0a2f1ac6805ef9af4394c8a7e668f",
+      "sha256": "bf27359001a261966ba4cc222cedd8ddd53f9eb35e5c4a2d1e9f5815967c6e17",
+      "dimensions": "2560x1707"
+    },
+    {
+      "file": "table-zellige.webp",
+      "sourceSha256": "690a7c97d10216762a033318df43ebc6316370f0f6889ec910b4c6411271a01e",
+      "sha256": "6908f3fc3efbffa50cfd8873c97c54b220c26b69b28ff76f217257ba0dba17ec",
+      "dimensions": "2560x1709"
     }
   ]
 }

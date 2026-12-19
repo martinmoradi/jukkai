@@ -214,6 +214,13 @@ Small screens, touch devices and reduced motion keep native scrolling.
 When graphics are slow, the film holds its current shot during scrolling
 and while the arrow responds to hover or keyboard focus.
 
+**Photographs in review (2026-12-19).** Martin asked for the carousel’s corner
+radius on the other homepage pictures and the film’s Belle Époque kitchen
+for « Une verrière intérieure ». The blue velvet stays in the opening and
+introduction. For the carousel the agent proposes the pink chair against
+blue tile at Le Capri (51) and the white island at Wood Loft (4), keeping
+the pendant lights in view on phones.
+
 On wide screens the collage opens into one project. The sequence advances
 automatically while in view, with pause and manual navigation. Reduced motion
 keeps it manual. The horizontal artwork passage becomes a vertical edit on
