@@ -135,31 +135,26 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-row: 3;
-  justify-items: start;
-  width: var(--spread);
-  font: 300 calc(var(--spread) * 0.0615) / 1.08 var(--serif);
-  text-align: left;
-  letter-spacing: -0.043em;
+  justify-items: center;
+  width: min(13.6em, 100%);
+  font: 200 clamp(29px, min(5.1vw, 8.85svh), 104px) / 1.16 var(--serif);
+  letter-spacing: -0.03em;
 }
 .practice {
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.21em;
   align-items: center;
+  justify-content: center;
 }
 .address {
-  margin-top: 0.85em;
-  margin-left: calc(6 * var(--column-step));
-  font-size: 0.95em;
+  margin-top: 0.4em;
 }
 /* Leave the accents and the italic terminal clear of the mask. */
 .statement [data-light]:not([data-cut]) {
   display: inline-block;
   padding: 0.26em 0.15em;
   margin: -0.26em -0.15em;
-}
-.statement .practice [data-light]:first-child {
-  margin-left: calc(var(--column-step) - 0.15em);
 }
 /* Each phrase brightens from left to right with a feathered leading edge. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -172,9 +167,9 @@
 /* Photographs take the height of the capitals. */
 .cut {
   display: inline-block;
-  width: 2.55em;
-  height: 0.8em;
-  margin-left: 0.06em;
+  width: 3.42em;
+  height: 0.86em;
+  margin-inline: 0.07em;
   overflow: clip;
   vertical-align: -0.095em;
 }
@@ -192,8 +187,7 @@
   object-position: 50% 21%;
 }
 
-/* The left margin holds the people. The copy starts at the same seam
-   as the last line of the opening, six columns across. */
+/* Portraits on the left, text starting at column seven. */
 .paper {
   width: var(--spread);
   margin-inline: auto;
@@ -237,9 +231,9 @@
 }
 .story {
   grid-column: 7 / -1;
-  font: 300 max(25px, var(--spread) * 0.0275) / 1.16 var(--serif);
-  letter-spacing: -0.025em;
-  text-wrap: balance;
+  font: 400 max(20px, var(--spread) * 0.0195) / 1.4 var(--sans);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
 }
 .profile .story {
   grid-row: 1;
@@ -458,17 +452,10 @@
     --picture: calc(9 * var(--column-step) - var(--photo-gap));
   }
   .statement {
-    font-size: 8.4vw;
+    font-size: 8.6vw;
     line-height: 1.24;
-    letter-spacing: -0.035em;
   }
-  .statement .practice [data-light]:first-child {
-    margin-left: -0.15em;
-  }
-  .address {
-    justify-self: end;
-    margin-left: 0;
-  }
+  /* On small screens the studio photograph fits beside Le studio. */
   .practice > :first-child,
   .practice .cut {
     order: -1;
@@ -490,10 +477,7 @@
   .practiceCopy .story {
     grid-row: auto;
     grid-column: 2 / -1;
-    font-size: clamp(22px, 6.1vw, 36px);
-    line-height: 1.22;
-    letter-spacing: -0.018em;
-    text-wrap: pretty;
+    font-size: clamp(19px, 5vw, 26px);
   }
   .profile .story {
     margin-top: 2em;
