@@ -287,7 +287,8 @@
   --open: 0;
   --travel-down: 0;
   position: relative;
-  height: 400svh;
+  /* Hold the complete collage before the four-screen project sequence. */
+  height: calc(var(--arrival) + 400svh);
 }
 .track[data-scroll] .stage {
   position: sticky;

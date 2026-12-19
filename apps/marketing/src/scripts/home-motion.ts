@@ -94,7 +94,7 @@ export function animateHome(gsap: typeof Gsap) {
       {
         strokeDashoffset: 0,
         duration: 0.9,
-        delay: 0.36,
+        delay: 0.16,
         ease: 'power2.inOut',
         scrollTrigger: { trigger: stroke, start: 'top 88%', once: true },
       },
@@ -145,8 +145,8 @@ export function animateHome(gsap: typeof Gsap) {
       .timeline({
         scrollTrigger: {
           trigger: track,
-          // The projects pass behind the navigation, so their stage fills the screen.
-          start: 'top top',
+          // The last four screens follow the arrival hold set in CSS.
+          start: 'bottom 400%',
           end: 'bottom 50%',
           // Lenis already eases the scroll position on wide screens.
           scrub: true,
