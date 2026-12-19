@@ -85,12 +85,17 @@
   transition:
     background-color 400ms ease,
     border-color 400ms ease,
-    box-shadow 400ms ease;
+    box-shadow 400ms ease,
+    opacity 260ms ease;
 }
 .actions > .button {
   grid-column: 3;
   justify-self: end;
   width: clamp(180px, 14vw, 264px);
+}
+.actions > .button[inert] {
+  pointer-events: none;
+  opacity: 0;
 }
 .activities .button {
   --surface: var(--paper);
