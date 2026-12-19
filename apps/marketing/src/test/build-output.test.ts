@@ -315,20 +315,11 @@ describe('published site', () => {
     expect(pairs.getAttribute('aria-label')).toContain('œuvres');
     expect(introduction.querySelector('input, button, [aria-live]')).toBeNull();
     expect(pairs.children).toHaveLength(3);
-    const gaze = pairs.previousElementSibling!;
-    expect(clean(gaze)).toBe('Un même regard.');
-    const iris = [
-      ...gaze.querySelectorAll('svg[aria-hidden="true"] [data-iris]'),
-    ];
-    expect(iris).toHaveLength(2);
-    expect(iris.map((half) => half.getAttribute('fill'))).toEqual(
-      [...pairs.children[0].querySelectorAll('[data-colour]')].map((frame) =>
-        frame.getAttribute('data-colour'),
-      ),
+    expect(clean(pairs.previousElementSibling!)).toBe(
+      'Une même passion. Un même regard.',
     );
     for (const pair of pairs.children) {
       expect(pair.querySelectorAll('img[alt=""][srcset]')).toHaveLength(2);
-      expect(pair.querySelectorAll('[data-colour]')).toHaveLength(2);
     }
     const practice = introduction.querySelector('[data-practice]')!;
     expect(clean(practice)).toContain('architectes d’intérieur diplômées');

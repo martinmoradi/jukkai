@@ -13,19 +13,18 @@ import rio from '#/assets/magazine/rio-chair.webp';
 import banquette from '#/assets/studio/banquette.webp';
 import styles from '#/styles/home-introduction.module.css';
 
-// Two swatches from each pairing colour the iris above the photographs.
 const pairs = [
   [
-    { image: banquette, focus: '45% 50%', colour: '#163d6d' },
-    { image: regard, focus: '50% 30%', colour: '#4ec4e9' },
+    { image: banquette, focus: '45% 50%' },
+    { image: regard, focus: '50% 30%' },
   ],
   [
-    { image: suspensions, focus: '50% 22%', colour: '#ad7633' },
-    { image: reine, focus: '50% 30%', colour: '#f1bf46' },
+    { image: suspensions, focus: '50% 22%' },
+    { image: reine, focus: '50% 30%' },
   ],
   [
-    { image: laque, focus: '30% 96%', colour: '#931d1a' },
-    { image: chiens, focus: '100% 60%', colour: '#f3482d' },
+    { image: laque, focus: '30% 96%' },
+    { image: chiens, focus: '100% 60%' },
   ],
 ];
 
@@ -33,9 +32,10 @@ const pairs = [
 const sizesFor = (image: ImageMetadata, side: number) => {
   const aspect = image.width / image.height;
   const zoom = image === chiens ? 1.33 : 1;
-  const small = Math.max(side ? 0.4 : 0.56, 0.5 * aspect) * zoom;
-  const large = Math.max(side ? 0.28 : 0.41, 0.34 * aspect) * zoom;
-  return `(max-width: 760px) ${Math.ceil(92 * small)}vw, min(${Math.ceil(94 * large)}vw, ${Math.ceil(2310 * large)}px)`;
+  const small =
+    Math.max(side ? 0.4 : 0.53, (side ? 0.5 : 0.41) * aspect) * zoom;
+  const large = Math.max(side ? 0.25 : 0.41, 0.3 * aspect) * zoom;
+  return `(max-width: 760px) and (orientation: portrait) min(${Math.ceil(92 * small)}vw, ${Math.ceil(54 * small)}vh), min(${Math.ceil(94 * large)}vw, ${Math.ceil(154 * large)}vh, ${Math.ceil(2310 * large)}px)`;
 };
 ---
 
@@ -113,26 +113,13 @@ const sizesFor = (image: ImageMetadata, side: number) => {
     </div>
 
     <div class={styles.echo}>
-      <p class={styles.gaze}>
-        <span>Un même</span>{' '}
-        <svg viewBox='0 0 196 104' aria-hidden='true' focusable='false'>
-          <path
-            fill='currentColor'
-            fill-rule='evenodd'
-            d='M1 52C27 26 58 6 98 6C138 6 169 26 195 52C169 78 138 98 98 98C58 98 27 78 1 52ZM4 52C32 78 63 94 98 94C137 94 167 76 192 52C164 26 133 10 98 10C59 10 29 28 4 52Z'
-          />
-          <path
-            data-iris
-            fill={pairs[0][0].colour}
-            d='M98 11a41 41 0 0 0 0 82Z'
-          />
-          <path
-            data-iris
-            fill={pairs[0][1].colour}
-            d='M98 11a41 41 0 0 1 0 82Z'
-          />
-        </svg>{' '}
-        <em>regard.</em>
+      <p class={styles.exchange}>
+        <span>
+          Une même <em>passion.</em>
+        </span>{' '}
+        <span>
+          Un même <em>regard.</em>
+        </span>
       </p>
       <div
         class={styles.pairs}
@@ -141,8 +128,8 @@ const sizesFor = (image: ImageMetadata, side: number) => {
         data-pairs>
         {pairs.map((pair) => (
           <div class={styles.pair} data-pair>
-            {pair.map(({ image, focus, colour }, side) => (
-              <div class={styles.frame} data-colour={colour}>
+            {pair.map(({ image, focus }, side) => (
+              <div class={styles.frame}>
                 <div data-wipe>
                   <Image
                     src={image}
