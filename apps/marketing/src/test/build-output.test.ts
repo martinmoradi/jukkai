@@ -300,7 +300,8 @@ describe('published site', () => {
     // The first paragraph stays with Crystelle and the Galerie.
     const story = clean(introduction.querySelector('[data-founder] + p')!);
     expect(story).toContain('Crystelle repense les lieux');
-    expect(story).toContain('à Châteaugiron, elle a ouvert la Galerie');
+    expect(story).toContain('sa Galerie à Châteaugiron');
+    expect(story).toContain('retrouver chaque matin');
     expect(story).not.toContain('Laura');
 
     // The pairings illustrate the text without introducing a second carousel.
@@ -316,13 +317,13 @@ describe('published site', () => {
     expect(clean(practice)).toContain('architectes d’intérieur diplômées');
     expect(clean(practice)).toContain('À Rennes et dans sa région');
     expect(clean(practice)).toContain(
-      'pour les particuliers comme pour les professionnels',
+      'des maisons, des restaurants et des bureaux',
     );
     expect(clean(practice)).toContain('Membre qualifiée de l’UNAID');
     // The founding year stays hers, and the last words lead to her career.
     const handoff = practice.lastElementChild!;
     expect(clean(handoff)).toContain('Crystelle a fondé son studio en 2012.');
-    expect(clean(handoff)).toMatch(/depuis bien plus longtemps\.$/);
+    expect(clean(handoff)).toMatch(/Sa carrière a commencé bien avant\.$/);
     // Laura is introduced by name in the paragraph her photograph follows.
     const team = practice.querySelector('figure')!;
     expect(clean(team.previousElementSibling!)).toContain('Laura Corbel');

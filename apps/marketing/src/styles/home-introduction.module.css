@@ -410,6 +410,10 @@
   }
 }
 @media (max-width: 760px) {
+  .story,
+  .practiceCopy {
+    font: 400 17px / 1.53 var(--sans);
+  }
   .statement {
     font-size: 8.6vw;
     line-height: 1.24;
