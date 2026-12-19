@@ -52,7 +52,11 @@ export function animateIntroduction(gsap: typeof Gsap) {
   );
 
   animatePairs(gsap, root.querySelector<HTMLElement>('[data-pairs]')!);
-  return animateYears(gsap, dive);
+  return animateYears(
+    gsap,
+    dive,
+    root.querySelector<HTMLElement>('[data-practice]')!,
+  );
 }
 
 /** Uncover the studio from below and the artwork from above. Only the
@@ -190,7 +194,11 @@ function zeroStroke(weight: string, family: string) {
 
 /** The badge holds for its ring, then turns as the page falls into the zero.
  * The studio is already beneath it. */
-function animateYears(gsap: typeof Gsap, dive: HTMLElement) {
+function animateYears(
+  gsap: typeof Gsap,
+  dive: HTMLElement,
+  practice: HTMLElement,
+) {
   const stage = dive.querySelector<HTMLElement>('[data-stage]')!;
   const badge = stage.querySelector<HTMLElement>('[data-badge]')!;
   const count = badge.querySelector<HTMLElement>('[data-count]')!;
@@ -208,7 +216,7 @@ function animateYears(gsap: typeof Gsap, dive: HTMLElement) {
         ease: 'power2.inOut',
         scrollTrigger: {
           trigger: dive,
-          start: 'top top',
+          start: 'top 18%',
           once: true,
           onEnter: () => (ringDrawn = true),
         },
@@ -238,7 +246,7 @@ function animateYears(gsap: typeof Gsap, dive: HTMLElement) {
   measure();
 
   // A short stretch of scroll leaves the ring time to close.
-  const hold = 0.65;
+  const hold = 0.38;
   const depth = 1.7;
   const timeline = gsap.timeline({
     scrollTrigger: {
@@ -255,6 +263,17 @@ function animateYears(gsap: typeof Gsap, dive: HTMLElement) {
     },
   });
   timeline
+    // The copy scrolls normally through the hold. Once the ring grows, lift
+    // any lines still above it clear of the zoom, especially on tall screens.
+    .to(
+      practice,
+      {
+        y: () => Math.min(0, stage.clientHeight * 0.3 - badge.offsetTop),
+        duration: depth * 0.38,
+        ease: 'power1.in',
+      },
+      hold,
+    )
     .to(
       badge,
       {
