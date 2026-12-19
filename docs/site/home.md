@@ -226,8 +226,10 @@ past the collage after the badge and miss the circle around « vous ».
 On wide screens with the scroll animation, the trial keeps « Le studio »
 and the complete collage together for half a screen of scrolling before
 the first project expands. The invitation stays in place for another
-35% of a screen as the circle draws. The stroke starts 0.2 seconds
-earlier on all screens with motion enabled.
+35% of a screen as the circle draws. Martin flagged the extra charcoal
+below the appointment note on tall screens. The Galerie now holds with
+the invitation so the gap under the note stays at its original size.
+The stroke starts 0.2 seconds earlier on all screens with motion enabled.
 
 On wide screens the collage opens into one project. The sequence advances
 automatically while in view, with pause and manual navigation. Reduced motion
