@@ -30,7 +30,9 @@ interactions in the preview await his review.
 - Reuse the film’s Belle Époque kitchen in the carousel and the carousel’s
   corner radius across the photographs. Project credits can sit in the footer.
 - Pause for the circled invitation only on the first downward pass, before
-  the light background appears. Release on reverse scroll and keep the circle drawn.
+  the light background appears. Keep the whole arch, the Réalisations link
+  and the invitation together where they fit. Release on reverse scroll and
+  keep the circle drawn.
 
 Martin’s references for writing as the visitor scrolls were [Kononenko Group](https://kononenkogroup.com/),
 [Ronn Square](https://ronnsquare.fr/) and [Normal is Boring](https://normalisboring.es/).
@@ -48,7 +50,8 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   introduction and badge, with manual carousel controls and no pause.
 - The carousel leads to Réalisations. In the new study, « Et chez vous ? »
   invites visitors to talk through a possible change before deciding.
-  On wide screens with motion enabled, the light page rises over the invitation.
+  On wide screens with a fine pointer and motion enabled, the arch scales
+  with the available height. The light page rises over the whole scene.
 - « Pourquoi faire appel à une architecte d’intérieur ? » explores three
   illustrative situations. Could a different plan make room for a bedroom?
   Who joins the floors when a wall comes down? How can visitors talk privately
