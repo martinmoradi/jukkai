@@ -1,0 +1,98 @@
+{
+  "source": "Project photos are keyed by SHA-256 in media/projects/manifest.csv on Storage. The Galerie room and puzzle sources are relative to the Jukkai Storage root. Artwork and scene sources are in media/library/.",
+  "depth": "Each *-depth.webp is baked from its photo by scripts/film-depth.py with Depth Anything V2 Small (Apache 2.0).",
+  "images": [
+    {
+      "file": "../studio/banquette.webp",
+      "sourceSha256": "082eec507699a0b7a7dfac4aa52e6b7f1a9ccf056408c22656bc31e6f779cb78",
+      "sha256": "a488a5db4c969fa6fcd153bac4d3affd81c6048ea23be025922147a0992ba512",
+      "dimensions": "2560x1709",
+      "depthFile": "banquette-depth.webp",
+      "depthSha256": "44e6a694f2564445cc324e265c48ec1b28de27946ca3826f58ad648aa6e610a3"
+    },
+    {
+      "file": "portrait-bleu.webp",
+      "source": "media/library/artworks/yoann-bonneville-02.jpg",
+      "sourceSha256": "6e883432d076cf088a3e4b602e804173f048ff135e6cdf8fabd620a731f49ecd",
+      "sha256": "ec186fce5550cdfbec2194762015a57a03936d9a585f5397e62a2c14adb41153",
+      "dimensions": "2000x2000",
+      "depthSha256": "9d696ec684351ba45cf8b0117a671ba35eb75aa975ed5b692e90023ea9b18f1f"
+    },
+    {
+      "file": "cuisine-verriere.webp",
+      "sourceSha256": "298d960d31418d41cd83548ceb9702d977f394de7285767357cc5debf1c0c982",
+      "sha256": "3b264600bce99f5437b0dc9bc76d31900a37e6744e2120fefd9a1af2731356a9",
+      "dimensions": "2200x1467",
+      "depthSha256": "e8efbec84a44543bbff267d1e18e69de2f439f8ec1ff3ab3103853f8eebcb031"
+    },
+    {
+      "file": "galerie.webp",
+      "sourceSha256": "167b2f7bfe643aa485d265a1469ad9ff13b5124a383e9a89aeb8cdcfd9a5190c",
+      "sha256": "b98468fca94f085006db16077d25a8aa18645bf609c79ad67f9e77fdd0e1ec6f",
+      "dimensions": "2200x1370",
+      "depthSha256": "a91f218e0b79e17bfde103d717c84ea21ffa38e859f994305397692ab44ad918",
+      "source": "photoshop-11-11/PXL_20261111_191939394.LONG_EXPOSURE-02.ORIGINAL.jpg",
+      "crop": "Top 4080x2540 of 4080x3064, excluding the entrance mat."
+    },
+    {
+      "file": "arbre.webp",
+      "sourceSha256": "9706a493f46d514f5c4155668908b2d3a3c5abb2509df65160b6d5cf1f89a9f1",
+      "sha256": "5b3139af6cbde44bcd2caf6330e1ad52f6e667e106f37a71cee13d8c89cc2d2b",
+      "dimensions": "2200x1469",
+      "depthSha256": "06a668472391fed78c826a424563e0d8fb5b6b8e98a832ebeaf5b2b04f7996f1"
+    },
+    {
+      "file": "ours-bleu.webp",
+      "source": "media/library/artworks/la-pointe-01.jpg",
+      "sourceSha256": "ae2425eef35138a4d5bcaa0f977a7377b596d04237d6901b2d15a0df58f75c88",
+      "sha256": "c76833b47abf7056f0dd4bfcce6afe3ecef45ec56861acd30b1d732d21447fc1",
+      "dimensions": "1800x2250",
+      "depthSha256": "26fabf0e87b0bae9394872972956e381de2721219bcb7a408875bccd199f4930"
+    },
+    {
+      "file": "suspensions-laiton.webp",
+      "sourceSha256": "a59a9719d06eef4968a60ad9760d4da0395dd8c712cf01175811ed5c55bff467",
+      "sha256": "599dae637a46b27537376c668810d4b1a7061a26766cc2e10a9ed9950c600204",
+      "dimensions": "1800x2700",
+      "depthSha256": "7bb74fee7c5893e5a449b05b3688e40f7e0483c34505261cdb1d3a8a8c727783"
+    },
+    {
+      "file": "reine-doree.webp",
+      "source": "media/library/artworks/m-hope-08.jpg",
+      "sourceSha256": "e88818381eb8205c8ed44b174ba52b603b9ce9ab35adbc268b4664bbf5850a98",
+      "sha256": "20770a4e3986464648e48d8e19137be412529b36a767724e96ddf6fcd4563b6a",
+      "dimensions": "1800x2250",
+      "depthSha256": "4b233036c1739c062cb9c036344718112d29ded8fd8d2a42443e527272de01bb"
+    },
+    {
+      "file": "canopee.webp",
+      "sourceSha256": "60550eb442207f31bf94de7ac96fddcf8c14401078e655f468c4dfe4d4407125",
+      "sha256": "1dfddc9cb58506e94ebdeeeacac3333efd78c2e74a924751499de9ba89736297",
+      "dimensions": "1800x3200",
+      "depthSha256": "eb05d8132945f9c9a6cf44e3a86544bbebf22c0c486b23bf68a413ccfd4df871"
+    },
+    {
+      "file": "puzzle.webp",
+      "source": "photoshop-11-11/PXL_20261111_201735981.PORTRAIT.jpg",
+      "sourceSha256": "5e4aa2c24c1e16049e2eab2fef4ef605400c3b823a929127a043eed8f42e7cf4",
+      "sha256": "1659ae555bab8073e14e7c1f51be07921f87755ddc2326078af852158f476299",
+      "dimensions": "1800x2397",
+      "depthSha256": "ced3a1b200217fd8fda63b41e242735b314e2df7045a1a6a5e3ef2d1598a10f3"
+    },
+    {
+      "file": "laque-rouge.webp",
+      "sourceSha256": "f0bb7fff3dad5d311233a4fd2b6290ae55de6bb782bed58cc0f55fc67c96182e",
+      "sha256": "ad58b8ec445e792eecceb5262d4cbd020d253d9588902cb58fe4b3ac84bb446e",
+      "dimensions": "1800x2700",
+      "depthSha256": "45aef58e680d28b1ceef28758b3a14fb8a40b082dd8036b4c2931fa245d5e817"
+    },
+    {
+      "file": "chiens.webp",
+      "source": "media/library/scenes/dogs-with-real-dog.jpg",
+      "sourceSha256": "3bdf5ce22e5e2279da18c6b58df52534ce683c89501239cdb8c5eb90458d525d",
+      "sha256": "c8250849c19d5461e4553ca24e79b3202fae49ca18e30177614399007c7f5c51",
+      "dimensions": "2200x1652",
+      "depthSha256": "e4ff068785d8e9581a31db5810c4930451c97fb5565ebab0b6682b3fc1585da8"
+    }
+  ]
+}

@@ -1,0 +1,563 @@
+.introduction,
+.dive {
+  --studio: var(--studio-ground);
+  /* A caption, the space within a story and the pause between stories. */
+  --hold: clamp(12px, 1.1vw, 20px);
+  --step: clamp(30px, 3.8vw, 80px);
+  --leap: clamp(88px, 12vw, 260px);
+  color: var(--ink);
+  background: var(--home-sheet);
+}
+.introduction {
+  --picture: calc(4 * var(--home-column-step) - var(--photo-gap));
+  --overlap: calc(var(--picture) * 0.26);
+  scroll-margin-top: calc(-1 * var(--anchor-offset));
+}
+.cut,
+.founder img,
+.frame,
+.team img {
+  border-radius: var(--photo-radius);
+}
+.cut img,
+.pair img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The seal and the change of name stay lit above the introduction. The first
+   row sets their distance from the hero, and the upright hairline's height.
+   The charcoal then runs as far below the sentence as it does above it. */
+.opening {
+  --hairline: rgb(255 247 230 / 32%);
+  --clear: clamp(12px, 1.35vw, 22px);
+  --lead: calc(var(--header-height) + clamp(16px, 3vw, 72px));
+  --pause: clamp(30px, 5svh, 64px);
+  --drift: 0px;
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    /* The portrait enters 14% lower, adding to the gap below the sentence. */
+    --drift: calc(var(--picture) * 1.25 * 0.14);
+  }
+  --seal: clamp(32px, 3.045vw, 54px);
+  /* Match the hero arrow's even width so both centres round together. */
+  @supports (width: round(1px, 2px)) {
+    --seal: clamp(32px, round(3.045vw, 2px), 54px);
+  }
+  display: grid;
+  grid-template-rows:
+    var(--lead) auto auto
+    calc(var(--lead) + var(--seal) * 240 / 168 + var(--pause) - var(--drift));
+  justify-items: center;
+  padding-inline: var(--gutter);
+  padding-bottom: var(--overlap);
+  color: #fff7e6;
+  text-align: center;
+  background: var(--ink);
+}
+/* Hairlines leave the title: one rises from the seal towards the hero's arrow,
+   the others run from the two names to the margins. */
+.opening::before,
+.transition span:first-child::before,
+.transition span:last-child::after {
+  content: '';
+  background: var(--hairline);
+}
+.opening::before {
+  position: relative;
+  left: 50%;
+  grid-row: 1;
+  justify-self: start;
+  width: 1px;
+  margin-bottom: var(--clear);
+  transform: scaleY(var(--drawn, 1));
+  transform-origin: bottom;
+  /* Fall on the same pixels as the header's separator. */
+  translate: -50% 0;
+}
+.transition span:first-child::before,
+.transition span:last-child::after {
+  flex: 1;
+  height: 1px;
+  transform: scaleX(var(--drawn, 1));
+  transform-origin: right;
+}
+.transition span:last-child::after {
+  transform-origin: left;
+}
+.transition {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-row: 2;
+  column-gap: clamp(6px, 1.35vw, 22px);
+  align-items: center;
+  width: 100%;
+  margin-bottom: var(--pause);
+  color: var(--ivory);
+}
+.transition span {
+  display: flex;
+  gap: var(--clear);
+  align-items: center;
+}
+.transition span:first-child {
+  justify-content: end;
+  text-align: right;
+}
+.transition span:last-child {
+  text-align: left;
+}
+/* The names leave no room beside them on phones, so the rule passes below. */
+@media (max-width: 540px) {
+  .transition {
+    position: relative;
+  }
+  .transition span:first-child::before,
+  .transition span:last-child::after {
+    position: absolute;
+    inset: calc(100% + var(--clear)) 50% auto 0;
+  }
+  .transition span:last-child::after {
+    inset-inline: 50% 0;
+  }
+}
+.transition::before {
+  grid-area: 1 / 2;
+  width: var(--seal);
+  aspect-ratio: 168 / 240;
+  content: '';
+  background: #fff;
+  mask: url('../assets/jukkai-seal.svg') center / contain no-repeat;
+}
+.statement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-row: 3;
+  justify-items: center;
+  width: min(13.6em, 100%);
+  font: 200 clamp(29px, min(5.1vw, 8.85svh), 104px) / 1.16 var(--serif);
+  letter-spacing: -0.03em;
+}
+.practice {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.21em;
+  align-items: center;
+  justify-content: center;
+}
+.address {
+  margin-top: 0.4em;
+}
+/* Leave the accents and the italic terminal clear of the mask. */
+.statement [data-light]:not([data-cut]) {
+  display: inline-block;
+  padding: 0.26em 0.15em;
+  margin: -0.26em -0.15em;
+}
+/* Each phrase brightens from left to right with a feathered leading edge. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .statement [data-light] {
+    mask-image: linear-gradient(90deg, black 34%, rgb(0 0 0 / 42%) 66%);
+    mask-position: var(--unread, 0%) 0;
+    mask-size: 300% 100%;
+  }
+}
+/* Photographs take the height of the capitals. */
+.cut {
+  display: inline-block;
+  width: 3.42em;
+  height: 0.86em;
+  margin-inline: 0.07em;
+  overflow: clip;
+  vertical-align: -0.095em;
+}
+.practice .cut {
+  margin-inline: 0;
+  translate: 0 -0.1em;
+}
+.practice .cut img {
+  --velvet: 35% 41%;
+  object-position: var(--velvet);
+  transform: scale(1.62);
+  transform-origin: var(--velvet);
+}
+.cut[data-cut='gallery'] img {
+  object-position: 50% 21%;
+}
+
+/* Portraits on the left, text starting at column seven. */
+.paper {
+  width: var(--home-spread);
+  margin-inline: auto;
+}
+.profile,
+.practiceCopy {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--photo-gap);
+}
+.founder {
+  grid-area: 1 / 1 / 2 / 5;
+  align-self: start;
+  margin-top: calc(-1 * var(--overlap));
+}
+.founder img,
+.team img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.09);
+}
+.founder img {
+  object-position: 8% 50%;
+}
+.identity,
+.team {
+  grid-area: 2 / 1 / 3 / 5;
+  font: 400 clamp(14px, 1vw, 22px) / 1.35 var(--sans);
+}
+.identity,
+.team figcaption {
+  margin-top: var(--hold);
+}
+.identity h3 {
+  font: 500 1em / 1.35 var(--display);
+}
+.identity p,
+.team figcaption {
+  text-wrap: balance;
+}
+.story {
+  grid-column: 7 / -1;
+  font: 400 max(20px, var(--home-spread) * 0.0195) / 1.4 var(--sans);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.profile .story {
+  grid-row: 1;
+  align-self: end;
+}
+
+/* Read from top left to bottom right. The pictures occupy the other
+   two corners. Keep the whole composition in view during the blue hold. */
+.echo {
+  --home-column-step: calc((100cqw + var(--photo-gap)) / 12);
+  display: grid;
+  max-width: 154svh;
+  margin: var(--leap) auto;
+  container-type: inline-size;
+}
+.exchange,
+.pairs {
+  grid-area: 1 / 1;
+}
+.exchange {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 0.3cqw 0.65cqw;
+  font: 300 8.5cqw / 0.9 var(--serif);
+  letter-spacing: -0.05em;
+}
+.exchange em {
+  --blue: #176397;
+  --gold: #a47314;
+  --red: #c12d24;
+  display: block;
+  width: fit-content;
+  /* Keep Hatton's italic overhangs and descenders inside the colour wash. */
+  padding: 0.24em 0.16em;
+  margin: -0.24em -0.16em;
+  color: var(--blue);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
+  @supports (background-clip: text) {
+    .exchange em {
+      color: transparent;
+      /* Read from the right. The two blue ends meet when the loop restarts. */
+      background-image: linear-gradient(
+        to right,
+        var(--blue) 24%,
+        var(--red) 26% 49%,
+        var(--gold) 51% 74%,
+        var(--blue) 76%
+      );
+      background-position: calc(100% - var(--pair, 0) * 100% / 3) 0;
+      background-clip: text;
+      background-size: 400% 100%;
+    }
+  }
+}
+.exchange span:first-child em {
+  margin-left: calc(4 * var(--home-column-step) - 0.16em);
+}
+.exchange span:last-child {
+  margin-left: calc(6 * var(--home-column-step));
+}
+.exchange span:last-child em {
+  margin-left: auto;
+}
+.pairs {
+  position: relative;
+  aspect-ratio: 1.97;
+  pointer-events: none;
+}
+.pair {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+}
+.pair + .pair {
+  visibility: hidden;
+}
+.frame {
+  height: 58%;
+  overflow: clip;
+}
+.frame:first-child {
+  align-self: end;
+  width: calc(5 * var(--home-column-step) - var(--photo-gap));
+}
+.frame:last-child {
+  width: calc(3 * var(--home-column-step) - var(--photo-gap));
+}
+.frame [data-wipe] {
+  height: 100%;
+  overflow: clip;
+}
+/* Isolate the red sculpture from its neighbour inside the moving crop. */
+.bulldog {
+  transform-origin: 67% 81%;
+  scale: 1.33;
+}
+
+/* Keep both rows above the sticky badge until the zoom. */
+.practiceCopy {
+  position: relative;
+  z-index: 2;
+  row-gap: calc(var(--home-spread) * 0.09);
+  padding-bottom: var(--step);
+}
+.practiceCopy h3 {
+  grid-column: 1 / 5;
+  font: 300 clamp(18px, 1.6vw, 36px) / 1.16 var(--serif);
+  letter-spacing: -0.025em;
+}
+.team div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--photo-gap);
+}
+.detail {
+  grid-column: 7 / 12;
+  max-width: 24em;
+  font: 400 clamp(17px, 1.22vw, 28px) / 1.45 var(--sans);
+  text-wrap: pretty;
+}
+.detail p + p {
+  margin-top: 1.25em;
+}
+/* Keep the badge with the last lines about Crystelle’s career. */
+.dive {
+  --badge: min(42svh, 62vw, 500px);
+  position: relative;
+}
+.stage {
+  padding-block: var(--step);
+  background: var(--home-sheet);
+}
+.career {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: var(--badge);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  color: var(--studio);
+}
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  /* Draw from the top, clockwise. */
+  rotate: -90deg;
+}
+.ring circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--undrawn, 0);
+}
+.accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.count {
+  position: relative;
+  display: block;
+  /* Centre the numeral with its plus, not the numeral alone. */
+  margin-right: 0.12em;
+  font:
+    700 calc(var(--badge) * 0.47) / 0.8 voyage,
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+.plus {
+  position: absolute;
+  top: 0;
+  left: 98%;
+  font: 300 0.32em / 1 var(--display);
+}
+/* Marks the baseline, to find the heart of the zero's stroke. */
+.baseline {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+.unit {
+  margin-top: 0.5em;
+  font: 200 max(16px, var(--badge) * 0.07) / 1.1 var(--serif);
+  font-style: italic;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+}
+.ink {
+  display: none;
+}
+
+/* Let the copy share the stage until the badge starts turning. */
+.dive[data-scroll] {
+  --ring-top: calc((100svh + var(--header-height) - var(--badge)) / 2);
+  z-index: 1;
+  height: 172svh;
+  margin-top: calc(var(--step) - var(--ring-top));
+  margin-bottom: -100svh;
+  pointer-events: none;
+  background: none;
+}
+.dive[data-scroll]::after {
+  position: absolute;
+  inset: auto 0 100svh;
+  z-index: -1;
+  height: 24svh;
+  content: '';
+  background: var(--studio);
+}
+.dive[data-scroll] .stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-content: center;
+  height: 100svh;
+  padding-block: var(--header-height) 0;
+  overflow: clip;
+  pointer-events: auto;
+}
+.dive[data-scroll] .ink {
+  position: absolute;
+  inset: 0;
+  display: block;
+  visibility: hidden;
+  background: var(--studio);
+}
+
+@media (min-width: 761px) and (max-width: 1040px) {
+  .introduction {
+    --picture: calc(5 * var(--home-column-step) - var(--photo-gap));
+  }
+  .founder,
+  .identity,
+  .team {
+    grid-column-end: 6;
+  }
+  .detail {
+    grid-column-end: -1;
+  }
+}
+@media (max-width: 760px) {
+  .introduction {
+    --picture: calc(9 * var(--home-column-step) - var(--photo-gap));
+  }
+  .statement {
+    font-size: 8.6vw;
+    line-height: 1.24;
+  }
+  /* On small screens the studio photograph fits beside Le studio. */
+  .practice > :first-child,
+  .practice .cut {
+    order: -1;
+  }
+  .cut {
+    width: 2.9em;
+  }
+  .founder {
+    grid-column-end: 10;
+  }
+  .identity {
+    grid-column-end: -1;
+  }
+  .identity,
+  .team {
+    font-size: 13px;
+  }
+  .profile .story,
+  .practiceCopy .story {
+    grid-row: auto;
+    grid-column: 2 / -1;
+    font-size: clamp(19px, 5vw, 26px);
+  }
+  .profile .story {
+    margin-top: 2em;
+  }
+  .practiceCopy {
+    row-gap: 42px;
+  }
+  .practiceCopy h3 {
+    grid-column: 1 / -1;
+    font-size: clamp(18px, 4.6vw, 24px);
+  }
+  .team {
+    grid-area: auto / 1 / auto / 10;
+  }
+  .detail {
+    grid-column: 2 / -1;
+  }
+}
+
+/* On a tall phone, bring the prints closer across the middle. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .echo {
+    max-width: 54svh;
+  }
+  .exchange {
+    font-size: 13.6cqw;
+    line-height: 0.95;
+  }
+  .exchange span:first-child em {
+    margin-left: calc(2 * var(--home-column-step) - 0.16em);
+  }
+  .exchange span:last-child {
+    margin-left: calc(3 * var(--home-column-step));
+  }
+  .pairs {
+    aspect-ratio: 11 / 16;
+  }
+  .frame:first-child {
+    width: 53%;
+    height: 28%;
+    margin-bottom: 34cqw;
+  }
+  .frame:last-child {
+    width: 40%;
+    height: 34%;
+    margin-top: 32cqw;
+  }
+}

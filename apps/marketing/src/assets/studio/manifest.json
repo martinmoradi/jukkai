@@ -1,0 +1,47 @@
+{
+  "source": "media/projects/manifest.csv on Storage, keyed by SHA-256 to protect client names",
+  "images": [
+    {
+      "file": "accueil-corail.webp",
+      "sourceSha256": "3138cd07350152b31b3d462551ab2e049000d69ed123537eb42e9f1f9030d77d",
+      "sha256": "23076b6dca341e13d074cddd5e9ba62dc49a8513c22f7615f6f747ac45b62ac6",
+      "dimensions": "2560x1707"
+    },
+    {
+      "file": "billard.webp",
+      "sourceSha256": "689f3bc64c16ddab5ef81499eddcf38e4a4cd6c96b9a8566bff681f0f78c8552",
+      "sha256": "d1b7e21a29e989497696d620715827949bd8701ad191a46caa410e4ce6143fd4",
+      "dimensions": "2560x1707"
+    },
+    {
+      "file": "salon-suspendu.webp",
+      "sourceSha256": "93230ba71843bdabdd6d948cc74a29789438ed93d816290155f7b7c7c4c89b95",
+      "sha256": "9aa19747c5a3cb39770395f4e24b3833cbb8dfe2d4c74511ca2aff974a76fcdb",
+      "dimensions": "1709x2560"
+    },
+    {
+      "file": "banquette.webp",
+      "sourceSha256": "082eec507699a0b7a7dfac4aa52e6b7f1a9ccf056408c22656bc31e6f779cb78",
+      "sha256": "a488a5db4c969fa6fcd153bac4d3affd81c6048ea23be025922147a0992ba512",
+      "dimensions": "2560x1709"
+    },
+    {
+      "file": "assises.webp",
+      "sourceSha256": "0291873b07d7f35736f876e4b953331c88c8521b7322c40c05dc2c28dcd21841",
+      "sha256": "a7239fde8cf61df6fa9846c098111efa7a7f4c39ba323ba8b0880de2296c5fc3",
+      "dimensions": "1707x2560"
+    },
+    {
+      "file": "ilot.webp",
+      "sourceSha256": "519bc6a34cda5d6f1437aec3ba3caad764f0a2f1ac6805ef9af4394c8a7e668f",
+      "sha256": "bf27359001a261966ba4cc222cedd8ddd53f9eb35e5c4a2d1e9f5815967c6e17",
+      "dimensions": "2560x1707"
+    },
+    {
+      "file": "table-zellige.webp",
+      "sourceSha256": "690a7c97d10216762a033318df43ebc6316370f0f6889ec910b4c6411271a01e",
+      "sha256": "6908f3fc3efbffa50cfd8873c97c54b220c26b69b28ff76f217257ba0dba17ec",
+      "dimensions": "2560x1709"
+    }
+  ]
+}

@@ -1,9 +1,7 @@
 # Galerie
 
-**Status:** live as homepage content; page waiting on
-[#150](https://github.com/martinmoradi/jukkai/issues/150). **URL:** `/galerie/`
-(proposed, [foundation §4](../strategy/foundation.md#4-brand-and-name-architecture)).
-**Last reviewed:** 2026-10-08.
+**Status:** dedicated page in review ([#179](https://github.com/martinmoradi/jukkai/pull/179)).
+**URL:** `/galerie/`. **Last reviewed:** 2026-12-19.
 
 ## Goal and segment
 
@@ -13,9 +11,13 @@ how buying works, and when you can come. This is the site's first secondary job
 not an architecture segment. For architecture clients it is a halo, never a
 cross-sell ([§7](../strategy/foundation.md#7-offer-architecture)).
 
-**Current state (Martin, 2026-10-08):** open, but still settling in. The artworks
-have arrived and been installed, Crystelle is starting to work on Saturdays, and it
-should be in full swing within a few weeks. Hours are not confirmed yet.
+The draft carries over the magazine film, story, artwork viewer and portrait.
+The [homepage preview](home.md) introduces the Galerie in the film and portrait,
+with a direct route to visits in the footer. Martin wants to revisit the full
+Galerie experience after the homepage.
+On this page the preview keeps a visit shortcut in the sticky header. It leads
+to hours, the address and directions at `/galerie/#ouverture`. The visit details follow [current delivery](../operations/current-delivery.md) and
+[#162](https://github.com/martinmoradi/jukkai/issues/162).
 
 ## Visitor question
 
@@ -54,8 +56,7 @@ should be in full swing within a few weeks. Hours are not confirmed yet.
 
 ## Open gaps
 
-- **Hours and visiting arrangements:** Martin, once things settle.
 - **For #150:** the sale selection and why she chose it, how buying works, the
   welcome in her own words, and which §9 rules still hold after opening.
 - Photography of the finished space; artwork captions and artist consent.
-- **Stale live copy** says the Galerie opens in October 2026 (see [home](home.md)).
+- The artist enquiry route remains open for #150.

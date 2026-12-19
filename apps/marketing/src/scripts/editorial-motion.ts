@@ -1,5 +1,6 @@
 import { initArtworkViewer } from './artwork-viewer';
 import { initHeroSequence } from './hero-sequence';
+import { initSiteHeader } from './site-header';
 
 /** Static content, contact links and image playback work without GSAP. */
 export function initEditorialMotion() {
@@ -11,11 +12,15 @@ export function initEditorialMotion() {
   ) {
     mapsLink.href = mapsLink.dataset.appleMapsUrl;
   }
+  initSiteHeader();
   initArtworkViewer();
   initHeroSequence();
+  const film = document.querySelector<HTMLElement>('[data-home-film]');
+  if (film)
+    void import('./home-film').then(({ initHomeFilm }) => initHomeFilm(film));
   if (
     !document.querySelector(
-      '[data-artwork-hero], [data-art-sequence], [data-voyage-heading], [data-picture-parallax]',
+      '[data-projects], [data-artwork-hero], [data-art-sequence], [data-voyage-heading], [data-picture-parallax]',
     )
   )
     return;
@@ -52,27 +57,35 @@ export function initEditorialMotion() {
 }
 
 async function animateEditorial() {
-  const [
-    { gsap },
-    { ScrollTrigger },
-    { animateHero },
-    { animateArtworkSequence },
-    { animateVoyageHeadings },
-    { animatePictureParallax },
-  ] = await Promise.all([
-    import('gsap'),
-    import('gsap/ScrollTrigger'),
-    import('./hero-motion'),
-    import('./artwork-sequence'),
-    import('./voyage-heading'),
-    import('./picture-parallax'),
-  ]);
+  const [{ gsap }, { ScrollTrigger }, { animatePictureParallax }] =
+    await Promise.all([
+      import('gsap'),
+      import('gsap/ScrollTrigger'),
+      import('./picture-parallax'),
+    ]);
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
-  animateHero(gsap);
-  await document.fonts.ready;
-  animateArtworkSequence(gsap);
-  animateVoyageHeadings(gsap);
+  if (document.querySelector('[data-projects]')) {
+    const [{ animateHome }] = await Promise.all([
+      import('./home-motion'),
+      document.fonts.ready,
+    ]);
+    animateHome(gsap);
+  } else {
+    const [
+      { animateHero },
+      { animateArtworkSequence },
+      { animateVoyageHeadings },
+    ] = await Promise.all([
+      import('./hero-motion'),
+      import('./artwork-sequence'),
+      import('./voyage-heading'),
+    ]);
+    animateHero(gsap);
+    await document.fonts.ready;
+    animateArtworkSequence(gsap);
+    animateVoyageHeadings(gsap);
+  }
   animatePictureParallax(gsap);
   ScrollTrigger.refresh();
   // Native fragments may have landed before enhancement changed section heights.

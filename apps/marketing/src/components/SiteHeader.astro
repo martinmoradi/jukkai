@@ -1,38 +1,59 @@
 ---
 import wordmark from '#/assets/magazine/jukkai-wordmark-primary-no-byline.svg';
 import EditorialButton from '#/components/EditorialButton.astro';
-import RollingLabel from '#/components/RollingLabel.astro';
 import styles from '#/styles/chrome.module.css';
 
 interface Props {
   contact?: boolean;
 }
 const { contact = false } = Astro.props;
-const sections = [
-  { href: '/#galerie', label: 'La Galerie' },
-  { href: '/#esprit', label: 'Crystelle & Jukkai' },
-  { href: '/#ouverture', label: 'Le lieu' },
-];
+const gallery = Astro.url.pathname.startsWith('/galerie');
+// The homepage opens on a photograph; scrolling then updates the tone.
+const tone = Astro.url.pathname === '/' ? 'dark' : 'light';
+const action = gallery
+  ? { href: '#ouverture', label: 'Horaires et accès', shortLabel: 'Horaires' }
+  : contact
+    ? { href: '#appel', label: 'Contact' }
+    : {
+        href: '/contact/#appel',
+        label: 'Convenir d’un appel',
+        shortLabel: 'Contact',
+      };
 ---
 
 <header
   class={styles.header}
   data-site-header
-  data-immersive={!contact || undefined}
-  data-on-film={!contact || undefined}>
-  <a class={styles.brand} href='/' aria-label='Jukkai — accueil'>
-    <img src={wordmark.src} width='120' height='48' alt='Jukkai' />
-  </a>
-  <nav class={styles.navigation} aria-label='Navigation principale'>
-    {sections.map(({ href, label }) => (
-      <a class={styles.sectionLink} href={href} aria-label={label}>
-        <RollingLabel text={label} />
-      </a>
-    ))}
-    <EditorialButton
-      href='/contact/'
-      label='Contact'
-      aria-current={contact ? 'page' : undefined}
-    />
+  data-tone={tone}
+  data-immersive={!contact || undefined}>
+  <nav aria-label='Navigation principale'>
+    <a
+      class={styles.brand}
+      href='/'
+      aria-label='Jukkai by Crystelle Terrasson — accueil'>
+      <img src={wordmark.src} width='887' height='356' alt='' />
+    </a>
+    <div class={styles.actions}>
+      <div class={styles.activities}>
+        <EditorialButton
+          compact
+          href='/#architecture'
+          label='Architecture d’intérieur'
+          shortLabel='Studio'
+        />
+        <EditorialButton
+          compact
+          href='/galerie/'
+          label='Galerie d’art'
+          shortLabel='Galerie'
+          aria-current={gallery ? 'page' : undefined}
+        />
+      </div>
+      <EditorialButton
+        compact
+        {...action}
+        aria-current={contact ? 'page' : undefined}
+      />
+    </div>
   </nav>
 </header>

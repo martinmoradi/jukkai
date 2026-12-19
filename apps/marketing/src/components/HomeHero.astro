@@ -1,0 +1,119 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage, Image } from 'astro:assets';
+
+import wordmark from '#/assets/magazine/jukkai-wordmark-primary.svg';
+import { HOME_FILM } from '#/data/home-film';
+import styles from '#/styles/home-hero.module.css';
+
+const WIDTHS = [720, 1080, 1440, 1920];
+const QUALITY = 74;
+// Photos fill the screen, so tall screens need them wider than the viewport.
+// Phones take half that: the film is veiled and moving.
+const sizesFor = ({ width, height }: ImageMetadata) => {
+  const cover = Math.round((width / height) * 100);
+  return `(orientation: portrait) max(50vw, ${cover / 2}svh), max(100vw, ${cover}svh)`;
+};
+const shots = await Promise.all(
+  HOME_FILM.map(
+    async ({ image, depth, title: _title, credit: _credit, ...shot }) => {
+      const photo = await getImage({
+        src: image,
+        widths: WIDTHS.filter((width) => width <= image.width),
+        width: 1440,
+        quality: QUALITY,
+      });
+      return {
+        ...shot,
+        src: photo.src,
+        srcset: photo.srcSet.attribute,
+        sizes: sizesFor(image),
+        depth: depth.src,
+      };
+    },
+  ),
+);
+const opening = HOME_FILM[0];
+const { subject, position } = opening.framing;
+---
+
+<section
+  class={styles.hero}
+  aria-labelledby='home-title'
+  data-header-tone='dark'
+  data-home-film>
+  <div class={styles.film} data-hero-film>
+    <Image
+      src={opening.image}
+      widths={WIDTHS}
+      sizes={sizesFor(opening.image)}
+      style={{
+        '--aspect': opening.image.width / opening.image.height,
+        '--zoom': opening.from.zoom,
+        '--subject-x': subject[0],
+        '--subject-y': subject[1],
+        '--frame-x': position[0],
+        '--frame-y': position[1],
+      }}
+      width={1440}
+      quality={QUALITY}
+      loading='eager'
+      fetchpriority='high'
+      alt='Un rayon de soleil sur le velours bleu de la banquette du restaurant Le Capri.'
+    />
+    <canvas aria-hidden='true' data-shots={JSON.stringify(shots)}></canvas>
+  </div>
+  <div
+    class={styles.wordmark}
+    aria-hidden='true'
+    data-home-wordmark
+    style={{ '--wordmark': `url("${wordmark.src}")` }}></div>
+  <h1 id='home-title'>
+    <span class={styles.architecture} data-title-studio>
+      <span class={styles.line}>
+        <span>Architecture</span>
+      </span>{' '}
+      <span class={styles.line}>
+        <span>d’intérieur</span>
+      </span>
+    </span>{' '}
+    <span class={styles.gallery} data-title-galerie>
+      <span class={styles.line}>
+        <span>
+          <em>&amp;</em> Galerie
+        </span>
+      </span>{' '}
+      <span class={styles.line}>
+        <span>d’art</span>
+      </span>
+    </span>
+  </h1>
+  <p class={styles.place}>
+    <span>Jukkai by Crystelle Terrasson, </span>à Châteaugiron, près
+    de&nbsp;Rennes.
+  </p>
+  <a class={styles.cue} href='#about' aria-label='Découvrir Jukkai'>
+    <svg
+      viewBox='0 0 100 100'
+      fill='none'
+      stroke='currentColor'
+      aria-hidden='true'>
+      <path
+        id='home-cue-arrow'
+        d='M50 25v49M36 61Q46 65 50 74Q54 65 64 61'></path>
+      <use href='#home-cue-arrow'></use>
+    </svg>
+  </a>
+</section>
+
+<script>
+  const mark = document.querySelector('[data-home-wordmark]');
+  const brand = document.querySelector<HTMLElement>(
+    '[data-site-header] a[href="/"]',
+  );
+  if (mark && brand) {
+    new IntersectionObserver(([entry]) => {
+      brand.style.visibility = entry.isIntersecting ? 'hidden' : '';
+    }).observe(mark);
+  }
+</script>

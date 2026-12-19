@@ -1,3 +1,5 @@
+import { EDITORIAL_PATHS } from '#/data/editorial-paths';
+
 import { animateStudioTransition } from './studio-transition';
 
 const STORAGE_KEY = 'jukkai:curtain';
@@ -157,10 +159,11 @@ export function initPageTransition() {
       return;
     const url = new URL(link.href);
     const path = (pathname: string) => pathname.replace(/\/$/, '') || '/';
+    const targetPath = path(url.pathname);
     if (
       url.origin !== location.origin ||
-      !['/', '/contact'].includes(path(url.pathname)) ||
-      path(url.pathname) === path(location.pathname)
+      !EDITORIAL_PATHS.includes(targetPath) ||
+      targetPath === path(location.pathname)
     )
       return;
     event.preventDefault();

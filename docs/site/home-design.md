@@ -1,0 +1,57 @@
+# Home design review
+
+Companion to [Home](home.md) for [#179](https://github.com/martinmoradi/jukkai/pull/179)
+and the [design study](https://github.com/martinmoradi/jukkai/issues/164).
+Martin’s direction for December 18–19, 2026. The French, image selection and
+interactions in the preview await his review.
+
+## Martin’s direction
+
+- Alternate interiors and the Galerie in the film. Martin proposed the blue
+  velvet at Le Capri (57), painted eyes, the Belle Époque kitchen (11) and his
+  November Galerie photograph, in that order. Keep the arrow rings transparent
+  and still at rest. The visitor watches the film without steering the camera.
+- Try a small name-change title with [Selemen](https://selemen.liqium.com/index.html)
+  hairlines. Centre the introduction on charcoal. Light the words and photographs
+  once, preserving progress when visitors scroll back.
+- On paper, give the portrait and prose room. Move the whole portrait with
+  its crop fixed. Keep the everyday detail, introduce Laura in the studio
+  passage and retain the Laura and Rio pairing. Use legible, full-ink Frama for
+  natural paragraphs and reserve Hatton for statements. Apple was Martin’s
+  reference for body text weight and size.
+- Let the two prints echo each other without an eye illustration. Martin
+  suggested a dialogue between passion and regard. Let blue velvet and painted
+  eyes come fully into view before cycling automatically through gold, red and
+  blue. Sweep the colour across both words from left to right. Visitors can
+  keep scrolling without choosing a colour.
+- Try the [career badge](https://markovskaia.ru/en/about/) alongside the end
+  of the studio story. Keep the [zoom through the numeral](https://selemen.liqium.com/index.html)
+  and give the whole project collage time to register before it opens.
+- Reuse the film’s Belle Époque kitchen in the carousel and the carousel’s
+  corner radius across the photographs. Project credits can sit in the footer.
+- Pause for the circled invitation only on the first downward pass, before
+  the light background appears. Release on reverse scroll and keep the circle drawn.
+
+Martin’s references for writing as the visitor scrolls were [Kononenko Group](https://kononenkogroup.com/),
+[Ronn Square](https://ronnsquare.fr/) and [Normal is Boring](https://normalisboring.es/).
+He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining the work process.
+
+## Preview choices and sources
+
+- The place line belongs with the byline so it cannot be mistaken for a project
+  caption. The arrow leads to `#about`. The [oval seal](../../brand/marks/seal/README.md)
+  sits between the names. The introduction echoes the [October Tendances ad](../../brand/campaigns/tendances-2026-10/README.md#exact-copy).
+- The [film edit](../../apps/marketing/src/data/home-film.ts), [film photographs](../../apps/marketing/src/assets/film/manifest.json)
+  and [studio photographs](../../apps/marketing/src/assets/studio/manifest.json)
+  document the current selection. The [image tiers](https://github.com/martinmoradi/jukkai/issues/157)
+  remain provisional. Reduced motion keeps the opening still, blue pair, full
+  introduction and badge, with manual carousel controls and no pause.
+- The carousel leads to Réalisations. The invitation observes how guests
+  gravitate to the kitchen. It leaves the reason open for the first conversation.
+  Four views of SECIB’s reception accompany the process.
+  The [Belle Époque kitchen](../reference/studioterrasson/particulier--belle-epoque/content.md)
+  returns from another angle (19). Moving the sink is a hypothetical choice.
+- Two Google reviews replace the Houzz selection in the preview. E. M.
+  describes staying involved in decisions and P. M. recalls returning for a
+  second project. The first-call invitation follows, then practical questions.
+  [Source checks and Martin’s review](home.md#open-gaps) are tracked on Home.

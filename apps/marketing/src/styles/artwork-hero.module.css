@@ -1,5 +1,6 @@
 .hero {
   position: relative;
+  background: var(--ivory);
 }
 .stage {
   position: relative;

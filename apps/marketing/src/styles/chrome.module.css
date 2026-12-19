@@ -1,43 +1,162 @@
+/* The header only reserves space. Its logo and buttons are fixed separately,
+   because a shared stacking context would stop the logo blending with the page. */
 .header {
-  --nav-ease: cubic-bezier(0.35, 0.35, 0, 1);
-  --button-surface: var(--ink);
-  --button-ink: var(--paper);
-  --button-fill: var(--paper);
-  --button-hover-ink: var(--ink);
-  position: sticky;
+  --ground: var(--paper);
+  --glass: color-mix(in srgb, var(--ground) 92%, var(--ink));
+  --tint: color-mix(in srgb, var(--glass) 76%, transparent);
+  --rim: rgb(29 29 27 / 12%);
+  height: var(--header-height);
+}
+.header[data-immersive] {
+  margin-bottom: calc(-1 * var(--header-height));
+}
+.header[data-tone='dark'] {
+  --ground: #201b1a;
+  --glass: color-mix(in srgb, var(--ground) 86%, white);
+  --rim: rgb(255 255 255 / 22%);
+}
+/* The film is veiled, so clear glass keeps its labels readable unaided. */
+@supports (backdrop-filter: blur(1px)) {
+  .header[data-over-film] {
+    --tint: rgb(255 255 255 / 10%);
+  }
+}
+.brand,
+.actions {
+  position: fixed;
   top: 0;
   z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   height: var(--header-height);
-  padding: 0 var(--gutter);
-  background: var(--paper);
 }
+/* White under a difference blend shows the negative of whatever is behind it. */
 .brand {
+  left: var(--gutter);
   display: flex;
-  flex-shrink: 0;
   align-items: center;
-  min-height: 44px;
+  color: white;
+  mix-blend-mode: difference;
 }
 .brand img {
-  width: 108px;
+  width: clamp(92px, 8.5vw, 120px);
   height: auto;
+  filter: brightness(0) invert(1);
 }
-.navigation {
-  display: flex;
-  gap: clamp(24px, 3vw, 54px);
+.actions {
+  right: var(--gutter);
+  left: var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  font-size: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  pointer-events: none;
 }
-.navigation a {
+.actions a {
+  pointer-events: auto;
+}
+.activities {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-column: 2;
+  gap: clamp(18px, 1.6vw, 32px);
+  /* Keep the separator and arrow on the same pixel grid. */
+  @supports (width: round(1px, 2px)) {
+    gap: clamp(18px, round(1.6vw, 2px), 32px);
+  }
 }
+.activities::before {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: 50%;
+  width: 1px;
+  content: '';
+  background: var(--ink);
+  opacity: 0.4;
+  translate: -50% 0;
+}
+.header[data-tone='dark'] .activities::before {
+  background: var(--paper);
+}
+.actions .button {
+  width: clamp(224px, 16vw, 310px);
+  min-width: 0;
+  padding-inline: 8px;
+  font-size: clamp(12px, 0.88vw, 16px);
+  transition:
+    background-color 400ms ease,
+    border-color 400ms ease,
+    box-shadow 400ms ease;
+}
+.actions > .button {
+  grid-column: 3;
+  justify-self: end;
+  width: clamp(180px, 14vw, 264px);
+}
+.activities .button {
+  --surface: var(--paper);
+  --foreground: var(--ink);
+  background: var(--tint);
+  border: 0;
+  /* An inset rim follows the corners identically in every engine. */
+  box-shadow: inset 0 1px var(--rim);
+  /* One filter for every tone: only colours change between sections, so the
+     glass never jumps. The build adds the prefix older Safari needs. */
+  backdrop-filter: blur(8px) saturate(120%);
+}
+.header[data-tone='dark'] .activities .button {
+  --surface: var(--ink);
+  --foreground: var(--paper);
+}
+.accessibleLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.shortLabel {
+  display: none;
+}
+@media (max-width: 980px) {
+  .longLabel {
+    display: none;
+  }
+  .shortLabel {
+    display: block;
+  }
+  .actions .button {
+    width: clamp(94px, 19vw, 160px);
+  }
+  .brand img {
+    width: 86px;
+  }
+}
+@media (max-width: 540px) {
+  .brand {
+    left: clamp(10px, 3.2vw, 18px);
+  }
+  .actions {
+    right: clamp(10px, 3.2vw, 18px);
+    left: clamp(10px, 3.2vw, 18px);
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 8px;
+  }
+  .activities {
+    gap: 8px;
+  }
+  .activities::before {
+    display: none;
+  }
+  .actions .button {
+    width: 100%;
+    padding-inline: 2px;
+    font-size: clamp(10.5px, 3vw, 12px);
+  }
+  .brand img {
+    width: clamp(64px, 19vw, 86px);
+  }
+}
+
 .rollingLabel {
   position: relative;
   display: block;
@@ -54,70 +173,51 @@
   inset: 0;
   content: attr(data-letter);
 }
-/* The menu's next letters turn upward in a wave; the link itself stays still. */
-.sectionLink .letter {
-  transition: translate calc(900ms + var(--letter-index) * 150ms)
-    var(--nav-ease);
-}
-.sectionLink .letter::after {
-  transform-origin: 0 100%;
-  rotate: 60deg;
-  scale: 1.5;
-  translate: 0 105%;
-  transition:
-    rotate calc(900ms + var(--letter-index) * 150ms) var(--nav-ease),
-    scale calc(900ms + var(--letter-index) * 150ms) var(--nav-ease);
-}
 .button {
   --nav-ease: cubic-bezier(0.35, 0.35, 0, 1);
+  --surface: var(--ink);
+  --foreground: var(--ivory);
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 144px;
-  min-height: 50px;
-  padding: 14px 24px;
+  width: fit-content;
+  min-width: min(100%, 14em);
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.8em 2em;
   overflow: hidden;
-  font-size: 16px;
-  color: var(--button-ink, var(--paper));
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1.3;
+  text-align: center;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  background: var(--button-surface, var(--ink));
-  border: 1px solid var(--button-surface, var(--ink));
-  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--surface);
+  border-radius: 8px;
 }
-.buttonIvory {
-  --button-surface: var(--ivory);
-  --button-ink: var(--ink);
-  --button-fill: var(--ink);
-  --button-hover-ink: var(--ivory);
+.buttonIvory,
+.header[data-tone='dark'] .actions > .button {
+  --surface: var(--ivory);
+  --foreground: var(--ink);
+}
+.compact {
+  min-width: min(100%, 10em);
+  padding: 0.5em 1em;
 }
 .button::before {
   position: absolute;
   inset: 0;
   content: '';
-  background: var(--button-fill, var(--paper));
+  background: var(--foreground);
   border-radius: 50% 50% 0 0;
   translate: 0 101%;
   transition:
     border-radius 900ms var(--nav-ease),
     translate 900ms var(--nav-ease);
 }
-.button::after {
-  position: absolute;
-  right: 7px;
-  bottom: 7px;
-  width: 5px;
-  height: 5px;
-  content: '';
-  background: currentColor;
-  border-radius: 50%;
-  transition:
-    background-color 900ms var(--nav-ease),
-    scale 900ms var(--nav-ease);
-}
 .button .rollingLabel {
   overflow: visible;
+  color: var(--foreground);
   transition: color 300ms var(--nav-ease);
 }
 .button .letter {
@@ -133,103 +233,63 @@
     scale 900ms var(--nav-ease);
 }
 .button[aria-current] .rollingLabel {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  box-shadow: 0 1px var(--foreground);
 }
 .button:focus-visible {
-  outline-color: var(--button-surface, var(--ink));
+  outline-offset: 4px;
 }
-/* Keyboard focus uses the same treatment as pointer hover. */
-.sectionLink:focus-visible .letter {
-  translate: 0 -105%;
-}
-.sectionLink:focus-visible .letter::after {
-  rotate: 0deg;
-  scale: 1;
-}
-.button:focus-visible::before {
-  border-radius: 6px;
+.button:is(:hover, :focus-visible)::before {
+  border-radius: 0;
   translate: 0 0;
+  transition-duration: 300ms, 900ms;
 }
-.button:focus-visible::after {
-  background: var(--button-hover-ink, var(--ink));
-  scale: 0.5;
-}
-.button:focus-visible .rollingLabel {
+.button:is(:hover, :focus-visible) .rollingLabel {
   color: transparent;
 }
-.button:focus-visible .letter {
+.button:is(:hover, :focus-visible) .letter {
   translate: 0 -50%;
   transition-delay: calc(var(--letter-centre) * 30ms);
 }
-.button:focus-visible .letter::after {
-  color: var(--button-hover-ink, var(--ink));
+.button:is(:hover, :focus-visible) .letter::after {
+  color: var(--surface);
   scale: 1;
   translate: 0 50%;
   transition-delay: calc(var(--letter-centre) * 30ms);
 }
-@media (hover: hover) and (pointer: fine) {
-  .sectionLink:hover .letter {
-    translate: 0 -105%;
-  }
-  .sectionLink:hover .letter::after {
-    rotate: 0deg;
-    scale: 1;
-  }
-  .button:hover::before {
-    border-radius: 6px;
-    translate: 0 0;
-  }
-  .button:hover::after {
-    background: var(--button-hover-ink, var(--ink));
-    scale: 0.5;
-  }
-  .button:hover .rollingLabel {
-    color: transparent;
-  }
-  .button:hover .letter {
-    translate: 0 -50%;
-    transition-delay: calc(var(--letter-centre) * 30ms);
-  }
-  .button:hover .letter::after {
-    color: var(--button-hover-ink, var(--ink));
-    scale: 1;
-    translate: 0 50%;
-    transition-delay: calc(var(--letter-centre) * 30ms);
-  }
-}
 .button:active {
-  box-shadow: inset 0 0 0 2px currentColor;
+  opacity: 0.8;
 }
-@media (prefers-reduced-motion: reduce) {
-  .navigation .letter,
-  .navigation .letter::after,
-  .button .letter,
-  .button .letter::after {
-    rotate: none !important;
-    scale: none !important;
-    translate: none !important;
+/* Forced colours drop the fill and rim that otherwise outline the glass. */
+@media (forced-colors: active) {
+  .activities .button {
+    border: 1px solid;
   }
-  .navigation .letter::after,
+}
+@media (prefers-reduced-motion: reduce),
+  (hover: none),
+  (forced-colors: active) {
+  .button:is(:hover, :focus-visible) .letter {
+    translate: none;
+  }
   .button .letter::after {
     display: none;
   }
-  .button:is(:hover, :focus-visible)::before {
-    border-radius: 6px;
-    translate: 0 0;
-  }
   .button:is(:hover, :focus-visible) .rollingLabel {
-    color: var(--button-hover-ink, var(--ink));
+    color: var(--surface);
+  }
+  .button::before,
+  .button .rollingLabel {
+    transition: none;
   }
 }
 .footer {
   padding: 0 var(--gutter);
   color: var(--ivory);
-  background: var(--ink);
+  background: #441c19;
 }
 .footerInfo {
   display: grid;
-  grid-template-columns: 1.2fr 1.5fr 1fr 1.2fr;
+  grid-template-columns: 2fr 1.3fr 1fr 1fr;
   gap: 30px;
   align-items: start;
   padding: 64px 0 56px;
@@ -238,9 +298,11 @@
   border-top: 1px solid #eae2d238;
 }
 .footerMark {
-  width: 180px;
+  display: block;
+  margin-block: 2vw 5vw;
 }
 .footerMark img {
+  width: 100%;
   filter: brightness(0) saturate(100%) invert(91%) sepia(15%) saturate(239%)
     hue-rotate(356deg) brightness(99%) contrast(88%);
 }
@@ -284,20 +346,6 @@
   }
 }
 @media (max-width: 800px) {
-  .brand img {
-    width: 88px;
-  }
-  .navigation {
-    gap: 20px;
-    font-size: 16px;
-  }
-  .sectionLink {
-    display: none !important;
-  }
-  .button {
-    min-width: 128px;
-    padding: 12px 16px;
-  }
   .footerInfo {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -305,8 +353,7 @@
     font-size: 16px;
   }
   .footerMark {
-    width: 140px;
-    margin-bottom: 8px;
+    margin-block: 24px 48px;
   }
   .footerLinks a {
     min-height: 44px;
@@ -316,28 +363,33 @@
     gap: 8px 20px;
     font-size: 14px;
   }
-  .colophon span:nth-child(2) {
+  .colophon > span {
     display: none;
   }
 }
 
-.header[data-immersive] {
-  position: absolute;
-  right: 0;
-  left: 0;
+.credits {
+  align-self: start;
 }
-.header[data-header-ready] {
-  position: fixed;
+.credits summary {
+  padding-block: 14px;
+  cursor: pointer;
 }
-.header[data-on-film='true'] {
-  --button-surface: white;
-  --button-ink: black;
-  --button-fill: black;
-  --button-hover-ink: white;
-  color: white;
-  background: transparent;
-  mix-blend-mode: difference;
+.credits dl {
+  font-size: 15px;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: normal;
 }
-.header[data-on-film='true'] .brand img {
-  filter: brightness(0) invert(1);
+.credits dl div {
+  padding-block: 10px;
+  border-top: 1px solid #eae2d238;
+}
+.credits dd {
+  margin: 0;
+}
+@media (max-width: 800px) {
+  .credits[open] {
+    width: 100%;
+  }
 }

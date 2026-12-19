@@ -5,19 +5,43 @@ import RollingLabel from '#/components/RollingLabel.astro';
 import styles from '#/styles/chrome.module.css';
 
 interface Props extends HTMLAttributes<'a'> {
+  href: string;
   label: string;
+  shortLabel?: string;
+  compact?: boolean;
   tone?: 'ink' | 'ivory';
 }
-const { label, tone = 'ink', class: className, ...attributes } = Astro.props;
+const {
+  label,
+  shortLabel,
+  compact,
+  tone = 'ink',
+  class: className,
+  ...attributes
+} = Astro.props;
 ---
 
 <a
   {...attributes}
   class:list={[
     styles.button,
+    compact && styles.compact,
     tone === 'ivory' && styles.buttonIvory,
     className,
   ]}
-  aria-label={label}>
-  <RollingLabel text={label} />
+  aria-label={shortLabel ? undefined : label}>
+  {shortLabel ? (
+    <>
+      <span class={styles.longLabel}>
+        <span class={styles.accessibleLabel}>{label}</span>
+        <RollingLabel text={label} />
+      </span>
+      <span class={styles.shortLabel}>
+        <span class={styles.accessibleLabel}>{shortLabel}</span>
+        <RollingLabel text={shortLabel} />
+      </span>
+    </>
+  ) : (
+    <RollingLabel text={label} />
+  )}
 </a>

@@ -39,7 +39,7 @@ file short; change it in the same PR as any workflow or structure change.
 
 ## Marketing App
 
-- `apps/marketing` serves `/`, `/contact/` and Crystelle's Contact Card Page.
+- `apps/marketing` serves `/`, `/projets/`, `/galerie/`, `/contact/` and Crystelle's Contact Card Page.
   Keep Astro, Turbo, Stylelint, Vitest and generated-font tooling intact.
 - Page styles live in `src/styles/*.css` (CSS Modules; shared tokens in
   `editorial.css`), not Astro `<style>` blocks, because Stylelint globs them.
