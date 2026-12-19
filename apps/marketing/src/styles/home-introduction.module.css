@@ -11,14 +11,15 @@
   background: var(--sheet);
 }
 .introduction {
-  --picture: min(62vw, 88svh);
-  /* The charcoal ends just above the middle of the photograph. */
-  --overlap: calc(var(--picture) * 0.32);
+  --spread: min(100vw - 2 * var(--gutter), 1960px);
+  --column-step: calc((var(--spread) + var(--photo-gap)) / 12);
+  --picture: calc(7 * var(--column-step) - var(--photo-gap));
+  --overlap: calc(var(--picture) * 0.22);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
 }
 .cut,
 .founder img,
-.pairs,
+.frame,
 .team img {
   border-radius: var(--photo-radius);
 }
@@ -187,88 +188,117 @@
   object-position: 50% 21%;
 }
 
-/* Keep the portrait whole as it passes from charcoal onto paper. */
+/* Crystelle and the studio share a grid. The name and heading begin one
+   column before their paragraphs. */
 .paper {
-  display: flow-root;
-  padding-inline: var(--gutter);
-  text-align: center;
-  background: var(--sheet);
+  width: var(--spread);
+  margin-inline: auto;
+}
+.profile,
+.practiceCopy {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--photo-gap);
 }
 .founder {
-  position: relative;
-  width: var(--picture);
-  margin: calc(-1 * var(--overlap)) auto 0;
+  grid-area: 1 / 6 / 2 / -1;
+  align-self: start;
+  margin-top: calc(-1 * var(--overlap));
 }
 .founder img {
   width: 100%;
 }
 .identity {
-  display: flex;
-  gap: 0.3em 1em;
-  align-items: baseline;
-  justify-content: space-between;
+  grid-area: 1 / 1 / 2 / 6;
+  padding-top: calc(0.6 * var(--column-step));
+}
+.paper h3 {
+  font: 200 min(4.6vw, 98px) / 1.12 var(--serif);
+  letter-spacing: -0.04em;
+}
+.identity h3 + p {
   margin-top: var(--hold);
-  font-size: clamp(13px, 1vw, 18px);
-  line-height: 1.45;
-}
-.identity span + span {
-  color: var(--ink-soft);
-}
-/* Hatton makes the statements. Frama tells the rest quietly at one text
-   size, on the same centred axis either side of the paired photographs. */
-.story,
-.practiceCopy {
-  max-width: 34em;
-  margin-inline: auto;
-  font: 500 clamp(18px, 1.67vw, 32px) / 1.42 var(--display);
-  text-align: center;
   text-wrap: balance;
 }
+.story,
+.practiceCopy {
+  font: 500 clamp(18px, 1.48vw, 32px) / 1.46 var(--display);
+  text-wrap: pretty;
+}
 .story {
-  margin-top: var(--leap);
+  margin: calc(0.42 * var(--column-step)) var(--photo-gap) 0 var(--column-step);
+}
+
+/* Set the two lines in the space above the landscape and beside the artwork.
+   Scale the whole composition together so both photographs fit before the
+   blue hold begins at the bottom of the stage. */
+.echo {
+  display: grid;
+  max-width: 172svh;
+  margin: var(--leap) auto 0;
+  container-type: inline-size;
+}
+.gaze,
+.pairs {
+  grid-area: 1 / 1;
 }
 .gaze {
-  margin-block: var(--leap) var(--step);
-  font: 200 clamp(42px, min(6.6vw, 10svh), 128px) / 1.1 var(--serif);
-  letter-spacing: -0.035em;
+  align-self: start;
+  padding: 2.7% 0 0 25.5%;
+  font: 200 10cqw / 1.02 var(--serif);
+  letter-spacing: -0.05em;
 }
-.echo {
-  background: var(--ink);
+.gaze em {
+  display: block;
+  margin-left: 1.87em;
 }
 .pairs {
   position: relative;
-  width: var(--picture);
-  aspect-ratio: 4 / 3;
-  margin-inline: auto;
-  overflow: clip;
+  aspect-ratio: 2.2;
 }
 .pair {
   position: absolute;
   inset: 0;
-  display: grid;
-  grid-template-rows: 100%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  justify-content: space-between;
 }
 .pair + .pair {
   visibility: hidden;
 }
+/* The incoming images travel beyond their edges during the wipe. */
+.frame {
+  overflow: clip;
+}
+.frame:first-child {
+  align-self: end;
+  width: 41%;
+  height: 65%;
+}
+.frame:last-child {
+  width: 24%;
+  height: 72%;
+}
 
+/* Keep the team and career story above the sticky badge until the zoom. */
 .practiceCopy {
   position: relative;
   z-index: 2;
-  width: calc(100% - 2 * var(--gutter));
-  padding-top: var(--leap);
+  row-gap: 1.1em;
+  margin-top: var(--step);
 }
-.practiceCopy p + p {
-  margin-top: 1em;
+.practiceCopy h3 {
+  grid-column: 6 / -1;
 }
-/* Laura and Rio appear under the paragraph that introduces her. */
+.practiceCopy p {
+  grid-column: 7 / 12;
+}
 .team {
   display: grid;
+  grid-area: 2 / 2 / 5 / 6;
   gap: var(--hold);
-  justify-items: center;
-  margin-block: var(--step);
+  place-self: center;
   font: 300 clamp(16px, 1.25vw, 24px) / 1.26 var(--serif);
+  text-align: center;
   letter-spacing: -0.02em;
 }
 .team div {
@@ -276,14 +306,14 @@
   align-items: center;
 }
 .team img {
-  width: clamp(min(30vw, 130px), 11vw, 210px);
+  width: min(15vw, 300px);
   aspect-ratio: 4 / 5;
   object-fit: cover;
   box-shadow: 0 3px 6px #0001;
   rotate: -6deg;
 }
 .team img + img {
-  width: clamp(min(24vw, 104px), 8.6vw, 168px);
+  width: min(11vw, 220px);
   margin: 1.6em 0 0 -0.7em;
   border: 0.15em solid var(--sheet);
   rotate: 7deg;
@@ -400,23 +430,92 @@
   background: var(--studio);
 }
 
-@media (max-width: 980px) {
+@media (min-width: 761px) and (max-width: 1120px) {
   .introduction {
-    --picture: min(100vw - 2 * var(--gutter), 88svh);
+    --picture: calc(6 * var(--column-step) - var(--photo-gap));
   }
-}
-@media (max-width: 760px), (max-height: 600px) {
+  .founder {
+    grid-column: 7 / -1;
+  }
   .identity {
-    flex-direction: column;
-    align-items: center;
-    font-size: 12px;
-    text-align: center;
+    grid-column-end: 7;
+    padding-top: var(--step);
+  }
+  .story {
+    margin-left: 0;
+  }
+  .practiceCopy p {
+    grid-column-end: -1;
   }
 }
 @media (max-width: 760px) {
+  .introduction {
+    --picture: var(--spread);
+    --overlap: calc(var(--picture) * 0.32);
+  }
+  .profile,
+  .practiceCopy {
+    display: flow-root;
+  }
+  .identity {
+    padding-top: var(--step);
+  }
+  .paper h3 {
+    font-size: 10vw;
+  }
+  .identity h3 + p {
+    margin-top: 10px;
+  }
   .story,
   .practiceCopy {
     font: 400 17px / 1.53 var(--sans);
+  }
+  .story,
+  .practiceCopy p {
+    margin: 1em 0 0 var(--column-step);
+  }
+  .echo {
+    max-width: 98svh;
+    margin-top: 3em;
+  }
+  .gaze {
+    padding: 0;
+    font-size: 14.5cqw;
+  }
+  .gaze em {
+    margin-left: 1.1em;
+  }
+  .pairs {
+    aspect-ratio: 1.25;
+  }
+  .frame:first-child {
+    width: 59%;
+    height: 56%;
+  }
+  .frame:last-child {
+    width: 36%;
+    height: 67%;
+  }
+  .practiceCopy {
+    margin-top: 2.75em;
+  }
+  .team {
+    grid-template-columns: auto auto;
+    gap: 7vw;
+    align-items: center;
+    justify-content: center;
+    margin-block: 36px;
+    font-size: clamp(14px, 4vw, 20px);
+    text-align: left;
+  }
+  .team figcaption {
+    padding-top: 1.6em;
+  }
+  .team img {
+    width: min(27vw, 160px);
+  }
+  .team img + img {
+    width: min(21vw, 124px);
   }
   .statement {
     font-size: 8.6vw;
@@ -429,8 +528,5 @@
   }
   .cut {
     width: 2.9em;
-  }
-  .gaze {
-    font-size: 10vw;
   }
 }
