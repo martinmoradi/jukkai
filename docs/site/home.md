@@ -1,7 +1,7 @@
 # Home
 
 **Status:** rebuild in review, related to [#164](https://github.com/martinmoradi/jukkai/issues/164). **URL:** `/`.
-**Last reviewed:** 2026-12-18.
+**Last reviewed:** 2026-12-19.
 
 ## Goal and segment
 
@@ -84,8 +84,12 @@ Martin asked for the pairs to change on their own, without holding the
 scroll or asking visitors to choose a colour. The blue banquette and
 painted eyes give way to brass pendants and a gold chess queen, then to a
 red pendant and a red bulldog. The two sides enter from opposite directions.
-The sequence pauses off screen. With reduced
-motion or without scripts, the portrait and the blue pair stay still.
+Martin wants visitors scrolling slowly to see blue first. In this trial
+the 2.8-second hold starts when the entire pair is in view with 10% of
+the screen to spare below it. The sequence pauses above the screen.
+Scrolling back up resets it to blue once the pair is fully below the
+screen. With reduced motion or without scripts, the portrait and the
+blue pair stay still.
 
 After the pairs Martin wanted the range of work, clients and service area
 to be clear. The draft keeps the restaurant example and describes the
