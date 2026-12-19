@@ -1,8 +1,9 @@
 ---
-import EditorialButton from '#/components/EditorialButton.astro';
-import HomeGallery from '#/components/HomeGallery.astro';
+import Arrow from '#/components/Arrow.astro';
+import HomeClosing from '#/components/HomeClosing.astro';
 import HomeHero from '#/components/HomeHero.astro';
 import HomeIntroduction from '#/components/HomeIntroduction.astro';
+import HomeProcess from '#/components/HomeProcess.astro';
 import StudioCarousel from '#/components/StudioCarousel.astro';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
 import styles from '#/styles/home.module.css';
@@ -10,7 +11,7 @@ import styles from '#/styles/home.module.css';
 
 <EditorialLayout
   title='Jukkai by Crystelle Terrasson — Architecture d’intérieur & Galerie d’art près de Rennes'
-  description='À Châteaugiron, près de Rennes, Jukkai by Crystelle Terrasson réunit un studio d’architecture intérieure et une galerie d’art. Découvrez les projets et préparez votre visite.'>
+  description='Architecture d’intérieur à Rennes et dans sa région. Découvrez les réalisations et les missions du studio de Crystelle Terrasson et sa Galerie d’art à Châteaugiron.'>
   <HomeHero />
   <HomeIntroduction />
   <section
@@ -22,6 +23,9 @@ import styles from '#/styles/home.module.css';
       <span>Le studio</span>
     </h2>
     <StudioCarousel />
+    <a class={styles.portfolio} href='/projets/'>
+      Voir les réalisations <Arrow diagonal />
+    </a>
     <div class={styles.invitation} data-invitation>
       <h3>
         Et chez{' '}
@@ -38,30 +42,13 @@ import styles from '#/styles/home.module.css';
           </svg>
         </em>
       </h3>
-      <div class={styles.missions}>
-        <p class={styles.copy}>
-          La soirée finit toujours dans la cuisine, même s’il n’y a que deux
-          chaises&nbsp;? Et si on partait de là pour rénover votre maison ou
-          votre appartement&nbsp;? Parlez-nous de vos envies et de votre budget.
-          Dès les premières esquisses, on compare plusieurs façons d’habiter le
-          lieu.
-        </p>
-        <p class={styles.copy}>
-          Vous souhaitez piloter les travaux vous-même&nbsp;? Notre mission peut
-          s’arrêter à la conception. En mission complète, nous consultons les
-          entreprises, étudions leurs devis et coordonnons le chantier à vos
-          côtés jusqu’à la réception des travaux.
-        </p>
-      </div>
-      <EditorialButton
-        href='/contact/#appel'
-        label='Convenir d’un premier appel'
-        tone='ivory'
-      />
-      <p class={styles.note}>
-        Le studio vous reçoit sur rendez-vous du lundi au vendredi.
+      <p>
+        Vous étiez huit à dîner. Vous voilà tous dans la cuisine, qui n’a que
+        deux&nbsp;chaises. Et si c’était le salon qui était
+        trop&nbsp;grand&nbsp;?
       </p>
     </div>
   </section>
-  <HomeGallery />
+  <HomeProcess />
+  <HomeClosing />
 </EditorialLayout>
