@@ -282,13 +282,13 @@
   border: 0.15em solid var(--sheet);
   rotate: 7deg;
 }
-/* Thirty years in a ring, like a badge, on a screen of their own. */
+/* Keep the badge with the last lines about Crystelle’s career. */
 .dive {
-  --badge: min(100svh - var(--header-height) - 8svh, 86vw);
+  --badge: min(42svh, 62vw, 500px);
   position: relative;
 }
 .stage {
-  padding-block: var(--leap);
+  padding-block: var(--step);
   background: var(--sheet);
 }
 .career {
@@ -349,7 +349,7 @@
 }
 .unit {
   margin-top: 0.5em;
-  font: 200 calc(var(--badge) * 0.07) / 1.1 var(--serif);
+  font: 200 max(16px, var(--badge) * 0.07) / 1.1 var(--serif);
   font-style: italic;
   color: var(--ink);
   letter-spacing: -0.03em;
@@ -358,14 +358,12 @@
   display: none;
 }
 
-/* The badge holds while its ring is drawn, then the page falls into the zero.
-   On tall screens the last words overlap the stage, so they stay one leap
-   above the ring. */
+/* Let the copy share the stage until the badge starts turning. */
 .dive[data-scroll] {
   --ring-top: calc((100svh + var(--header-height) - var(--badge)) / 2);
   z-index: 1;
-  height: 206svh;
-  margin-top: calc(-1 * max(0px, var(--ring-top) - var(--leap)));
+  height: 172svh;
+  margin-top: calc(var(--step) - var(--ring-top));
   margin-bottom: -100svh;
   pointer-events: none;
   background: none;

@@ -111,15 +111,15 @@ leads into the restaurant example, from the guests lingering on the banquette
 to the people serving them. The last two sentences distinguish the studio's
 founding in 2012 from Crystelle's longer career, leading into the number below.
 
-Martin wondered about a band of images between this passage and the
-number, without weakening the projects that follow. Open. The agent
-advises against reusing project photographs there and suggests working
-material instead (plans, sketches, samples), which the curated assets do
-not hold yet.
+**Badge trial (2026-12-19).** Martin asked whether the badge could join
+the end of the studio story while keeping the zoom into the projects.
+This proposal uses the smaller spacing step after the last paragraph,
+with no extra photographs. The ring fits alongside the end of the copy
+on screen. Its diameter is at most 42% of the screen height, 62% of its
+width or 500px, whichever is smallest.
 
-At Martin’s request, « 30+ ans de métier » stands on its own below the
-passage. The plus reflects his clarification that Crystelle’s career
-spans more than thirty years. The page falls into the stroke of the zero
+« 30+ ans de métier » refers to Crystelle’s career, which Martin
+confirmed spans more than thirty years. The page falls into the stroke of the zero
 until its ink fills the screen. The project photographs
 follow immediately. « Le studio » sits in the opening of the collage on wide
 screens and over the photograph in the single-image layout. Martin pointed to a
@@ -127,14 +127,12 @@ screens and over the photograph in the single-image layout. Martin pointed to a
 [numeral that leads into projects](https://selemen.liqium.com/index.html) as
 references.
 
-Martin then asked for the number to hold on screen while a circle is
-quickly drawn around it, like a badge, and for it to turn as the page
-zooms in, as Selemen's « 80 » does (2026-12-18). The ring is drawn once,
-in 0.7 s, when the badge reaches its place. A short stretch of scroll
-holds it there. The whole badge then turns a quarter clockwise while the
-page falls into the zero. The quarter turn copies the reference; the
-numeral is smaller than before so the ring fits the screen. Both are the
-agent's choices, awaiting Martin's review.
+The ring draws once over 0.7 seconds while the last lines are still
+visible. After a short hold the badge turns a quarter clockwise. The text
+scrolls off the top as the zero expands to fill the screen. The animation
+uses a full-screen layer for the zoom, but the badge shares the page with
+the copy. The scroll from the start of the hold to the projects is now
+72% of a viewport, down from 106%.
 
 **Paragraph size, trial (2026-12-19).** Above 760px the paragraphs keep
 Martin's preferred Frama Medium at 1.67vw (18–32px) on a 1.42 line.
