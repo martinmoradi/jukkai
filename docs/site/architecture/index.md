@@ -1,15 +1,15 @@
 # Architecture intérieure
 
-**Status:** its own page, decided in [#142](https://github.com/martinmoradi/jukkai/issues/142);
-built in the Jukkai v1 tickets. The homepage
-carries a short interior-design section that points here. **URL:** open.
-**Last reviewed:** 2026-10-08.
+**Status:** on [Home](../home.md) in the [December preview](https://github.com/martinmoradi/jukkai/pull/179).
+Martin is testing a change to the separate page decided in [#142](https://github.com/martinmoradi/jukkai/issues/142).
+That page is deferred for this direction. **URL in review:** `/#architecture`.
+**Last reviewed:** 2026-12-19.
 
 ## Goal and segment
 
 The commercial centre ([foundation §5](../../strategy/foundation.md#5-center-of-gravity-the-two-layers-and-the-open-ia-seam)).
 It answers whether Crystelle is the right interior architect for a project and how
-working together goes. It is also the main destination for local service searches
+working together goes. In this trial the homepage also serves local service searches
 (Rennes is the claim, Châteaugiron the anchor, [§8](../../strategy/foundation.md#8-seo-posture-and-ia-confidence-gate)).
 All three segments read it, each for a different job: the ceiling is reassured by
 responsibility proof and projects, mid-budget missions meet expectations before
@@ -26,13 +26,13 @@ old page her clients praise. That page is evidence of what reassures them (a cle
 process, how fees work, proof of responsibility), not a template to port. Then
 curated past projects, with Jukkai showing them itself. Sections, with their own files:
 
-| Section                                                                      | Answers                                        | Status                                      |
-| ---------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------- |
-| [Missions](missions.md)                                                      | What you do, what stays with me, why trust you | buildable now                               |
-| [Budget et honoraires](budget-et-honoraires.md)                              | How budget, works and fees fit together        | fee basis now; budget story waiting on #146 |
-| [Conseil / mission déco](conseil.md)                                         | Focused help without a full renovation         | waiting on #145                             |
-| Projects ([projets](../projets/index.md))                                    | Does her work appeal to me                     | Jukkai v1                                   |
-| Professional spaces ([espaces professionnels](../espaces-professionnels.md)) | A place like mine                              | section or page: #147                       |
+| Section                                                                      | Answers                                        | Status                                     |
+| ---------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------ |
+| [Missions](missions.md)                                                      | What you do, what stays with me, why trust you | `/#missions` in review                     |
+| [Budget et honoraires](budget-et-honoraires.md)                              | How budget, works and fees fit together        | `/#budget` in review, case waiting on #146 |
+| [Conseil / mission déco](conseil.md)                                         | Focused help without a full renovation         | waiting on #145                            |
+| Projects ([projets](../projets/index.md))                                    | Does her work appeal to me                     | `/projets/` in review                      |
+| Professional spaces ([espaces professionnels](../espaces-professionnels.md)) | A place like mine                              | section or page: #147                      |
 
 **Order:** responsibility proof comes before the advice offer (map, segment rule).
 
@@ -65,6 +65,6 @@ wait for case studies.
 
 ## Open gaps
 
-- The people: portraits and a short introduction to the team (Martin; team photos
-  exist in the old site's unused media, see [inventory §4](../../research/carry-over-proof.md#4-archive-review-credits-originals-and-image-quality)).
+- Martin reviews the team introduction and the balance between the [homepage](../home.md)
+  explanation and individual projects before settling page boundaries.
 - Excerpts from existing Google reviews, source-checked (optional, [§10](../../strategy/foundation.md#10-proof-bank)).
