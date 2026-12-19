@@ -84,7 +84,6 @@ export function animateHome(gsap: typeof Gsap) {
   const media = gsap.matchMedia();
   const wide =
     '((min-width: 1024px) and (min-height: 600px) and (not (any-pointer: coarse)))';
-  const frames = document.querySelectorAll('[data-art-frame]');
   let scroll: ReturnType<typeof smoothHomeScroll> | undefined;
   const motion = '(prefers-reduced-motion: no-preference)';
   // First, because its held stage changes the height of the page below.
@@ -129,7 +128,7 @@ export function animateHome(gsap: typeof Gsap) {
           trigger: stroke,
           start: () => {
             if (!scroll) return 'top 88%';
-            // Keep the circle in view and the Galerie just below the fold.
+            // Keep the circle in view and the next chapter below the fold.
             const centre =
               invitation.getBoundingClientRect().top +
               heading.offsetTop +
@@ -147,30 +146,14 @@ export function animateHome(gsap: typeof Gsap) {
         },
       },
     );
-    document
-      .querySelectorAll('#architecture :is(h2,h3), #galerie :is(h2,h3)')
-      .forEach((heading) => {
-        if (heading.getBoundingClientRect().top < innerHeight) return;
-        gsap.from(heading, {
-          y: '0.38em',
-          opacity: 0,
-          duration: 1.05,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: heading, start: 'top 92%', once: true },
-        });
-      });
-  });
-  media.add(`(not ${wide}) and ${motion}`, () => {
-    frames.forEach((frame) => {
-      gsap.from(frame.querySelector('img'), {
-        scale: 1.16,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: frame,
-          start: 'top bottom',
-          end: 'center center',
-          scrub: 0.4,
-        },
+    document.querySelectorAll('#architecture :is(h2,h3)').forEach((heading) => {
+      if (heading.getBoundingClientRect().top < innerHeight) return;
+      gsap.from(heading, {
+        y: '0.38em',
+        opacity: 0,
+        duration: 1.05,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: heading, start: 'top 92%', once: true },
       });
     });
   });
@@ -208,50 +191,13 @@ export function animateHome(gsap: typeof Gsap) {
       .to(track, { '--open': 1, duration: 1.5, ease: 'none' })
       .to(track, { '--travel-down': 1, duration: 3, ease: 'none' }, 0)
       .to(track, { '--exit': 1, duration: 1, ease: 'power1.inOut' }, 2.5);
-    const walk = document.querySelector<HTMLElement>('[data-walk]')!;
-    const hanging = walk.querySelector<HTMLElement>('[data-hanging]')!;
-    const wall = hanging.parentElement!;
-    walk.dataset.scroll = '';
     // A window resize can leave the triggers at the old carousel height.
     const sizes = new ResizeObserver(() => ScrollTrigger.refresh());
     sizes.observe(track);
-    const travel = () => Math.max(0, hanging.offsetWidth - walk.clientWidth);
-    const measure = () => walk.style.setProperty('--travel', `${travel()}px`);
-    measure();
-    const passage = gsap.to(hanging, {
-      x: () => -travel(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: walk,
-        // The artworks hang below the navigation.
-        start: () => `top ${getComputedStyle(wall).top}`,
-        end: 'bottom bottom',
-        onRefreshInit: measure,
-        invalidateOnRefresh: true,
-        scrub: true,
-      },
-    });
-
-    frames.forEach((frame) => {
-      gsap.from(frame.querySelector('img'), {
-        scale: 1.18,
-        xPercent: -8,
-        ease: 'power2.out',
-        scrollTrigger: {
-          containerAnimation: passage,
-          trigger: frame,
-          start: 'left right',
-          end: 'center center',
-          scrub: true,
-        },
-      });
-    });
     return () => {
       sizes.disconnect();
       scroll?.destroy();
       scroll = undefined;
-      walk.style.removeProperty('--travel');
-      delete walk.dataset.scroll;
       stage.removeEventListener('pointermove', light);
       collage.inert = false;
       controls.inert = false;
