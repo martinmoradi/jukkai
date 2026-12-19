@@ -25,35 +25,37 @@ import styles from '#/styles/home.module.css';
       <span>Le studio</span>
     </h2>
     <StudioCarousel />
-    <a class={styles.portfolio} href='/projets/'>
-      Voir les réalisations <Arrow diagonal />
-    </a>
     <div id='invitation' class={styles.invitation} data-invitation>
-      <div class={styles.call}>
-        <h3>
-          Et chez{' '}
-          <em>
-            vous&nbsp;?
-            <svg viewBox='0 0 310 134' fill='none' aria-hidden='true'>
-              <path
-                data-stroke
-                d='M253 11C156 -3 13 40 6 84C-2 137 185 142 267 96C348 50 292 -5 134 20C88 27 60 41 47 50'
-                stroke='currentColor'
-                stroke-width='2.4'
-                stroke-linecap='round'
-              />
-            </svg>
-          </em>
-        </h3>
-        <p>
-          Pas besoin d’avoir tout décidé.{' '}
-          <span>Racontez-nous ce que vous aimeriez changer.</span>
-        </p>
-        <EditorialButton
-          href='/contact/#appel'
-          label='Convenir d’un premier appel'
-          tone='ivory'
-        />
+      <div class={styles.frame}>
+        <a class={styles.portfolio} href='/projets/'>
+          Voir les réalisations <Arrow diagonal />
+        </a>
+        <div class={styles.call}>
+          <h3>
+            Et chez{' '}
+            <em>
+              vous&nbsp;?
+              <svg viewBox='0 0 310 134' fill='none' aria-hidden='true'>
+                <path
+                  data-stroke
+                  d='M253 11C156 -3 13 40 6 84C-2 137 185 142 267 96C348 50 292 -5 134 20C88 27 60 41 47 50'
+                  stroke='currentColor'
+                  stroke-width='2.4'
+                  stroke-linecap='round'
+                />
+              </svg>
+            </em>
+          </h3>
+          <p>
+            Pas besoin d’avoir tout décidé.{' '}
+            <span>Racontez-nous ce que vous aimeriez changer.</span>
+          </p>
+          <EditorialButton
+            href='/contact/#appel'
+            label='Convenir d’un premier appel'
+            tone='ivory'
+          />
+        </div>
       </div>
     </div>
   </section>
