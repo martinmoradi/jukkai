@@ -46,30 +46,30 @@ comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/RE
 « À la même adresse. » closes on its own line after a small gap. The full text is lit
 on arrival at `#about`, with reduced motion or without scripts.
 
-**About layout in review (2026-12-19).** Martin found the centred layout
-too safe, the first staggered layout too literal and the next pass cramped,
-with awkward alignments. He wants more purposeful use of space and the two
-photographs to stay in sync. The following is the agent's proposal after
-looking at his five examples and [Ronn Square](https://ronnsquare.fr/adn-equipe/).
-The French draft is unchanged in this pass.
+**About layout in review (2026-12-19).** Martin wants more space and clearer
+alignments on paper. After trying a wider, indented opening, he asked to
+restore the centred sentence on charcoal. He liked the arrangement of the
+studio copy and the photographs of Laura and Rio.
 
-On wide screens the opening sentence starts one column in from the left.
-« À la même adresse. » starts at the seventh column, as do the paragraphs
-on paper. The [Galerie portrait](contact.md) crosses from charcoal to paper
+On wide screens the paragraphs on paper start at the seventh column.
+The [Galerie portrait](contact.md) crosses from charcoal to paper
 on the left. The whole photograph rises a little faster than the page and
 settles as its bottom comes into view. Its crop stays fixed. Crystelle’s name
 and role sit below the portrait. The space between her and the copy stays open.
 
-« Un même » spans the studio photograph and « regard. » the artwork.
-Between the words, each half of a drawn iris takes its colour from one
-photograph. Both prints share the same top and bottom edges. The portraits
-of Crystelle, Laura and Rio are in black and white to let the colours of
-the studio and the Galerie stand out.
+Martin asked to remove the eye illustration and reconsider the alignment
+of the two prints. He suggested trying « Une même passion. » in dialogue
+with « Un même regard. » In the agent's proposal, the first phrase starts
+at the top left and the second answers at the bottom right. The italic
+words each start on the next line. The artwork sits above the second
+phrase, the studio photograph below the first. On phones the two prints
+move closer together between the phrases. The portraits of Crystelle,
+Laura and Rio stay in black and white. The pairing and wording are in review.
 
 « Au studio » sits opposite the paragraph introducing both architects.
 Laura and Rio share the width of Crystelle’s portrait, with their caption
 below. On phones the portraits still share a left edge. Each paragraph
-starts one column in, and the prints move closer together under the eye.
+starts one column in.
 
 Martin chose the everyday-life draft (A), then asked for a stronger, more
 readable paragraph. Martin pointed to Apple’s larger, heavier body copy.
@@ -147,11 +147,12 @@ uses a full-screen layer for the zoom, but the badge shares the page with
 the copy. The scroll from the start of the hold to the projects is now
 72% of a viewport, down from 106%.
 
-**Paragraph size, trial (2026-12-19).** The first paragraph about Crystelle
-and the one introducing both architects use Hatton, at 2.75% of the layout
-width (at least 25px). Up to 760px they use 6.1vw (22–36px). The restaurant
-example and career details use Frama Text Regular at 17–28px, in a narrower
-column on wide screens. Martin previously preferred Frama Medium for body copy.
+**Paragraph size, trial (2026-12-19).** Martin found Hatton hard to read
+in paragraphs. The new trial uses Frama Text Regular throughout the prose.
+The paragraphs introducing Crystelle and both architects take 1.95% of the
+layout width (at least 20px), or 5vw (19–26px) on phones. The restaurant
+example and career details keep their smaller type (17–28px) and narrower
+column on wide screens.
 
 **Spacing and line breaks (2026-12-18).** Martin found the distances uneven
 and felt that breaking each phrase onto its own line read like haiku.
