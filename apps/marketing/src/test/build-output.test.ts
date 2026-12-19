@@ -252,6 +252,25 @@ describe('published site', () => {
     },
   );
 
+  it.each(['index.html', 'projets/index.html'])(
+    'preserves both studio names in the description of %s during the transition',
+    async (file) => {
+      const page = new JSDOM(await published(file));
+      const head = page.window.document.head;
+      const description = head
+        .querySelector('meta[name="description"]')
+        ?.getAttribute('content');
+      expect(description).toContain('Jukkai by Crystelle Terrasson');
+      expect(description).toContain('anciennement Studio Crystelle Terrasson');
+      expect(
+        head
+          .querySelector('meta[property="og:description"]')
+          ?.getAttribute('content'),
+      ).toBe(description);
+      page.window.close();
+    },
+  );
+
   it('routes both sides of the homepage without requiring motion or a booking widget', async () => {
     const page = new JSDOM(await published('index.html'));
     const document = page.window.document;
