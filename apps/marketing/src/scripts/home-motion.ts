@@ -112,8 +112,6 @@ export function animateHome(gsap: typeof Gsap) {
     const stroke = document.querySelector<SVGPathElement>('[data-stroke]')!;
     const invitation =
       document.querySelector<HTMLElement>('[data-invitation]')!;
-    const heading = invitation.querySelector('h3')!;
-    const studio = document.getElementById('architecture')!;
     const length = stroke.getTotalLength();
     gsap.fromTo(
       stroke,
@@ -128,18 +126,8 @@ export function animateHome(gsap: typeof Gsap) {
           trigger: stroke,
           start: () => {
             if (!scroll) return 'top 88%';
-            // Keep the circle in view and the next chapter below the fold.
-            const centre =
-              invitation.getBoundingClientRect().top +
-              heading.offsetTop +
-              heading.offsetHeight / 2;
-            return (
-              scrollY +
-              Math.min(
-                centre - innerHeight * 0.4,
-                studio.getBoundingClientRect().bottom - innerHeight * 1.02,
-              )
-            );
+            // Stop just before the paper enters, even on a fractional pixel.
+            return scrollY + invitation.getBoundingClientRect().top - 1;
           },
           once: true,
           onEnter: ({ start }) => scroll?.hold(start),
