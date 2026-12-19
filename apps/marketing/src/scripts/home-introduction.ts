@@ -50,7 +50,7 @@ export function animateIntroduction(gsap: typeof Gsap) {
     },
   );
 
-  animatePairs(gsap, root.querySelector<HTMLElement>('[data-pairs]')!);
+  animatePairs(gsap, root);
   return animateYears(
     gsap,
     dive,
@@ -60,9 +60,15 @@ export function animateIntroduction(gsap: typeof Gsap) {
 
 /** Uncover the studio from below and the artwork from above. Only the
  * incoming photographs move, leaving the previous pair intact underneath. */
-function animatePairs(gsap: typeof Gsap, stage: HTMLElement) {
+function animatePairs(gsap: typeof Gsap, root: HTMLElement) {
+  const stage = root.querySelector<HTMLElement>('[data-pairs]')!;
   const pairs = all(stage, '[data-pair]');
-  const sequence = gsap.timeline({ paused: true, repeat: -1 });
+  const words = all(root, '[data-pair-word]');
+  const sequence = gsap.timeline({
+    paused: true,
+    repeat: -1,
+    defaults: { duration: 1.5, ease: 'power2.inOut', immediateRender: false },
+  });
 
   // Give blue its full hold once both photographs are comfortably in view.
   ScrollTrigger.create({
@@ -94,14 +100,10 @@ function animatePairs(gsap: typeof Gsap, stage: HTMLElement) {
             side ? 'inset(0% 0% 90% 0%)' : 'inset(90% 0% 0% 0%)',
           yPercent: (side: number) => (side ? -10 : 10),
         },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          yPercent: 0,
-          duration: 1.5,
-          ease: 'power2.inOut',
-          immediateRender: false,
-        },
+        { clipPath: 'inset(0% 0% 0% 0%)', yPercent: 0 },
       )
+      // Move the gradient one word-width to the right with each pair.
+      .fromTo(words, { '--pair': index }, { '--pair': index + 1 }, '<')
       .set(current, { visibility: 'hidden' })
       .set(next, { zIndex: 0 });
   });

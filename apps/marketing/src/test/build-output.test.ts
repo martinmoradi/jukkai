@@ -318,6 +318,9 @@ describe('published site', () => {
     expect(clean(pairs.previousElementSibling!)).toBe(
       'Une même passion. Un même regard.',
     );
+    expect(
+      Array.from(introduction.querySelectorAll('[data-pair-word]'), clean),
+    ).toEqual(['passion.', 'regard.']);
     for (const pair of pairs.children) {
       expect(pair.querySelectorAll('img[alt=""][srcset]')).toHaveLength(2);
     }

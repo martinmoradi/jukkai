@@ -262,16 +262,42 @@
   letter-spacing: -0.05em;
 }
 .exchange em {
+  --blue: #176397;
+  --gold: #a47314;
+  --red: #c12d24;
   display: block;
+  width: fit-content;
+  /* Keep Hatton's italic overhangs and descenders inside the colour wash. */
+  padding: 0.24em 0.16em;
+  margin: -0.24em -0.16em;
+  color: var(--blue);
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
+  @supports (background-clip: text) {
+    .exchange em {
+      color: transparent;
+      /* Read from the right. The two blue ends meet when the loop restarts. */
+      background-image: linear-gradient(
+        to right,
+        var(--blue) 24%,
+        var(--red) 26% 49%,
+        var(--gold) 51% 74%,
+        var(--blue) 76%
+      );
+      background-position: calc(100% - var(--pair, 0) * 100% / 3) 0;
+      background-clip: text;
+      background-size: 400% 100%;
+    }
+  }
 }
 .exchange span:first-child em {
-  margin-left: calc(4 * var(--column-step));
+  margin-left: calc(4 * var(--column-step) - 0.16em);
 }
 .exchange span:last-child {
   margin-left: calc(6 * var(--column-step));
 }
 .exchange span:last-child em {
-  text-align: right;
+  margin-left: auto;
 }
 .pairs {
   position: relative;
@@ -519,7 +545,7 @@
     line-height: 0.95;
   }
   .exchange span:first-child em {
-    margin-left: calc(2 * var(--column-step));
+    margin-left: calc(2 * var(--column-step) - 0.16em);
   }
   .exchange span:last-child {
     margin-left: calc(3 * var(--column-step));
