@@ -14,6 +14,7 @@ import {
   CRYSTELLE_VCARD_PATH,
 } from '#/data/crystelle';
 import { CRYSTELLE_VCARD } from '#/data/crystelle-vcard';
+import { homeReviews } from '#/data/home-reviews';
 
 /**
  * The published artefacts, not the source that produces them. Redirect rules,
@@ -24,6 +25,10 @@ let outDir: string;
 
 async function published(path: string) {
   return readFile(join(outDir, path), 'utf8');
+}
+
+function clean(element: Element) {
+  return element.textContent.replace(/\s+/g, ' ').trim();
 }
 
 async function exists(path: string) {
@@ -274,14 +279,14 @@ describe('published site', () => {
   it('routes both sides of the homepage without requiring motion or a booking widget', async () => {
     const page = new JSDOM(await published('index.html'));
     const document = page.window.document;
-    expect(
-      document.querySelector('h1')!.textContent.replace(/\s+/g, ' ').trim(),
-    ).toBe('Architecture d’intérieur & Galerie d’art');
+    expect(clean(document.querySelector('h1')!)).toBe(
+      'Architecture d’intérieur & Galerie d’art',
+    );
     const cue = document.querySelector('[data-home-film] a[href="#about"]')!;
     expect(cue.getAttribute('aria-label')).toBe('Découvrir Jukkai');
     const introduction = document.querySelector(cue.getAttribute('href')!)!;
     expect(introduction.getAttribute('tabindex')).toBe('-1');
-    const text = introduction.textContent.replace(/\s+/g, ' ');
+    const text = clean(introduction);
     expect(text).toContain('Crystelle Terrasson');
     expect(text).toContain('studio d’architecture intérieure');
     expect(text).toContain('galerie d’art');
@@ -313,34 +318,32 @@ describe('published site', () => {
     const page = new JSDOM(await published('index.html'));
     const main = page.window.document.querySelector('main')!;
     // querySelectorAll returns matches in reading order, independent of selector order.
-    const journey = main.querySelectorAll(
-      '#missions, #budget, blockquote, a[href="/contact/#appel"], #questions',
-    );
-    expect(journey).toHaveLength(6);
-    const [process, budget, client, partner, call, questions] = journey;
+    const journey = [
+      ...main.querySelectorAll(
+        '#missions, #budget, blockquote, a[href="/contact/#appel"], #questions',
+      ),
+    ];
+    expect(journey).toHaveLength(4 + homeReviews.length);
+    const [process, budget] = journey;
+    const [call, questions] = journey.slice(-2);
     expect(process.id).toBe('missions');
     expect(process.querySelectorAll('h3')).toHaveLength(4);
-    expect(process.textContent.replace(/\s+/g, ' ')).toContain(
-      'lettre de mission',
-    );
+    expect(clean(process)).toContain('lettre de mission');
     expect(budget.id).toBe('budget');
-    expect(budget.textContent.replace(/\s+/g, ' ')).toContain(
+    expect(clean(budget)).toContain(
       '12 à 16 % du montant estimé des travaux hors taxes',
     );
-    const source = main.querySelector('a[href^="https://www.houzz.fr/"]')!;
-    expect(source.textContent).toContain('Houzz');
-    for (const quote of [client, partner]) {
-      expect(quote.getAttribute('cite')).toBe(source.getAttribute('href'));
-      expect(
-        quote.closest('figure')?.querySelector('figcaption')?.textContent,
-      ).toContain('2015');
+    const source = main.querySelector('a[href^="https://www.houzz.fr/"]');
+    expect(source?.textContent.trim()).toBe(
+      homeReviews.length ? 'Avis du Studio Terrasson sur Houzz' : undefined,
+    );
+    for (const [index, quote] of journey.slice(2, -2).entries()) {
+      const { before, emphasis, after, credit } = homeReviews[index];
+      expect(quote.getAttribute('cite')).toBe(source?.getAttribute('href'));
+      expect(clean(quote)).toBe(`« ${before} ${emphasis} ${after} »`);
+      expect(clean(quote.querySelector('em')!)).toBe(emphasis);
+      expect(quote.nextElementSibling?.textContent).toBe(credit);
     }
-    expect(client.textContent.replace(/\s+/g, ' ')).toContain(
-      'jamais osé faire seuls',
-    );
-    expect(partner.textContent.replace(/\s+/g, ' ')).toContain(
-      'un vrai plus pour nous',
-    );
     expect(call.getAttribute('href')).toBe('/contact/#appel');
     expect(
       questions.querySelectorAll('details > summary').length,
@@ -352,8 +355,6 @@ describe('published site', () => {
     const page = new JSDOM(await published('index.html'));
     const document = page.window.document;
     const introduction = document.querySelector('#about')!;
-    const clean = (element: Element) =>
-      element.textContent.replace(/\s+/g, ' ').trim();
     expect(clean(introduction.querySelector('.section-label')!)).toBe(
       'Studio Terrasson devient Jukkai',
     );

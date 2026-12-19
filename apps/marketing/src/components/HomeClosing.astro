@@ -4,9 +4,10 @@ import { Image } from 'astro:assets';
 import kitchen from '#/assets/budget/carrelage.webp';
 import Arrow from '#/components/Arrow.astro';
 import EditorialButton from '#/components/EditorialButton.astro';
+import { homeReviews } from '#/data/home-reviews';
 import styles from '#/styles/home-closing.module.css';
 
-const reviews =
+const houzz =
   'https://www.houzz.fr/professionnels/architecte-d-interieur/studio-crystelle-terrasson-pfvwfr-pf~1385271770';
 ---
 
@@ -58,37 +59,31 @@ const reviews =
   </div>
 </section>
 
-<section
-  class={styles.voices}
-  data-header-tone='light'
-  aria-labelledby='voices-title'>
-  <div class={styles.spread}>
-    <div class={styles.source}>
-      <h2 id='voices-title' class='section-label'>
-        Leurs mots
-      </h2>
-      <a href={reviews}>
-        Avis du Studio Terrasson sur Houzz <Arrow diagonal />
-      </a>
+{homeReviews.length > 0 && (
+  <section
+    class={styles.voices}
+    data-header-tone='light'
+    aria-labelledby='voices-title'>
+    <div class={styles.spread}>
+      <div class={styles.source}>
+        <h2 id='voices-title' class='section-label'>
+          Leurs mots
+        </h2>
+        <a href={houzz}>
+          Avis du Studio Terrasson sur Houzz <Arrow diagonal />
+        </a>
+      </div>
+      {homeReviews.map(({ role, before, emphasis, after, credit }) => (
+        <figure class={styles[role]}>
+          <blockquote cite={houzz}>
+            «&nbsp;{before} <em>{emphasis}</em> {after}&nbsp;»
+          </blockquote>
+          <figcaption>{credit}</figcaption>
+        </figure>
+      ))}
     </div>
-    <figure class={styles.client}>
-      <blockquote cite={reviews}>
-        «&nbsp;nous avons fait des choix que nous n’aurions <em>jamais osé</em>{' '}
-        faire seuls&nbsp;»
-      </blockquote>
-      <figcaption>lebranchu · Maison individuelle · mai&nbsp;2015</figcaption>
-    </figure>
-    <figure class={styles.partner}>
-      <blockquote cite={reviews}>
-        «&nbsp;sa réflexion d’agencement est un <em>vrai plus</em> pour
-        nous.&nbsp;»
-      </blockquote>
-      <figcaption>
-        Bakelite · Agence d’architecture · novembre&nbsp;2015
-      </figcaption>
-    </figure>
-  </div>
-</section>
+  </section>
+)}
 
 <section
   class={styles.contact}
