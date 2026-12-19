@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+
+import kitchen from '#/assets/budget/carrelage.webp';
+import Arrow from '#/components/Arrow.astro';
+import EditorialButton from '#/components/EditorialButton.astro';
+import styles from '#/styles/home-closing.module.css';
+
+const reviews =
+  'https://www.houzz.fr/professionnels/architecte-d-interieur/studio-crystelle-terrasson-pfvwfr-pf~1385271770';
+---
+
+<section
+  class={styles.budget}
+  id='budget'
+  aria-labelledby='budget-title'
+  data-header-tone='dark'>
+  <div class={styles.spread}>
+    <div class={styles.title}>
+      <p class='section-label'>Budget et honoraires</p>
+      <h2 id='budget-title'>
+        Ce qui se voit.
+        <br />
+        Et tout le <em>reste.</em>
+      </h2>
+    </div>
+    <figure class={styles.kitchen}>
+      <Image
+        src={kitchen}
+        alt='Le motif des carreaux de ciment se retrouve derrière l’évier et au pied de l’îlot.'
+        widths={[440, 720, 960, 1280, 1640, kitchen.width]}
+        sizes='(max-width: 800px) 92vw, min(38vw, 810px)'
+        width={1440}
+        loading='lazy'
+      />
+      <figcaption>
+        Belle Époque · T.&nbsp;Rocher et C.&nbsp;Terrasson
+        <span>©&nbsp;C.&nbsp;Ablain</span>
+      </figcaption>
+    </figure>
+    <div class={styles.budgetCopy}>
+      <p class={styles.lead}>
+        Regardez au pied de l’îlot. Ce tapis de carreaux de ciment dessine les
+        contours de la cuisine. Il protège aussi le parquet en chêne.
+      </p>
+      <p>
+        Et si, chez vous, on déplaçait l’évier sur l’îlot&nbsp;? S’il faut
+        ouvrir le sol pour refaire la plomberie, que restera-t-il pour le plan
+        de travail qui vous plaît tant&nbsp;? On compare le coût des solutions
+        pour vous aider à choisir.
+      </p>
+      <p>
+        Aux travaux s’ajoutent nos honoraires. Pour une mission d’études et de
+        maîtrise d’œuvre, ils représentent <strong>12 à 16&nbsp;%</strong> du
+        montant estimé des travaux hors taxes.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section
+  class={styles.voices}
+  data-header-tone='light'
+  aria-labelledby='voices-title'>
+  <div class={styles.spread}>
+    <div class={styles.source}>
+      <h2 id='voices-title' class='section-label'>
+        Leurs mots
+      </h2>
+      <a href={reviews}>
+        Avis du Studio Terrasson sur Houzz <Arrow diagonal />
+      </a>
+    </div>
+    <figure class={styles.client}>
+      <blockquote cite={reviews}>
+        «&nbsp;nous avons fait des choix que nous n’aurions <em>jamais osé</em>{' '}
+        faire seuls&nbsp;»
+      </blockquote>
+      <figcaption>lebranchu · Maison individuelle · mai&nbsp;2015</figcaption>
+    </figure>
+    <figure class={styles.partner}>
+      <blockquote cite={reviews}>
+        «&nbsp;sa réflexion d’agencement est un <em>vrai plus</em> pour
+        nous.&nbsp;»
+      </blockquote>
+      <figcaption>
+        Bakelite · Agence d’architecture · novembre&nbsp;2015
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section
+  class={styles.contact}
+  data-header-tone='light'
+  aria-labelledby='contact-title'>
+  <h2 id='contact-title'>
+    Qu’aimeriez-vous <em>changer&nbsp;?</em>
+  </h2>
+  <EditorialButton href='/contact/#appel' label='Convenir d’un premier appel' />
+</section>
+
+<section
+  id='questions'
+  class={styles.questions}
+  data-header-tone='light'
+  aria-labelledby='questions-title'>
+  <div class={styles.spread}>
+    <h2 id='questions-title'>
+      Questions <em>fréquentes</em>
+    </h2>
+    <div class={styles.answers}>
+      <details>
+        <summary>Puis-je vous confier uniquement la conception&nbsp;?</summary>
+        <p>
+          Oui. On définit ensemble les plans, les vues et les choix de matières
+          dont vous avez besoin. Vous pouvez ensuite organiser les travaux
+          vous-même ou en confier le suivi à un autre professionnel.
+        </p>
+      </details>
+      <details>
+        <summary>Et si je n’ai qu’une pièce à repenser&nbsp;?</summary>
+        <p>
+          Une cuisine, un salon ou même une entrée peuvent faire l’objet d’une
+          mission. Dites-nous ce que vous aimeriez changer, et surtout ce que
+          vous tenez à garder.
+        </p>
+      </details>
+      <details>
+        <summary>Travaillez-vous aussi pour les professionnels&nbsp;?</summary>
+        <p>
+          Oui. Dans un restaurant, des bureaux ou un lieu d’accueil, on
+          s’intéresse autant au parcours de vos visiteurs qu’aux habitudes de
+          votre équipe. <a href='/projets/'>Voir les réalisations</a>.
+        </p>
+      </details>
+      <details>
+        <summary>Mon architecte peut-il travailler avec vous&nbsp;?</summary>
+        <p>
+          Oui, Crystelle collabore avec des architectes, notamment lorsqu’un
+          permis de construire est nécessaire. Des architectes font aussi appel
+          au studio pour concevoir les intérieurs de leurs projets.
+        </p>
+      </details>
+      <details>
+        <summary>Comment se passe le premier échange&nbsp;?</summary>
+        <p>
+          Appelez-nous ou écrivez-nous pour convenir d’un moment. Au téléphone,
+          on parle du lieu, de vos envies et du budget que vous envisagez. Le
+          studio vous reçoit à Châteaugiron sur rendez-vous, du lundi au
+          vendredi.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>

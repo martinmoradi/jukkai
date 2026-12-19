@@ -1,0 +1,11 @@
+{
+  "source": "media/projects/manifest.csv on Storage, keyed by SHA-256 to protect client names",
+  "images": [
+    {
+      "file": "carrelage.webp",
+      "sourceSha256": "12723852df69fd690702242bb5842100d35c0d33a9cfcb097382d3543e9b6eb6",
+      "sha256": "a549e894c65959ae4612d3254425a0bfbf13599600e0c783ddfcb25c19d14b31",
+      "dimensions": "1800x2700"
+    }
+  ]
+}
