@@ -159,7 +159,7 @@ export function initPageTransition() {
     const path = (pathname: string) => pathname.replace(/\/$/, '') || '/';
     if (
       url.origin !== location.origin ||
-      !['/', '/galerie', '/contact'].includes(path(url.pathname)) ||
+      !['/', '/projets', '/galerie', '/contact'].includes(path(url.pathname)) ||
       path(url.pathname) === path(location.pathname)
     )
       return;

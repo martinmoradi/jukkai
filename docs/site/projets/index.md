@@ -1,16 +1,20 @@
 # Projets
 
-**Status:** format and selection principle decided in [#142](https://github.com/martinmoradi/jukkai/issues/142);
-image tiers and project Placements in [#157](https://github.com/martinmoradi/jukkai/issues/157); built in the Jukkai v1 tickets. **URL:** `/projets/`
-(index) and `/projets/<descriptive-slug>/` per project. **Last reviewed:** 2026-10-13.
+**Status:** curated index in review ([#179](https://github.com/martinmoradi/jukkai/pull/179)).
+Selection principles follow [#142](https://github.com/martinmoradi/jukkai/issues/142)
+and [#157](https://github.com/martinmoradi/jukkai/issues/157).
+**URL:** `/projets/` in the preview, `/projets/<descriptive-slug>/` per project later.
+**Last reviewed:** 2026-12-19.
 
 ## Goal and segment
 
 Show that Crystelle's eye appeals and that her work answers situations like the
 visitor's. Jukkai shows its curated past projects itself. Ambitious projects
 attract the ceiling segment; a deliberate share of residential work keeps
-mid-budget missions welcome. Every project links on to the interior-design page
-and to contact.
+mid-budget missions welcome. The homepage carousel and footer lead to Réalisations.
+The preview pairs a room with a detail for each of four projects, then links to
+the [studio missions](../architecture/index.md) on Home and the first call.
+Future individual projects should retain those routes.
 
 ## Two formats, one URL (Martin, 2026-10-08)
 
