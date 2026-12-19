@@ -13,32 +13,29 @@ import rio from '#/assets/magazine/rio-chair.webp';
 import banquette from '#/assets/studio/banquette.webp';
 import styles from '#/styles/home-introduction.module.css';
 
-// The studio detail is a landscape, the artwork an upright crop.
+// Two swatches from each pairing colour the iris above the photographs.
 const pairs = [
   [
-    { image: banquette, focus: '45% 50%' },
-    { image: regard, focus: '50% 30%' },
+    { image: banquette, focus: '45% 50%', colour: '#163d6d' },
+    { image: regard, focus: '50% 30%', colour: '#4ec4e9' },
   ],
   [
-    { image: suspensions, focus: '50% 22%' },
-    { image: reine, focus: '50% 30%' },
+    { image: suspensions, focus: '50% 22%', colour: '#ad7633' },
+    { image: reine, focus: '50% 30%', colour: '#f1bf46' },
   ],
   [
-    { image: laque, focus: '30% 96%' },
-    { image: chiens, focus: '100% 60%' },
+    { image: laque, focus: '30% 96%', colour: '#931d1a' },
+    { image: chiens, focus: '100% 60%', colour: '#f3482d' },
   ],
 ];
 
 // Allow for the part of each source cropped away by object-fit: cover.
-const sizesFor = ({ width, height }: ImageMetadata, side: number) => {
-  const aspect = width / height;
-  const small = side
-    ? Math.max(0.36, 0.52 * aspect)
-    : Math.max(0.59, 0.45 * aspect);
-  const large = side
-    ? Math.max(0.24, 0.35 * aspect)
-    : Math.max(0.41, 0.3 * aspect);
-  return `(max-width: 760px) ${Math.ceil(92 * small)}vw, min(${Math.ceil(94 * large)}vw, ${Math.ceil(172 * large)}vh, ${Math.ceil(1960 * large)}px)`;
+const sizesFor = (image: ImageMetadata, side: number) => {
+  const aspect = image.width / image.height;
+  const zoom = image === chiens ? 1.33 : 1;
+  const small = Math.max(side ? 0.4 : 0.56, 0.5 * aspect) * zoom;
+  const large = Math.max(side ? 0.28 : 0.41, 0.34 * aspect) * zoom;
+  return `(max-width: 760px) ${Math.ceil(92 * small)}vw, min(${Math.ceil(94 * large)}vw, ${Math.ceil(2310 * large)}px)`;
 };
 ---
 
@@ -98,30 +95,44 @@ const sizesFor = ({ width, height }: ImageMetadata, side: number) => {
           src={portrait}
           alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
           widths={[640, 960, 1200, 1440, 1920, 2400]}
-          sizes='(max-width: 760px) 92vw, min(55vw, 1140px)'
+          sizes='(max-width: 760px) 120vw, min(50vw, 1260px)'
           width={1440}
           loading='lazy'
         />
       </div>
       <div class={styles.identity}>
-        <h3>
-          Crystelle <em>Terrasson</em>
-        </h3>
-        <p class='section-label'>
-          Architecte d’intérieur et fondatrice de Jukkai
-        </p>
-        <p class={styles.story}>
-          Crystelle repense les lieux où vous vivez et&nbsp;travaillez. Pour sa
-          Galerie à&nbsp;Châteaugiron, elle choisit des œuvres d’artistes d’ici
-          et d’ailleurs. Vous y verrez peut-être un tableau que vous aurez envie
-          de retrouver&nbsp;chaque&nbsp;matin.
-        </p>
+        <h3>Crystelle Terrasson</h3>
+        <p>Architecte d’intérieur et fondatrice de Jukkai</p>
       </div>
+      <p class={styles.story}>
+        Crystelle repense les lieux où vous vivez et&nbsp;travaillez. Pour sa
+        Galerie à&nbsp;Châteaugiron, elle choisit des œuvres d’artistes d’ici et
+        d’ailleurs. Vous y verrez peut-être un tableau que vous aurez envie de
+        retrouver chaque&nbsp;matin.
+      </p>
     </div>
 
     <div class={styles.echo}>
       <p class={styles.gaze}>
-        Un même <em>regard.</em>
+        <span>Un même</span>{' '}
+        <svg viewBox='0 0 196 104' aria-hidden='true' focusable='false'>
+          <path
+            fill='currentColor'
+            fill-rule='evenodd'
+            d='M1 52C27 26 58 6 98 6C138 6 169 26 195 52C169 78 138 98 98 98C58 98 27 78 1 52ZM4 52C32 78 63 94 98 94C137 94 167 76 192 52C164 26 133 10 98 10C59 10 29 28 4 52Z'
+          />
+          <path
+            data-iris
+            fill={pairs[0][0].colour}
+            d='M98 11a41 41 0 0 0 0 82Z'
+          />
+          <path
+            data-iris
+            fill={pairs[0][1].colour}
+            d='M98 11a41 41 0 0 1 0 82Z'
+          />
+        </svg>{' '}
+        <em>regard.</em>
       </p>
       <div
         class={styles.pairs}
@@ -130,17 +141,20 @@ const sizesFor = ({ width, height }: ImageMetadata, side: number) => {
         data-pairs>
         {pairs.map((pair) => (
           <div class={styles.pair} data-pair>
-            {pair.map(({ image, focus }, side) => (
-              <div class={styles.frame}>
-                <Image
-                  src={image}
-                  alt=''
-                  widths={[360, 540, 720, 1080, 1440, 1920]}
-                  sizes={sizesFor(image, side)}
-                  width={1080}
-                  style={{ objectPosition: focus }}
-                  loading='lazy'
-                />
+            {pair.map(({ image, focus, colour }, side) => (
+              <div class={styles.frame} data-colour={colour}>
+                <div data-wipe>
+                  <Image
+                    src={image}
+                    class={image === chiens ? styles.bulldog : undefined}
+                    alt=''
+                    widths={[360, 540, 720, 1080, 1440, 1920]}
+                    sizes={sizesFor(image, side)}
+                    width={1080}
+                    style={{ objectPosition: focus }}
+                    loading='lazy'
+                  />
+                </div>
               </div>
             ))}
           </div>
@@ -149,10 +163,8 @@ const sizesFor = ({ width, height }: ImageMetadata, side: number) => {
     </div>
 
     <div class={styles.practiceCopy} data-practice>
-      <h3>
-        Au <em>studio</em>
-      </h3>
-      <p>
+      <h3>Au studio</h3>
+      <p class={styles.story}>
         Crystelle et Laura&nbsp;Corbel sont architectes d’intérieur diplômées.
         À&nbsp;Rennes et dans sa région, elles rénovent et aménagent des
         maisons, des restaurants et des&nbsp;bureaux.
@@ -163,7 +175,7 @@ const sizesFor = ({ width, height }: ImageMetadata, side: number) => {
             src={laura}
             alt='Laura Corbel, souriante, dans la lumière du soleil.'
             widths={[120, 180, 240, 360, 540]}
-            sizes='(max-width: 760px) min(27vw, 160px), min(15vw, 300px)'
+            sizes='(max-width: 760px) 40vw, min(15vw, 362px)'
             width={360}
             loading='lazy'
           />
@@ -171,27 +183,25 @@ const sizesFor = ({ width, height }: ImageMetadata, side: number) => {
             src={rio}
             alt='Rio, le chien du studio, endormi dans un fauteuil noir.'
             widths={[96, 144, 192, 288, 432]}
-            sizes='(max-width: 760px) min(21vw, 124px), min(11vw, 220px)'
+            sizes='(max-width: 760px) 40vw, min(15vw, 362px)'
             width={288}
             loading='lazy'
           />
         </div>
-        <figcaption>
-          Laura et Rio,
-          <br />
-          <em>chacun à son poste</em>
-        </figcaption>
+        <figcaption>Laura et Rio, chacun à son poste</figcaption>
       </figure>
-      <p>
-        Du plan d’ensemble au meuble sur&nbsp;mesure, elles partent de vos
-        habitudes. Au restaurant, elles pensent à ceux qui s’attardent sur la
-        banquette autant qu’à ceux qui passent entre les tables,
-        un&nbsp;plateau&nbsp;à&nbsp;la&nbsp;main.
-      </p>
-      <p>
-        Membre qualifiée de l’UNAID, Crystelle a fondé son
-        studio&nbsp;en&nbsp;2012. Sa carrière a commencé bien&nbsp;avant.
-      </p>
+      <div class={styles.detail}>
+        <p>
+          Du plan d’ensemble au meuble sur&nbsp;mesure, elles partent de vos
+          habitudes. Au restaurant, elles pensent à ceux qui s’attardent sur la
+          banquette autant qu’à ceux qui passent entre les tables,
+          un&nbsp;plateau&nbsp;à&nbsp;la&nbsp;main.
+        </p>
+        <p>
+          Membre qualifiée de l’UNAID, Crystelle a fondé son
+          studio&nbsp;en&nbsp;2012. Sa carrière a commencé bien&nbsp;avant.
+        </p>
+      </div>
     </div>
   </div>
 </section>
