@@ -400,6 +400,115 @@
   background: var(--studio);
 }
 
+/* Wide screens leave the centred axis for twelve columns. Pictures and words
+   alternate sides: the portrait and the statement start at the left margin,
+   the paragraphs and the artwork share the eighth column. The last lines
+   return to the centre, where the badge waits. */
+@media (min-width: 981px) {
+  .introduction {
+    --column: calc((100vw - 2 * var(--gutter) - 11 * var(--photo-gap)) / 12);
+    --picture: min(6 * var(--column) + 5 * var(--photo-gap), 88svh);
+    /* Both photographs of a pair fit on screen with their stagger. */
+    --frame: min(4 * var(--column) + 3 * var(--photo-gap), 38svh);
+    --gaze: clamp(42px, min(6.6vw, 10svh), 128px);
+    /* How far a photograph leaves the charcoal: the statement and its gap. */
+    --rise: calc(var(--gaze) * 1.1 + var(--step));
+  }
+  .paper,
+  .echo,
+  .pair,
+  .practiceCopy {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--photo-gap);
+  }
+  .paper,
+  .story,
+  .practiceCopy {
+    text-align: left;
+  }
+  .founder {
+    grid-column: 1 / span 6;
+    align-self: last baseline;
+    margin-inline: 0;
+  }
+  .identity span:first-child {
+    white-space: nowrap;
+  }
+  /* The paragraph ends on the caption's line. */
+  .story {
+    grid-column: 8 / span 5;
+    align-self: last baseline;
+    max-width: none;
+    margin: 0;
+  }
+  .gaze {
+    grid-column: 1 / span 7;
+    font-size: var(--gaze);
+  }
+  /* The artwork rises out of the charcoal beside the statement, level with
+     its first line. The studio hangs below, beside the next paragraph. */
+  .echo {
+    padding-inline: var(--gutter);
+  }
+  .pairs {
+    grid-column: 1 / -1;
+    width: auto;
+    height: calc(var(--frame) * 1.5 + var(--rise) + var(--step));
+    aspect-ratio: auto;
+    margin: calc(-1 * var(--rise)) 0;
+    overflow: visible;
+    border-radius: 0;
+  }
+  .pair {
+    grid-template-rows: 100%;
+  }
+  .pair img {
+    grid-row: 1;
+    width: var(--frame);
+    height: calc(var(--frame) * 1.5);
+    border-radius: var(--photo-radius);
+  }
+  .pair img:first-child {
+    grid-column: 3 / span 4;
+    align-self: end;
+  }
+  .pair img:last-child {
+    grid-column: 8 / span 4;
+  }
+  .practiceCopy {
+    max-width: none;
+    padding-top: 0;
+  }
+  .practiceCopy p {
+    margin: 0;
+  }
+  .practiceCopy p:first-child {
+    grid-row: 1;
+    grid-column: 8 / span 5;
+    margin-top: var(--leap);
+  }
+  .team {
+    grid-row: 2;
+    grid-column: 8 / span 5;
+    justify-self: start;
+    margin-block: var(--step) 0;
+  }
+  /* The second paragraph starts under the studio photograph. */
+  .practiceCopy p:nth-of-type(2) {
+    grid-row: 1 / span 2;
+    grid-column: 3 / span 5;
+    margin-top: calc(var(--rise) + var(--step));
+  }
+  .practiceCopy p:last-child {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    justify-self: center;
+    max-width: 34em;
+    margin-top: var(--leap);
+    text-align: center;
+  }
+}
 @media (max-width: 980px) {
   .introduction {
     --picture: min(100vw - 2 * var(--gutter), 88svh);

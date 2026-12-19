@@ -153,6 +153,31 @@ things that belong together (`--step`), and one part of the story to the
 next (`--leap`). Paragraphs sit one line apart. The charcoal around the
 title keeps its own symmetric spacing, described above.
 
+**Twelve-column layout, trial (2026-12-19).** Martin found the introduction
+dry: everything centred, too safe on a uniform ground with a lot of text.
+He shared a screenshot of an asymmetric studio page as a direction, not a
+model, and asked to separate the two paired photographs while keeping them
+in sync. The layout below is the agent's proposal, awaiting his review.
+
+Above 980px the paper follows a twelve-column grid. Pictures and words
+alternate sides. The portrait takes columns 1 to 6 and still crosses from
+charcoal to paper. The first paragraph sits in columns 8 to 12 and ends on
+the caption's line. « Un même regard. » starts at the left margin. The
+artwork rises out of the charcoal beside it, level with its first line, on
+the eighth column. The studio photograph starts on the third column, lower,
+and hangs below the charcoal by the same distance. Each photograph is four
+columns wide, or 38% of the screen height where that is smaller, so the
+pair and its stagger fit on screen together. The wipes and their timing are
+unchanged: the studio still enters from below and the artwork from above.
+
+The paragraph about Crystelle and Laura follows the artwork on the eighth
+column, with Laura and Rio under it. The paragraph on habits starts under
+the studio photograph on the third column. Paragraphs are left-aligned at
+the same size. The last two sentences return to the centre above the
+badge, which keeps its place and its zoom. Returning to the centre there
+is the agent's choice and is open to challenge. Up to 980px nothing
+changes: the centred column and the joined pair remain.
+
 With reduced motion or without scripts, the badge shows its full ring and
 leads into the studio without a zoom. `magazine/le-capri.webp` and
 `magazine/belle-epoque.webp` are no longer used by the homepage introduction.

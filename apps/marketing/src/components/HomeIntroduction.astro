@@ -13,8 +13,9 @@ import rio from '#/assets/magazine/rio-chair.webp';
 import banquette from '#/assets/studio/banquette.webp';
 import styles from '#/styles/home-introduction.module.css';
 
-// Each half of the 4:3 portrait becomes a 2:3 photograph below it.
-// Keep the coloured detail in the crop, with the studio on the left.
+// Each pair shows two 2:3 photographs: halves of one 4:3 frame on small
+// screens, separate frames on the wide grid. Keep the coloured detail in
+// the crop, with the studio on the left.
 const pairs = [
   [
     { image: banquette, focus: '45% 50%' },
@@ -33,7 +34,8 @@ const pairs = [
 // A landscape filling an upright half needs enough pixels for its height.
 const sizesFor = ({ width, height }: ImageMetadata) => {
   const scale = Math.max(0.5, (0.75 * width) / height);
-  return `(max-width: 980px) min(${Math.ceil(92 * scale)}vw, ${Math.ceil(88 * scale)}vh), min(${Math.ceil(62 * scale)}vw, ${Math.ceil(88 * scale)}vh)`;
+  // On the wide grid each frame is four columns, or 38% of the screen height.
+  return `(max-width: 980px) min(${Math.ceil(92 * scale)}vw, ${Math.ceil(88 * scale)}vh), min(${Math.ceil(60 * scale)}vw, ${Math.ceil(76 * scale)}vh)`;
 };
 ---
 
@@ -92,7 +94,7 @@ const sizesFor = ({ width, height }: ImageMetadata) => {
           src={portrait}
           alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
           widths={[640, 960, 1200, 1440, 1920, 2400]}
-          sizes='(max-width: 980px) min(92vw, 88vh), min(62vw, 88vh)'
+          sizes='(max-width: 980px) min(92vw, 88vh), min(46vw, 88vh)'
           width={1440}
           loading='lazy'
         />
