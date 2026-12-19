@@ -8,6 +8,47 @@ let notify: (changes: Change[]) => void;
 const section = (id: string) => document.getElementById(id)!;
 const header = () => document.querySelector<HTMLElement>('[data-site-header]')!;
 
+function showInvitation() {
+  const studio = section('studio');
+  studio.id = 'architecture';
+  header().innerHTML = `
+    <a href="/galerie/">Galerie</a>
+    <a id="duplicate" href="/contact/#appel">Convenir d’un appel</a>`;
+  studio.innerHTML = `
+    <div id="projects" data-projects></div>
+    <div id="invitation" data-invitation>
+      <a id="call" href="/contact/#appel">Convenir d’un premier appel</a>
+    </div>`;
+  studio.insertAdjacentHTML(
+    'afterend',
+    `
+    <section id="pourquoi" data-header-tone="light" style="background-color: rgb(248, 246, 240)"></section>
+    <section id="missions" data-header-tone="light" style="background-color: rgb(248, 246, 240)"></section>`,
+  );
+  const call = section('call');
+  const duplicate = section('duplicate');
+  const paper = section('pourquoi');
+  const place = (top: number, edge: number) => {
+    vi.spyOn(call, 'getBoundingClientRect').mockReturnValue(
+      new DOMRect(0, top, 200, 44),
+    );
+    vi.spyOn(paper, 'getBoundingClientRect').mockReturnValue(
+      new DOMRect(0, edge, 1000, innerHeight),
+    );
+    window.dispatchEvent(new Event('scroll'));
+  };
+  vi.spyOn(header(), 'offsetHeight', 'get').mockReturnValue(76);
+  place(innerHeight - 20, innerHeight);
+  initSiteHeader();
+  notify(
+    [studio, section('invitation'), paper].map((target) => ({
+      target,
+      isIntersecting: true,
+    })),
+  );
+  return { call, duplicate, place };
+}
+
 beforeEach(() => {
   vi.stubGlobal(
     'IntersectionObserver',
@@ -106,5 +147,85 @@ describe('site header', () => {
     notify([{ target: section('footer'), isIntersecting: true }]);
     expect(header().dataset.tone).toBe('dark');
     expect(header().style.getPropertyValue('--ground')).toBe('rgb(68, 28, 25)');
+  });
+
+  it('only hides the duplicate while the whole invitation link is available', () => {
+    const { call, duplicate, place } = showInvitation();
+    expect(duplicate).not.toHaveAttribute('inert');
+    place(innerHeight - 44, innerHeight);
+    expect(duplicate).toHaveAttribute('inert');
+    expect(header().querySelector('a[href="/galerie/"]')).not.toHaveAttribute(
+      'inert',
+    );
+    place(75, 600);
+    expect(duplicate).not.toHaveAttribute('inert');
+    place(300, 344);
+    expect(duplicate).toHaveAttribute('inert');
+    expect(call).not.toHaveAttribute('inert');
+    place(300, 343);
+    expect(duplicate).not.toHaveAttribute('inert');
+    expect(call).toHaveAttribute('inert');
+    place(300, 400);
+    expect(call).not.toHaveAttribute('inert');
+    expect(duplicate).toHaveAttribute('inert');
+  });
+
+  it('keeps focus on an available call link when the paper covers the invitation', () => {
+    const { call, duplicate, place } = showInvitation();
+    duplicate.focus();
+    place(300, 500);
+    expect(duplicate).toHaveFocus();
+    expect(duplicate).not.toHaveAttribute('inert');
+    call.focus();
+    expect(duplicate).toHaveAttribute('inert');
+    place(300, 320);
+    expect(duplicate).toHaveFocus();
+    expect(duplicate).not.toHaveAttribute('inert');
+    expect(call).toHaveAttribute('inert');
+  });
+
+  it('updates the offscreen invitation when sticky mode starts after a direct visit to missions', async () => {
+    const { call, duplicate, place } = showInvitation();
+    place(-900, -640);
+    notify([
+      { target: section('architecture'), isIntersecting: false },
+      { target: section('invitation'), isIntersecting: false },
+      { target: section('pourquoi'), isIntersecting: false },
+      { target: section('missions'), isIntersecting: true },
+    ]);
+    expect(call).not.toHaveAttribute('inert');
+    place(-184, -640);
+    section('projects').dataset.scroll = '';
+    await Promise.resolve();
+    expect(call).toHaveAttribute('inert');
+    expect(duplicate).not.toHaveAttribute('inert');
+    place(-900, -640);
+    delete section('projects').dataset.scroll;
+    await Promise.resolve();
+    expect(call).not.toHaveAttribute('inert');
+  });
+
+  it('uses the covering section’s tone and actual colour as it crosses the buttons', () => {
+    const { place } = showInvitation();
+    place(300, 39);
+    expect(header().dataset.tone).toBe('dark');
+    place(300, 38);
+    expect(header().dataset.tone).toBe('light');
+    expect(header().style.getPropertyValue('--ground')).toBe(
+      'rgb(248, 246, 240)',
+    );
+    place(300, 39);
+    expect(header().dataset.tone).toBe('dark');
+    expect(header().style.getPropertyValue('--ground')).toBe('rgb(32, 27, 26)');
+    notify([
+      { target: section('architecture'), isIntersecting: false },
+      { target: section('invitation'), isIntersecting: false },
+      { target: section('pourquoi'), isIntersecting: false },
+      { target: section('missions'), isIntersecting: true },
+    ]);
+    expect(header().dataset.tone).toBe('light');
+    expect(header().style.getPropertyValue('--ground')).toBe(
+      'rgb(248, 246, 240)',
+    );
   });
 });
