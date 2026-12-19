@@ -286,9 +286,11 @@
 .track[data-scroll] {
   --open: 0;
   --travel-down: 0;
-  position: relative;
-  /* Hold the complete collage before the four-screen project sequence. */
-  height: calc(var(--arrival) + 400svh);
+  --track-height: calc(var(--arrival) + 400svh);
+  /* The stage scrolls up until the bottom of the track meets the invitation. */
+  position: sticky;
+  top: calc(var(--door-space) - var(--track-height));
+  height: var(--track-height);
 }
 .track[data-scroll] .stage {
   position: sticky;
@@ -360,11 +362,15 @@
   clip-path: inset(var(--edge-y) var(--edge-x) round var(--photo-radius));
 }
 .track[data-scroll] .arch {
-  --side: calc((41.6667% + var(--gap) / 2.5) * var(--exit));
-  --radius: calc(8.33vw * var(--exit) + var(--photo-radius));
+  --door-span: calc(var(--door-space) - var(--header-height));
+  --door-height: calc(var(--door-span) - 2 * var(--gap));
+  --top: calc((100% - var(--door-span)) * var(--exit) + var(--gap));
+  --radius: min(20vw, var(--door-height) * 0.35);
+  --side: calc((50% - var(--radius)) * var(--exit));
+  --arch-radius: calc(var(--radius) * var(--exit) + var(--photo-radius));
   clip-path: inset(
-    calc(50% * var(--exit) + var(--gap)) var(--side) var(--gap) round
-      var(--radius) var(--radius) var(--photo-radius) var(--photo-radius)
+    var(--top) var(--side) var(--gap) round var(--arch-radius)
+      var(--arch-radius) var(--photo-radius) var(--photo-radius)
   );
   scale: calc(0.75 + var(--open) / 4);
 }

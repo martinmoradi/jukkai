@@ -110,8 +110,7 @@ export function animateHome(gsap: typeof Gsap) {
       .to('[data-title-studio]', { xPercent: -14 }, 0)
       .to('[data-title-galerie]', { xPercent: 14 }, 0);
     const stroke = document.querySelector<SVGPathElement>('[data-stroke]')!;
-    const invitation =
-      document.querySelector<HTMLElement>('[data-invitation]')!;
+    const paper = document.getElementById('pourquoi')!;
     const length = stroke.getTotalLength();
     gsap.fromTo(
       stroke,
@@ -127,7 +126,9 @@ export function animateHome(gsap: typeof Gsap) {
           start: () => {
             if (!scroll) return 'top 88%';
             // Stop just before the paper enters, even on a fractional pixel.
-            return scrollY + invitation.getBoundingClientRect().top - 1;
+            return (
+              scrollY + paper.getBoundingClientRect().top - innerHeight - 1
+            );
           },
           once: true,
           onEnter: ({ start }) => scroll?.hold(start),
@@ -163,10 +164,10 @@ export function animateHome(gsap: typeof Gsap) {
     gsap
       .timeline({
         scrollTrigger: {
-          trigger: track,
-          // The last four screens follow the arrival hold set in CSS.
-          start: 'bottom 400%',
-          end: 'bottom 50%',
+          // The invitation stays in normal flow when the carousel sticks.
+          trigger: '[data-invitation]',
+          start: 'top 400%',
+          end: 'top 55%',
           // Lenis already eases the scroll position on wide screens.
           scrub: true,
           onUpdate: ({ progress }) => {

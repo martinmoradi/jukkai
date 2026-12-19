@@ -1,6 +1,6 @@
 .invitation {
   --question-size: clamp(42px, min(7.8vw, 13svh), 160px);
-  scroll-margin-top: calc(-1 * var(--anchor-offset));
+  scroll-margin-top: calc(var(--header-height) - var(--anchor-offset));
 }
 .invitation h3 {
   font-family: var(--serif);
@@ -106,21 +106,34 @@
 .invitation p span {
   display: block;
 }
-/* Keep the fragment target in normal flow. The paper covers the sticky
-   screen over exactly the same distance as its extra travel. */
+/* Keep the arch and invitation together while the paper rises over both. */
 .studio:has([data-projects][data-scroll]) {
+  --door-space: min(52svh, 60svh - 100px);
   margin-bottom: -100svh;
 
+  .invitation {
+    scroll-margin-top: calc(var(--door-space) - var(--anchor-offset));
+  }
   .invitation::after {
     display: block;
     height: 100svh;
     content: '';
   }
-  .call {
+  .frame {
     position: sticky;
-    top: 0;
-    align-content: start;
-    min-height: 100svh;
-    padding-block: calc(39.9svh - var(--question-size) * 0.56) 8svh;
+    top: var(--door-space);
+    min-height: calc(100svh - var(--door-space));
+    padding-top: 1svh;
+  }
+  .portfolio {
+    margin-top: 0;
+  }
+  .call {
+    gap: 3svh;
+    min-height: 0;
+    padding-block: 5svh 4svh;
+  }
+  .invitation p {
+    font-size: clamp(18px, min(1.65vw, 2.7svh), 32px);
   }
 }
