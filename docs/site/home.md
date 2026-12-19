@@ -46,39 +46,47 @@ comes from the [October Tendances ad](../../brand/campaigns/tendances-2026-10/RE
 « À la même adresse. » closes on its own line after a small gap. The full text is lit
 on arrival at `#about`, with reduced motion or without scripts.
 
-**Portrait and colours in review (2026-12-18).** Martin asked for the whole
-[Galerie portrait](contact.md) to carry the visitor from charcoal to paper.
-The photograph and caption rise together a little faster than the page
-over charcoal. At Martin's request the lift now ends as the caption comes
-into view, keeping the space below it steady. The crop stays fixed.
+**About layout in review (2026-12-19).** Martin found the centred layout
+too safe and the first attempt at alternating columns too literal. He wants
+the paired photographs to stay in sync. The following layout and the
+« Au studio » heading are the agent's proposal for review.
+
+The [Galerie portrait](contact.md) crosses from charcoal to paper on the
+right. The whole photograph rises a little faster than the page and settles
+as its bottom comes into view. Its crop stays fixed. Crystelle’s name and
+role now introduce the paragraph on the left. On phones they follow the
+photograph. « Un même regard. » answers « À la même adresse. » in the
+space between a wide studio detail and an upright artwork. Paper continues
+behind both images. On phones the words sit above the studio detail,
+alongside the artwork.
+
+« Au studio » brings the project examples and the two architects back
+into focus. The three paragraphs read down one column, with Laura and Rio
+on the left. On phones the photographs follow Laura's introduction with
+their caption alongside them.
 
 Martin chose the everyday-life draft (A), then asked for a stronger, more
 readable paragraph. Martin pointed to Apple’s larger, heavier body copy.
-The desktop trial uses Frama Medium for the introduction to Laura and for
-the paragraphs on both sides of the paired photographs. The first turns to
-the Galerie and the pleasure of living with a painting. « Un même regard. »
-keeps the larger serif and answers « À la même adresse. ».
+The first paragraph turns to the Galerie and the pleasure of living with
+a painting.
 
 **Typography and copy pass (2026-12-18).** Martin asked for a fresh pass
 on readability, story and personality between the film and the projects.
 The agent first tried large Frama sentences above grey paragraphs with
 phrases in full ink. Martin rejected the grey, and found the large Frama
-competing with Hatton, which makes the statements. He decided that Frama
-tells the rest at one size, with no heading of its own, centred on both
-sides of the paired photographs. He likes the redrafted French. It stays
+competing with Hatton, which makes the statements. The new trial keeps
+Frama at one size for the paragraphs and uses Hatton for both subheadings.
+Martin likes the redrafted French. It stays
 a draft until he reviews it on the preview.
 
 The first paragraph now opens on « Crystelle repense les lieux où vous
 vivez et travaillez. » and names her once, because the title and the
-caption have just given her full name. Châteaugiron moves to the Galerie
+subheading have just given her full name. Châteaugiron moves to the Galerie
 sentence, the place visitors actually walk into, and « de la région »
 becomes « d’ici ». At Martin's request Laura is no longer named here.
 
-The next frame echoes the portrait's proportions with a studio detail on
-the left and an artwork on the right. Martin suggested trying charcoal
-behind the pair alone. The visible captions are gone. An accessible
-description explains the colour associations without implying that the
-works featured in those interiors.
+An accessible description explains the colour associations without
+implying that the works featured in those interiors.
 
 Martin asked for the pairs to change on their own, without holding the
 scroll or asking visitors to choose a colour. The blue banquette and
@@ -105,8 +113,7 @@ read on mobile. The agent's draft pairs what Crystelle does for interiors
 with how she selects art. It keeps the painting you want to see every
 morning. The paragraph introducing Crystelle and Laura Corbel names the houses,
 restaurants and offices they work on around Rennes, leaving the two audiences
-implicit in those examples. Laura's photograph and
-Rio's sit directly below the paragraph. « Elles partent de vos habitudes »
+implicit in those examples. « Elles partent de vos habitudes »
 leads into the restaurant example, from the guests lingering on the banquette
 to the people serving them. The last two sentences distinguish the studio's
 founding in 2012 from Crystelle's longer career, leading into the number below.
@@ -135,23 +142,17 @@ the copy. The scroll from the start of the hold to the projects is now
 72% of a viewport, down from 106%.
 
 **Paragraph size, trial (2026-12-19).** Above 760px the paragraphs keep
-Martin's preferred Frama Medium at 1.67vw (18–32px) on a 1.42 line.
-Up to 760px the agent proposes Frama Text Regular at 17px on a 26px
-line. This keeps the distance between lines almost unchanged while
-lightening the longer blocks of centred text.
+Martin's preferred Frama Medium, here at 1.48vw (18–32px) on a 1.46 line
+to fit the narrower measure. Up to 760px they use Frama Text Regular at
+17px on a 26px line.
 
-**Copy and line breaks in review (2026-12-18).** Martin found that breaking
-each phrase onto its own line made the paragraphs read like haiku. The new
+**Spacing and line breaks (2026-12-18).** Martin found the distances uneven
+and felt that breaking each phrase onto its own line read like haiku.
+The studio paragraphs stay about one line apart. The new
 draft gives the painting its own sentence and folds the three kinds of
-project into the introduction to Laura. The centred paragraphs wrap freely
+project into the introduction to Laura. The paragraphs wrap freely
 at every width, with nonbreaking spaces keeping names and short phrases
 together.
-
-**Spacing (2026-12-18).** Martin found the distances uneven. On paper the
-introduction now uses three: a caption under its picture (`--hold`),
-things that belong together (`--step`), and one part of the story to the
-next (`--leap`). Paragraphs sit one line apart. The charcoal around the
-title keeps its own symmetric spacing, described above.
 
 With reduced motion or without scripts, the badge shows its full ring and
 leads into the studio without a zoom. `magazine/le-capri.webp` and
@@ -204,8 +205,8 @@ section until its page exists. The call link stays in place through the Galerie
 passage. The header has no background. The logo, without its byline, shows
 the negative of what passes behind it; each button carries its own glass, light or
 dark to suit the section. The buttons change together when the charcoal
-gives way to paper behind the portrait, follow the charcoal strip and return to
-paper before the zero fills the screen. Revisit a menu when projects and professional spaces have destinations.
+gives way to paper behind the portrait and again as the zero fills the
+screen. Revisit a menu when projects and professional spaces have destinations.
 
 On wide screens without touch input, the preview uses Lenis to ease wheel
 scrolling over a longer glide. The first approach to « Et chez vous ? »
