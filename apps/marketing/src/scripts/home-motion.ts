@@ -164,6 +164,23 @@ export function animateHome(gsap: typeof Gsap) {
     const hanging = walk.querySelector<HTMLElement>('[data-hanging]')!;
     const wall = hanging.parentElement!;
     walk.dataset.scroll = '';
+    // A window resize can leave the triggers at the old carousel height.
+    const sizes = new ResizeObserver(() => ScrollTrigger.refresh());
+    sizes.observe(track);
+    // Keep the edge of the Galerie beside the pinned invitation on tall screens.
+    // The section anchor stays in its final position for fragment navigation.
+    const invitation = document.querySelector('[data-invitation]')!;
+    gsap.to(wall, {
+      '--released': 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: track,
+        start: () => `bottom ${getComputedStyle(invitation).top}`,
+        end: () =>
+          `+=${getComputedStyle(track.parentElement!, '::after').height}`,
+        scrub: true,
+      },
+    });
     const travel = () => Math.max(0, hanging.offsetWidth - walk.clientWidth);
     const measure = () => walk.style.setProperty('--travel', `${travel()}px`);
     measure();
@@ -196,6 +213,7 @@ export function animateHome(gsap: typeof Gsap) {
       });
     });
     return () => {
+      sizes.disconnect();
       stopSmoothScroll();
       walk.style.removeProperty('--travel');
       delete walk.dataset.scroll;
