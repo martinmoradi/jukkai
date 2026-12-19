@@ -4,6 +4,7 @@
 :root {
   --paper: #f8f8f5;
   --paper-light: var(--paper);
+  --home-sheet: #f8f6f0;
   --ink: #1d1d1b;
   --studio-ground: #201b1a;
   --ivory: #eae2d2;
@@ -24,6 +25,9 @@
   --gutter: clamp(20px, 4vw, 80px);
   --photo-gap: clamp(14px, 1.5625vw, 26px);
   --photo-radius: calc(var(--photo-gap) * 0.4);
+  --home-spread: min(100vw - 2 * var(--gutter), max(960px, 154svh), 2310px);
+  --home-column-step: calc((var(--home-spread) + var(--photo-gap)) / 12);
+  --home-section-gap: clamp(72px, 9vw, 180px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--sans);
   font-weight: 400;

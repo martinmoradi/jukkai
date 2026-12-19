@@ -1,18 +1,15 @@
 .introduction,
 .dive {
   --studio: var(--studio-ground);
-  --sheet: #f8f6f0;
   /* A caption, the space within a story and the pause between stories. */
   --hold: clamp(12px, 1.1vw, 20px);
   --step: clamp(30px, 3.8vw, 80px);
   --leap: clamp(88px, 12vw, 260px);
   color: var(--ink);
-  background: var(--sheet);
+  background: var(--home-sheet);
 }
 .introduction {
-  --spread: min(100vw - 2 * var(--gutter), max(960px, 154svh), 2310px);
-  --column-step: calc((var(--spread) + var(--photo-gap)) / 12);
-  --picture: calc(4 * var(--column-step) - var(--photo-gap));
+  --picture: calc(4 * var(--home-column-step) - var(--photo-gap));
   --overlap: calc(var(--picture) * 0.26);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
 }
@@ -189,7 +186,7 @@
 
 /* Portraits on the left, text starting at column seven. */
 .paper {
-  width: var(--spread);
+  width: var(--home-spread);
   margin-inline: auto;
 }
 .profile,
@@ -231,7 +228,7 @@
 }
 .story {
   grid-column: 7 / -1;
-  font: 400 max(20px, var(--spread) * 0.0195) / 1.4 var(--sans);
+  font: 400 max(20px, var(--home-spread) * 0.0195) / 1.4 var(--sans);
   letter-spacing: -0.02em;
   text-wrap: pretty;
 }
@@ -243,7 +240,7 @@
 /* Read from top left to bottom right. The pictures occupy the other
    two corners. Keep the whole composition in view during the blue hold. */
 .echo {
-  --column-step: calc((100cqw + var(--photo-gap)) / 12);
+  --home-column-step: calc((100cqw + var(--photo-gap)) / 12);
   display: grid;
   max-width: 154svh;
   margin: var(--leap) auto;
@@ -291,10 +288,10 @@
   }
 }
 .exchange span:first-child em {
-  margin-left: calc(4 * var(--column-step) - 0.16em);
+  margin-left: calc(4 * var(--home-column-step) - 0.16em);
 }
 .exchange span:last-child {
-  margin-left: calc(6 * var(--column-step));
+  margin-left: calc(6 * var(--home-column-step));
 }
 .exchange span:last-child em {
   margin-left: auto;
@@ -319,10 +316,10 @@
 }
 .frame:first-child {
   align-self: end;
-  width: calc(5 * var(--column-step) - var(--photo-gap));
+  width: calc(5 * var(--home-column-step) - var(--photo-gap));
 }
 .frame:last-child {
-  width: calc(3 * var(--column-step) - var(--photo-gap));
+  width: calc(3 * var(--home-column-step) - var(--photo-gap));
 }
 .frame [data-wipe] {
   height: 100%;
@@ -338,7 +335,7 @@
 .practiceCopy {
   position: relative;
   z-index: 2;
-  row-gap: calc(var(--spread) * 0.09);
+  row-gap: calc(var(--home-spread) * 0.09);
   padding-bottom: var(--step);
 }
 .practiceCopy h3 {
@@ -367,7 +364,7 @@
 }
 .stage {
   padding-block: var(--step);
-  background: var(--sheet);
+  background: var(--home-sheet);
 }
 .career {
   position: relative;
@@ -474,7 +471,7 @@
 
 @media (min-width: 761px) and (max-width: 1040px) {
   .introduction {
-    --picture: calc(5 * var(--column-step) - var(--photo-gap));
+    --picture: calc(5 * var(--home-column-step) - var(--photo-gap));
   }
   .founder,
   .identity,
@@ -487,7 +484,7 @@
 }
 @media (max-width: 760px) {
   .introduction {
-    --picture: calc(9 * var(--column-step) - var(--photo-gap));
+    --picture: calc(9 * var(--home-column-step) - var(--photo-gap));
   }
   .statement {
     font-size: 8.6vw;
@@ -545,10 +542,10 @@
     line-height: 0.95;
   }
   .exchange span:first-child em {
-    margin-left: calc(2 * var(--column-step) - 0.16em);
+    margin-left: calc(2 * var(--home-column-step) - 0.16em);
   }
   .exchange span:last-child {
-    margin-left: calc(3 * var(--column-step));
+    margin-left: calc(3 * var(--home-column-step));
   }
   .pairs {
     aspect-ratio: 11 / 16;
