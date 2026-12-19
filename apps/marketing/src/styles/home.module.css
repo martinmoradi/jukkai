@@ -38,6 +38,7 @@
   text-wrap: pretty;
 }
 .studio {
+  --arrival: 50svh;
   --ground: var(--studio-ground);
   --accent-active: #ff855d;
   position: relative;
@@ -68,15 +69,36 @@
 }
 .studio:has([data-projects][data-scroll]) .chapter {
   /* The opening above the main photo spans columns 4–7 of the 12-column collage. */
+  --title-top: max(var(--header-height), 20svh - 0.5em);
   width: 84%;
-  padding-top: max(var(--header-height), 20svh - 0.5em);
+  height: calc(var(--title-top) + 1em + var(--arrival));
+  padding-top: var(--title-top);
   text-align: center;
+
+  /* Stay with the collage until it starts to open. */
+  span {
+    position: sticky;
+    top: var(--title-top);
+    display: block;
+  }
 }
 .invitation {
   display: grid;
   justify-items: center;
   padding: clamp(68px, 7vw, 130px) var(--gutter) 0;
   text-align: center;
+}
+.studio:has([data-projects][data-scroll]) {
+  .invitation {
+    position: sticky;
+    top: 10svh;
+  }
+  /* Leave the whole invitation together while the circle finishes. */
+  &::after {
+    display: block;
+    height: 35svh;
+    content: '';
+  }
 }
 .missions {
   display: grid;
