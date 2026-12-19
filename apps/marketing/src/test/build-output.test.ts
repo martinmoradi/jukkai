@@ -299,11 +299,11 @@ describe('published site', () => {
     expect(portraits[0].getAttribute('srcset')).toBeTruthy();
 
     // The first paragraph stays with Crystelle and the Galerie.
-    const profile = introduction.querySelector('h3')!.parentElement!;
-    expect(clean(profile.querySelector('.section-label')!)).toBe(
+    const identity = introduction.querySelector('h3')!.parentElement!;
+    expect(clean(identity.querySelector('p')!)).toBe(
       'Architecte d’intérieur et fondatrice de Jukkai',
     );
-    const story = clean(profile.querySelector('p:last-child')!);
+    const story = clean(identity.nextElementSibling!);
     expect(story).toContain('Crystelle repense les lieux');
     expect(story).toContain('sa Galerie à Châteaugiron');
     expect(story).toContain('retrouver chaque matin');
@@ -315,8 +315,20 @@ describe('published site', () => {
     expect(pairs.getAttribute('aria-label')).toContain('œuvres');
     expect(introduction.querySelector('input, button, [aria-live]')).toBeNull();
     expect(pairs.children).toHaveLength(3);
+    const gaze = pairs.previousElementSibling!;
+    expect(clean(gaze)).toBe('Un même regard.');
+    const iris = [
+      ...gaze.querySelectorAll('svg[aria-hidden="true"] [data-iris]'),
+    ];
+    expect(iris).toHaveLength(2);
+    expect(iris.map((half) => half.getAttribute('fill'))).toEqual(
+      [...pairs.children[0].querySelectorAll('[data-colour]')].map((frame) =>
+        frame.getAttribute('data-colour'),
+      ),
+    );
     for (const pair of pairs.children) {
       expect(pair.querySelectorAll('img[alt=""][srcset]')).toHaveLength(2);
+      expect(pair.querySelectorAll('[data-colour]')).toHaveLength(2);
     }
     const practice = introduction.querySelector('[data-practice]')!;
     expect(clean(practice)).toContain('architectes d’intérieur diplômées');
@@ -326,7 +338,7 @@ describe('published site', () => {
     );
     expect(clean(practice)).toContain('Membre qualifiée de l’UNAID');
     // The founding year stays hers, and the last words lead to her career.
-    const handoff = practice.lastElementChild!;
+    const handoff = practice.querySelector('p:last-child')!;
     expect(clean(handoff)).toContain('Crystelle a fondé son studio en 2012.');
     expect(clean(handoff)).toMatch(/Sa carrière a commencé bien avant\.$/);
     // Laura is introduced by name in the paragraph her photograph follows.

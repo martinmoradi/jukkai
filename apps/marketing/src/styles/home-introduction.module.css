@@ -2,19 +2,18 @@
 .dive {
   --studio: var(--studio-ground);
   --sheet: #f8f6f0;
-  /* Three distances set the rhythm: a caption under its picture, things that
-     belong together, and one part of the story to the next. */
+  /* A caption, the space within a story and the pause between stories. */
   --hold: clamp(12px, 1.1vw, 20px);
   --step: clamp(30px, 3.8vw, 80px);
-  --leap: clamp(64px, 8vw, 160px);
+  --leap: clamp(88px, 12vw, 260px);
   color: var(--ink);
   background: var(--sheet);
 }
 .introduction {
-  --spread: min(100vw - 2 * var(--gutter), 1960px);
+  --spread: min(100vw - 2 * var(--gutter), max(960px, 154svh), 2310px);
   --column-step: calc((var(--spread) + var(--photo-gap)) / 12);
-  --picture: calc(7 * var(--column-step) - var(--photo-gap));
-  --overlap: calc(var(--picture) * 0.22);
+  --picture: calc(4 * var(--column-step) - var(--photo-gap));
+  --overlap: calc(var(--picture) * 0.26);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
 }
 .cut,
@@ -40,7 +39,7 @@
   --drift: 0px;
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
     /* The portrait enters 14% lower, adding to the gap below the sentence. */
-    --drift: calc(var(--picture) * 0.75 * 0.14);
+    --drift: calc(var(--picture) * 1.25 * 0.14);
   }
   --seal: clamp(32px, 3.045vw, 54px);
   /* Match the hero arrow's even width so both centres round together. */
@@ -136,26 +135,31 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-row: 3;
-  justify-items: center;
-  width: min(13.6em, 100%);
-  font: 200 clamp(29px, min(5.1vw, 8.85svh), 104px) / 1.16 var(--serif);
-  letter-spacing: -0.03em;
+  justify-items: start;
+  width: var(--spread);
+  font: 300 calc(var(--spread) * 0.0615) / 1.08 var(--serif);
+  text-align: left;
+  letter-spacing: -0.043em;
 }
 .practice {
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.21em;
   align-items: center;
-  justify-content: center;
 }
 .address {
-  margin-top: 0.4em;
+  margin-top: 0.85em;
+  margin-left: calc(6 * var(--column-step));
+  font-size: 0.95em;
 }
 /* Leave the accents and the italic terminal clear of the mask. */
 .statement [data-light]:not([data-cut]) {
   display: inline-block;
   padding: 0.26em 0.15em;
   margin: -0.26em -0.15em;
+}
+.statement .practice [data-light]:first-child {
+  margin-left: calc(var(--column-step) - 0.15em);
 }
 /* Each phrase brightens from left to right with a feathered leading edge. */
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -168,9 +172,9 @@
 /* Photographs take the height of the capitals. */
 .cut {
   display: inline-block;
-  width: 3.42em;
-  height: 0.86em;
-  margin-inline: 0.07em;
+  width: 2.55em;
+  height: 0.8em;
+  margin-left: 0.06em;
   overflow: clip;
   vertical-align: -0.095em;
 }
@@ -188,8 +192,8 @@
   object-position: 50% 21%;
 }
 
-/* Crystelle and the studio share a grid. The name and heading begin one
-   column before their paragraphs. */
+/* The left margin holds the people. The copy starts at the same seam
+   as the last line of the opening, six columns across. */
 .paper {
   width: var(--spread);
   margin-inline: auto;
@@ -201,60 +205,76 @@
   column-gap: var(--photo-gap);
 }
 .founder {
-  grid-area: 1 / 6 / 2 / -1;
+  grid-area: 1 / 1 / 2 / 5;
   align-self: start;
   margin-top: calc(-1 * var(--overlap));
 }
-.founder img {
+.founder img,
+.team img {
   width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.09);
 }
-.identity {
-  grid-area: 1 / 1 / 2 / 6;
-  padding-top: calc(0.6 * var(--column-step));
+.founder img {
+  object-position: 8% 50%;
 }
-.paper h3 {
-  font: 200 min(4.6vw, 98px) / 1.12 var(--serif);
-  letter-spacing: -0.04em;
+.identity,
+.team {
+  grid-area: 2 / 1 / 3 / 5;
+  font: 400 clamp(14px, 1vw, 22px) / 1.35 var(--sans);
 }
-.identity h3 + p {
+.identity,
+.team figcaption {
   margin-top: var(--hold);
+}
+.identity h3 {
+  font: 500 1em / 1.35 var(--display);
+}
+.identity p,
+.team figcaption {
   text-wrap: balance;
 }
-.story,
-.practiceCopy {
-  font: 500 clamp(18px, 1.48vw, 32px) / 1.46 var(--display);
-  text-wrap: pretty;
-}
 .story {
-  margin: calc(0.42 * var(--column-step)) var(--photo-gap) 0 var(--column-step);
+  grid-column: 7 / -1;
+  font: 300 max(25px, var(--spread) * 0.0275) / 1.16 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.profile .story {
+  grid-row: 1;
+  align-self: end;
 }
 
-/* Set the two lines in the space above the landscape and beside the artwork.
-   Scale the whole composition together so both photographs fit before the
-   blue hold begins at the bottom of the stage. */
+/* The edges of the words set the widths of the two prints. Shrink the
+   composition as a unit on shallow screens to keep the eye in view. */
 .echo {
-  display: grid;
-  max-width: 172svh;
-  margin: var(--leap) auto 0;
+  --studio-print: 40.7%;
+  --gallery-print: 28%;
+  max-width: 154svh;
+  margin: var(--leap) auto;
   container-type: inline-size;
 }
-.gaze,
-.pairs {
-  grid-area: 1 / 1;
-}
 .gaze {
-  align-self: start;
-  padding: 2.7% 0 0 25.5%;
-  font: 200 10cqw / 1.02 var(--serif);
+  display: grid;
+  grid-template-columns: var(--studio-print) 1fr var(--gallery-print);
+  align-items: center;
+  margin-bottom: 6cqw;
+  font: 300 10.35cqw / 1 var(--serif);
   letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.gaze svg {
+  justify-self: center;
+  width: 1.55em;
+  translate: 0 -0.1em;
 }
 .gaze em {
-  display: block;
-  margin-left: 1.87em;
+  justify-self: end;
 }
 .pairs {
   position: relative;
-  aspect-ratio: 2.2;
+  aspect-ratio: 2.96;
 }
 .pair {
   position: absolute;
@@ -265,58 +285,48 @@
 .pair + .pair {
   visibility: hidden;
 }
-/* The incoming images travel beyond their edges during the wipe. */
 .frame {
+  width: var(--studio-print);
   overflow: clip;
 }
-.frame:first-child {
-  align-self: end;
-  width: 41%;
-  height: 65%;
-}
 .frame:last-child {
-  width: 24%;
-  height: 76%;
+  width: var(--gallery-print);
+}
+.frame [data-wipe] {
+  height: 100%;
+  overflow: clip;
+}
+/* Isolate the red sculpture from its neighbour inside the moving crop. */
+.bulldog {
+  transform-origin: 67% 81%;
+  scale: 1.33;
 }
 
-/* Keep the team and career story above the sticky badge until the zoom. */
+/* Keep both rows above the sticky badge until the zoom. */
 .practiceCopy {
   position: relative;
   z-index: 2;
-  row-gap: 1.1em;
-  margin-top: var(--step);
+  row-gap: calc(var(--spread) * 0.09);
+  padding-bottom: var(--step);
 }
 .practiceCopy h3 {
-  grid-column: 6 / -1;
-}
-.practiceCopy p {
-  grid-column: 7 / 12;
-}
-.team {
-  display: grid;
-  grid-area: 2 / 2 / 5 / 6;
-  gap: var(--hold);
-  place-self: center;
-  font: 300 clamp(16px, 1.25vw, 24px) / 1.26 var(--serif);
-  text-align: center;
-  letter-spacing: -0.02em;
+  grid-column: 1 / 5;
+  font: 300 clamp(18px, 1.6vw, 36px) / 1.16 var(--serif);
+  letter-spacing: -0.025em;
 }
 .team div {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--photo-gap);
 }
-.team img {
-  width: min(15vw, 300px);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  box-shadow: 0 3px 6px #0001;
-  rotate: -6deg;
+.detail {
+  grid-column: 7 / 12;
+  max-width: 24em;
+  font: 400 clamp(17px, 1.22vw, 28px) / 1.45 var(--sans);
+  text-wrap: pretty;
 }
-.team img + img {
-  width: min(11vw, 220px);
-  margin: 1.6em 0 0 -0.7em;
-  border: 0.15em solid var(--sheet);
-  rotate: 7deg;
+.detail p + p {
+  margin-top: 1.25em;
 }
 /* Keep the badge with the last lines about Crystelle’s career. */
 .dive {
@@ -430,103 +440,86 @@
   background: var(--studio);
 }
 
-@media (min-width: 761px) and (max-width: 1120px) {
+@media (min-width: 761px) and (max-width: 1040px) {
   .introduction {
-    --picture: calc(6 * var(--column-step) - var(--photo-gap));
+    --picture: calc(5 * var(--column-step) - var(--photo-gap));
   }
-  .founder {
-    grid-column: 7 / -1;
+  .founder,
+  .identity,
+  .team {
+    grid-column-end: 6;
   }
-  .identity {
-    grid-column-end: 7;
-    padding-top: var(--step);
-  }
-  .story {
-    margin-left: 0;
-  }
-  .practiceCopy p {
+  .detail {
     grid-column-end: -1;
   }
 }
 @media (max-width: 760px) {
   .introduction {
-    --picture: var(--spread);
-    --overlap: calc(var(--picture) * 0.32);
-  }
-  .profile,
-  .practiceCopy {
-    display: flow-root;
-  }
-  .identity {
-    padding-top: var(--step);
-  }
-  .paper h3 {
-    font-size: 10vw;
-  }
-  .identity h3 + p {
-    margin-top: 10px;
-  }
-  .story,
-  .practiceCopy {
-    font: 400 17px / 1.53 var(--sans);
-  }
-  .story,
-  .practiceCopy p {
-    margin: 1em 0 0 var(--column-step);
-  }
-  .echo {
-    max-width: 98svh;
-    margin-top: 3em;
-  }
-  .gaze {
-    padding: 0;
-    font-size: 14.5cqw;
-  }
-  .gaze em {
-    margin-left: 1.1em;
-  }
-  .pairs {
-    aspect-ratio: 1.25;
-  }
-  .frame:first-child {
-    width: 59%;
-    height: 56%;
-  }
-  .frame:last-child {
-    width: 36%;
-    height: 65%;
-  }
-  .practiceCopy {
-    margin-top: 2.75em;
-  }
-  .team {
-    grid-template-columns: auto auto;
-    gap: 7vw;
-    align-items: center;
-    justify-content: center;
-    margin-block: 36px;
-    font-size: clamp(14px, 4vw, 20px);
-    text-align: left;
-  }
-  .team figcaption {
-    padding-top: 1.6em;
-  }
-  .team img {
-    width: min(27vw, 160px);
-  }
-  .team img + img {
-    width: min(21vw, 124px);
+    --picture: calc(9 * var(--column-step) - var(--photo-gap));
   }
   .statement {
-    font-size: 8.6vw;
+    font-size: 8.4vw;
     line-height: 1.24;
+    letter-spacing: -0.035em;
   }
-  /* On small screens the studio photograph fits beside Le studio. */
+  .statement .practice [data-light]:first-child {
+    margin-left: -0.15em;
+  }
+  .address {
+    justify-self: end;
+    margin-left: 0;
+  }
   .practice > :first-child,
   .practice .cut {
     order: -1;
   }
   .cut {
     width: 2.9em;
+  }
+  .founder {
+    grid-column-end: 10;
+  }
+  .identity {
+    grid-column-end: -1;
+  }
+  .identity,
+  .team {
+    font-size: 13px;
+  }
+  .profile .story,
+  .practiceCopy .story {
+    grid-row: auto;
+    grid-column: 2 / -1;
+    font-size: clamp(22px, 6.1vw, 36px);
+    line-height: 1.22;
+    letter-spacing: -0.018em;
+    text-wrap: pretty;
+  }
+  .profile .story {
+    margin-top: 2em;
+  }
+  .echo {
+    --studio-print: 56%;
+    --gallery-print: 40%;
+  }
+  .gaze {
+    grid-template-columns: 41% 1fr 28%;
+    margin-bottom: 9cqw;
+  }
+  .pairs {
+    aspect-ratio: 2;
+  }
+  .practiceCopy {
+    row-gap: 42px;
+  }
+  .practiceCopy h3 {
+    grid-column: 1 / -1;
+    font-size: clamp(18px, 4.6vw, 24px);
+  }
+  .team {
+    grid-area: auto / 1 / auto / 10;
+  }
+  .detail {
+    grid-column: 2 / -1;
   }
 }
