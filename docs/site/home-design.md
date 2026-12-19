@@ -46,12 +46,18 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   document the current selection. The [image tiers](https://github.com/martinmoradi/jukkai/issues/157)
   remain provisional. Reduced motion keeps the opening still, blue pair, full
   introduction and badge, with manual carousel controls and no pause.
-- The carousel leads to Réalisations. The invitation observes how guests
-  gravitate to the kitchen. It leaves the reason open for the first conversation.
-  Four views of SECIB’s reception accompany the process.
+- The carousel leads to Réalisations. In the new study, « Et chez vous ? »
+  invites visitors to talk through a possible change before deciding.
+  On wide screens with motion enabled, the light page rises over the invitation.
+- « Pourquoi faire appel à une architecte d’intérieur ? » explores three
+  illustrative situations. Could a different plan make room for a bedroom?
+  Who joins the floors when a wall comes down? How can visitors talk privately
+  in a bright reception area?
+- Four views of SECIB’s reception accompany the process. The first conversation
+  starts with everyday habits, like moving a chair to read in the sun.
   The [Belle Époque kitchen](../reference/studioterrasson/particulier--belle-epoque/content.md)
   returns from another angle (19). Moving the sink is a hypothetical choice.
 - Two Google reviews replace the Houzz selection in the preview. E. M.
   describes staying involved in decisions and P. M. recalls returning for a
-  second project. The first-call invitation follows, then practical questions.
+  second project. The call invitation returns, followed by practical questions.
   [Source checks and Martin’s review](home.md#open-gaps) are tracked on Home.

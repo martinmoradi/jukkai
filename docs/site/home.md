@@ -33,12 +33,17 @@ ce qui me concerne ? »
 
 - Follow the [name transition](../strategy/foundation.md#4-brand-and-name-architecture), [career and studio claims](../strategy/foundation.md#2-public-claims-canon) and [visible H1 guidance](../strategy/foundation.md#5-center-of-gravity-the-two-layers-and-the-open-ia-seam).
 - Pair art and interiors by colour without implying a [shared project history](../strategy/foundation.md#10-proof-bank).
+- The [first call](contact.md#constraints) helps Crystelle understand the enquiry.
+  The free project meeting follows qualification. The invitation makes no
+  pricing promise for the call.
 
 ## Open gaps
 
 - Martin is testing the [Architecture](architecture/index.md) explanation on Home,
   a separate projects index and no second Galerie section. He reviews this split,
   the French, photographs, credits and [design direction](home-design.md) on the preview.
+- The new [study](home-design.md#preview-choices-and-sources) tries a first-call
+  invitation after the carousel, then three examples of when an interior architect can help.
 - Martin reviews the two Google excerpts. Their wording was checked against
   the reviews he supplied. Live verification on Google remains open.
   The [Jukkai listing on Google Maps](https://www.google.com/maps/place//data=!4m4!3m3!1s0x480f27338aabc8af:0x84ba7ff07c868be!9m1!1b1)
