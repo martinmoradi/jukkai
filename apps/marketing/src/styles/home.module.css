@@ -1,6 +1,6 @@
 .invitation h3 {
   font-family: var(--serif);
-  font-size: clamp(42px, 7.8vw, 160px);
+  font-size: clamp(42px, min(7.8vw, 13svh), 160px);
   font-weight: 200;
   line-height: 1.12;
   letter-spacing: -0.035em;
@@ -101,5 +101,7 @@
   text-wrap: balance;
 }
 .studio:has([data-projects][data-scroll]) .invitation {
+  /* At the circle's first stop, leave room for the link below the sticky header. */
   min-height: 76svh;
+  padding-top: min(9.5vw, 10svh, 225px);
 }
