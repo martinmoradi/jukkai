@@ -5,12 +5,24 @@ import Lenis from 'lenis';
 import { animateIntroduction } from './home-introduction';
 
 function smoothHomeScroll(gsap: typeof Gsap) {
+  let heldAt: number | undefined;
   const lenis = new Lenis({
     // Let a wheel gesture cover 90% of its distance in about half a second.
     lerp: 0.075,
     stopInertiaOnNavigate: true,
-    virtualScroll: () =>
-      !document.documentElement.hasAttribute('data-page-transition'),
+    virtualScroll: ({ event, deltaY }) => {
+      if (document.documentElement.hasAttribute('data-page-transition'))
+        return false;
+      if (heldAt !== undefined && event.type === 'wheel' && !event.ctrlKey) {
+        // Release immediately on reversal or navigation away from the invitation.
+        if (deltaY < 0 || Math.abs(scrollY - heldAt) > 1) heldAt = undefined;
+        else if (deltaY > 0) {
+          event.preventDefault();
+          return false;
+        }
+      }
+      return true;
+    },
   });
   // A slow film frame before the gesture shouldn't consume the start of the scroll.
   let time = 0;
@@ -47,11 +59,22 @@ function smoothHomeScroll(gsap: typeof Gsap) {
   const reset = () => lenis.reset();
   cue.addEventListener('click', descend);
   window.addEventListener('popstate', reset);
-  return () => {
-    window.removeEventListener('popstate', reset);
-    cue.removeEventListener('click', descend);
-    gsap.ticker.remove(tick);
-    lenis.destroy();
+  return {
+    hold(top: number) {
+      // Stop the wheel glide without interrupting keyboard or anchor navigation.
+      if (lenis.isScrolling !== 'smooth' || lenis.direction !== 1) return;
+      heldAt = Math.ceil(top);
+      lenis.scrollTo(heldAt, { immediate: true });
+    },
+    release() {
+      heldAt = undefined;
+    },
+    destroy() {
+      window.removeEventListener('popstate', reset);
+      cue.removeEventListener('click', descend);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    },
   };
 }
 
@@ -62,6 +85,7 @@ export function animateHome(gsap: typeof Gsap) {
   const wide =
     '((min-width: 1024px) and (min-height: 600px) and (not (any-pointer: coarse)))';
   const frames = document.querySelectorAll('[data-art-frame]');
+  let scroll: ReturnType<typeof smoothHomeScroll> | undefined;
   const motion = '(prefers-reduced-motion: no-preference)';
   // First, because its held stage changes the height of the page below.
   media.add(
@@ -87,16 +111,40 @@ export function animateHome(gsap: typeof Gsap) {
       .to('[data-title-studio]', { xPercent: -14 }, 0)
       .to('[data-title-galerie]', { xPercent: 14 }, 0);
     const stroke = document.querySelector<SVGPathElement>('[data-stroke]')!;
+    const invitation =
+      document.querySelector<HTMLElement>('[data-invitation]')!;
+    const heading = invitation.querySelector('h3')!;
+    const studio = document.getElementById('architecture')!;
     const length = stroke.getTotalLength();
     gsap.fromTo(
       stroke,
       { strokeDasharray: length, strokeDashoffset: length },
       {
         strokeDashoffset: 0,
+        delay: matchMedia(wide).matches ? 0 : 0.16,
         duration: 0.9,
-        delay: 0.16,
         ease: 'power2.inOut',
-        scrollTrigger: { trigger: stroke, start: 'top 88%', once: true },
+        onComplete: () => scroll?.release(),
+        scrollTrigger: {
+          trigger: stroke,
+          start: () => {
+            if (!scroll) return 'top 88%';
+            // Keep the circle in view and the Galerie just below the fold.
+            const centre =
+              invitation.getBoundingClientRect().top +
+              heading.offsetTop +
+              heading.offsetHeight / 2;
+            return (
+              scrollY +
+              Math.min(
+                centre - innerHeight * 0.4,
+                studio.getBoundingClientRect().bottom - innerHeight * 1.02,
+              )
+            );
+          },
+          once: true,
+          onEnter: ({ start }) => scroll?.hold(start),
+        },
       },
     );
     document
@@ -127,7 +175,7 @@ export function animateHome(gsap: typeof Gsap) {
     });
   });
   media.add(`${wide} and ${motion}`, () => {
-    const stopSmoothScroll = smoothHomeScroll(gsap);
+    scroll = smoothHomeScroll(gsap);
     track.dataset.scroll = '';
     const collage = track.querySelector<HTMLElement>('[data-collage]')!;
     const controls = track.querySelector<HTMLElement>('[data-controls]')!;
@@ -167,20 +215,6 @@ export function animateHome(gsap: typeof Gsap) {
     // A window resize can leave the triggers at the old carousel height.
     const sizes = new ResizeObserver(() => ScrollTrigger.refresh());
     sizes.observe(track);
-    // Keep the edge of the Galerie beside the pinned invitation on tall screens.
-    // The section anchor stays in its final position for fragment navigation.
-    const invitation = document.querySelector('[data-invitation]')!;
-    gsap.to(wall, {
-      '--released': 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: track,
-        start: () => `bottom ${getComputedStyle(invitation).top}`,
-        end: () =>
-          `+=${getComputedStyle(track.parentElement!, '::after').height}`,
-        scrub: true,
-      },
-    });
     const travel = () => Math.max(0, hanging.offsetWidth - walk.clientWidth);
     const measure = () => walk.style.setProperty('--travel', `${travel()}px`);
     measure();
@@ -214,7 +248,8 @@ export function animateHome(gsap: typeof Gsap) {
     });
     return () => {
       sizes.disconnect();
-      stopSmoothScroll();
+      scroll?.destroy();
+      scroll = undefined;
       walk.style.removeProperty('--travel');
       delete walk.dataset.scroll;
       stage.removeEventListener('pointermove', light);

@@ -208,7 +208,8 @@ gives way to paper behind the portrait, follow the charcoal strip and return to
 paper before the zero fills the screen. Revisit a menu when projects and professional spaces have destinations.
 
 On wide screens without touch input, the preview uses Lenis to ease wheel
-scrolling over a longer glide while preserving the distance of each gesture.
+scrolling over a longer glide. The first approach to « Et chez vous ? »
+is the one place that can stop a gesture early.
 GSAP follows that position directly through the collage and horizontal gallery.
 Small screens, touch devices and reduced motion keep native scrolling.
 When graphics are slow, the film holds its current shot during scrolling
@@ -225,11 +226,14 @@ the pendant lights in view on phones.
 past the collage after the badge and miss the circle around « vous ».
 On wide screens with the scroll animation, the trial keeps « Le studio »
 and the complete collage together for half a screen of scrolling before
-the first project expands. The invitation stays in place for another
-35% of a screen as the circle draws. Martin flagged the extra charcoal
-below the appointment note on tall screens. The Galerie now holds with
-the invitation so the gap under the note stays at its original size.
-The stroke starts 0.2 seconds earlier on all screens with motion enabled.
+the first project expands.
+
+Martin wants the invitation to pause only on the first downward pass,
+before the light background of the Galerie appears. The trial stops the
+wheel glide for the 0.9 seconds it takes to circle « vous ». The question
+sits 40% down the screen, or lower when a tall window would show the
+Galerie. Scrolling up releases the hold immediately. Subsequent passes
+scroll freely, with the circle drawn. The pause adds no page height.
 
 On wide screens the collage opens into one project. The sequence advances
 automatically while in view, with pause and manual navigation. Reduced motion
