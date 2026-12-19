@@ -1,0 +1,30 @@
+{
+  "source": "media/projects/manifest.csv on Storage, keyed by SHA-256 to protect client names",
+  "images": [
+    {
+      "file": "fauteuil.webp",
+      "sourceSha256": "ee55464c9dfe37da70ea23c476695abf89f600cfdee97ae2e8f9197a2bcc7adc",
+      "sha256": "a03dcc99c3a977fcc99bea5501ff638b1181443f9bff9e4caf584a980591140a",
+      "dimensions": "1400x1750",
+      "crop": "3720x4650 at lower right, 200px above the bottom edge."
+    },
+    {
+      "file": "courbe.webp",
+      "sourceSha256": "f99421ea0708d830e67c33c1ff2d6cc15d83b005cf99c5884dff879ad52a2635",
+      "sha256": "ba5cc42b11460e70ffd8da19fed8e2dc382306d88913f291a5df37d32d63f657",
+      "dimensions": "1400x2100"
+    },
+    {
+      "file": "matieres.webp",
+      "sourceSha256": "a2f74a24172fc452422ae1dae2fca4d52a0c3a103677793b9fcce95c980da78c",
+      "sha256": "b9850f1ad4cbc9ca25bd52e1d60935c7ee7d7224b512de46421fb00365666b6f",
+      "dimensions": "1400x2100"
+    },
+    {
+      "file": "claustra.webp",
+      "sourceSha256": "921998bf17640ba58a080e5a6fd24df4ef612fade5c94f13c7a7b2426397d06f",
+      "sha256": "e89778c7e70aa3fb1e4ac1de4d75bf6d54ee15d47e2b1023f0aef7c482e00709",
+      "dimensions": "1400x2100"
+    }
+  ]
+}
