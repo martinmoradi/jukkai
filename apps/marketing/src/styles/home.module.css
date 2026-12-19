@@ -88,6 +88,10 @@
   padding: clamp(68px, 7vw, 130px) var(--gutter) 0;
   text-align: center;
 }
+.studio,
+.walk {
+  --invitation-hold: 35svh;
+}
 .studio:has([data-projects][data-scroll]) {
   .invitation {
     position: sticky;
@@ -96,7 +100,7 @@
   /* Leave the whole invitation together while the circle finishes. */
   &::after {
     display: block;
-    height: 35svh;
+    height: var(--invitation-hold);
     content: '';
   }
 }
@@ -178,10 +182,13 @@
   height: calc(100svh - var(--header-height) + var(--travel));
 }
 .walk[data-scroll] .wall {
+  --released: 0;
   position: sticky;
   top: var(--header-height);
   height: calc(100svh - var(--header-height));
   overflow: clip;
+  background: var(--paper);
+  translate: 0 calc((var(--released) - 1) * var(--invitation-hold));
 }
 .walk[data-scroll] .hanging {
   display: flex;
