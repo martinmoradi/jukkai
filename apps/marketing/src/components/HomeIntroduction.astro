@@ -13,8 +13,7 @@ import rio from '#/assets/magazine/rio-chair.webp';
 import banquette from '#/assets/studio/banquette.webp';
 import styles from '#/styles/home-introduction.module.css';
 
-// Each half of the 4:3 portrait becomes a 2:3 photograph below it.
-// Keep the coloured detail in the crop, with the studio on the left.
+// The studio detail is a landscape, the artwork an upright crop.
 const pairs = [
   [
     { image: banquette, focus: '45% 50%' },
@@ -25,15 +24,21 @@ const pairs = [
     { image: reine, focus: '50% 30%' },
   ],
   [
-    { image: laque, focus: '30% 50%' },
-    { image: chiens, focus: '93% 60%' },
+    { image: laque, focus: '30% 91%' },
+    { image: chiens, focus: '100% 60%' },
   ],
 ];
 
-// A landscape filling an upright half needs enough pixels for its height.
-const sizesFor = ({ width, height }: ImageMetadata) => {
-  const scale = Math.max(0.5, (0.75 * width) / height);
-  return `(max-width: 980px) min(${Math.ceil(92 * scale)}vw, ${Math.ceil(88 * scale)}vh), min(${Math.ceil(62 * scale)}vw, ${Math.ceil(88 * scale)}vh)`;
+// Allow for the part of each source cropped away by object-fit: cover.
+const sizesFor = ({ width, height }: ImageMetadata, side: number) => {
+  const aspect = width / height;
+  const small = side
+    ? Math.max(0.36, 0.54 * aspect)
+    : Math.max(0.59, 0.45 * aspect);
+  const large = side
+    ? Math.max(0.24, 0.33 * aspect)
+    : Math.max(0.41, 0.3 * aspect);
+  return `(max-width: 760px) ${Math.ceil(92 * small)}vw, min(${Math.ceil(94 * large)}vw, ${Math.ceil(172 * large)}vh, ${Math.ceil(1960 * large)}px)`;
 };
 ---
 
@@ -86,99 +91,108 @@ const sizesFor = ({ width, height }: ImageMetadata) => {
   </div>
 
   <div class={styles.paper} data-header-tone='light'>
-    <div class={styles.founder} data-founder>
-      <figure data-portrait>
+    <div class={styles.profile}>
+      <div class={styles.founder} data-founder>
         <Image
+          data-portrait
           src={portrait}
           alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
           widths={[640, 960, 1200, 1440, 1920, 2400]}
-          sizes='(max-width: 980px) min(92vw, 88vh), min(62vw, 88vh)'
+          sizes='(max-width: 760px) 92vw, min(55vw, 1140px)'
           width={1440}
           loading='lazy'
         />
-        <figcaption class={styles.identity}>
-          <span class='section-label'>Crystelle Terrasson</span>
-          <span>Architecte d’intérieur et fondatrice de Jukkai</span>
+      </div>
+      <div class={styles.identity}>
+        <h3>
+          Crystelle <em>Terrasson</em>
+        </h3>
+        <p class='section-label'>
+          Architecte d’intérieur et fondatrice de Jukkai
+        </p>
+        <p class={styles.story}>
+          Crystelle repense les lieux où vous vivez et&nbsp;travaillez. Pour sa
+          Galerie à&nbsp;Châteaugiron, elle choisit des œuvres d’artistes d’ici
+          et d’ailleurs. Vous y verrez peut-être un tableau que vous aurez envie
+          de retrouver&nbsp;chaque&nbsp;matin.
+        </p>
+      </div>
+    </div>
+
+    <div class={styles.echo}>
+      <p class={styles.gaze}>
+        Un même <em>regard.</em>
+      </p>
+      <div
+        class={styles.pairs}
+        role='img'
+        aria-label='Les lieux que Crystelle dessine et les œuvres qu’elle choisit, associés par couleur.'
+        data-pairs>
+        {pairs.map((pair) => (
+          <div class={styles.pair} data-pair>
+            {pair.map(({ image, focus }, side) => (
+              <div class={styles.frame}>
+                <Image
+                  src={image}
+                  alt=''
+                  widths={[360, 540, 720, 1080, 1440, 1920]}
+                  sizes={sizesFor(image, side)}
+                  width={1080}
+                  style={{ objectPosition: focus }}
+                  loading='lazy'
+                />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class={styles.practiceCopy} data-practice>
+      <h3>
+        Au <em>studio</em>
+      </h3>
+      <p>
+        Crystelle et Laura&nbsp;Corbel sont architectes d’intérieur diplômées.
+        À&nbsp;Rennes et dans sa région, elles rénovent et aménagent des
+        maisons, des restaurants et des&nbsp;bureaux.
+      </p>
+      <figure class={styles.team}>
+        <div>
+          <Image
+            src={laura}
+            alt='Laura Corbel, souriante, dans la lumière du soleil.'
+            widths={[120, 180, 240, 360, 540]}
+            sizes='(max-width: 760px) min(27vw, 160px), min(15vw, 300px)'
+            width={360}
+            loading='lazy'
+          />
+          <Image
+            src={rio}
+            alt='Rio, le chien du studio, endormi dans un fauteuil noir.'
+            widths={[96, 144, 192, 288, 432]}
+            sizes='(max-width: 760px) min(21vw, 124px), min(11vw, 220px)'
+            width={288}
+            loading='lazy'
+          />
+        </div>
+        <figcaption>
+          Laura et Rio,
+          <br />
+          <em>chacun à son poste</em>
         </figcaption>
       </figure>
+      <p>
+        Du plan d’ensemble au meuble sur&nbsp;mesure, elles partent de vos
+        habitudes. Au restaurant, elles pensent à ceux qui s’attardent sur la
+        banquette autant qu’à ceux qui passent entre les tables,
+        un&nbsp;plateau&nbsp;à&nbsp;la&nbsp;main.
+      </p>
+      <p>
+        Membre qualifiée de l’UNAID, Crystelle a fondé son
+        studio&nbsp;en&nbsp;2012. Sa carrière a commencé bien&nbsp;avant.
+      </p>
     </div>
-
-    <p class={styles.story}>
-      Crystelle repense les lieux où vous vivez et&nbsp;travaillez. Pour sa
-      Galerie à&nbsp;Châteaugiron, elle choisit des œuvres d’artistes d’ici et
-      d’ailleurs. Vous y verrez peut-être un tableau que vous aurez envie de
-      retrouver&nbsp;chaque&nbsp;matin.
-    </p>
-    <p class={styles.gaze}>
-      Un même <em>regard.</em>
-    </p>
-  </div>
-
-  <div class={styles.echo} data-header-tone='dark'>
-    <div
-      class={styles.pairs}
-      role='img'
-      aria-label='Les lieux que Crystelle dessine et les œuvres qu’elle choisit, associés par couleur.'
-      data-pairs>
-      {pairs.map((pair) => (
-        <div class={styles.pair} data-pair>
-          {pair.map(({ image, focus }) => (
-            <Image
-              src={image}
-              alt=''
-              widths={[360, 540, 720, 1080, 1440, 1920]}
-              sizes={sizesFor(image)}
-              width={1080}
-              style={{ objectPosition: focus }}
-              loading='lazy'
-            />
-          ))}
-        </div>
-      ))}
-    </div>
-  </div>
-
-  <div class={styles.practiceCopy} data-header-tone='light' data-practice>
-    <p>
-      Crystelle et Laura&nbsp;Corbel sont architectes d’intérieur diplômées.
-      À&nbsp;Rennes et dans sa région, elles rénovent et aménagent des maisons,
-      des restaurants et des&nbsp;bureaux.
-    </p>
-    <figure class={styles.team}>
-      <div>
-        <Image
-          src={laura}
-          alt='Laura Corbel, souriante, dans la lumière du soleil.'
-          widths={[120, 180, 240, 360, 540]}
-          sizes='clamp(min(30vw, 130px), 11vw, 210px)'
-          width={360}
-          loading='lazy'
-        />
-        <Image
-          src={rio}
-          alt='Rio, le chien du studio, endormi dans un fauteuil noir.'
-          widths={[96, 144, 192, 288, 432]}
-          sizes='clamp(min(24vw, 104px), 8.6vw, 168px)'
-          width={288}
-          loading='lazy'
-        />
-      </div>
-      <figcaption>
-        Laura et Rio,
-        <br />
-        <em>chacun à son poste</em>
-      </figcaption>
-    </figure>
-    <p>
-      Du plan d’ensemble au meuble sur&nbsp;mesure, elles partent de vos
-      habitudes. Au restaurant, elles pensent à ceux qui s’attardent sur la
-      banquette autant qu’à ceux qui passent entre les tables,
-      un&nbsp;plateau&nbsp;à&nbsp;la&nbsp;main.
-    </p>
-    <p>
-      Membre qualifiée de l’UNAID, Crystelle a fondé son
-      studio&nbsp;en&nbsp;2012. Sa carrière a commencé bien&nbsp;avant.
-    </p>
   </div>
 </section>
 

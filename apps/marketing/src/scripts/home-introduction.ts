@@ -33,8 +33,7 @@ export function animateIntroduction(gsap: typeof Gsap) {
 
   lightSentence(gsap, root);
 
-  // Lift the portrait over charcoal, then settle it into its slot as the
-  // caption arrives. The gap to the paragraph stays fixed from there on.
+  // Lift the whole portrait over charcoal, settling as its bottom enters.
   const drift = 14;
   gsap.fromTo(
     root.querySelector('[data-portrait]'),
