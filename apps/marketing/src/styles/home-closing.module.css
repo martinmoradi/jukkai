@@ -2,10 +2,9 @@
 .voices,
 .contact,
 .questions {
-  --pause: clamp(72px, 9vw, 180px);
   --step: clamp(28px, 3.2vw, 58px);
   padding-inline: var(--gutter);
-  background: #f8f6f0;
+  background: var(--home-sheet);
 }
 .spread {
   display: grid;
@@ -24,7 +23,7 @@
   margin-top: 1em;
 }
 .budget {
-  padding-block: var(--pause);
+  padding-block: var(--home-section-gap);
   color: #fff7e6;
   scroll-margin-top: calc(-1 * var(--anchor-offset));
   background: var(--studio-ground);
@@ -82,7 +81,7 @@
   white-space: nowrap;
 }
 .voices {
-  padding-top: var(--pause);
+  padding-top: var(--home-section-gap);
 }
 .source {
   display: flex;
@@ -137,7 +136,7 @@
   display: grid;
   gap: var(--step);
   justify-items: center;
-  padding-block: var(--pause);
+  padding-block: var(--home-section-gap);
   text-align: center;
 }
 .contact h2 {
@@ -145,7 +144,7 @@
   text-wrap: balance;
 }
 .questions {
-  padding-bottom: var(--pause);
+  padding-bottom: var(--home-section-gap);
 }
 .questions h2 {
   grid-column: 1/6;
