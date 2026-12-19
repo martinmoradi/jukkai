@@ -304,7 +304,7 @@ describe('published site', () => {
       'Architecte d’intérieur et fondatrice de Jukkai',
     );
     const story = clean(identity.nextElementSibling!);
-    expect(story).toContain('Crystelle repense les lieux');
+    expect(story).toContain('Crystelle a l’œil');
     expect(story).toContain('sa Galerie à Châteaugiron');
     expect(story).toContain('retrouver chaque matin');
     expect(story).not.toContain('Laura');
@@ -331,6 +331,10 @@ describe('published site', () => {
       'des maisons, des restaurants et des bureaux',
     );
     expect(clean(practice)).toContain('Membre qualifiée de l’UNAID');
+    expect(clean(practice)).toContain(
+      'Chaque contrainte est un terrain de jeu',
+    );
+    expect(clean(practice)).toContain('un plateau à la main');
     // The founding year stays hers, and the last words lead to her career.
     const handoff = practice.querySelector('p:last-child')!;
     expect(clean(handoff)).toContain('Crystelle a fondé son studio en 2012.');
