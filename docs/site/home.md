@@ -42,8 +42,9 @@ ce qui me concerne ? »
 - Martin is testing the [Architecture](architecture/index.md) explanation on Home,
   a separate projects index and no second Galerie section. He reviews this split,
   the French, photographs, credits and [design direction](home-design.md) on the preview.
-- The new [study](home-design.md#preview-choices-and-sources) tries a first-call
-  invitation after the carousel, then three examples of when an interior architect can help.
+- The [study](home-design.md#preview-choices-and-sources) keeps the last project
+  in view during the first-call invitation where space allows. Three examples
+  of when an interior architect can help follow.
 - Martin reviews the two Google excerpts. Their wording was checked against
   the reviews he supplied. Live verification on Google remains open.
   The [Jukkai listing on Google Maps](https://www.google.com/maps/place//data=!4m4!3m3!1s0x480f27338aabc8af:0x84ba7ff07c868be!9m1!1b1)
