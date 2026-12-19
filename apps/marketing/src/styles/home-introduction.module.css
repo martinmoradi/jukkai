@@ -240,35 +240,43 @@
   align-self: end;
 }
 
-/* The edges of the words set the widths of the two prints. Shrink the
-   composition as a unit on shallow screens to keep the eye in view. */
+/* Read from top left to bottom right. The pictures occupy the other
+   two corners. Keep the whole composition in view during the blue hold. */
 .echo {
-  --studio-print: 40.7%;
-  --gallery-print: 28%;
+  --column-step: calc((100cqw + var(--photo-gap)) / 12);
+  display: grid;
   max-width: 154svh;
   margin: var(--leap) auto;
   container-type: inline-size;
 }
-.gaze {
-  display: grid;
-  grid-template-columns: var(--studio-print) 1fr var(--gallery-print);
-  align-items: center;
-  margin-bottom: 6cqw;
-  font: 300 10.35cqw / 1 var(--serif);
+.exchange,
+.pairs {
+  grid-area: 1 / 1;
+}
+.exchange {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 0.3cqw 0.65cqw;
+  font: 300 8.5cqw / 0.9 var(--serif);
   letter-spacing: -0.05em;
-  white-space: nowrap;
 }
-.gaze svg {
-  justify-self: center;
-  width: 1.55em;
-  translate: 0 -0.1em;
+.exchange em {
+  display: block;
 }
-.gaze em {
-  justify-self: end;
+.exchange span:first-child em {
+  margin-left: calc(4 * var(--column-step));
+}
+.exchange span:last-child {
+  margin-left: calc(6 * var(--column-step));
+}
+.exchange span:last-child em {
+  text-align: right;
 }
 .pairs {
   position: relative;
-  aspect-ratio: 2.96;
+  aspect-ratio: 1.97;
+  pointer-events: none;
 }
 .pair {
   position: absolute;
@@ -280,11 +288,15 @@
   visibility: hidden;
 }
 .frame {
-  width: var(--studio-print);
+  height: 58%;
   overflow: clip;
 }
+.frame:first-child {
+  align-self: end;
+  width: calc(5 * var(--column-step) - var(--photo-gap));
+}
 .frame:last-child {
-  width: var(--gallery-print);
+  width: calc(3 * var(--column-step) - var(--photo-gap));
 }
 .frame [data-wipe] {
   height: 100%;
@@ -482,17 +494,6 @@
   .profile .story {
     margin-top: 2em;
   }
-  .echo {
-    --studio-print: 56%;
-    --gallery-print: 40%;
-  }
-  .gaze {
-    grid-template-columns: 41% 1fr 28%;
-    margin-bottom: 9cqw;
-  }
-  .pairs {
-    aspect-ratio: 2;
-  }
   .practiceCopy {
     row-gap: 42px;
   }
@@ -505,5 +506,35 @@
   }
   .detail {
     grid-column: 2 / -1;
+  }
+}
+
+/* On a tall phone, bring the prints closer across the middle. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .echo {
+    max-width: 54svh;
+  }
+  .exchange {
+    font-size: 13.6cqw;
+    line-height: 0.95;
+  }
+  .exchange span:first-child em {
+    margin-left: calc(2 * var(--column-step));
+  }
+  .exchange span:last-child {
+    margin-left: calc(3 * var(--column-step));
+  }
+  .pairs {
+    aspect-ratio: 11 / 16;
+  }
+  .frame:first-child {
+    width: 53%;
+    height: 28%;
+    margin-bottom: 34cqw;
+  }
+  .frame:last-child {
+    width: 40%;
+    height: 34%;
+    margin-top: 32cqw;
   }
 }
