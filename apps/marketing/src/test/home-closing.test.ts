@@ -18,7 +18,10 @@ it('goes directly from the budget to the first call when no reviews are selected
     ),
   ).not.toBeNull();
   expect(
-    document.querySelector('#voices-title, blockquote, a[href*="houzz.fr"]'),
+    document.querySelector(
+      '[aria-labelledby="voices-title"], #voices-title, blockquote',
+    ),
   ).toBeNull();
+  expect(document.body.textContent).not.toContain('Avis publiés sur Google');
   page.window.close();
 });

@@ -27,7 +27,7 @@ ce qui me concerne ? »
 
 - [Old-site search visits](../research/seo-runs/001-010.md#8-studio-terrasson-gsc--what-already-attracts-search-visits) · [Backlinks](../research/seo-runs/021-030.md#21-backlinks--which-relationships-and-old-destinations-merit-preservation)
 - [Shared-brand example](../research/seo-runs/031-040.md#34-pigalle-matignon-homepage--how-are-selection-creators-and-advice-connected) · [Homepage entry example](../research/seo-runs/041-050.md#43-le-coup-de-crayon-inventory--what-sits-behind-homepage-search-entry)
-- [Visitor brief §1](../working-notes/website/visitor-content-brief.md#1-what-is-jukkai-and-is-this-the-crystelle-i-know) · [Crystelle’s interview](../research/discovery-transcript.md#bloc-1--le-studio-et-qui-elle-est) · [Studio Terrasson reviews on Houzz](https://www.houzz.fr/professionnels/architecte-d-interieur/studio-crystelle-terrasson-pfvwfr-pf~1385271770)
+- [Visitor brief §1](../working-notes/website/visitor-content-brief.md#1-what-is-jukkai-and-is-this-the-crystelle-i-know) · [Crystelle’s interview](../research/discovery-transcript.md#bloc-1--le-studio-et-qui-elle-est) · [Google review excerpts](../../apps/marketing/src/data/home-reviews.ts)
 
 ## Constraints
 
@@ -39,6 +39,10 @@ ce qui me concerne ? »
 - Martin is testing the [Architecture](architecture/index.md) explanation on Home,
   a separate projects index and no second Galerie section. He reviews this split,
   the French, photographs, credits and [design direction](home-design.md) on the preview.
-- Martin reviews the two Houzz excerpts. Google excerpts still need verified wording.
+- Martin reviews the two Google excerpts. Their wording was checked against
+  the reviews he supplied. Live verification on Google remains open.
+  The [Jukkai listing on Google Maps](https://www.google.com/maps/place//data=!4m4!3m3!1s0x480f27338aabc8af:0x84ba7ff07c868be!9m1!1b1)
+  still showed the former location on 19 December 2026. The preview credits
+  Google without a link until the location is verified.
 - [#146](https://github.com/martinmoradi/jukkai/issues/146) covers the real budget case.
   Martin deferred [call booking](contact.md).
