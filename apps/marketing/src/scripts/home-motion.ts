@@ -83,7 +83,7 @@ export function animateHome(gsap: typeof Gsap) {
   if (!track) return;
   const media = gsap.matchMedia();
   const motion = '(prefers-reduced-motion: no-preference)';
-  const scene = `(min-width: 800px) and (min-height: 600px) and ${motion}`;
+  const scene = `(min-width: 800px) and (min-height: 540px) and ${motion}`;
   let scroll: ReturnType<typeof smoothHomeScroll> | undefined;
   // First, because its held stage changes the height of the page below.
   media.add(

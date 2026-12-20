@@ -108,7 +108,7 @@
 }
 /* Keep the arch and invitation together while the paper rises over both. */
 .studio:has([data-projects][data-scroll]) {
-  --door-space: min(52svh, 60svh - 100px);
+  --door-space: clamp(48svh, 60svh - 100px, 52svh);
   margin-bottom: -100svh;
 
   .invitation {
@@ -135,5 +135,16 @@
   }
   .invitation p {
     font-size: clamp(18px, min(1.65vw, 2.7svh), 32px);
+  }
+
+  /* Leave room for the arch above both links in short laptop windows. */
+  @media (max-height: 680px) {
+    .invitation {
+      --question-size: min(7.8vw, 11svh);
+    }
+    .call {
+      gap: 2.5svh;
+      padding-block: 3svh 2svh;
+    }
   }
 }
