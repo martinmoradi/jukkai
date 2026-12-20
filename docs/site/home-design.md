@@ -50,8 +50,12 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   introduction and badge, with manual carousel controls and no pause.
 - The carousel leads to Réalisations. In the new study, « Et chez vous ? »
   invites visitors to talk through a possible change before deciding.
-  On wide screens with a fine pointer and motion enabled, the arch scales
-  with the available height. The light page rises over the whole scene.
+  With motion enabled and at least 800 × 540 CSS pixels available, the
+  collage opens and the light page rises over the pinned arch and invitation.
+  Short windows show more of the photo and tighten the spacing around both links.
+  The first downward wheel or trackpad pass pauses while the circle draws.
+  Touch scrolling stays native, with an earlier circle on touch-only devices.
+  Smaller windows keep the single-image carousel and invitation in page flow.
 - « Pourquoi faire appel à une architecte d’intérieur ? » explores three
   illustrative situations. Could a different plan make room for a bedroom?
   Who joins the floors when a wall comes down? How can visitors talk privately
