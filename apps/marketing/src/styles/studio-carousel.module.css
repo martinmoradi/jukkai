@@ -194,7 +194,7 @@
   width: var(--diameter);
   height: var(--diameter);
   font:
-    400 clamp(20px, 2.1vw, 38px)/1 voyage,
+    400 clamp(20px, min(2.1vw, 3.5svh), 38px)/1 voyage,
     Georgia,
     serif;
   border: 1px solid #fff7e647;
@@ -330,6 +330,7 @@
   --x: 30vw;
   --y: -30vh;
   grid-area: 3/8 / span 4 / span 2;
+  margin-top: max(0px, var(--header-height) - 10svh);
 }
 .collage button:nth-child(2) {
   --x: 30vw;
@@ -377,6 +378,14 @@
 .track[data-scroll] figure {
   transform-origin: center bottom;
   scale: calc(1 - var(--exit) / 2);
+}
+@media (max-height: 680px) {
+  .track[data-scroll] {
+    --gap: min(var(--photo-gap), 2.5svh);
+  }
+  .track[data-scroll] figure {
+    scale: calc(1 - var(--exit) * 0.62);
+  }
 }
 .track[data-scroll] .controls {
   right: calc(25% + var(--gap) / 4);
