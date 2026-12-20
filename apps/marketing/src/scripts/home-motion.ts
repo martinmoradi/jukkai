@@ -82,10 +82,9 @@ export function animateHome(gsap: typeof Gsap) {
   const track = document.querySelector<HTMLElement>('[data-projects]');
   if (!track) return;
   const media = gsap.matchMedia();
-  const wide =
-    '((min-width: 1024px) and (min-height: 600px) and (not (any-pointer: coarse)))';
-  let scroll: ReturnType<typeof smoothHomeScroll> | undefined;
   const motion = '(prefers-reduced-motion: no-preference)';
+  const scene = `(min-width: 800px) and (min-height: 600px) and ${motion}`;
+  let scroll: ReturnType<typeof smoothHomeScroll> | undefined;
   // First, because its held stage changes the height of the page below.
   media.add(
     {
@@ -117,14 +116,16 @@ export function animateHome(gsap: typeof Gsap) {
       { strokeDasharray: length, strokeDashoffset: length },
       {
         strokeDashoffset: 0,
-        delay: matchMedia(wide).matches ? 0 : 0.16,
+        delay: matchMedia(scene).matches ? 0 : 0.16,
         duration: 0.9,
         ease: 'power2.inOut',
         onComplete: () => scroll?.release(),
         scrollTrigger: {
           trigger: stroke,
           start: () => {
-            if (!scroll) return 'top 88%';
+            if (!track.hasAttribute('data-scroll')) return 'top 88%';
+            // Give the circle a head start during native touch momentum.
+            if (!scroll) return 'top 80%';
             // Stop just before the paper enters, even on a fractional pixel.
             return (
               scrollY + paper.getBoundingClientRect().top - innerHeight - 1
@@ -146,13 +147,22 @@ export function animateHome(gsap: typeof Gsap) {
       });
     });
   });
-  media.add(`${wide} and ${motion}`, () => {
+  // A touchscreen can coexist with a trackpad. Lenis leaves touch pans native.
+  const wheel = '((any-pointer: fine) or (not (any-pointer: coarse)))';
+  media.add(`${scene} and ${wheel}`, () => {
     scroll = smoothHomeScroll(gsap);
+    return () => {
+      scroll?.destroy();
+      scroll = undefined;
+    };
+  });
+  media.add(scene, () => {
     track.dataset.scroll = '';
     const collage = track.querySelector<HTMLElement>('[data-collage]')!;
     const controls = track.querySelector<HTMLElement>('[data-controls]')!;
     const stage = track.querySelector<HTMLElement>('[data-stage]')!;
     const light = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
       stage.style.setProperty('--light-x', `${event.clientX}px`);
       stage.style.setProperty(
         '--light-y',
@@ -166,9 +176,9 @@ export function animateHome(gsap: typeof Gsap) {
         scrollTrigger: {
           // The invitation stays in normal flow when the carousel sticks.
           trigger: '[data-invitation]',
-          start: 'top 400%',
-          end: 'top 55%',
-          // Lenis already eases the scroll position on wide screens.
+          // Match the CSS stage (100svh) even when tablet browser bars retract.
+          start: () => `top ${stage.offsetHeight * 4}px`,
+          end: () => `top ${stage.offsetHeight * 0.55}px`,
           scrub: true,
           onUpdate: ({ progress }) => {
             collage.inert = progress > 0.3;
@@ -185,8 +195,8 @@ export function animateHome(gsap: typeof Gsap) {
     sizes.observe(track);
     return () => {
       sizes.disconnect();
-      scroll?.destroy();
-      scroll = undefined;
+      stage.style.removeProperty('--light-x');
+      stage.style.removeProperty('--light-y');
       stage.removeEventListener('pointermove', light);
       collage.inert = false;
       controls.inert = false;
