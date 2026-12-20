@@ -1,0 +1,216 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+import chiens from '#/assets/film/chiens.webp';
+import laque from '#/assets/film/laque-rouge.webp';
+import regard from '#/assets/film/portrait-bleu.webp';
+import reine from '#/assets/film/reine-doree.webp';
+import suspensions from '#/assets/film/suspensions-laiton.webp';
+import laura from '#/assets/laura-soleil.webp';
+import portrait from '#/assets/magazine/crystelle-galerie.webp';
+import rio from '#/assets/magazine/rio-chair.webp';
+import banquette from '#/assets/studio/banquette.webp';
+import styles from '#/styles/home-introduction.module.css';
+
+const pairs = [
+  [
+    { image: banquette, focus: '45% 50%' },
+    { image: regard, focus: '50% 30%' },
+  ],
+  [
+    { image: suspensions, focus: '50% 22%' },
+    { image: reine, focus: '50% 30%' },
+  ],
+  [
+    { image: laque, focus: '30% 96%' },
+    { image: chiens, focus: '100% 60%' },
+  ],
+];
+
+// Allow for the part of each source cropped away by object-fit: cover.
+const sizesFor = (image: ImageMetadata, side: number) => {
+  const aspect = image.width / image.height;
+  const zoom = image === chiens ? 1.33 : 1;
+  const small =
+    Math.max(side ? 0.4 : 0.53, (side ? 0.5 : 0.41) * aspect) * zoom;
+  const large = Math.max(side ? 0.25 : 0.41, 0.3 * aspect) * zoom;
+  return `(max-width: 760px) and (orientation: portrait) min(${Math.ceil(92 * small)}vw, ${Math.ceil(54 * small)}vh), min(${Math.ceil(94 * large)}vw, ${Math.ceil(154 * large)}vh, ${Math.ceil(2310 * large)}px)`;
+};
+---
+
+<section
+  class={styles.introduction}
+  id='about'
+  aria-labelledby='introduction-title'
+  tabindex='-1'
+  data-introduction>
+  <div class={styles.opening} data-header-tone='dark' data-opening>
+    <p class:list={['section-label', styles.transition]} data-transition>
+      <span>Studio Terrasson</span> <span>devient Jukkai</span>
+    </p>
+    <h2 class={styles.statement} id='introduction-title'>
+      <span class={styles.practice}>
+        <span data-light>Le studio</span>{' '}
+        <span data-light>d’architecture intérieure</span>{' '}
+        <span class={styles.cut} data-light data-cut='studio'>
+          <Image
+            src={banquette}
+            alt=''
+            widths={[160, 240, 360, 480, 720, 960, 1200]}
+            sizes='(max-width: 760px) 41vw, min(29vw, 580px)'
+            width={720}
+            loading='lazy'
+          />
+        </span>{' '}
+        <span data-light>de Crystelle&nbsp;Terrasson</span>
+      </span>{' '}
+      <span>
+        <span data-light>et la galerie d’art</span>{' '}
+        <span class={styles.cut} data-light data-cut='gallery'>
+          <Image
+            src={regard}
+            alt=''
+            widths={[160, 240, 360, 480, 720, 960]}
+            sizes='(max-width: 760px) 27vw, min(19vw, 380px)'
+            width={480}
+            loading='lazy'
+          />
+        </span>
+      </span>{' '}
+      <span data-light>
+        dont elle a toujours <em>rêvé</em>.
+      </span>{' '}
+      <span class={styles.address}>
+        <span data-light>À la même&nbsp;adresse.</span>
+      </span>
+    </h2>
+  </div>
+
+  <div class={styles.paper} data-header-tone='light'>
+    <div class={styles.profile}>
+      <div class={styles.founder} data-founder>
+        <Image
+          data-portrait
+          src={portrait}
+          alt='Crystelle Terrasson, assise parmi les toiles et les sculptures de la Galerie.'
+          widths={[640, 960, 1200, 1440, 1920, 2400]}
+          sizes='(max-width: 760px) 120vw, min(50vw, 1260px)'
+          width={1440}
+          loading='lazy'
+        />
+      </div>
+      <div class={styles.identity}>
+        <h3>Crystelle Terrasson</h3>
+        <p>Architecte d’intérieur et fondatrice de Jukkai</p>
+      </div>
+      <p class={styles.story}>
+        Crystelle a l’œil pour les couleurs qui se répondent, du velours d’une
+        banquette aux yeux peints sur une toile. Poussez la porte de sa Galerie
+        à&nbsp;Châteaugiron. Vous en repartirez peut-être avec un tableau que
+        vous aurez envie de retrouver chaque&nbsp;matin.
+      </p>
+    </div>
+
+    <div class={styles.echo}>
+      <p class={styles.exchange}>
+        <span>
+          Une même <em data-pair-word>passion.</em>
+        </span>{' '}
+        <span>
+          Un même <em data-pair-word>regard.</em>
+        </span>
+      </p>
+      <div
+        class={styles.pairs}
+        role='img'
+        aria-label='Les lieux que Crystelle dessine et les œuvres qu’elle choisit, associés par couleur.'
+        data-pairs>
+        {pairs.map((pair) => (
+          <div class={styles.pair} data-pair>
+            {pair.map(({ image, focus }, side) => (
+              <div class={styles.frame}>
+                <div data-wipe>
+                  <Image
+                    src={image}
+                    class={image === chiens ? styles.bulldog : undefined}
+                    alt=''
+                    widths={[360, 540, 720, 1080, 1440, 1920]}
+                    sizes={sizesFor(image, side)}
+                    width={1080}
+                    style={{ objectPosition: focus }}
+                    loading='lazy'
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class={styles.practiceCopy} data-practice>
+      <h3>Au studio</h3>
+      <p class={styles.story}>
+        Crystelle et Laura&nbsp;Corbel sont architectes d’intérieur diplômées.
+        À&nbsp;Rennes et dans sa région, elles rénovent et aménagent des
+        maisons, des restaurants et des&nbsp;bureaux.
+      </p>
+      <figure class={styles.team}>
+        <div>
+          <Image
+            src={laura}
+            alt='Laura Corbel, souriante, dans la lumière du soleil.'
+            widths={[120, 180, 240, 360, 540]}
+            sizes='(max-width: 760px) 40vw, min(15vw, 362px)'
+            width={360}
+            loading='lazy'
+          />
+          <Image
+            src={rio}
+            alt='Rio, le chien du studio, endormi dans un fauteuil noir.'
+            widths={[96, 144, 192, 288, 432]}
+            sizes='(max-width: 760px) 40vw, min(15vw, 362px)'
+            width={288}
+            loading='lazy'
+          />
+        </div>
+        <figcaption>Laura et Rio, chacun à son poste</figcaption>
+      </figure>
+      <div class={styles.detail}>
+        <p>
+          «&nbsp;Chaque contrainte est un terrain de jeu&nbsp;», dit Crystelle.
+          Une banquette de restaurant, ça se dessine aussi pour ceux qui ne s’y
+          assiéront jamais. Ceux qui passent entre les tables,
+          un&nbsp;plateau&nbsp;à&nbsp;la&nbsp;main.
+        </p>
+        <p>
+          Membre qualifiée de l’UNAID, Crystelle a fondé son
+          studio&nbsp;en&nbsp;2012. Sa carrière a commencé bien&nbsp;avant.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class={styles.dive} data-header-tone='light' data-dive>
+  <div class={styles.stage} data-stage>
+    <p class={styles.career} data-badge>
+      <span class={styles.accessible}>
+        Crystelle Terrasson, plus de 30 ans de métier
+      </span>
+      <svg class={styles.ring} aria-hidden='true' focusable='false'>
+        <circle cx='50%' cy='50%' r='50%' pathLength='1' data-ring></circle>
+      </svg>
+      <span class={styles.count} aria-hidden='true' data-count>
+        3<span data-zero>0</span>
+        <span class={styles.plus}>+</span>
+        <i class={styles.baseline} data-baseline></i>
+      </span>{' '}
+      <span class={styles.unit} aria-hidden='true'>
+        ans de métier
+      </span>
+    </p>
+    <span class={styles.ink} aria-hidden='true' data-ink></span>
+  </div>
+</div>

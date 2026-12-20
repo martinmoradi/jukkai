@@ -1,0 +1,413 @@
+.track {
+  --open: 1;
+  --exit: 0;
+  --travel-down: 1;
+  --gap: var(--photo-gap);
+  --slide-ease: cubic-bezier(0.35, 0.35, 0, 1);
+}
+.stage {
+  position: relative;
+  margin-inline: var(--gap);
+  overflow: clip;
+}
+.stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.track:not([data-ready]) .arch {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 48px 24px;
+  padding: var(--gutter);
+}
+.track:not([data-ready]) figure img {
+  height: auto;
+  margin-bottom: 20px;
+  border-radius: var(--photo-radius);
+}
+.collage,
+.controls,
+.track[data-ready] figure figcaption {
+  display: none;
+}
+.track[data-ready] .stage {
+  height: clamp(470px, 75svh, 960px);
+}
+.track[data-ready] :is(.window, .arch, figure),
+.arch::after {
+  position: absolute;
+  inset: 0;
+}
+.window {
+  overflow: hidden;
+  border-radius: var(--photo-radius);
+  isolation: isolate;
+}
+.track[data-ready] figure {
+  visibility: hidden;
+}
+.track[data-ready] figure[data-leaving] {
+  visibility: visible;
+}
+.track[data-ready] figure[data-active] {
+  z-index: 1;
+  visibility: visible;
+}
+.track[data-ready] .arch::after {
+  z-index: 2;
+  content: '';
+  background: linear-gradient(transparent 35%, #110905aa 90%);
+}
+/* The studio title sits on the photo only in the single-image layout. */
+.track[data-ready]:not([data-scroll]) .arch::after {
+  background:
+    linear-gradient(#110905a6 0 140px, transparent 62%),
+    linear-gradient(transparent 35%, #110905aa 90%);
+}
+.track[data-ready] .controls {
+  --diameter: clamp(54px, min(6.875vw, 11svh), 104px);
+  position: absolute;
+  right: var(--gap);
+  bottom: var(--gap);
+  left: var(--gap);
+  display: block;
+}
+.titles {
+  display: grid;
+  margin: 0 var(--gap) 10px;
+  font:
+    400 clamp(26px, 2.7vw, 52px)/1.08 voyage,
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 12px #16080280;
+}
+.titles [data-title] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.titles [data-lettering] {
+  display: none;
+  grid-area: 1/1;
+}
+.titles [data-active] {
+  display: block;
+}
+.titles [data-lettering] span {
+  display: inline-block;
+  white-space: pre;
+}
+.navigation {
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr;
+  gap: var(--gap);
+  align-items: center;
+  padding-top: calc(var(--gap) / 2);
+  border-top: 1px solid #fff7e65e;
+}
+.navigation button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ground);
+  border: 0;
+  border-radius: 50%;
+  isolation: isolate;
+}
+.navigation [hidden] {
+  display: none;
+}
+.play {
+  justify-self: start;
+  width: 44px;
+  height: 44px;
+  margin-left: calc(var(--gap) / 2);
+}
+.play svg {
+  width: 17px;
+}
+.play[data-paused] path:first-child,
+.play:not([data-paused]) path:last-child {
+  display: none;
+}
+.arrow {
+  width: var(--diameter);
+  height: var(--diameter);
+}
+.arrow[data-prev] {
+  grid-column: 2;
+  rotate: 180deg;
+}
+.arrow svg {
+  grid-area: 1/1;
+  width: 55%;
+  transform-origin: 50% 360%;
+  transition: rotate 900ms var(--slide-ease);
+}
+.arrow::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: #fff7e6;
+  border-radius: 50%;
+  transform-origin: bottom;
+  scale: 1 0;
+  transition: scale 850ms var(--slide-ease);
+}
+.arrow svg:nth-child(2) {
+  color: var(--ground);
+  rotate: -90deg;
+}
+.arrow .timer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform-origin: center;
+  rotate: -90deg;
+}
+.play:hover {
+  background: #51271e;
+}
+.arrow:is(:hover, :focus-visible)::before {
+  scale: 1;
+}
+.arrow:is(:hover, :focus-visible) svg:first-child {
+  rotate: 90deg;
+}
+.arrow:is(:hover, :focus-visible) svg:nth-child(2) {
+  rotate: 0deg;
+}
+.count {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: var(--diameter);
+  height: var(--diameter);
+  font:
+    400 clamp(20px, min(2.1vw, 3.5svh), 38px)/1 voyage,
+    Georgia,
+    serif;
+  border: 1px solid #fff7e647;
+  border-radius: 50%;
+}
+.count::before {
+  position: absolute;
+  inset: -10%;
+  content: '';
+  border: 1px solid #fff7e629;
+  border-radius: 50%;
+}
+@media (max-width: 760px) {
+  .track[data-ready] .stage {
+    height: clamp(460px, 130vw, 680px);
+  }
+  .track[data-ready] .controls {
+    right: 0;
+    bottom: 24px;
+    left: 0;
+  }
+  .navigation {
+    gap: 8px;
+    padding: 14px 12px 0;
+  }
+  .play {
+    margin: 0;
+  }
+  .titles {
+    font-size: clamp(23px, 7vw, 38px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track[data-ready] figure[data-active] {
+    animation: unfold 900ms var(--slide-ease);
+  }
+  .track[data-direction='back'] figure[data-active] {
+    animation-name: unfold-back;
+  }
+  .track[data-ready] figure img {
+    transform: scale(1.38, 1.15);
+    transform-origin: right center;
+    transition: transform 1.5s var(--slide-ease);
+  }
+  .track[data-ready] figure[data-active] img {
+    transform: scale(1);
+  }
+  .titles [data-leaving] {
+    display: block;
+  }
+  .titles [data-active] span,
+  .titles [data-leaving] span {
+    animation: letter-in 900ms var(--slide-ease) calc(var(--i) * 40ms) both;
+  }
+  .titles [data-leaving] span {
+    animation-name: letter-out;
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes unfold-back {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translate(calc(0.08em * var(--i)), 0.5em) scale(1.45);
+  }
+}
+@keyframes letter-out {
+  to {
+    opacity: 0;
+    transform: translate(calc(-0.08em * var(--i)), -0.5em) scale(1.45);
+  }
+}
+
+/* The window and the six surrounding photographs share a 12 × 20 grid. */
+.track[data-scroll] {
+  --open: 0;
+  --travel-down: 0;
+  --track-height: calc(var(--arrival) + 400svh);
+  /* The stage scrolls up until the bottom of the track meets the invitation. */
+  position: sticky;
+  top: calc(var(--door-space) - var(--track-height));
+  height: var(--track-height);
+}
+.track[data-scroll] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  margin-inline: calc(2 * var(--gap));
+}
+.track[data-scroll] .collage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(20, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.collage button {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: none;
+  border-radius: var(--photo-radius);
+  transform: translate(
+    calc(var(--open) * var(--x)),
+    calc(var(--open) * var(--y))
+  );
+}
+.collage img {
+  transition: scale 1s var(--ease);
+}
+.collage button:is(:hover, :focus-visible) img {
+  scale: 1.08;
+}
+.collage button:focus-visible {
+  outline-offset: -4px;
+}
+.collage button:nth-child(1) {
+  --x: 30vw;
+  --y: -30vh;
+  grid-area: 3/8 / span 4 / span 2;
+  margin-top: max(0px, var(--header-height) - 10svh);
+}
+.collage button:nth-child(2) {
+  --x: 30vw;
+  --y: -10vh;
+  grid-area: 5/10 / span 6 / span 3;
+}
+.collage button:nth-child(3) {
+  --x: 35vw;
+  --y: 10vh;
+  grid-area: 11/10 / span 8 / span 3;
+}
+.collage button:nth-child(4) {
+  --x: -20vw;
+  --y: 30vh;
+  grid-area: 15/4 / span 5 / span 3;
+}
+.collage button:nth-child(5) {
+  --x: -30vw;
+  --y: 10vh;
+  grid-area: 13/1 / span 5 / span 3;
+}
+.collage button:nth-child(6) {
+  --x: -35vw;
+  --y: -30vh;
+  grid-area: 5/1 / span 8 / span 3;
+}
+.track[data-scroll] .window {
+  --edge-x: calc((25% + var(--gap) / 4) * (1 - var(--open)));
+  --edge-y: calc((30% - var(--gap) / 1.5) * (1 - var(--open)) + var(--gap));
+  clip-path: inset(var(--edge-y) var(--edge-x) round var(--photo-radius));
+}
+.track[data-scroll] .arch {
+  --door-span: calc(var(--door-space) - var(--header-height));
+  --door-height: calc(var(--door-span) - 2 * var(--gap));
+  --top: calc((100% - var(--door-span)) * var(--exit) + var(--gap));
+  --radius: min(20vw, var(--door-height) * 0.35);
+  --side: calc((50% - var(--radius)) * var(--exit));
+  --arch-radius: calc(var(--radius) * var(--exit) + var(--photo-radius));
+  clip-path: inset(
+    var(--top) var(--side) var(--gap) round var(--arch-radius)
+      var(--arch-radius) var(--photo-radius) var(--photo-radius)
+  );
+  scale: calc(0.75 + var(--open) / 4);
+}
+.track[data-scroll] figure {
+  transform-origin: center bottom;
+  scale: calc(1 - var(--exit) / 2);
+}
+@media (max-height: 680px) {
+  .track[data-scroll] {
+    --gap: min(var(--photo-gap), 2.5svh);
+  }
+  .track[data-scroll] figure {
+    scale: calc(1 - var(--exit) * 0.62);
+  }
+}
+.track[data-scroll] .controls {
+  right: calc(25% + var(--gap) / 4);
+  bottom: calc(35% * (1 - var(--travel-down)) + 8svh * var(--travel-down));
+  left: calc(25% + var(--gap) / 4);
+  opacity: calc(1 - var(--exit) * 5);
+}
+/* A raking light on the curved lines follows the pointer behind the frames. */
+.track[data-scroll] .stage::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background: radial-gradient(
+    ellipse 42% 60% at var(--light-x, 48%) var(--light-y, 25%),
+    #ffc79461,
+    #e5996621 62%,
+    transparent
+  );
+  opacity: calc(1 - var(--open) + var(--exit));
+  mask:
+    linear-gradient(transparent, black 14% 86%, transparent),
+    url('../assets/studio/contours.svg') center/100% 100% no-repeat;
+  mask-composite: intersect;
+}

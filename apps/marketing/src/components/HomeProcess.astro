@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+
+import screen from '#/assets/process/claustra.webp';
+import curve from '#/assets/process/courbe.webp';
+import chair from '#/assets/process/fauteuil.webp';
+import cloth from '#/assets/process/matieres.webp';
+import styles from '#/styles/home-process.module.css';
+
+const chapters = [
+  {
+    title: 'Faire',
+    emphasis: 'connaissance',
+    image: chair,
+    alt: 'Fauteuils jaunes et gris autour d’une table basse, dans un coin de l’accueil.',
+    caption:
+      'Comment recevoir à l’écart du passage, en plein cœur de l’agence ?',
+    body: 'On s’intéresse au fauteuil que vous déplacez chaque matin pour lire au soleil, à l’endroit où vous faites patienter un client arrivé en avance. On parle aussi de vos envies et de votre budget.',
+    deliverable: 'Une lettre de mission',
+    outcome:
+      'précise ce que vous nous confiez et nos honoraires avant le début des études.',
+  },
+  {
+    title: 'Se laisser',
+    emphasis: 'surprendre',
+    image: curve,
+    alt: 'Le soleil passe entre les lames de bois d’un claustra courbe.',
+    caption:
+      'Une courbe en bois dessine un salon. Entre les lames, la lumière passe.',
+    body: 'Faut-il quatre murs pour dessiner un salon ? D’une esquisse à l’autre, vous voyez où tombe la lumière, comment on circule et ce que chacun voit de sa place.',
+    deliverable: 'Les variantes du plan',
+    outcome:
+      'vous aident à choisir un aménagement. Notre mission peut s’arrêter à la conception.',
+  },
+  {
+    title: 'Donner forme',
+    emphasis: 'au projet',
+    image: cloth,
+    alt: 'Détail du dossier enveloppant d’un fauteuil en tissu devant les lames de bois.',
+    caption: 'La courbe du fauteuil répond à celle du bois.',
+    body: 'Pour découper la tablette, le menuisier a besoin du rayon exact de la courbe. On dessine jusqu’à l’écart entre les lames du claustra. Avec vous, on choisit les matières, les teintes et les finitions.',
+    deliverable: 'Les plans cotés et les descriptifs',
+    outcome: 'permettent aux entreprises d’établir leurs devis.',
+  },
+  {
+    title: 'Suivre',
+    emphasis: 'le chantier',
+    image: screen,
+    alt: 'Vue d’ensemble du salon, entouré de bois sur un disque de moquette bleue.',
+    caption: 'Depuis l’entrée, on devine les fauteuils à travers le claustra.',
+    body: 'En mission complète, nous consultons les entreprises, étudions leurs devis et coordonnons leurs interventions. On prévoit par exemple avec le menuisier le passage de l’électricien avant la pose du claustra.',
+    deliverable: 'Les comptes rendus de chantier',
+    outcome:
+      'retracent les décisions prises ensemble. Nous vous accompagnons jusqu’à la réception des travaux.',
+  },
+];
+---
+
+<section
+  class={styles.process}
+  id='missions'
+  data-header-tone='light'
+  aria-labelledby='missions-title'>
+  <header class={styles.intro}>
+    <h2 class='section-label' id='missions-title'>
+      Votre projet avec le studio
+    </h2>
+    <p>Quatre regards sur l’accueil de SECIB, à Rennes · © C. Ablain</p>
+  </header>
+  <div class={styles.sequence}>
+    {chapters.map(
+      (
+        { title, emphasis, image, alt, caption, body, deliverable, outcome },
+        index,
+      ) => (
+        <>
+          <figure>
+            <Image
+              src={image}
+              alt={alt}
+              widths={[320, 480, 640, 800, 1080, 1400]}
+              sizes='(max-width: 760px) min(92vw, 540px), (max-width: 960px) or (max-height: 639px) 40vw, min(40vw, 50svh, 920px)'
+              width={1080}
+              loading='lazy'
+              quality={84}
+            />
+            <figcaption>{caption}</figcaption>
+          </figure>
+          <div class={styles.chapter}>
+            <div class={styles.count} aria-hidden='true'>
+              0{index + 1} / 0{chapters.length}
+            </div>
+            <h3>
+              {title} <em>{emphasis}</em>
+            </h3>
+            <p>{body}</p>
+            <p>
+              <strong>{deliverable}</strong> {outcome}
+            </p>
+          </div>
+        </>
+      ),
+    )}
+  </div>
+</section>

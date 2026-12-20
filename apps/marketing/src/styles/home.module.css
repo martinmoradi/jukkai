@@ -1,0 +1,150 @@
+.invitation {
+  --question-size: clamp(42px, min(7.8vw, 13svh), 160px);
+  scroll-margin-top: calc(var(--header-height) - var(--anchor-offset));
+}
+.invitation h3 {
+  font-family: var(--serif);
+  font-size: var(--question-size);
+  font-weight: 200;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+
+.invitation em {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.1em;
+}
+.invitation em svg {
+  position: absolute;
+  top: 46%;
+  left: 51%;
+  width: 129%;
+  max-width: none;
+  color: var(--accent-active);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.studio {
+  --arrival: 50svh;
+  --ground: var(--studio-ground);
+  --accent-active: #ff855d;
+  position: relative;
+  color: #fff7e6;
+  scroll-margin-top: calc(-1 * var(--anchor-offset));
+  background: var(--ground);
+  isolation: isolate;
+}
+.chapter {
+  padding: calc(var(--header-height) + 2.5svh) max(34px, var(--gutter)) 0;
+  font:
+    400 clamp(50px, min(7vw, 12svh), 150px) / 1 voyage,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  pointer-events: none;
+}
+/* The heading sits over the photograph or in the opening of the collage.
+   Without scripts it stays above the list of projects. */
+.studio:has([data-projects][data-ready]) .chapter {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+}
+.studio:has([data-projects][data-scroll]) .chapter {
+  /* The opening above the main photo spans columns 4–7 of the 12-column collage. */
+  --title-top: max(var(--header-height), 20svh - 0.5em);
+  width: 84%;
+  height: calc(var(--title-top) + 1em + var(--arrival));
+  padding-top: var(--title-top);
+  text-align: center;
+
+  /* Stay with the collage until it starts to open. */
+  span {
+    position: sticky;
+    top: var(--title-top);
+    display: block;
+  }
+}
+.portfolio {
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin: clamp(18px, 2vw, 36px) auto 0;
+  font-size: clamp(16px, 1.15vw, 22px);
+}
+.portfolio svg {
+  width: 1.2em;
+  transition: translate 300ms var(--ease);
+}
+.portfolio:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.portfolio:is(:hover, :focus-visible) svg {
+  translate: 0.12em -0.12em;
+}
+.call {
+  display: grid;
+  gap: clamp(28px, 4svh, 56px);
+  align-content: center;
+  justify-items: center;
+  min-height: 67svh;
+  padding: max(var(--header-height), 6svh) 4vw;
+  text-align: center;
+}
+.invitation p {
+  max-width: 31em;
+  font-size: clamp(18px, 1.65vw, 32px);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.invitation p span {
+  display: block;
+}
+/* Keep the arch and invitation together while the paper rises over both. */
+.studio:has([data-projects][data-scroll]) {
+  --door-space: clamp(48svh, 60svh - 100px, 52svh);
+  margin-bottom: -100svh;
+
+  .invitation {
+    scroll-margin-top: calc(var(--door-space) - var(--anchor-offset));
+  }
+  .invitation::after {
+    display: block;
+    height: 100svh;
+    content: '';
+  }
+  .frame {
+    position: sticky;
+    top: var(--door-space);
+    min-height: calc(100svh - var(--door-space));
+    padding-top: 1svh;
+  }
+  .portfolio {
+    margin-top: 0;
+  }
+  .call {
+    gap: 3svh;
+    min-height: 0;
+    padding-block: 5svh 4svh;
+  }
+  .invitation p {
+    font-size: clamp(18px, min(1.65vw, 2.7svh), 32px);
+  }
+
+  /* Leave room for the arch above both links in short laptop windows. */
+  @media (max-height: 680px) {
+    .invitation {
+      --question-size: min(7.8vw, 11svh);
+    }
+    .call {
+      gap: 2.5svh;
+      padding-block: 3svh 2svh;
+    }
+  }
+}

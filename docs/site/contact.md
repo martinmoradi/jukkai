@@ -1,6 +1,6 @@
 # Contact
 
-**Status:** live. **URL:** `/contact/`. **Last reviewed:** 2026-10-13.
+**Status:** live. **URL:** `/contact/`. **Last reviewed:** 2026-12-17.
 
 ## Goal and segment
 
@@ -50,8 +50,12 @@ hours comes later. Crystelle's yes is pending in
 
 ## Open gaps
 
-- **Stale live copy:** « L'ouverture officielle … est prévue en octobre 2026 ». [#162](https://github.com/martinmoradi/jukkai/issues/162).
-- **Galerie visits:** hours are known (Martin, 2026-10-12; see
+- **Booking:** the [preview](https://github.com/martinmoradi/jukkai/pull/179)
+  routes the homepage header and studio invitation to `/contact/#appel` for
+  direct calls and arranging a time by email. Martin
+  deferred the calendar integration. Provider and form remain open.
+- **Galerie visits:** the preview groups the Galerie button, hours and directions
+  below the direct contact options. Hours are known (Martin, 2026-10-12; see
   [current delivery](../operations/current-delivery.md)); what a visit offers comes from
   [#150](https://github.com/martinmoradi/jukkai/issues/150).
 - **The first-contact sequence:** what happens after a call and when a meeting is

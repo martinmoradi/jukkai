@@ -1,0 +1,233 @@
+.budget,
+.voices,
+.contact,
+.questions {
+  --step: clamp(28px, 3.2vw, 58px);
+  padding-inline: var(--gutter);
+  background: var(--home-sheet);
+}
+.spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--photo-gap);
+  max-width: 1960px;
+  margin-inline: auto;
+}
+.spread figcaption,
+.source span {
+  font-size: clamp(13px, 1vw, 17px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.spread figcaption {
+  margin-top: 1em;
+}
+.budget {
+  padding-block: var(--home-section-gap);
+  color: #fff7e6;
+  scroll-margin-top: calc(-1 * var(--anchor-offset));
+  background: var(--studio-ground);
+}
+.title,
+.budgetCopy {
+  grid-column: 7/-1;
+}
+.title h2,
+.contact h2,
+.questions h2 {
+  font: 200 clamp(38px, 5.2vw, 106px) / 1.1 var(--serif);
+  letter-spacing: -0.035em;
+}
+.title h2 {
+  margin-block: 0.35em var(--step);
+}
+.title em {
+  color: #ffc078;
+}
+.kitchen {
+  grid-area: 1 / 1 / 3 / 6;
+  align-self: center;
+}
+.kitchen img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: bottom;
+  border-radius: var(--photo-radius);
+}
+.kitchen figcaption {
+  color: var(--ivory);
+}
+.kitchen figcaption span {
+  display: inline-block;
+  margin-left: 0.7em;
+}
+.budgetCopy,
+.answers p {
+  max-width: 47ch;
+  font-size: clamp(17px, 1.3vw, 25px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.lead {
+  font-size: clamp(20px, 1.95vw, 38px);
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+}
+.budgetCopy p + p {
+  margin-top: 1.25em;
+}
+.budgetCopy strong {
+  white-space: nowrap;
+}
+.voices {
+  padding-top: var(--home-section-gap);
+}
+.source {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1/-1;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.answers a:hover {
+  color: var(--accent-active);
+}
+.voices figure {
+  grid-column: 1/8;
+  margin-top: var(--step);
+}
+.voices figure + figure {
+  grid-column: 8/-1;
+  margin-top: calc(3 * var(--step));
+}
+.voices blockquote {
+  max-width: 15em;
+  margin: 0;
+  font: 200 clamp(30px, 4vw, 84px) / 1.16 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.voices figure + figure blockquote {
+  font-size: clamp(26px, 2.85vw, 60px);
+}
+.voices em {
+  color: var(--accent-active);
+}
+.voices figcaption {
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+.contact {
+  display: grid;
+  gap: var(--step);
+  justify-items: center;
+  padding-block: var(--home-section-gap);
+  text-align: center;
+}
+.contact h2 {
+  font-size: clamp(36px, 6.4vw, 132px);
+  text-wrap: balance;
+}
+.questions {
+  padding-bottom: var(--home-section-gap);
+}
+.questions h2 {
+  grid-column: 1/6;
+  font-size: clamp(36px, 4.5vw, 92px);
+}
+.questions h2 em {
+  display: block;
+  margin-left: 0.5em;
+}
+.answers {
+  grid-column: 6/-1;
+  border-top: 1px solid var(--line);
+}
+.answers details {
+  border-bottom: 1px solid var(--line);
+}
+.answers summary {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.2em;
+  font-size: clamp(18px, 1.6vw, 30px);
+  line-height: 1.3;
+  text-wrap: pretty;
+  cursor: pointer;
+  list-style: none;
+}
+.answers summary::-webkit-details-marker {
+  display: none;
+}
+.answers summary::after {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  content: '';
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 1px no-repeat,
+    linear-gradient(currentColor 0 0) center / 1px 100% no-repeat;
+  transition: rotate 400ms var(--ease);
+}
+.answers summary:hover,
+.answers details[open] summary {
+  color: var(--accent-active);
+}
+.answers details[open] summary::after {
+  rotate: 45deg;
+}
+.answers p {
+  padding-bottom: 1.6em;
+}
+.answers a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+@media (forced-colors: active) {
+  .answers summary {
+    display: list-item;
+    list-style: revert;
+  }
+  .answers summary::after {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .spread {
+    display: block;
+  }
+  .title h2,
+  .questions h2 {
+    font-size: clamp(36px, 10.5vw, 62px);
+  }
+  .kitchen img {
+    aspect-ratio: 5 / 4;
+  }
+  .budgetCopy,
+  .answers {
+    margin-top: var(--step);
+  }
+  .voices figure + figure {
+    width: 83%;
+    margin-top: calc(1.6 * var(--step));
+    margin-left: auto;
+  }
+}
+@media (max-width: 600px) {
+  .kitchen figcaption span {
+    display: block;
+    margin-left: 0;
+  }
+  .contact h2 {
+    font-size: 10vw;
+  }
+  .contact h2 em {
+    display: block;
+  }
+}

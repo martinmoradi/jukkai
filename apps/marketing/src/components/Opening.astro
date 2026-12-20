@@ -2,22 +2,24 @@
 import { Image } from 'astro:assets';
 
 import rio from '#/assets/magazine/rio-chair.webp';
-import EditorialButton from '#/components/EditorialButton.astro';
+import Directions from '#/components/Directions.astro';
+import Hours from '#/components/Hours.astro';
 import VoyageHeading from '#/components/VoyageHeading.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 import styles from '#/styles/landing.module.css';
 ---
 
-<section class={styles.opening} id='ouverture' aria-labelledby='opening-title'>
+<section
+  class={styles.opening}
+  aria-labelledby='opening-title'
+  data-header-tone='dark'>
   <div class={styles.openingInner}>
-    <p class:list={['eyebrow', styles.openingLabel]}>
-      Bientôt, les portes s’ouvrent
-    </p>
+    <p class:list={['eyebrow', styles.openingLabel]}>Horaires et accès</p>
     <VoyageHeading
       id='opening-title'
       class={styles.openingTitle}
       align='staggered'
-      lines={['La Galerie ouvre', 'en octobre 2026.']}
+      lines={['La porte', 'est ouverte.']}
     />
     <div class={styles.openingBottom}>
       <figure class={styles.rio}>
@@ -32,7 +34,7 @@ import styles from '#/styles/landing.module.css';
           />
         </div>
       </figure>
-      <div class={styles.invitation}>
+      <div class={styles.invitation} id='ouverture'>
         <h3>
           On se retrouve
           <br />à Châteaugiron.
@@ -42,14 +44,13 @@ import styles from '#/styles/landing.module.css';
           <br />
           {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
         </address>
+        <Hours />
+        <Directions />
         <p>
-          Le studio d’architecture intérieure vous reçoit déjà sur rendez-vous.
+          Une œuvre vous plaît&nbsp;?{' '}
+          <a href={`mailto:${CRYSTELLE.email}`}>Écrivez à Crystelle</a> pour en
+          savoir plus.
         </p>
-        <EditorialButton
-          href='/contact/'
-          label='Contacter Crystelle'
-          tone='ivory'
-        />
       </div>
     </div>
   </div>

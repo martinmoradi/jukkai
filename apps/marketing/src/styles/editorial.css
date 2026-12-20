@@ -4,7 +4,9 @@
 :root {
   --paper: #f8f8f5;
   --paper-light: var(--paper);
+  --home-sheet: #f8f6f0;
   --ink: #1d1d1b;
+  --studio-ground: #201b1a;
   --ivory: #eae2d2;
   --ink-soft: #555750;
   --line: #c8cac1;
@@ -21,6 +23,11 @@
   --statement-leading: 1.14;
   --statement-tracking: -0.025em;
   --gutter: clamp(20px, 4vw, 80px);
+  --photo-gap: clamp(14px, 1.5625vw, 26px);
+  --photo-radius: calc(var(--photo-gap) * 0.4);
+  --home-spread: min(100vw - 2 * var(--gutter), max(960px, 154svh), 2310px);
+  --home-column-step: calc((var(--home-spread) + var(--photo-gap)) / 12);
+  --home-section-gap: clamp(72px, 9vw, 180px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--sans);
   font-weight: 400;
@@ -109,32 +116,25 @@ address {
 .skip-link:focus {
   transform: translateY(0);
 }
-.eyebrow {
-  font-size: 14px;
+.eyebrow,
+.section-label {
   font-weight: 400;
   line-height: 1.5;
   text-transform: uppercase;
+}
+.eyebrow {
+  font-size: 14px;
   letter-spacing: 0.04em;
 }
-.text-link {
-  display: inline-flex;
-  gap: 30px;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 0;
-  font-size: 16px;
-  border-bottom: 1px solid currentColor;
+.section-label {
+  font-size: clamp(11px, 0.9vw, 16px);
+  letter-spacing: 0.12em;
 }
-.text-link svg {
-  width: 23px;
-  height: 23px;
-  transition: transform 300ms var(--ease);
-}
-.text-link:hover svg {
-  transform: translate(4px, -4px);
-}
-.text-link:active {
-  opacity: 0.65;
+@media (max-width: 440px) {
+  .section-label {
+    font-size: clamp(10px, 2.85vw, 11px);
+    letter-spacing: 0.06em;
+  }
 }
 @media (max-width: 800px) {
   :root {
@@ -144,7 +144,8 @@ address {
 }
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    /* ScrollTrigger can restore an inline smooth value after a live switch. */
+    scroll-behavior: auto !important;
   }
   *,
   *::before,

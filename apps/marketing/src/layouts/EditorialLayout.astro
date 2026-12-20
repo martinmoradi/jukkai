@@ -11,6 +11,7 @@ import PageTransition from '#/components/PageTransition.astro';
 import SiteFooter from '#/components/SiteFooter.astro';
 import SiteHeader from '#/components/SiteHeader.astro';
 import { CRYSTELLE, CRYSTELLE_FULL_NAME } from '#/data/crystelle';
+import { EDITORIAL_PATHS } from '#/data/editorial-paths';
 
 interface Props {
   title: string;
@@ -101,7 +102,7 @@ const structuredData = {
     <link rel='icon' type='image/svg+xml' href={sphere.src} />
     <link rel='apple-touch-icon' href={touchIcon.src} />
     <link rel='stylesheet' href='/fonts/generated/fonts.css' />
-    <script is:inline>
+    <script is:inline define:vars={{ EDITORIAL_PATHS }}>
       // Set the curtain before first paint. Ordinary HTML stays visible without JS.
       (() => {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -117,16 +118,19 @@ const structuredData = {
         }
         const navigation = performance.getEntriesByType('navigation')[0];
         const previous = document.referrer ? new URL(document.referrer) : null;
+        const path = (pathname) => pathname.replace(/\/$/, '') || '/';
+        const currentPath = path(location.pathname);
+        const previousPath = previous && path(previous.pathname);
         const internalVisit =
           navigation?.type !== 'reload' &&
           previous?.origin === location.origin &&
-          ['/', '/contact', '/contact/'].includes(previous.pathname) &&
-          previous.pathname !== location.pathname;
+          EDITORIAL_PATHS.includes(previousPath) &&
+          previousPath !== currentPath;
         const historyVisit = navigation?.type === 'back_forward';
         const mode =
           incoming || internalVisit || historyVisit
             ? 'reveal'
-            : location.pathname === '/' && !location.hash
+            : currentPath === '/galerie' && !location.hash
               ? 'intro'
               : '';
         if (!mode) return;

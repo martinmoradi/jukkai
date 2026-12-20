@@ -1,19 +1,65 @@
 ---
-import ArtworkHero from '#/components/ArtworkHero.astro';
-import ArtworkSequence from '#/components/ArtworkSequence.astro';
-import ArtworkViewer from '#/components/ArtworkViewer.astro';
-import Introduction from '#/components/Introduction.astro';
-import Opening from '#/components/Opening.astro';
+import Arrow from '#/components/Arrow.astro';
+import EditorialButton from '#/components/EditorialButton.astro';
+import HomeClosing from '#/components/HomeClosing.astro';
+import HomeHero from '#/components/HomeHero.astro';
+import HomeIntroduction from '#/components/HomeIntroduction.astro';
+import HomeProcess from '#/components/HomeProcess.astro';
+import HomeWhy from '#/components/HomeWhy.astro';
+import StudioCarousel from '#/components/StudioCarousel.astro';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
+import styles from '#/styles/home.module.css';
 ---
 
 <EditorialLayout
-  title='Jukkai by Crystelle Terrasson — Galerie & architecture d’intérieur, Châteaugiron'
-  description='Studio Terrasson devient Jukkai. À Châteaugiron, près de Rennes, le studio d’architecture intérieure poursuit son activité et la Galerie ouvre en octobre 2026.'>
-  <ArtworkHero />
-  <Introduction />
-  <ArtworkSequence />
-
-  <Opening />
-  <ArtworkViewer />
+  title='Jukkai by Crystelle Terrasson — Architecture d’intérieur & Galerie d’art près de Rennes'
+  description='Architecture d’intérieur à Rennes et dans sa région, Galerie d’art à Châteaugiron. Jukkai by Crystelle Terrasson, anciennement Studio Crystelle Terrasson.'>
+  <HomeHero />
+  <HomeIntroduction />
+  <section
+    id='architecture'
+    class={styles.studio}
+    data-header-tone='dark'
+    aria-labelledby='studio-title'>
+    <h2 class={styles.chapter} id='studio-title'>
+      <span>Le studio</span>
+    </h2>
+    <StudioCarousel />
+    <div id='invitation' class={styles.invitation} data-invitation>
+      <div class={styles.frame}>
+        <a class={styles.portfolio} href='/projets/'>
+          Voir les réalisations <Arrow diagonal />
+        </a>
+        <div class={styles.call}>
+          <h3>
+            Et chez{' '}
+            <em>
+              vous&nbsp;?
+              <svg viewBox='0 0 310 134' fill='none' aria-hidden='true'>
+                <path
+                  data-stroke
+                  d='M253 11C156 -3 13 40 6 84C-2 137 185 142 267 96C348 50 292 -5 134 20C88 27 60 41 47 50'
+                  stroke='currentColor'
+                  stroke-width='2.4'
+                  stroke-linecap='round'
+                />
+              </svg>
+            </em>
+          </h3>
+          <p>
+            Pas besoin d’avoir tout décidé.{' '}
+            <span>Racontez-nous ce que vous aimeriez changer.</span>
+          </p>
+          <EditorialButton
+            href='/contact/#appel'
+            label='Convenir d’un premier appel'
+            tone='ivory'
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+  <HomeWhy />
+  <HomeProcess />
+  <HomeClosing />
 </EditorialLayout>

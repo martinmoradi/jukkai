@@ -14,6 +14,7 @@ import {
   CRYSTELLE_VCARD_PATH,
 } from '#/data/crystelle';
 import { CRYSTELLE_VCARD } from '#/data/crystelle-vcard';
+import { homeReviews } from '#/data/home-reviews';
 
 /**
  * The published artefacts, not the source that produces them. Redirect rules,
@@ -24,6 +25,10 @@ let outDir: string;
 
 async function published(path: string) {
   return readFile(join(outDir, path), 'utf8');
+}
+
+function clean(element: Element) {
+  return element.textContent.replace(/\s+/g, ' ').trim();
 }
 
 async function exists(path: string) {
@@ -52,7 +57,7 @@ afterAll(async () => {
 
 describe('published site', () => {
   it('introduces the Galerie while preserving Studio Terrasson continuity', async () => {
-    const page = new JSDOM(await published('index.html'));
+    const page = new JSDOM(await published('galerie/index.html'));
     const document = page.window.document;
     const introduction = document.querySelector('#esprit')!;
     const introductionText = introduction.textContent?.replace(/\s+/g, ' ');
@@ -66,22 +71,18 @@ describe('published site', () => {
     expect(introduction.textContent).toContain('galerie d’art');
     expect(introduction.textContent).toContain('poursuit ses projets');
     expect(introduction.textContent).toContain('fondé en 2012');
-    expect(document.querySelector('#opening-title')?.textContent).toContain(
-      'octobre 2026',
-    );
+    const opening = document.querySelector('#ouverture')!;
+    expect(opening.textContent).toContain('Du mercredi au samedi');
+    expect(opening.textContent).toContain('Les autres jours sur rendez-vous');
     expect(
-      document.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim(),
-    ).toBe(
-      'Jukkai by Crystelle Terrasson — Architecture d’intérieur & Galerie',
-    );
+      opening.querySelector('[data-maps-link]')?.getAttribute('href'),
+    ).toContain(encodeURIComponent(CRYSTELLE.address.street));
+    expect(document.querySelector('h1')?.textContent).toContain('La Galerie');
     expect(
       document.querySelector('[data-art-hero-image]')?.getAttribute('alt'),
     ).toContain('Yoann Bonneville');
     expect(document.querySelector('#esprit')?.textContent).toContain(
       'Studio Terrasson',
-    );
-    expect(document.querySelector('#ouverture')?.textContent).toContain(
-      'vous reçoit déjà sur rendez-vous',
     );
     expect(document.querySelector('#architecture')?.textContent).toContain(
       'Laura',
@@ -95,39 +96,41 @@ describe('published site', () => {
     page.window.close();
   });
 
-  it.each(['index.html', 'contact/index.html'])(
-    'describes one factual public identity in %s',
-    async (file) => {
-      const page = new JSDOM(await published(file));
-      const scripts = page.window.document.querySelectorAll(
-        'script[type="application/ld+json"]',
-      );
-      expect(scripts).toHaveLength(1);
-      const data = JSON.parse(scripts[0].textContent);
-      const organizations = data['@graph'].filter(
-        (node: { '@type': string }) => node['@type'] === 'Organization',
-      );
-      expect(organizations).toHaveLength(1);
-      expect(organizations[0]).toMatchObject({
-        name: 'Jukkai by Crystelle Terrasson',
-        url: 'https://jukkai.fr/',
-        telephone: CRYSTELLE.phoneTel,
-        email: CRYSTELLE.email,
-        address: {
-          streetAddress: CRYSTELLE.address.street,
-          addressLocality: CRYSTELLE.address.locality,
-        },
-        founder: { name: 'Crystelle Terrasson' },
-      });
-      expect(organizations[0]).not.toHaveProperty('sameAs');
-      expect(organizations[0]).not.toHaveProperty('openingHours');
-      expect(organizations[0]).not.toHaveProperty('legalName');
-      page.window.close();
-    },
-  );
+  it.each([
+    'index.html',
+    'projets/index.html',
+    'galerie/index.html',
+    'contact/index.html',
+  ])('describes one factual public identity in %s', async (file) => {
+    const page = new JSDOM(await published(file));
+    const scripts = page.window.document.querySelectorAll(
+      'script[type="application/ld+json"]',
+    );
+    expect(scripts).toHaveLength(1);
+    const data = JSON.parse(scripts[0].textContent);
+    const organizations = data['@graph'].filter(
+      (node: { '@type': string }) => node['@type'] === 'Organization',
+    );
+    expect(organizations).toHaveLength(1);
+    expect(organizations[0]).toMatchObject({
+      name: 'Jukkai by Crystelle Terrasson',
+      url: 'https://jukkai.fr/',
+      telephone: CRYSTELLE.phoneTel,
+      email: CRYSTELLE.email,
+      address: {
+        streetAddress: CRYSTELLE.address.street,
+        addressLocality: CRYSTELLE.address.locality,
+      },
+      founder: { name: 'Crystelle Terrasson' },
+    });
+    expect(organizations[0]).not.toHaveProperty('sameAs');
+    expect(organizations[0]).not.toHaveProperty('openingHours');
+    expect(organizations[0]).not.toHaveProperty('legalName');
+    page.window.close();
+  });
 
   it('ships responsive artwork frames with a static opening and optional playback', async () => {
-    const page = new JSDOM(await published('index.html'));
+    const page = new JSDOM(await published('galerie/index.html'));
     const document = page.window.document;
     const hero = document.querySelector('[data-artwork-hero]')!;
     expect(hero.querySelector('video')).toBeNull();
@@ -165,7 +168,7 @@ describe('published site', () => {
   });
 
   it('offers the full artwork images even when scripts are unavailable', async () => {
-    const page = new JSDOM(await published('index.html'));
+    const page = new JSDOM(await published('galerie/index.html'));
     const links = page.window.document.querySelectorAll('a[data-artwork]');
     expect(links.length).toBeGreaterThan(0);
     for (const link of links) {
@@ -176,7 +179,7 @@ describe('published site', () => {
     page.window.close();
   });
 
-  it('publishes only the two magazine pages in the public sitemap', async () => {
+  it('publishes the editorial pages in the public sitemap', async () => {
     const xml = await published('sitemap-0.xml');
     const sitemap = new JSDOM(xml, { contentType: 'text/xml' });
     const urls = [...sitemap.window.document.querySelectorAll('loc')].map(
@@ -185,12 +188,16 @@ describe('published site', () => {
     expect(urls.sort()).toEqual([
       'https://jukkai.fr/',
       'https://jukkai.fr/contact/',
+      'https://jukkai.fr/galerie/',
+      'https://jukkai.fr/projets/',
     ]);
     sitemap.window.close();
   });
 
   it.each([
     ['index.html', 'https://jukkai.fr/'],
+    ['projets/index.html', 'https://jukkai.fr/projets/'],
+    ['galerie/index.html', 'https://jukkai.fr/galerie/'],
     ['contact/index.html', 'https://jukkai.fr/contact/'],
   ])(
     'makes %s discoverable and usable without client rendering',
@@ -225,8 +232,10 @@ describe('published site', () => {
       expect(
         document.querySelector('a[href="mailto:ct@jukkai.fr"]'),
       ).not.toBeNull();
-      expect(document.querySelector('main')?.textContent).toContain('octobre');
-      expect(document.querySelector('main')?.textContent).toContain('2026');
+      expect(html).not.toMatch(/octobre 2026|Bientôt, les portes/i);
+      expect(
+        document.querySelector('footer a[href="/galerie/#ouverture"]'),
+      ).not.toBeNull();
 
       for (const image of document.querySelectorAll('img')) {
         expect(image.hasAttribute('alt')).toBe(true);
@@ -236,22 +245,330 @@ describe('published site', () => {
     },
   );
 
-  it('resolves every homepage section link and public contact destination', async () => {
+  it.each(['galerie/index.html', 'contact/index.html'])(
+    'publishes the visit hours in %s',
+    async (file) => {
+      const page = new JSDOM(await published(file));
+      const text = page.window.document
+        .querySelector('main')!
+        .textContent.replace(/\s+/g, ' ');
+      expect(text).toContain('10 h 30 – 12 h 30 et 14 h – 18 h');
+      page.window.close();
+    },
+  );
+
+  it.each(['index.html', 'projets/index.html'])(
+    'preserves both studio names in the description of %s during the transition',
+    async (file) => {
+      const page = new JSDOM(await published(file));
+      const head = page.window.document.head;
+      const description = head
+        .querySelector('meta[name="description"]')
+        ?.getAttribute('content');
+      expect(description).toContain('Jukkai by Crystelle Terrasson');
+      expect(description).toContain('anciennement Studio Crystelle Terrasson');
+      expect(
+        head
+          .querySelector('meta[property="og:description"]')
+          ?.getAttribute('content'),
+      ).toBe(description);
+      page.window.close();
+    },
+  );
+
+  it('routes both sides of the homepage without requiring motion or a booking widget', async () => {
     const page = new JSDOM(await published('index.html'));
     const document = page.window.document;
-    for (const anchor of document.querySelectorAll<HTMLAnchorElement>(
-      'a[href^="#"], a[href^="/#"]',
-    )) {
-      const href = anchor.getAttribute('href')!;
-      const id = href.slice(href.indexOf('#') + 1);
-      expect(
-        document.getElementById(id),
-        `Missing section ${id}`,
-      ).not.toBeNull();
+    expect(clean(document.querySelector('h1')!)).toBe(
+      'Architecture d’intérieur & Galerie d’art',
+    );
+    const cue = document.querySelector('[data-home-film] a[href="#about"]')!;
+    expect(cue.getAttribute('aria-label')).toBe('Découvrir Jukkai');
+    const introduction = document.querySelector(cue.getAttribute('href')!)!;
+    expect(introduction.getAttribute('tabindex')).toBe('-1');
+    const text = clean(introduction);
+    expect(text).toContain('Crystelle Terrasson');
+    expect(text).toContain('studio d’architecture intérieure');
+    expect(text).toContain('galerie d’art');
+    expect(text.match(/Studio Terrasson/g)).toHaveLength(1);
+    const slides = document.querySelectorAll('#architecture [data-slide]');
+    expect(slides).toHaveLength(7);
+    const credits = document.querySelector('footer details')!;
+    expect(credits.textContent).toContain('C. Ablain');
+    expect(credits.textContent).toContain('Julie Brichet');
+    for (const slide of slides) {
+      const title = slide.querySelector('figcaption')!.textContent.trim();
+      expect(title).not.toContain('©');
+      expect(credits.textContent).toContain(title);
+      expect(slide.querySelector('img')!.getAttribute('alt')).toBeTruthy();
+      expect(slide.querySelector('img')!.getAttribute('srcset')).toBeTruthy();
     }
-    expect(document.querySelector('a[href="/contact/"]')).not.toBeNull();
-    expect(await exists('contact/index.html')).toBe(true);
+    expect(
+      document.querySelector('#architecture a[href="/projets/"]'),
+    ).not.toBeNull();
+    const invitation = document.querySelector(
+      '#architecture #invitation[data-invitation]',
+    )!;
+    expect(clean(invitation.querySelector('h3')!)).toBe('Et chez vous ?');
+    expect(clean(invitation.querySelector('p')!)).toBe(
+      'Pas besoin d’avoir tout décidé. Racontez-nous ce que vous aimeriez changer.',
+    );
+    expect(
+      invitation.querySelector('a[href="/contact/#appel"]'),
+    ).not.toBeNull();
+    expect(
+      document.querySelector('#galerie, #ouverture, [data-walk]'),
+    ).toBeNull();
+    expect(document.querySelector('footer a[href="/galerie/"]')).not.toBeNull();
     page.window.close();
+  });
+
+  it('explains why and how the studio works between the two invitations to call', async () => {
+    const page = new JSDOM(await published('index.html'));
+    const main = page.window.document.querySelector('main')!;
+    // querySelectorAll returns matches in reading order, independent of selector order.
+    const journey = [
+      ...main.querySelectorAll(
+        '#pourquoi, #missions, #budget, blockquote, a[href="/contact/#appel"], #questions',
+      ),
+    ];
+    expect(journey).toHaveLength(6 + homeReviews.length);
+    const [invitation, why, process, budget] = journey;
+    const [closing, questions] = journey.slice(-2);
+    for (const call of [invitation, closing]) {
+      expect(call.getAttribute('href')).toBe('/contact/#appel');
+      expect(call.getAttribute('aria-label')).toBe(
+        'Convenir d’un premier appel',
+      );
+      expect(call.closest('[inert]')).toBeNull();
+    }
+    expect(why.id).toBe('pourquoi');
+    expect(clean(why.querySelector('h2')!)).toBe(
+      'Pourquoi faire appel à une architecte d’intérieur ?',
+    );
+    expect([...why.querySelectorAll('h3')].map(clean)).toEqual([
+      'Faut-il vraiment agrandir ?',
+      'Et le parquet, qui le reprend ?',
+      'Comment s’isoler sans s’enfermer ?',
+    ]);
+    expect(why.querySelectorAll('h3 + p')).toHaveLength(3);
+    expect(process.id).toBe('missions');
+    expect(process.querySelectorAll('h3')).toHaveLength(4);
+    expect(clean(process)).toContain('lettre de mission');
+    expect(budget.id).toBe('budget');
+    expect(clean(budget)).toContain(
+      '12 à 16 % du montant estimé des travaux hors taxes',
+    );
+    const voices = main.querySelector('[aria-labelledby="voices-title"]');
+    expect(voices?.querySelector('h2 + span')?.textContent).toBe(
+      homeReviews.length ? 'Avis publiés sur Google' : undefined,
+    );
+    expect(main.querySelector('[aria-labelledby="voices-title"] a')).toBeNull();
+    for (const [index, quote] of journey.slice(4, -2).entries()) {
+      const { before, emphasis, after, credit } = homeReviews[index];
+      expect(quote.getAttribute('cite')).toBe(
+        'https://www.google.com/maps/place//data=!4m4!3m3!1s0x480f27338aabc8af:0x84ba7ff07c868be!9m1!1b1',
+      );
+      expect(clean(quote)).toBe(`« ${before} ${emphasis} ${after} »`);
+      expect(clean(quote.querySelector('em')!)).toBe(emphasis);
+      expect(quote.nextElementSibling?.textContent).toBe(credit);
+    }
+    expect(
+      questions.querySelectorAll('details > summary').length,
+    ).toBeGreaterThan(0);
+    page.window.close();
+  });
+
+  it('introduces Jukkai in full before any script runs', async () => {
+    const page = new JSDOM(await published('index.html'));
+    const document = page.window.document;
+    const introduction = document.querySelector('#about')!;
+    expect(clean(introduction.querySelector('.section-label')!)).toBe(
+      'Studio Terrasson devient Jukkai',
+    );
+    expect(clean(introduction.querySelector('h2')!)).toBe(
+      'Le studio d’architecture intérieure de Crystelle Terrasson et la galerie d’art dont elle a toujours rêvé. À la même adresse.',
+    );
+    expect([...introduction.querySelectorAll('h2 em')].map(clean)).toEqual([
+      'rêvé',
+    ]);
+    expect([...introduction.querySelectorAll('h3')].map(clean)).toEqual([
+      'Crystelle Terrasson',
+      'Au studio',
+    ]);
+    const portraits = introduction.querySelectorAll('[data-founder] img');
+    expect(portraits).toHaveLength(1);
+    expect(portraits[0].getAttribute('alt')).toContain('Crystelle Terrasson');
+    expect(portraits[0].getAttribute('srcset')).toBeTruthy();
+
+    // The first paragraph stays with Crystelle and the Galerie.
+    const identity = introduction.querySelector('h3')!.parentElement!;
+    expect(clean(identity.querySelector('p')!)).toBe(
+      'Architecte d’intérieur et fondatrice de Jukkai',
+    );
+    const story = clean(identity.nextElementSibling!);
+    expect(story).toContain('Crystelle a l’œil');
+    expect(story).toContain('sa Galerie à Châteaugiron');
+    expect(story).toContain('retrouver chaque matin');
+    expect(story).not.toContain('Laura');
+
+    // The pairings illustrate the text without introducing a second carousel.
+    const pairs = introduction.querySelector('[data-pairs]')!;
+    expect(pairs.getAttribute('role')).toBe('img');
+    expect(pairs.getAttribute('aria-label')).toContain('œuvres');
+    expect(introduction.querySelector('input, button, [aria-live]')).toBeNull();
+    expect(pairs.children).toHaveLength(3);
+    expect(clean(pairs.previousElementSibling!)).toBe(
+      'Une même passion. Un même regard.',
+    );
+    expect(
+      Array.from(introduction.querySelectorAll('[data-pair-word]'), clean),
+    ).toEqual(['passion.', 'regard.']);
+    for (const pair of pairs.children) {
+      expect(pair.querySelectorAll('img[alt=""][srcset]')).toHaveLength(2);
+    }
+    const practice = introduction.querySelector('[data-practice]')!;
+    expect(clean(practice)).toContain('architectes d’intérieur diplômées');
+    expect(clean(practice)).toContain('À Rennes et dans sa région');
+    expect(clean(practice)).toContain(
+      'des maisons, des restaurants et des bureaux',
+    );
+    expect(clean(practice)).toContain('Membre qualifiée de l’UNAID');
+    expect(clean(practice)).toContain(
+      'Chaque contrainte est un terrain de jeu',
+    );
+    expect(clean(practice)).toContain('un plateau à la main');
+    // The founding year stays hers, and the last words lead to her career.
+    const handoff = practice.querySelector('p:last-child')!;
+    expect(clean(handoff)).toContain('Crystelle a fondé son studio en 2012.');
+    expect(clean(handoff)).toMatch(/Sa carrière a commencé bien avant\.$/);
+    // Laura is introduced by name in the paragraph her photograph follows.
+    const team = practice.querySelector('figure')!;
+    expect(clean(team.previousElementSibling!)).toContain('Laura Corbel');
+    expect(clean(team)).toContain('Laura et Rio');
+    const photos = team.querySelectorAll('img[srcset]');
+    expect(photos).toHaveLength(2);
+    expect(photos[0].getAttribute('alt')).toContain('Laura Corbel');
+    expect(photos[1].getAttribute('alt')).toContain('Rio');
+
+    // The standalone number refers to Crystelle's career, not the studio's age.
+    const dive = introduction.nextElementSibling!;
+    expect(clean(dive)).toContain(
+      'Crystelle Terrasson, plus de 30 ans de métier',
+    );
+    expect(clean(dive.querySelector('[data-count]')!)).toBe('30+');
+    // The ring is decoration, drawn in full before any script runs.
+    const badge = dive.querySelector('[data-badge]')!;
+    expect(clean(badge)).toMatch(/30\+ ans de métier$/);
+    expect(
+      badge.querySelector('svg[aria-hidden="true"] [data-ring]'),
+    ).not.toBeNull();
+    const studio = dive.nextElementSibling!;
+    expect(studio.id).toBe('architecture');
+    expect(studio.querySelector('h2 + [data-projects]')).not.toBeNull();
+    page.window.close();
+  });
+
+  it('pairs each réalisation with a second view, clear credits and a route back to the studio', async () => {
+    const page = new JSDOM(await published('projets/index.html'));
+    const main = page.window.document.querySelector('main')!;
+    const projects = main.querySelectorAll('article');
+    expect(projects.length).toBeGreaterThan(1);
+    for (const project of projects) {
+      expect(project.querySelector('h2')?.textContent).toBeTruthy();
+      expect(
+        project.querySelectorAll('img[srcset]:not([alt=""])'),
+      ).toHaveLength(2);
+      expect(project.textContent).toMatch(/© (C\. Ablain|Julie Brichet)/);
+    }
+    expect(main.querySelector('a[href="/#missions"]')).not.toBeNull();
+    expect(main.querySelector('a[href="/contact/#appel"]')).not.toBeNull();
+    page.window.close();
+  });
+
+  it('keeps the glass navigation blurred in Safari before version 18', async () => {
+    const page = new JSDOM(await published('index.html'));
+    const sheets = [
+      ...page.window.document.querySelectorAll(
+        'link[rel="stylesheet"][href^="/_astro/"]',
+      ),
+    ].map((link) => published(link.getAttribute('href')!.slice(1)));
+    const css = (await Promise.all(sheets)).join('');
+    const standard = css.match(/[;{]backdrop-filter:/g) ?? [];
+    expect(standard.length).toBeGreaterThan(0);
+    expect(css.match(/[;{]-webkit-backdrop-filter:/g)).toHaveLength(
+      standard.length,
+    );
+    page.window.close();
+  });
+
+  it('opens the homepage on a photograph that a film can replace', async () => {
+    const page = new JSDOM(await published('index.html'));
+    const hero = page.window.document.querySelector('[data-home-film]')!;
+    const opening = hero.querySelector('img')!;
+    expect(opening.getAttribute('loading')).toBe('eager');
+    expect(opening.getAttribute('alt')).toBeTruthy();
+    expect(hero.textContent.replace(/\s+/g, ' ')).toContain(
+      'Jukkai by Crystelle Terrasson, à Châteaugiron',
+    );
+    const shots = JSON.parse(
+      hero.querySelector('canvas')!.getAttribute('data-shots')!,
+    ) as { src: string; srcset: string; depth: string }[];
+    expect(shots.length).toBeGreaterThan(1);
+    for (const { src, srcset, depth } of shots) {
+      const photos = srcset.split(', ').map((entry) => entry.split(' ')[0]);
+      for (const path of [src, depth, ...photos])
+        expect(await exists(path.slice(1))).toBe(true);
+    }
+    page.window.close();
+  });
+
+  it.each([
+    ['index.html', '/contact/#appel'],
+    ['projets/index.html', '/contact/#appel'],
+    ['galerie/index.html', '#ouverture'],
+    ['contact/index.html', '#appel'],
+  ])(
+    'keeps both activities and the page action in the header of %s',
+    async (file, action) => {
+      const page = new JSDOM(await published(file));
+      const links = page.window.document.querySelectorAll('header nav a');
+      expect([...links].map((link) => link.getAttribute('href'))).toEqual([
+        '/',
+        '/#architecture',
+        '/galerie/',
+        action,
+      ]);
+      page.window.close();
+    },
+  );
+
+  it('resolves every editorial page link and fragment', async () => {
+    const pages = new Map<string, JSDOM>();
+    for (const path of ['/', '/projets/', '/galerie/', '/contact/']) {
+      const url = new URL(path, 'https://jukkai.fr/');
+      pages.set(
+        path,
+        new JSDOM(await published(path.slice(1) + 'index.html'), {
+          url: url.href,
+        }),
+      );
+    }
+    const broken: string[] = [];
+    for (const page of pages.values()) {
+      for (const link of page.window.document.querySelectorAll<HTMLAnchorElement>(
+        'a[href]',
+      )) {
+        const { origin, pathname, hash } = new URL(link.href);
+        if (origin !== 'https://jukkai.fr' || pathname.startsWith('/_astro/'))
+          continue;
+        const target = pages.get(pathname)?.window.document;
+        if (!target || (hash && !target.getElementById(hash.slice(1))))
+          broken.push(link.href);
+      }
+    }
+    expect(broken).toEqual([]);
+    pages.forEach((page) => page.window.close());
   });
 
   it('publishes the redirect and header rules Cloudflare Pages reads', async () => {

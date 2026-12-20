@@ -1,0 +1,292 @@
+.hero {
+  /* Scale with both axes, leaving room beside D’ART for the centred cue. */
+  --title: min(6.6vw, 4vw + 1.8svh, 9svh);
+  --step-studio: 1.97em;
+  /* Let the curve of the G extend a little past the straight stem of the D. */
+  --step-galerie: 1.29em;
+  --cue: clamp(56px, 6vw, 96px);
+  /* Keep the separator and arrow on the same pixel grid. */
+  @supports (width: round(1px, 2px)) {
+    --cue: clamp(56px, round(6vw, 2px), 96px);
+  }
+  /* Distance from the screen's foot to the last baseline, equal to the sides. */
+  --foot: min(var(--gutter), 7svh);
+  position: relative;
+  height: max(100svh, 340px);
+  overflow: clip;
+  font-family: var(--serif);
+  color: #fffaf1;
+  background: #0e0b09;
+  isolation: isolate;
+}
+.film,
+.film > *,
+.film::before,
+.film::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.film {
+  z-index: -1;
+  container-type: size;
+}
+.film img {
+  /* Match filmCrop before WebGL starts, including off-centre subjects. */
+  width: calc(max(100cqw, 100cqh * var(--aspect)) * var(--zoom));
+  max-width: none;
+  height: calc(max(100cqh, 100cqw / var(--aspect)) * var(--zoom));
+  object-fit: cover;
+  filter: saturate(0.9);
+  translate: clamp(
+      100cqw - 100%,
+      100cqw * var(--frame-x) - 100% * var(--subject-x),
+      0px
+    )
+    clamp(100cqh - 100%, 100cqh * var(--frame-y) - 100% * var(--subject-y), 0px);
+}
+.film canvas {
+  opacity: 0;
+}
+.hero[data-film] canvas {
+  opacity: 1;
+  transition: opacity 700ms linear;
+}
+/* The house lights: an even veil, then a deeper floor and ceiling. They go
+   down as the title comes up. */
+.film::before,
+.film::after {
+  z-index: 1;
+  content: '';
+  animation: dim 2.4s 150ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.film::before {
+  background: radial-gradient(
+    ellipse at center,
+    rgb(26 21 18 / 62%),
+    rgb(26 21 18 / 50%) 75%
+  );
+}
+.film::after {
+  background: linear-gradient(
+    to top,
+    rgb(10 8 7 / 88%),
+    rgb(10 8 7 / 34%) 34%,
+    transparent 62%,
+    rgb(10 8 7 / 46%)
+  );
+}
+/* Hold the last strip of shade still while the film recedes behind it. */
+.hero::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 22%;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(transparent, var(--ink));
+}
+.wordmark {
+  position: absolute;
+  inset: calc(var(--header-height) + 4svh + 2 * var(--title)) 0
+    calc(var(--foot) + 2 * var(--title) + 2svh);
+  width: min(72vw, 33vw + 32svh, 90svh);
+  margin-inline: auto;
+  pointer-events: none;
+  background: white;
+  mix-blend-mode: difference;
+  mask: var(--wordmark) center / contain no-repeat;
+  animation: dim 1.6s 350ms ease both;
+}
+.hero h1 {
+  font-size: var(--title);
+  font-weight: 200;
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+}
+.hero h1 > span {
+  position: absolute;
+}
+.architecture {
+  top: calc(var(--header-height) + 1.8svh);
+  left: var(--gutter);
+  margin-left: -0.03em;
+  /* Leave the acute accent clear of the C above it. */
+  line-height: 0.94;
+}
+.gallery {
+  right: var(--gutter);
+  bottom: calc(var(--foot) - 0.14em);
+  margin-right: -0.03em;
+  text-align: right;
+}
+.line {
+  display: block;
+  clip-path: inset(-0.3em -0.2em 0);
+}
+.line > span {
+  display: block;
+  animation: rise 1.5s var(--ease) both;
+}
+.architecture .line > span {
+  animation-delay: 350ms;
+}
+.architecture .line + .line > span {
+  animation-delay: 450ms;
+}
+.gallery .line > span {
+  animation-delay: 650ms;
+}
+.gallery .line + .line > span {
+  animation-delay: 750ms;
+}
+.architecture .line + .line {
+  margin-left: var(--step-studio);
+}
+.gallery .line + .line {
+  margin-right: var(--step-galerie);
+}
+.gallery em {
+  margin-right: 0.04em;
+  font-style: italic;
+}
+.place {
+  position: absolute;
+  bottom: calc(var(--foot) - 0.3em);
+  left: var(--gutter);
+  font-size: clamp(14px, min(2.25vw, 3.2svh), 32px);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  animation: dim 1.4s 1.3s ease both;
+}
+.place span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.place::first-letter {
+  text-transform: uppercase;
+}
+/* Centre on the navigation separator, with the arrow tip on the byline. */
+.cue {
+  position: absolute;
+  bottom: max(12px, var(--foot) - var(--cue) * 0.26);
+  left: calc(50% - var(--cue) / 2);
+  width: var(--cue);
+  border-radius: 50%;
+  animation: dim 1.4s 1.5s ease both;
+}
+/* Keep the ring transforms separate from the masked SVG shimmer. */
+.cue::before,
+.cue::after {
+  position: absolute;
+  inset: 1px;
+  content: '';
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.42;
+  transition:
+    transform 550ms cubic-bezier(0.25, 0.65, 0.3, 1),
+    opacity 400ms ease;
+}
+.cue::after {
+  inset: 12.3%;
+  opacity: 0.65;
+}
+.cue svg {
+  display: block;
+  width: 100%;
+  stroke-width: 2;
+  transition: transform 500ms var(--ease);
+}
+/* Firefox rounds upright boxes to whole pixels, so these few pixels of travel
+   would show as steps. An imperceptible turn keeps the movement continuous. */
+.cue::before,
+.cue svg {
+  rotate: 0.02deg;
+}
+.cue path {
+  opacity: 0.8;
+}
+/* A brighter leading edge leaves a longer, softer tail up the shaft. */
+.cue use {
+  filter: drop-shadow(0 0 3px #ffb539);
+  mask-image: linear-gradient(transparent 35%, black 50%, transparent 55%);
+  mask-position: 0 0;
+  mask-size: 100% 300%;
+  stroke: #ffca65;
+  stroke-width: 3.2;
+  animation: shimmer 5.2s 2s linear infinite;
+}
+/* Touch browsers can keep :hover latched when returning from the introduction. */
+@media (not (any-pointer: coarse)) {
+  .cue:is(:hover, :focus-visible)::before {
+    opacity: 0.72;
+  }
+  .cue:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cue:is(:hover, :focus-visible)::before {
+      /* Ends on a whole pixel at the full cue size, so the line stays crisp. */
+      transform: scale(1.064);
+    }
+    .cue:is(:hover, :focus-visible) svg {
+      transform: translateY(4%);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cue:active svg {
+    transform: translateY(6%);
+  }
+}
+/* Only stack the place and title when the header loses its separator. */
+@media (max-width: 540px) {
+  .hero {
+    --title: min(9.5vw, 8svh);
+    /* The accent now sits between the first T and E. */
+    --step-studio: 0.69em;
+    --foot: 30px;
+  }
+  .wordmark {
+    bottom: calc(var(--foot) + 2 * var(--title) + 60px);
+    width: calc(100% - 2 * var(--gutter));
+    /* Reinforce the byline's fine strokes at small sizes. */
+    mask-image: var(--wordmark), var(--wordmark);
+  }
+  .gallery {
+    bottom: calc(var(--foot) + 60px);
+  }
+  .place {
+    font-size: clamp(14px, 4.5vw, 22px);
+  }
+  .cue {
+    right: var(--gutter);
+    left: auto;
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes shimmer {
+  0% {
+    mask-position: 0 78%;
+  }
+  40%,
+  100% {
+    mask-position: 0 0;
+  }
+}
