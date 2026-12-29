@@ -9,7 +9,7 @@ import capri from '#/assets/studio/table-zellige.webp';
 export const slides = [
   {
     image: reception,
-    title: 'L’accueil d’une agence',
+    title: 'L’accueil de bureaux',
     alt: 'Comptoir orange et bois sous un puits de lumière corail.',
     credit: 'C. Ablain',
   },
@@ -22,7 +22,7 @@ export const slides = [
   {
     image: kitchen,
     position: '38% center',
-    title: 'Une cuisine ouverte',
+    title: 'La cuisine sur mesure',
     alt: 'Des suspensions en laiton au-dessus d’un îlot blanc dans une cuisine noire et bois.',
     credit: 'C. Ablain',
   },
@@ -41,13 +41,13 @@ export const slides = [
   {
     image: glass,
     position: '86% center',
-    title: 'Une verrière intérieure',
+    title: 'La cuisine et son extension',
     alt: 'Un îlot en bois face à la verrière qui donne sur le jardin.',
     credit: 'C. Ablain · Architecte T. Rocher',
   },
   {
     image: capri,
-    title: 'Le restaurant Le Capri',
+    title: 'La trattoria Le Capri',
     alt: 'Une chaise rose et une table dressée contre un mur de carreaux bleu profond.',
     credit: 'Julie Brichet',
   },
