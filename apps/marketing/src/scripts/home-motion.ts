@@ -1,18 +1,15 @@
 import type { gsap as Gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 
 import { animateIntroduction } from './home-introduction';
+import { createWheelScroll, scrollScene, wheelMotion } from './wheel-scroll';
 
 function smoothHomeScroll(gsap: typeof Gsap) {
   let heldAt: number | undefined;
-  const lenis = new Lenis({
-    // Let a wheel gesture cover 90% of its distance in about half a second.
-    lerp: 0.075,
-    stopInertiaOnNavigate: true,
-    virtualScroll: ({ event, deltaY }) => {
-      if (document.documentElement.hasAttribute('data-page-transition'))
-        return false;
+  const { lenis, destroy: destroyScroll } = createWheelScroll(
+    gsap,
+    () => ScrollTrigger.update(),
+    ({ event, deltaY }) => {
       if (heldAt !== undefined && event.type === 'wheel' && !event.ctrlKey) {
         // Release immediately on reversal or navigation away from the invitation.
         if (deltaY < 0 || Math.abs(scrollY - heldAt) > 1) heldAt = undefined;
@@ -23,15 +20,7 @@ function smoothHomeScroll(gsap: typeof Gsap) {
       }
       return true;
     },
-  });
-  // A slow film frame before the gesture shouldn't consume the start of the scroll.
-  let time = 0;
-  const tick = (_seconds: number, deltaMs: number) => {
-    time += Math.min(deltaMs, 50);
-    lenis.raf(time);
-  };
-  lenis.on('scroll', () => ScrollTrigger.update());
-  gsap.ticker.add(tick);
+  );
 
   // Keep modified clicks, the skip link and header navigation native.
   const cue = document.querySelector<HTMLAnchorElement>(
@@ -56,9 +45,7 @@ function smoothHomeScroll(gsap: typeof Gsap) {
       easing: gsap.parseEase('power1.inOut'),
     });
   };
-  const reset = () => lenis.reset();
   cue.addEventListener('click', descend);
-  window.addEventListener('popstate', reset);
   return {
     hold(top: number) {
       // Stop the wheel glide without interrupting keyboard or anchor navigation.
@@ -70,10 +57,8 @@ function smoothHomeScroll(gsap: typeof Gsap) {
       heldAt = undefined;
     },
     destroy() {
-      window.removeEventListener('popstate', reset);
       cue.removeEventListener('click', descend);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      destroyScroll();
     },
   };
 }
@@ -83,7 +68,6 @@ export function animateHome(gsap: typeof Gsap) {
   if (!track) return;
   const media = gsap.matchMedia();
   const motion = '(prefers-reduced-motion: no-preference)';
-  const scene = `(min-width: 800px) and (min-height: 540px) and ${motion}`;
   let scroll: ReturnType<typeof smoothHomeScroll> | undefined;
   // First, because its held stage changes the height of the page below.
   media.add(
@@ -116,7 +100,7 @@ export function animateHome(gsap: typeof Gsap) {
       { strokeDasharray: length, strokeDashoffset: length },
       {
         strokeDashoffset: 0,
-        delay: matchMedia(scene).matches ? 0 : 0.16,
+        delay: matchMedia(scrollScene).matches ? 0 : 0.16,
         duration: 0.9,
         ease: 'power2.inOut',
         onComplete: () => scroll?.release(),
@@ -147,16 +131,14 @@ export function animateHome(gsap: typeof Gsap) {
       });
     });
   });
-  // A touchscreen can coexist with a trackpad. Lenis leaves touch pans native.
-  const wheel = '((any-pointer: fine) or (not (any-pointer: coarse)))';
-  media.add(`${scene} and ${wheel}`, () => {
+  media.add(wheelMotion, () => {
     scroll = smoothHomeScroll(gsap);
     return () => {
       scroll?.destroy();
       scroll = undefined;
     };
   });
-  media.add(scene, () => {
+  media.add(scrollScene, () => {
     track.dataset.scroll = '';
     const collage = track.querySelector<HTMLElement>('[data-collage]')!;
     const controls = track.querySelector<HTMLElement>('[data-controls]')!;
