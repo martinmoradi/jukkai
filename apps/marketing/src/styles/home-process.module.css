@@ -49,7 +49,9 @@
   object-fit: cover;
   border-radius: var(--photo-radius);
 }
-.sequence figure:first-child img {
+/* Keep the blue carpet and the base of the screen in the tighter crops. */
+.sequence figure:first-child img,
+.sequence figure:nth-of-type(3) img {
   object-position: center bottom;
 }
 .sequence figcaption {

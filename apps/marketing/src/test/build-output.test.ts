@@ -351,13 +351,20 @@ describe('published site', () => {
     );
     expect([...why.querySelectorAll('h3')].map(clean)).toEqual([
       'Faut-il vraiment agrandir ?',
+      'Et si la table change de place ?',
       'Et le parquet, qui le reprend ?',
       'Comment s’isoler sans s’enfermer ?',
     ]);
-    expect(why.querySelectorAll('h3 + p')).toHaveLength(3);
+    expect(why.querySelectorAll('h3 + p')).toHaveLength(4);
+    expect(clean(why)).toContain('plan électrique');
+    expect(clean(why)).toContain('attestation d’assurance décennale');
     expect(process.id).toBe('missions');
     expect(process.querySelectorAll('h3')).toHaveLength(4);
     expect(clean(process)).toContain('lettre de mission');
+    expect(clean(process)).toContain('budget prévu pour les travaux');
+    expect(clean(process)).toContain('vues en 3D');
+    expect(clean(process)).toContain('plans techniques cotés');
+    expect(clean(process)).toContain('comptes rendus hebdomadaires');
     expect(budget.id).toBe('budget');
     expect(clean(budget)).toContain(
       '12 à 16 % du montant estimé des travaux hors taxes',
