@@ -13,7 +13,7 @@ const chapters = [
     emphasis: 'connaissance',
     image: chair,
     alt: 'Une poignée noire sur le dossier orange d’une chaise.',
-    caption: 'Hôtel La Marébaudière · © C. Ablain',
+    credit: 'Hôtel La Marébaudière · © C. Ablain',
     body: 'Où posez-vous vos clés en rentrant ? Comment votre équipe prépare-t-elle la salle avant le premier service ? Vous nous faites visiter les lieux et nous parlez de ce qui vous plaît, de ce qui vous gêne et de votre budget.',
     deliverable: 'Une lettre de mission',
     outcome:
@@ -24,7 +24,7 @@ const chapters = [
     emphasis: 'surprendre',
     image: mural,
     alt: 'Une lumière rasante révèle le relief et les couleurs d’une fresque.',
-    caption: 'Trattoria Le Capri · © Julie Brichet',
+    credit: 'Trattoria Le Capri · © Julie Brichet',
     body: 'Et si la cuisine prenait la place du salon ? Sur les premières esquisses, vous suivez le trajet des plats jusqu’à la table et découvrez la vue que vous auriez depuis l’évier.',
     deliverable: 'Les plans et les vues en 3D',
     outcome:
@@ -35,7 +35,7 @@ const chapters = [
     emphasis: 'au projet',
     image: joint,
     alt: 'Le chant d’une tablette en bois clair rejoint une série de tasseaux.',
-    caption: 'Salles d’étude, Rennes · © C. Ablain',
+    credit: 'Salles d’étude, Rennes · © C. Ablain',
     body: 'Comment la tablette rejoint-elle les tasseaux ? Nous dessinons l’assemblage pour le menuisier. Avec vous, nous choisissons les matières, les teintes et les finitions.',
     deliverable: 'Les plans techniques cotés et les descriptifs',
     outcome: 'permettent aux entreprises d’établir leurs devis.',
@@ -45,7 +45,7 @@ const chapters = [
     emphasis: 'le chantier',
     image: stairs,
     alt: 'Les marches en bois clair tournent entre deux murs bleu canard.',
-    caption: 'Maison à l’escalier bleu · Archives du studio',
+    credit: 'Maison à l’escalier bleu · Archives du studio',
     body: 'En mission complète, nous consultons les entreprises, étudions leurs devis et coordonnons leurs interventions. Sur place, nous vérifions que les travaux respectent les plans.',
     deliverable: 'Les comptes rendus hebdomadaires',
     outcome:
@@ -68,7 +68,7 @@ const chapters = [
   <div class={styles.sequence}>
     {chapters.map(
       (
-        { title, emphasis, image, alt, caption, body, deliverable, outcome },
+        { title, emphasis, image, alt, credit, body, deliverable, outcome },
         index,
       ) => (
         <>
@@ -76,13 +76,13 @@ const chapters = [
             <Image
               src={image}
               alt={alt}
+              data-credit={credit}
               widths={[320, 480, 640, 800, 1080, 1400]}
               sizes='(max-width: 760px) min(92vw, 540px), (max-width: 960px) or (max-height: 639px) 40vw, min(40vw, 50svh, 920px)'
               width={1080}
               loading='lazy'
               quality={84}
             />
-            <figcaption>{caption}</figcaption>
           </figure>
           <div class={styles.chapter}>
             <div class={styles.count} aria-hidden='true'>

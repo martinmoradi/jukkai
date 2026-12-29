@@ -105,11 +105,11 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
 - The new « Pourquoi faire appel à une architecte d’intérieur ? » study pairs
   finding room for a bedroom with privacy at a reception desk. The reader’s
   own situation comes next, then the mission letter, insurance and first call.
-- The process uses four details from separate projects. Each caption identifies
-  the photograph independently of the illustrative situation alongside it.
+- The process uses four details from separate projects. These and the kitchen
+  photograph keep descriptive alt text and credit metadata without visible captions.
   The [Belle Époque kitchen](../reference/studioterrasson/particulier--belle-epoque/content.md)
   returns from another angle (19). The choice between oak flooring and
-  wood-effect tiles is hypothetical.
+  wood-effect tiles is hypothetical. The fee basis now has its own FAQ entry.
 - Two Google reviews replace the Houzz selection in the preview. E. M.
   describes staying involved in decisions and P. M. recalls returning for a
   second project. They share a curved ochre ground with the carousel’s fine lines.

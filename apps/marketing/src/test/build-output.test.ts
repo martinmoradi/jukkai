@@ -436,7 +436,9 @@ describe('published site', () => {
     expect(
       new Set(details.map((image) => image.getAttribute('src'))).size,
     ).toBe(4);
-    expect(process.querySelectorAll('figcaption')).toHaveLength(4);
+    expect(process.querySelector('figcaption')).toBeNull();
+    for (const image of details)
+      expect(image.getAttribute('data-credit')).toBeTruthy();
     expect(clean(process)).not.toContain('SECIB');
     expect(clean(process)).toContain('lettre de mission');
     expect(clean(process)).toContain('budget prévu pour les travaux');
@@ -444,10 +446,13 @@ describe('published site', () => {
     expect(clean(process)).toContain('plans techniques cotés');
     expect(clean(process)).toContain('comptes rendus hebdomadaires');
     expect(budget.id).toBe('budget');
-    expect(clean(budget)).toContain(
-      'généralement 12 à 16 % du montant estimé des travaux hors taxes',
-    );
-    expect(clean(budget)).toContain('forfait');
+    expect(budget.querySelector('figcaption')).toBeNull();
+    expect(
+      budget.querySelector('img[data-credit]')?.getAttribute('alt'),
+    ).toBeTruthy();
+    expect(clean(budget)).toContain('préparation du sol');
+    expect(clean(budget)).not.toContain('honoraires');
+    expect(clean(budget)).not.toContain('12 à 16');
     const voices = main.querySelector('[aria-labelledby="voices-title"]');
     expect(voices?.querySelector('h2 + span')?.textContent).toBe(
       homeReviews.length ? 'Avis publiés sur Google' : undefined,
@@ -471,6 +476,7 @@ describe('published site', () => {
     expect(faq.map((item) => clean(item.querySelector('summary')!))).toEqual([
       'Comment se passe le premier échange ?',
       'Puis-je vous confier uniquement la conception ?',
+      'Comment sont calculés vos honoraires ?',
       'Et si je n’ai qu’une pièce à repenser ?',
       'Travaillez-vous aussi pour les professionnels ?',
       'Mon architecte peut-il travailler avec vous ?',
@@ -479,6 +485,10 @@ describe('published site', () => {
       /Au téléphone, .*nous pouvons ensuite vous proposer un premier rendez-vous gratuit chez vous/,
     );
     expect(clean(faq[1])).not.toContain('organiser les travaux');
+    expect(clean(faq[2])).toContain(
+      'généralement 12 à 16 % du montant estimé des travaux hors taxes',
+    );
+    expect(clean(faq[2])).toContain('forfait');
     page.window.close();
   });
 

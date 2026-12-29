@@ -23,8 +23,9 @@ ce qui me concerne ? »
   Each carousel caption opens the corresponding visit. Martin asked for
   « Une trattoria » on Home, keeping Le Capri’s name for the project page.
 - Clients can understand [what the studio takes on](architecture/missions.md),
-  what the technical plans and site reports are for,
-  [how fees work](architecture/budget-et-honoraires.md) and [how to start](contact.md).
+  what the technical plans and site reports are for and [how to start](contact.md).
+  The kitchen example explains [works costs](architecture/budget-et-honoraires.md).
+  The FAQ explains how the studio calculates its fees.
 
 ## Evidence
 
