@@ -1,12 +1,9 @@
 .process {
   --frame: min(5 * var(--home-column-step) - var(--photo-gap), 50svh);
   position: relative;
-  padding-block: var(--home-section-gap);
+  padding-block: var(--home-section-start) var(--home-section-gap);
   color: var(--ink);
-  /* At #missions count the existing gap toward the fixed header's clearance. */
-  scroll-margin-top: calc(
-    -1 * min(var(--home-section-gap), var(--anchor-offset))
-  );
+  scroll-margin-top: calc(-1 * var(--anchor-offset));
   background: var(--home-sheet);
 }
 .intro,

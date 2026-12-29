@@ -13,7 +13,7 @@
   margin-inline: auto;
 }
 .budget {
-  padding-block: var(--home-section-gap);
+  padding-block: var(--home-section-start) var(--home-section-gap);
   color: #fff7e6;
   scroll-margin-top: calc(-1 * var(--anchor-offset));
   background: var(--studio-ground);
@@ -68,7 +68,7 @@
 .voices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding-top: var(--home-section-gap);
+  padding-top: var(--home-section-start);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
   background: var(--home-sheet);
 }
