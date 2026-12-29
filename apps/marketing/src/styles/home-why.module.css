@@ -3,7 +3,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  padding-top: max(var(--home-section-gap), var(--header-height) + 16px);
+  padding-top: var(--home-section-start);
   color: var(--ink);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
   background: var(--home-sheet);
