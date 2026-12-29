@@ -466,6 +466,17 @@ describe('published site', () => {
     expect(clean(pairs.previousElementSibling!)).toBe(
       'Une même passion. Un même regard.',
     );
+    const statements = pairs.previousElementSibling!.querySelectorAll(
+      '[data-voyage-heading]',
+    );
+    expect(
+      Array.from(statements, (statement) =>
+        Array.from(statement.querySelectorAll('[data-voyage-line]'), clean),
+      ),
+    ).toEqual([
+      ['Une même', 'passion.'],
+      ['Un même', 'regard.'],
+    ]);
     expect(
       Array.from(introduction.querySelectorAll('[data-pair-word]'), clean),
     ).toEqual(['passion.', 'regard.']);
