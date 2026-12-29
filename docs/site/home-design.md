@@ -115,11 +115,13 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   [neuroarchitecture training](../strategy/foundation.md#10-proof-bank)
   without promising a psychological outcome. A slimmer inset uses the
   carousel’s charcoal and fine lines to introduce the reader’s own question.
-  The mission letter and insurance sit
-  above the call.
-- The four steps borrow the double ring from the carousel, with just the
-  current step inside. Each uses a detail from a different project. These and the kitchen
-  photograph keep descriptive alt text and credit metadata without visible captions.
+  Its outer edges follow the columns above, including on small screens.
+  The mission letter and insurance sit above the call.
+- The four steps use the carousel’s double ring as a faint, oversized number
+  behind each heading. The sequence opens directly on the first photograph
+  with a heading for screen readers. Each step uses a detail from a different
+  project. These and the kitchen photograph keep descriptive alt text and
+  credit metadata without visible captions.
   The [Belle Époque kitchen](../reference/studioterrasson/particulier--belle-epoque/content.md)
   returns from another angle (19). The studio describes the six-metre island
   and the tiles protecting the oak. The preview uses the thickness of the
