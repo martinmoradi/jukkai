@@ -113,8 +113,9 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   The blues of the [Cesson-Sévigné crèche](../reference/studioterrasson/professionnel--bleu-de-prusse/content.md)
   illustrate how a space can feel. This introduces Crystelle’s
   [neuroarchitecture training](../strategy/foundation.md#10-proof-bank)
-  without promising a psychological outcome. A slimmer warm charcoal inset
-  invites the reader’s own question. The mission letter and insurance sit
+  without promising a psychological outcome. A slimmer inset uses the
+  carousel’s charcoal and fine lines to introduce the reader’s own question.
+  The mission letter and insurance sit
   above the call.
 - The four steps borrow the double ring from the carousel, with just the
   current step inside. Each uses a detail from a different project. These and the kitchen
