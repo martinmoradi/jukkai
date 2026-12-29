@@ -20,6 +20,18 @@ the destination is in view. Leaving it clears the fragment without adding a
 history entry. A fresh link lands below the header. Reloading preserves the
 reading position across the carousel’s change in height.
 
+### Shared footer study
+
+Martin asked for a smaller footer with a gesture like the brush on
+[Félix Nieto’s site](https://www.felix-nieto.com/). In the [preview](https://github.com/martinmoradi/jukkai/pull/182),
+an original terracotta stroke sweeps behind « Parlons-en » on burgundy.
+It draws as the invitation enters and can replay after visitors scroll back
+above it. Reduced motion keeps the finished stroke. The links work throughout.
+
+The invitation leads to the [first call](contact.md). The signed wordmark
+sits beside the visit details, direct contacts and navigation. Home and
+[Réalisations](projets/index.md) keep their photo credits in an expandable list.
+
 ## Martin’s direction
 
 - Alternate interiors and the Galerie in the film. Martin proposed the blue

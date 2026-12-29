@@ -73,7 +73,8 @@ This pass uses the tier notes and contact sheets. The board's export directory w
   a favourite seat. Photos open by default. A single Index control offers a
   shorter path by project name, particularly on a phone. Martin is weighing
   its value. Hover or keyboard focus plays two shots with the homepage camera.
-  The last project leads back to the first. The footer stays reachable.
+  The last project leads back to the first. The [shared footer](../home-design.md#shared-footer-study)
+  stays reachable, with photo credits for the collection.
 - In the proposed transition, the photograph visible at the click opens into
   the visit. A detail lifts to reveal the room. The cover then settles so the
   visitor can read at their own pace. On wide screens, vertical photographs
