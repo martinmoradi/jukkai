@@ -52,8 +52,8 @@ ce qui me concerne ? »
   the French, photographs, credits and [design direction](home-design.md) on the preview.
 - The [study](home-design.md#preview-choices-and-sources) keeps the last project
   in view during the first-call invitation where space allows. Four examples
-  of when an interior architect can help follow. The [compact footer](home-design.md#shared-footer-study)
-  offers the first call again after the FAQ.
+  of when an interior architect can help follow. The [shared footer](home-design.md#shared-footer-study)
+  separates studio appointments from Galerie hours after the FAQ.
 - The preview points to the studio’s décennale certificate without listing
   covered activities. Check the wording against the current certificate before
   publication, as required by the [proof bank](../strategy/foundation.md#10-proof-bank).

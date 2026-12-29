@@ -236,7 +236,7 @@ describe('published site', () => {
       expect(html).not.toMatch(/octobre 2026|Bientôt, les portes/i);
       const footer = document.querySelector('footer')!;
       expect(clean(footer.querySelector('a[href="/contact/#appel"]')!)).toBe(
-        'Parlons-en',
+        'Contact',
       );
       const [studio, gallery] = footer.querySelectorAll('dt:not(details dt)');
       expect(clean(studio)).toBe('Le studio');
