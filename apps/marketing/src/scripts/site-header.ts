@@ -13,6 +13,9 @@ export function initSiteHeader() {
   );
   const call = invitation?.querySelector<HTMLAnchorElement>(callSelector);
   const duplicate = header.querySelector<HTMLAnchorElement>(callSelector);
+  const calls = [
+    ...document.querySelectorAll<HTMLAnchorElement>(`main ${callSelector}`),
+  ];
   const paper = document.getElementById('pourquoi');
   const sections = [
     ...document.querySelectorAll<HTMLElement>('main > *, body > footer'),
@@ -40,25 +43,35 @@ export function initSiteHeader() {
     // stays in view under the next section while its invitation is sticky.
     let behind = sections.find((section) => visible.has(section));
     if (call && duplicate && paper) {
-      const { top, bottom } = call.getBoundingClientRect();
+      const { bottom } = call.getBoundingClientRect();
       const edge = paper.getBoundingClientRect().top;
       const height = header.offsetHeight;
       if (behind === studio && edge <= height / 2) behind = paper;
 
       const covered = edge < bottom;
-      const fullyVisible = !covered && top >= height && bottom <= innerHeight;
       if (portfolio)
         portfolio.toggleAttribute(
           'inert',
           edge < portfolio.getBoundingClientRect().bottom,
         );
+      if (covered && document.activeElement === call) {
+        duplicate.removeAttribute('inert');
+        duplicate.focus({ preventScroll: true });
+      }
+      call.toggleAttribute('inert', covered);
+    }
+    if (duplicate) {
+      const fullyVisible = calls.some((link) => {
+        if (link.hasAttribute('inert')) return false;
+        const { top, bottom } = link.getBoundingClientRect();
+        return (
+          top >= header.offsetHeight && bottom <= innerHeight && bottom > top
+        );
+      });
       duplicate.toggleAttribute(
         'inert',
         fullyVisible && document.activeElement !== duplicate,
       );
-      if (covered && document.activeElement === call)
-        duplicate.focus({ preventScroll: true });
-      call.toggleAttribute('inert', covered);
     }
     if (current === behind) return;
     current = behind;
@@ -93,10 +106,17 @@ export function initSiteHeader() {
       });
     // Intersection alone cannot detect another section covering a sticky link.
     observer.observe(invitation);
+  }
+  if (duplicate && calls.length) {
+    calls.forEach((link) => observer.observe(link));
     window.addEventListener(
       'scroll',
       () => {
-        if (visible.has(invitation)) follow();
+        if (
+          (invitation && visible.has(invitation)) ||
+          calls.some((link) => visible.has(link))
+        )
+          follow();
       },
       { passive: true },
     );

@@ -7,9 +7,10 @@
   margin-inline: auto;
 }
 .masthead {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 7fr 4fr auto;
+  column-gap: var(--photo-gap);
+  align-items: end;
   margin-bottom: clamp(30px, 3vw, 70px);
 }
 .masthead h1 {
@@ -24,42 +25,31 @@
   vertical-align: top;
   letter-spacing: -0.035em;
 }
-.views {
-  display: flex;
-  gap: clamp(18px, 2vw, 46px);
-  padding: 0;
-  margin: 0 0 0.6vw;
-  border: none;
+.lead {
+  max-width: 20em;
+  margin-bottom: 1.05em;
+  font-size: clamp(17px, 1.48vw, 32px);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
-.views label {
+.views {
   position: relative;
+  min-width: 5.4em;
+  margin-bottom: max(0px, min(2.4vw, 58px) - 22px);
+  font-size: clamp(14px, 1.1vw, 21px);
+  cursor: pointer;
+}
+.views span {
   display: flex;
   gap: 0.55em;
   align-items: center;
+  justify-content: end;
   min-height: 44px;
-  font-size: clamp(14px, 1.1vw, 21px);
-  cursor: pointer;
-  opacity: 0.64;
-  transition: opacity 0.4s;
 }
-.views label::after {
-  position: absolute;
-  right: 0;
-  bottom: 0.22em;
-  left: 0;
-  height: 1px;
-  content: '';
-  background: currentColor;
-  transform-origin: left;
-  scale: 0 1;
-  transition: scale 0.55s var(--ease);
-}
-.views label:has(input:checked),
-.views label:hover {
-  opacity: 1;
-}
-.views label:has(input:checked)::after {
-  scale: 1;
+.views input:checked + span,
+.views input:not(:checked) ~ span:last-child {
+  display: none;
 }
 .views input {
   position: absolute;
@@ -70,12 +60,16 @@
   cursor: pointer;
   opacity: 0;
 }
-.views label:has(:focus-visible) {
+.views:has(:focus-visible) {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 .views svg {
   width: 0.95em;
+  transition: translate 0.5s var(--ease);
+}
+.views:hover svg {
+  translate: -0.22em 0;
 }
 .grid {
   display: grid;
@@ -203,47 +197,93 @@
   }
 }
 .next {
-  padding-top: var(--space);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--photo-gap);
+  align-items: center;
+  padding-block: var(--space) calc(var(--space) * 0.3);
   margin-top: var(--space);
-  text-align: center;
   border-top: 1px solid var(--line);
 }
-.next p {
-  font: 200 clamp(46px, 7vw, 154px)/1.1 var(--serif);
+.next h2 {
+  font: 200 clamp(60px, 7.6vw, 166px)/1 var(--serif);
   letter-spacing: -0.05em;
 }
-.next div {
+.next em {
+  display: block;
+  margin-left: 0.68em;
+}
+.next p {
+  max-width: 42em;
+  font-size: clamp(18px, 1.55vw, 32px);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px var(--gutter);
+  gap: 12px clamp(24px, 3vw, 72px);
   align-items: center;
-  justify-content: center;
-  margin-top: clamp(24px, 3vw, 60px);
+  margin-top: clamp(22px, 2.4vw, 54px);
 }
-.next a:first-child {
+.actions a:last-child {
   display: inline-flex;
-  gap: 0.6em;
+  gap: 0.5em;
   align-items: center;
   min-height: 44px;
-  font-size: var(--text-body);
+  font-size: clamp(16px, 1.2vw, 24px);
 }
-.next a:first-child:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+.actions svg {
+  width: 1.1em;
+  transition: translate 0.45s var(--ease);
 }
-.next svg {
-  width: 1em;
+.actions a:last-child:is(:hover, :focus-visible) svg {
+  translate: 0.16em -0.16em;
+}
+@media (max-width: 960px) {
+  .masthead {
+    grid-template-columns: 1fr auto;
+    row-gap: 12px;
+  }
+  .masthead h1 {
+    grid-column: 1/-1;
+    font-size: calc(var(--spread) * 0.143);
+  }
+  .lead {
+    max-width: 32em;
+    margin-bottom: 0;
+    text-wrap: pretty;
+  }
+  .views {
+    align-self: center;
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 760px) {
+  .next {
+    display: block;
+  }
+  .next h2 {
+    margin-bottom: 0.38em;
+    font-size: calc(var(--spread) * 0.124);
+    text-wrap: balance;
+  }
+  .next em {
+    display: inline;
+    margin-left: 0;
+  }
 }
 @media (max-width: 700px) {
   .masthead {
-    display: block;
-    margin-bottom: 16px;
+    row-gap: 16px;
+    margin-bottom: 24px;
   }
   .masthead h1 {
     font-size: calc(var(--spread) * 0.166);
   }
-  .views {
-    margin: 20px 0 0;
+  .lead {
+    font-size: 16px;
   }
   .grid {
     display: flex;
@@ -311,7 +351,7 @@
     animation: row-in 0.7s var(--ease) backwards;
     animation-delay: calc(min(var(--order), 6) * 35ms);
   }
-  .collection:has([value='photos']:checked):not(:has(:target)) .project {
+  .collection:not(:has([value='index']:checked, :target)) .project {
     animation: photo-in 0.95s var(--ease) backwards;
     animation-delay: calc(min(var(--order), 1) * 80ms);
   }

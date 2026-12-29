@@ -499,7 +499,11 @@ describe('published site', () => {
   it('offers photos and an index pointing to the same thirteen visits', async () => {
     const page = new JSDOM(await published('projets/index.html'));
     const main = page.window.document.querySelector('main')!;
-    expect(main.querySelectorAll('input[name="vue"]')).toHaveLength(2);
+    const toggle = main.querySelector(
+      'input[type="checkbox"][aria-controls="realisations"]',
+    )!;
+    expect(toggle.hasAttribute('checked')).toBe(false);
+    expect(main.querySelectorAll('#realisations article')).toHaveLength(13);
     expect(projectPaths).toHaveLength(13);
     expect(new Set(projectPaths).size).toBe(projectPaths.length);
     for (const project of main.querySelectorAll('article')) {

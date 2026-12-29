@@ -31,20 +31,19 @@ const cards = await Promise.all(
       <h1>
         Réalisations<sup>({cards.length})</sup>
       </h1>
-      <fieldset class={styles.views} aria-label='Présentation des réalisations'>
-        <label>
-          <input type='radio' name='vue' value='photos' checked />
-          <svg viewBox='0 0 16 16' aria-hidden='true'>
-            <path
-              fill='currentColor'
-              d='M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z'
-            />
-          </svg>
-          Photos
-        </label>
-        <label>
-          <input type='radio' name='vue' value='index' />
-          <svg viewBox='0 0 16 16' aria-hidden='true'>
+      <p class={styles.lead}>
+        Au restaurant comme à&nbsp;la&nbsp;maison, on finit toujours par avoir
+        sa place préférée.
+      </p>
+      <label class={styles.views}>
+        <input
+          type='checkbox'
+          value='index'
+          aria-label='Afficher l’index des réalisations à la place des photos'
+          aria-controls='realisations'
+        />
+        <span aria-hidden='true'>
+          <svg viewBox='0 0 16 16'>
             <path
               stroke='currentColor'
               stroke-width='1.5'
@@ -52,10 +51,19 @@ const cards = await Promise.all(
             />
           </svg>
           Index
-        </label>
-      </fieldset>
+        </span>
+        <span aria-hidden='true'>
+          <svg viewBox='0 0 16 16'>
+            <path
+              fill='currentColor'
+              d='M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z'
+            />
+          </svg>
+          Photos
+        </span>
+      </label>
     </div>
-    <div class={styles.grid} data-realisations>
+    <div class={styles.grid} id='realisations' data-realisations>
       {cards.map(
         ({ slug, title, category, cover, preview, depth, wide }, index) => (
           <article
@@ -96,15 +104,25 @@ const cards = await Promise.all(
         ),
       )}
     </div>
-    <nav class={styles.next} aria-label='Le studio'>
-      <p>Et votre projet&nbsp;?</p>
+    <section class={styles.next} aria-labelledby='projet-title'>
+      <h2 id='projet-title'>
+        Et votre <em>projet&nbsp;?</em>
+      </h2>
       <div>
-        <a href='/#missions'>
-          Les missions du studio <Arrow diagonal />
-        </a>
-        <EditorialButton {...FIRST_CALL} />
+        <p>
+          Vous savez ce qui vous gêne, mais pas encore quels travaux
+          envisager&nbsp;? Au téléphone, racontez à Crystelle ce que vous
+          aimeriez changer et ce que vous tenez à garder. Vous verrez ensemble
+          par où commencer.
+        </p>
+        <div class={styles.actions}>
+          <EditorialButton {...FIRST_CALL} />
+          <a href='/#missions'>
+            Les missions du studio <Arrow diagonal />
+          </a>
+        </div>
       </div>
-    </nav>
+    </section>
   </div>
 </EditorialLayout>
 <script>

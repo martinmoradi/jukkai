@@ -73,6 +73,23 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('site header', () => {
+  it('lets the portfolio invitation take over from the header while fully visible', () => {
+    header().innerHTML =
+      '<a id="duplicate" href="/contact/#appel">Faire connaissance</a>';
+    section('story').innerHTML =
+      '<a id="call" href="/contact/#appel">Faire connaissance gratuitement</a>';
+    const link = section('call');
+    const position = vi.spyOn(link, 'getBoundingClientRect');
+    position.mockReturnValue(new DOMRect(0, 100, 280, 44));
+    vi.spyOn(header(), 'offsetHeight', 'get').mockReturnValue(76);
+    initSiteHeader();
+    notify([{ target: link, isIntersecting: true }]);
+    expect(section('duplicate')).toHaveAttribute('inert');
+    position.mockReturnValue(new DOMRect(0, 64, 280, 44));
+    window.dispatchEvent(new Event('scroll'));
+    expect(section('duplicate')).not.toHaveAttribute('inert');
+  });
+
   it('uses the transparent navigation only over the homepage film', () => {
     notify([{ target: section('hero'), isIntersecting: true }]);
     expect(header().hasAttribute('data-over-film')).toBe(true);
