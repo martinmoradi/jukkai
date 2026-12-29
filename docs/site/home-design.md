@@ -22,18 +22,19 @@ reading position across the carousel’s change in height.
 
 ### Shared footer study
 
-Martin asked for a smaller footer with a gesture like the brush on
-[Félix Nieto’s site](https://www.felix-nieto.com/). In the [preview](https://github.com/martinmoradi/jukkai/pull/182),
-an original terracotta stroke sweeps behind « Parlons-en » on burgundy.
-It draws as the invitation enters and can replay after visitors scroll back
-above it. Reduced motion keeps the finished stroke. The links work throughout.
+Martin wants both schedules to stand out and the signature to have room
+without taking up a screen on its own. In the [preview](https://github.com/martinmoradi/jukkai/pull/182),
+« Le studio » and « La Galerie » lead on charcoal. Studio appointments start
+on Monday. The Galerie’s public hours start on Wednesday. A fine rule separates
+the two schedules side by side on wide screens and stacked on phones.
+The headings link to the studio and Galerie. Both share the address and
+contact details. The bottom row includes a [Contact](contact.md) link.
+Home and [Réalisations](projets/index.md) keep their expandable photo credits.
 
-The invitation leads to the [first call](contact.md). Martin asked for
-separate studio and Galerie schedules so visitors can see at a glance
-that studio appointments start on Monday. The preview places them side by
-side on wide screens and gives each a labelled row on phones. The address
-and contact details are shared. Navigation sits below them. Home and
-[Réalisations](projets/index.md) keep their photo credits in an expandable list.
+The brush gesture Martin liked on [Félix Nieto’s site](https://www.felix-nieto.com/)
+now sits behind the larger Jukkai signature. It draws as the signature enters
+and can replay after visitors scroll back above it. Reduced motion keeps the
+finished stroke.
 
 ## Martin’s direction
 

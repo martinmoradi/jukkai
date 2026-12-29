@@ -67,7 +67,7 @@ beforeEach(() => {
       <section id="story"></section>
       <section id="studio" data-header-tone="dark" style="background-color: rgb(32, 27, 26)"></section>
     </main>
-    <footer id="footer" data-header-tone="dark" style="background-color: rgb(68, 28, 25)"></footer>`;
+    <footer id="footer" data-header-tone="dark" style="background-color: rgb(29, 29, 27)"></footer>`;
   initSiteHeader();
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -164,7 +164,7 @@ describe('site header', () => {
   it('tints itself with the footer at the end of the page', () => {
     notify([{ target: section('footer'), isIntersecting: true }]);
     expect(header().dataset.tone).toBe('dark');
-    expect(header().style.getPropertyValue('--ground')).toBe('rgb(68, 28, 25)');
+    expect(header().style.getPropertyValue('--ground')).toBe('rgb(29, 29, 27)');
   });
 
   it('only hides the duplicate while the whole invitation link is available', () => {

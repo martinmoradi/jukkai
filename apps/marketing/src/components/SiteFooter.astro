@@ -25,7 +25,45 @@ const credits =
 ---
 
 <footer class={styles.footer} data-header-tone='dark'>
-  <div class={styles.invitation}>
+  <div class={styles.info}>
+    <dl class={styles.hours}>
+      <div>
+        <dt>
+          <a href='/#architecture'>
+            Le studio <Arrow diagonal />
+          </a>
+        </dt>
+        <dd>
+          Du lundi au vendredi
+          <br />
+          Sur rendez-vous
+        </dd>
+      </div>
+      <div>
+        <dt>
+          <a href='/galerie/'>
+            La Galerie <Arrow diagonal />
+          </a>
+        </dt>
+        <dd>
+          <Hours />
+        </dd>
+      </div>
+    </dl>
+    <address>
+      <a href='/galerie/#ouverture'>
+        {CRYSTELLE.address.street}
+        <br />
+        {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
+        <Arrow diagonal />
+      </a>
+      <div>
+        <a href={`tel:${CRYSTELLE.phoneTel}`}>{CRYSTELLE.phoneDisplay}</a>
+        <a href={`mailto:${CRYSTELLE.email}`}>{CRYSTELLE.email}</a>
+      </div>
+    </address>
+  </div>
+  <div class={styles.signature}>
     <svg
       class={styles.brush}
       data-footer-brush
@@ -44,14 +82,6 @@ const credits =
         stroke-width='132'
         stroke-linecap='round'></path>
     </svg>
-    <a href={FIRST_CALL.href}>
-      <span>
-        Parlons-<i>en</i>
-      </span>
-      <Arrow diagonal />
-    </a>
-  </div>
-  <div class={styles.info}>
     <a
       class={styles.mark}
       href='/'
@@ -64,42 +94,14 @@ const credits =
         loading='lazy'
       />
     </a>
-    <dl class={styles.hours}>
-      <div>
-        <dt>Le studio</dt>
-        <dd>
-          Du lundi au vendredi
-          <br />
-          Sur rendez-vous
-        </dd>
-      </div>
-      <div>
-        <dt>La Galerie</dt>
-        <dd>
-          <Hours />
-        </dd>
-      </div>
-    </dl>
-    <address>
-      <span>{CRYSTELLE.address.street}</span>
-      <span>{`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}</span>
-      <a href='/galerie/#ouverture'>
-        Accès et itinéraire <Arrow diagonal />
-      </a>
-    </address>
-    <div class={styles.contact}>
-      <a href={`tel:${CRYSTELLE.phoneTel}`}>{CRYSTELLE.phoneDisplay}</a>
-      <a href={`mailto:${CRYSTELLE.email}`}>{CRYSTELLE.email}</a>
-      <a href={CRYSTELLE.instagram.url}>
-        Instagram <Arrow diagonal />
-      </a>
-    </div>
   </div>
   <div class={styles.colophon}>
     <nav aria-label='Navigation de bas de page'>
-      <a href='/#architecture'>Le studio</a>
       <a href='/projets/'>Réalisations</a>
-      <a href='/galerie/'>La Galerie</a>
+      <a href={FIRST_CALL.href}>Contact</a>
+      <a href={CRYSTELLE.instagram.url}>
+        Instagram <Arrow diagonal />
+      </a>
     </nav>
     {credits && (
       <details class={styles.credits}>
@@ -123,7 +125,7 @@ const credits =
 <script>
   const brush = document.querySelector('[data-footer-brush]');
   if (brush && window.IntersectionObserver) {
-    // Let the brush tip come into view. Only reset when the invitation is below
+    // Let the brush tip come into view. Only reset when the signature is below
     // the screen, so reading the photo credits never replays the stroke.
     const start = 0.8;
     const observer = new IntersectionObserver(
