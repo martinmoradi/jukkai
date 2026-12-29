@@ -105,7 +105,7 @@ async function animateEditorial() {
   await document.fonts.ready;
   home?.animateHome(gsap);
   sequence?.animateArtworkSequence(gsap);
-  animateVoyageHeadings(gsap);
+  animateVoyageHeadings(gsap, gallery ? 1 : 4 / 3);
   animatePictureParallax(gsap);
   ScrollTrigger.refresh();
   // Native fragments may have landed before enhancement changed section heights.

@@ -9,9 +9,11 @@ interactions in the preview await his review.
 
 Martin requested the Galerie’s letter animation on Home and Réalisations.
 The preview keeps each typeface and brings in the four lines around the film,
-« Le studio », the budget heading and the closing question. The introduction’s
-reading sequence and the circle around « vous » keep their own timing.
-Headings settle once. Reduced motion keeps the type still.
+« Une même passion. Un même regard. », « Le studio », the budget heading and
+the closing question. The trial runs one third faster on Home and Réalisations.
+The colour sweep starts after the blue hold, once the italic words have settled.
+The introduction’s reading sequence and the circle around « vous » keep their
+own timing. Headings settle once. Reduced motion keeps the type still.
 
 ## Martin’s direction
 

@@ -67,6 +67,7 @@ This pass uses the tier notes and contact sheets. The board's export directory w
 - Short visits cover Bakelite, the blue entrance, the steel and oak stair,
   the study rooms, the micro-crèche and the house with the blue staircase.
 - The Hatton title uses the Galerie’s letter entrance after the page transition.
+  The current trial brings it to rest in about 1.46 seconds, matching Home.
   A direct link to a project in the collection keeps the heading still.
 - The proposed opening pairs the restaurant and kitchen with a sentence about
   a favourite seat. Photos open by default. A single Index control offers a

@@ -3,7 +3,7 @@ import { CustomEase } from 'gsap/CustomEase';
 import { SplitText } from 'gsap/SplitText';
 
 /** Each line enters once when visible; scrolling never scrubs or reverses it. */
-export function animateVoyageHeadings(gsap: typeof Gsap) {
+export function animateVoyageHeadings(gsap: typeof Gsap, speed: number) {
   const phrases = document.querySelectorAll<HTMLElement>(
     '[data-voyage-heading]',
   );
@@ -63,13 +63,14 @@ export function animateVoyageHeadings(gsap: typeof Gsap) {
           skewX: 0,
           skewY: 0,
           filter: 'blur(0em)',
-          duration: 1.3,
+          duration: 1.3 / speed,
           ease: settle,
-          // Scatter arrivals over 650ms, with a repeatable order for each line.
+          // Scale the scatter and line offset with the letter movement.
           // Neighbouring letters must remain at visibly different stages.
-          stagger: (index) => ((index * 7 + lineIndex * 3) % 11) * 0.065,
+          stagger: (index) =>
+            ((index * 7 + lineIndex * 3) % 11) * (0.065 / speed),
           paused: waitForCurtain,
-          delay: intro ? lineIndex * 0.1 : 0,
+          delay: intro ? lineIndex * (0.1 / speed) : 0,
           scrollTrigger: intro
             ? undefined
             : {

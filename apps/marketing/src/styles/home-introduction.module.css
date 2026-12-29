@@ -274,7 +274,9 @@
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (scripting: enabled) {
   @supports (background-clip: text) {
-    .exchange em {
+    /* Transformed letters enter in solid blue. Restore the continuous
+       colour sweep once SplitText has returned the word to plain text. */
+    .exchange em:not(:has(span)) {
       color: transparent;
       /* Read from the right. The two blue ends meet when the loop restarts. */
       background-image: linear-gradient(
@@ -290,13 +292,13 @@
     }
   }
 }
-.exchange span:first-child em {
+.exchange > span:first-child em {
   margin-left: calc(4 * var(--home-column-step) - 0.16em);
 }
-.exchange span:last-child {
+.exchange > span:last-child {
   margin-left: calc(6 * var(--home-column-step));
 }
-.exchange span:last-child em {
+.exchange > span:last-child em {
   margin-left: auto;
 }
 .pairs {
@@ -546,10 +548,10 @@
     font-size: 13.6cqw;
     line-height: 0.95;
   }
-  .exchange span:first-child em {
+  .exchange > span:first-child em {
     margin-left: calc(2 * var(--home-column-step) - 0.16em);
   }
-  .exchange span:last-child {
+  .exchange > span:last-child {
     margin-left: calc(3 * var(--home-column-step));
   }
   .pairs {
