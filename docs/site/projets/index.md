@@ -74,6 +74,12 @@ This pass uses the tier notes and contact sheets. The board's export directory w
   shorter path by project name, particularly on a phone. Martin is weighing
   its value. Hover or keyboard focus plays two shots with the homepage camera.
   The last project leads back to the first. The footer stays reachable.
+- In the proposed transition, the photograph visible at the click opens into
+  the visit. A detail lifts to reveal the room. The cover then settles so the
+  visitor can read at their own pace. On wide screens, vertical photographs
+  leave the title beside the image. Photos, Index and « Projet suivant » share
+  this entrance. Reduced motion keeps the links direct. Browser Back can
+  reverse the move when the browser restores the previous page from memory.
 - The closing invitation is for visitors who know what bothers them but have
   yet to decide on the work. It offers the [introductory call](../contact.md)
   and a quieter route to the studio’s missions. The copy awaits review.
