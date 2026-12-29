@@ -19,7 +19,7 @@ const googleReviews =
   <div class={styles.spread}>
     <div class={styles.budgetText}>
       <div class={styles.title}>
-        <p class='section-label'>Budget et honoraires</p>
+        <p class='section-label'>Budget des travaux</p>
         <h2 id='budget-title' data-voyage-heading>
           <span data-voyage-line>Ce qui se voit.</span>
           <br />
@@ -39,27 +39,18 @@ const googleReviews =
           portes&nbsp;? Nous comparons le coût des deux solutions, de la
           préparation du sol à la pose.
         </p>
-        <p>
-          Aux travaux s’ajoutent nos honoraires. Pour une mission d’études et de
-          maîtrise d’œuvre, ils représentent généralement{' '}
-          <strong>12 à 16&nbsp;%</strong> du montant estimé des travaux hors
-          taxes. Selon la mission, nous pouvons aussi convenir d’un forfait.
-        </p>
       </div>
     </div>
     <figure class={styles.kitchen}>
       <Image
         src={kitchen}
+        data-credit='Belle Époque · T. Rocher et C. Terrasson · © C. Ablain'
         alt='Le motif des carreaux de ciment se retrouve derrière l’évier et au pied de l’îlot.'
         widths={[440, 720, 960, 1280, 1640, kitchen.width]}
         sizes='(max-width: 800px) 92vw, min(38vw, 810px)'
         width={1440}
         loading='lazy'
       />
-      <figcaption>
-        Belle Époque · T.&nbsp;Rocher et C.&nbsp;Terrasson
-        <span>©&nbsp;C.&nbsp;Ablain</span>
-      </figcaption>
     </figure>
   </div>
 </section>
@@ -134,6 +125,15 @@ const googleReviews =
         <p>
           Oui. Nous définissons ensemble les plans, les vues en 3D et les choix
           de matières dont vous avez besoin.
+        </p>
+      </details>
+      <details>
+        <summary>Comment sont calculés vos honoraires&nbsp;?</summary>
+        <p>
+          Aux travaux s’ajoutent nos honoraires. Pour une mission d’études et de
+          maîtrise d’œuvre, ils représentent généralement{' '}
+          <strong>12 à 16&nbsp;%</strong> du montant estimé des travaux hors
+          taxes. Selon la mission, nous pouvons aussi convenir d’un forfait.
         </p>
       </details>
       <details>

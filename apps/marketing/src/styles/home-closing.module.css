@@ -56,13 +56,6 @@
   object-position: bottom;
   border-radius: var(--photo-radius);
 }
-.kitchen figcaption {
-  color: var(--ivory);
-}
-.kitchen figcaption span {
-  display: inline-block;
-  margin-left: 0.7em;
-}
 .budgetCopy,
 .contact p,
 .answers p {
@@ -79,7 +72,7 @@
 .budgetCopy p + p {
   margin-top: var(--copy-gap);
 }
-.budgetCopy strong {
+.answers strong {
   white-space: nowrap;
 }
 .voices {
@@ -282,10 +275,6 @@
   }
 }
 @media (max-width: 600px) {
-  .kitchen figcaption span {
-    display: block;
-    margin-left: 0;
-  }
   .contact h2 {
     font-size: 10vw;
   }
