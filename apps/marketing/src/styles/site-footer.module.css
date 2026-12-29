@@ -1,43 +1,39 @@
 .footer {
   --rule: 1px solid #eae2d238;
-  padding-inline: var(--gutter);
+  padding: clamp(42px, min(5vw, 7svh), 96px) var(--gutter) 0;
   color: var(--ivory);
   background: var(--ink);
-}
-.info {
-  display: grid;
-  grid-template-columns: 33fr 40fr 27fr;
-  padding-top: clamp(52px, 5vw, 108px);
   border-top: var(--rule);
 }
 .hours {
+  position: relative;
   display: grid;
-  grid-template-columns: subgrid;
-  grid-column: span 2;
+  grid-template-columns: repeat(2, 1fr);
   margin: 0;
-  font-size: clamp(19px, 1.83vw, 38px);
-  line-height: 1.42;
+  font-size: clamp(21px, min(2.05vw, 3.2svh), 42px);
+  line-height: 1.4;
+  text-align: center;
   letter-spacing: -0.02em;
 }
-.hours > div + div,
-.info address {
-  padding-left: var(--gutter);
-  border-left: var(--rule);
-}
 .hours dt {
-  margin-bottom: 0.32em;
-  font: 200 clamp(48px, 5vw, 112px) / 1.05 var(--serif);
-  letter-spacing: -0.03em;
+  margin-bottom: 0.24em;
+  font:
+    400 clamp(50px, min(6.7vw, 10svh), 152px) / 1 voyage,
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
 }
 .hours a {
   display: flex;
-  gap: 0.27em;
+  gap: 0.22em;
   align-items: center;
   width: fit-content;
+  padding-left: 0.5em;
+  margin-inline: auto;
 }
 .hours svg {
-  width: 0.48em;
-  margin-top: -0.14em;
+  width: 0.4em;
+  margin-top: -0.08em;
 }
 .hours path {
   stroke-width: 1;
@@ -54,25 +50,33 @@
   letter-spacing: normal;
   white-space: normal;
 }
-.info address {
+.footer address {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
-  font-size: clamp(16px, 1.45vw, 30px);
-  line-height: 1.45;
+  padding-bottom: clamp(14px, 1.4vw, 30px);
+  font-size: clamp(16px, 1.4vw, 28px);
+  line-height: 1.5;
 }
-.info address a {
+.footer address div {
+  display: flex;
+  gap: var(--gutter);
+}
+.footer address a {
   display: block;
   width: fit-content;
-  padding-block: 0.12em;
+  padding-block: 0.32em;
 }
-.info address svg {
+.footer address span::after {
+  content: ',';
+}
+.footer address svg {
   display: inline-block;
   width: 1em;
   margin-left: 0.18em;
   vertical-align: -0.1em;
 }
-.info address a:hover,
+.footer address a:hover,
 .colophon :is(a, summary):hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -81,12 +85,12 @@
   position: relative;
   display: grid;
   place-items: center;
-  padding-block: clamp(42px, min(5vw, 7.6svh), 104px);
+  padding-block: clamp(36px, min(4.5vw, 6.6svh), 90px);
   margin-inline: calc(-1 * var(--gutter));
   isolation: isolate;
 }
 .mark {
-  width: min(47vw, 78svh, 1050px);
+  width: min(46vw, 73svh, 1050px);
 }
 .mark img {
   width: 100%;
@@ -213,28 +217,22 @@
 }
 @media (width < 960px) {
   .hours {
-    font-size: clamp(17px, 2.85vw, 24px);
+    font-size: clamp(17px, 2.6vw, 24px);
   }
   .hours dt {
-    font-size: 6.9vw;
+    font-size: 8vw;
   }
-  .info {
-    grid-template-columns: 45fr 55fr;
-    row-gap: 36px;
+  .footer address span {
+    display: block;
   }
-  .info address {
-    flex-direction: row;
-    grid-column: 1 / -1;
-    justify-content: start;
-    padding: 26px 0 0;
-    border-top: var(--rule);
-    border-left: none;
+  .footer address span::after {
+    content: none;
   }
-  .info address > a {
-    width: 45%;
+  .footer address div {
+    display: block;
   }
-  .info address div {
-    padding-left: var(--gutter);
+  .footer address a {
+    padding-block: 0.12em;
   }
   .colophon nav {
     gap: 1.25em;
@@ -248,38 +246,27 @@
 }
 @media (width < 600px) {
   .footer {
-    --space: clamp(16px, 8svh - 38px, 34px);
-  }
-  .info {
-    grid-template-columns: 1fr;
-    row-gap: var(--space);
+    --space: clamp(18px, 9.5svh - 45px, 42px);
     padding-top: calc(var(--space) + 10px);
   }
   .hours {
-    grid-column: 1;
+    grid-template-columns: 1fr;
     row-gap: var(--space);
     font-size: clamp(18px, min(5.3vw, 2.45svh), 24px);
   }
+  .hours::before {
+    display: none;
+  }
   .hours > div + div {
-    padding: var(--space) 0 0;
-    border-top: var(--rule);
-    border-left: none;
+    padding-top: var(--space);
+    border-top: 1px solid rgb(248 248 245 / 40%);
   }
   .hours dt {
-    margin-bottom: 0.24em;
-    font-size: clamp(38px, min(12vw, 5.55svh), 58px);
+    font-size: clamp(40px, min(13.5vw, 6.2svh), 66px);
   }
-  .info address {
-    justify-content: space-between;
-    padding-top: calc(var(--space) - 6px);
+  .footer address {
     font-size: clamp(14px, min(3.95vw, 1.85svh), 18px);
     line-height: 1.75;
-  }
-  .info address > a {
-    width: fit-content;
-  }
-  .info address div {
-    padding-left: 0;
   }
   .signature {
     padding-block: calc(var(--space) + 12px);

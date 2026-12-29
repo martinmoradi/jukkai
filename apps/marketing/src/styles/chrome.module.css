@@ -73,19 +73,19 @@
     gap: clamp(18px, round(1.6vw, 2px), 32px);
   }
 }
-.activities::before {
+.divider::before {
   position: absolute;
   top: -6px;
   bottom: -6px;
   left: 50%;
   width: 1px;
   content: '';
-  background: var(--ink);
+  background: var(--paper);
   opacity: 0.4;
   translate: -50% 0;
 }
-.header[data-tone='dark'] .activities::before {
-  background: var(--paper);
+.header[data-tone='light'] .divider::before {
+  background: var(--ink);
 }
 .actions .button {
   width: clamp(224px, 16vw, 310px);
