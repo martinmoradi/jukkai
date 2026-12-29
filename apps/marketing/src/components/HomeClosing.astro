@@ -19,10 +19,12 @@ const googleReviews =
   <div class={styles.spread}>
     <div class={styles.title}>
       <p class='section-label'>Budget et honoraires</p>
-      <h2 id='budget-title'>
-        Ce qui se voit.
+      <h2 id='budget-title' data-voyage-heading>
+        <span data-voyage-line>Ce qui se voit.</span>
         <br />
-        Et tout le <em>reste.</em>
+        <span data-voyage-line>
+          Et tout le <em>reste.</em>
+        </span>
       </h2>
     </div>
     <figure class={styles.kitchen}>
@@ -88,8 +90,10 @@ const googleReviews =
   class={styles.contact}
   data-header-tone='light'
   aria-labelledby='contact-title'>
-  <h2 id='contact-title'>
-    Qu’aimeriez-vous <em>changer&nbsp;?</em>
+  <h2 id='contact-title' data-voyage-heading>
+    <span data-voyage-line>
+      Qu’aimeriez-vous <em>changer&nbsp;?</em>
+    </span>
   </h2>
   <EditorialButton {...FIRST_CALL} />
 </section>

@@ -68,23 +68,21 @@ const { subject, position } = opening.framing;
     aria-hidden='true'
     data-home-wordmark
     style={{ '--wordmark': `url("${wordmark.src}")` }}></div>
-  <h1 id='home-title'>
+  <h1 id='home-title' data-voyage-heading='intro'>
     <span class={styles.architecture} data-title-studio>
-      <span class={styles.line}>
-        <span>Architecture</span>
+      <span class={styles.line} data-voyage-line>
+        Architecture
       </span>{' '}
-      <span class={styles.line}>
-        <span>d’intérieur</span>
+      <span class={styles.line} data-voyage-line>
+        d’intérieur
       </span>
     </span>{' '}
     <span class={styles.gallery} data-title-galerie>
-      <span class={styles.line}>
-        <span>
-          <em>&amp;</em> Galerie
-        </span>
+      <span class={styles.line} data-voyage-line>
+        <em>&amp;</em> Galerie
       </span>{' '}
-      <span class={styles.line}>
-        <span>d’art</span>
+      <span class={styles.line} data-voyage-line>
+        d’art
       </span>
     </span>
   </h1>

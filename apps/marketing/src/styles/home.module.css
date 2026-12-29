@@ -61,7 +61,7 @@
   text-align: center;
 
   /* Stay with the collage until it starts to open. */
-  span {
+  > span {
     position: sticky;
     top: var(--title-top);
     display: block;

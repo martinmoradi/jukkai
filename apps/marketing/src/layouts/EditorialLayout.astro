@@ -138,6 +138,17 @@ const structuredData = {
             previousPath.startsWith('/projets/')) &&
           previousPath !== currentPath;
         const historyVisit = navigation?.type === 'back_forward';
+        // Avoid flashing the finished title before its letters enter. Leave
+        // restored pages and deep links alone, and fail open on a slow module.
+        if (
+          !historyVisit &&
+          !location.hash &&
+          (currentPath === '/' || currentPath === '/projets')
+        ) {
+          const root = document.documentElement;
+          root.dataset.letterIntro = '';
+          window.setTimeout(() => delete root.dataset.letterIntro, 1800);
+        }
         const mode =
           incoming || internalVisit || historyVisit
             ? 'reveal'

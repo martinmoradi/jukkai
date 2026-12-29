@@ -284,6 +284,24 @@ describe('published site', () => {
     },
   );
 
+  it.each([
+    ['index.html', ['Architecture', 'd’intérieur', '& Galerie', 'd’art']],
+    ['projets/index.html', ['Réalisations']],
+  ] as const)(
+    'publishes the full title before the letter animation on %s',
+    async (file, lines) => {
+      const page = new JSDOM(await published(file));
+      const title = page.window.document.querySelector(
+        'h1[data-voyage-heading="intro"]',
+      )!;
+      expect(
+        [...title.querySelectorAll('[data-voyage-line]')].map(clean),
+      ).toEqual(lines);
+      expect(title.hasAttribute('hidden')).toBe(false);
+      page.window.close();
+    },
+  );
+
   it('routes both sides of the homepage without requiring motion or a booking widget', async () => {
     const page = new JSDOM(await published('index.html'));
     const document = page.window.document;
