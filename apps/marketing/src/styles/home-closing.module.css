@@ -13,14 +13,11 @@
   max-width: 100%;
   margin-inline: auto;
 }
-.spread figcaption,
+.voices figcaption,
 .source span {
   font-size: clamp(13px, 1vw, 17px);
   line-height: 1.5;
   text-wrap: pretty;
-}
-.spread figcaption {
-  margin-top: 1em;
 }
 .budget {
   padding-block: var(--home-section-gap);
@@ -77,33 +74,25 @@
 }
 .voices {
   position: relative;
-  padding-block: var(--home-section-gap);
+  padding-block: var(--chapter-gap);
+  background: #f0dfc9;
   isolation: isolate;
 }
-/* A cut edge carries the two voices across a single sheet. */
-.voices::before,
-.voices::after {
+.voices::before {
   position: absolute;
   inset: 0;
   z-index: -1;
   content: '';
-  border-radius: 0 24% 0 24% / 0 48% 0 48%;
-}
-.voices::before {
-  background: #f0dfc9;
-}
-.voices::after {
   background: linear-gradient(
     155deg,
-    #ac572a91,
+    #ac572a75,
     transparent 30% 70%,
-    #ac572a91
+    #ac572a75
   );
   mask: url('../assets/studio/contours.svg') center / 100% 100% no-repeat;
 }
 .voices .spread {
-  row-gap: var(--chapter-gap);
-  width: min(var(--home-spread), 82vw);
+  row-gap: var(--block-gap);
 }
 .source {
   display: flex;
@@ -119,12 +108,17 @@
   color: var(--accent-active);
 }
 .voices figure {
-  grid-column: 1/7;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 6;
+  justify-content: space-between;
+  padding: clamp(24px, 3.2vw, 72px);
+  margin-bottom: var(--block-gap);
+  background: #f7eada;
 }
 .voices figure + figure {
-  grid-column: 7/-1;
-  margin-top: var(--chapter-gap);
-  margin-left: var(--block-gap);
+  margin-block: var(--block-gap) 0;
+  background: #ebd6bc;
 }
 .voices blockquote {
   margin: 0;
@@ -257,21 +251,23 @@
   .answers {
     margin-top: var(--block-gap);
   }
-  .voices::before,
-  .voices::after {
-    border-radius: 0 25vw;
-  }
   .voices .spread {
-    width: min(100%, 540px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--photo-gap);
+    max-width: 540px;
+  }
+  .source {
+    margin-bottom: var(--photo-gap);
+  }
+  .voices figure,
+  .voices figure + figure {
+    grid-column: 1;
+    margin: 0;
   }
   .voices blockquote {
+    font-size: clamp(24px, 6.65vw, 32px);
     font-weight: 300;
-  }
-  .voices figure {
-    margin-top: var(--chapter-gap);
-  }
-  .voices figure + figure {
-    margin-left: 0;
   }
 }
 @media (max-width: 600px) {

@@ -112,7 +112,8 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   wood-effect tiles is hypothetical. The fee basis now has its own FAQ entry.
 - Two Google reviews replace the Houzz selection in the preview. E. M.
   describes staying involved in decisions and P. M. recalls returning for a
-  second project. They share a curved ochre ground with the carousel’s fine lines.
+  second project. Each review has a subtly different paper tone on a single
+  square-edged ivory background with the carousel’s fine lines.
   The closing invitation pairs a fresh look at familiar spaces with Crystelle’s
   career, before practical questions.
 - In this preview, the examples, process, budget and closing share spacing
