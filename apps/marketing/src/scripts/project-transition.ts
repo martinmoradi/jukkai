@@ -26,10 +26,11 @@ export function crop(
   };
 }
 
-export function openProject(
+export function moveProjectPhoto(
   link: HTMLAnchorElement,
   curtain: HTMLElement,
   track: (animation: Animation) => Promise<unknown>,
+  direction: 'open' | 'return',
 ) {
   const source = link.matches('[data-next-project]')
     ? link
@@ -45,10 +46,11 @@ export function openProject(
   )
     return;
 
-  const canvas = source.querySelector<HTMLCanvasElement>(
-    'canvas[data-playing]',
-  );
-  const preview = canvas && previewFrames.get(canvas);
+  const returning = direction === 'return';
+  const canvas =
+    !returning &&
+    source.querySelector<HTMLCanvasElement>('canvas[data-playing]');
+  const preview = canvas ? previewFrames.get(canvas) : undefined;
   const shot = preview?.shot ?? 'cover';
   const image = preview?.image ?? cover;
   const aspect = image.naturalWidth / image.naturalHeight;
@@ -89,15 +91,16 @@ export function openProject(
   const end = crop(
     to,
     aspect,
-    parseFloat(landing.getPropertyValue('--arrival-zoom')),
+    returning ? 1 : parseFloat(landing.getPropertyValue('--arrival-zoom')),
     focus,
   );
   picture.style.width = end.width + 'px';
   picture.style.height = end.height + 'px';
 
-  // Keep the masks, lens and fades on one clock so Back can play them in reverse.
+  // Keep the mask, photograph and fades on one clock in both directions.
   const timing = {
-    duration: 860,
+    duration: returning ? 620 : 860,
+    direction: returning ? 'reverse' : 'normal',
     fill: 'both',
   } as const;
   const travel = { ...timing, easing: 'cubic-bezier(0.56, 0.05, 0.18, 1)' };

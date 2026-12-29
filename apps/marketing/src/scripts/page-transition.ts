@@ -1,6 +1,6 @@
 import { EDITORIAL_PATHS } from '#/data/editorial-paths';
 
-import { openProject, type ProjectArrival } from './project-transition';
+import { moveProjectPhoto, type ProjectArrival } from './project-transition';
 import { animateStudioTransition } from './studio-transition';
 
 const STORAGE_KEY = 'jukkai:curtain';
@@ -24,6 +24,7 @@ export function initPageTransition() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const animations = new Set<Animation>();
   let destination: string | undefined;
+  let projectLink: HTMLAnchorElement | undefined;
   let watchdog: ReturnType<typeof setTimeout> | undefined;
 
   async function track(animation: Animation) {
@@ -42,11 +43,16 @@ export function initPageTransition() {
     document.dispatchEvent(new Event('jukkai:transition-start'));
   }
 
-  function release() {
-    clearTimeout(watchdog);
+  function clearStage() {
     animations.forEach((animation) => animation.cancel());
     animations.clear();
     curtain?.querySelector('[data-project-stage]')?.remove();
+  }
+
+  function release() {
+    clearTimeout(watchdog);
+    clearStage();
+    projectLink = undefined;
     delete root.dataset.pageTransition;
     document
       .querySelectorAll<HTMLElement>('[data-transition-inert]')
@@ -174,10 +180,11 @@ export function initPageTransition() {
     destination = url.href;
     try {
       // Capture the active camera before the transition lock stops previews.
-      const project = openProject(link, curtain, track);
+      const project = moveProjectPhoto(link, curtain, track, 'open');
       root.dataset.pageTransition = project ? 'project' : 'cover';
       lock();
       if (project) {
+        projectLink = link;
         void project.then(navigate, () => navigate());
         return;
       }
@@ -202,18 +209,18 @@ export function initPageTransition() {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
       destination = undefined;
-      if (root.dataset.pageTransition === 'project' && !reduced.matches) {
-        // A restored collection still owns the photograph and its exact crop.
-        // Return it to its place without replaying the site-wide identity.
+      if (projectLink && !reduced.matches) {
         clearTimeout(watchdog);
         watchdog = setTimeout(finish, 1500);
-        void Promise.all(
-          [...animations].map((animation) => {
-            animation.playbackRate = -1.5;
-            animation.play();
-            return track(animation);
-          }),
-        ).then(finish);
+        // Wait for the restored timeline and scroll position. Remeasure the
+        // card and start from the settled room, even after a cutaway or resize.
+        requestAnimationFrame(() => {
+          if (!projectLink) return;
+          clearStage();
+          const move = moveProjectPhoto(projectLink, curtain, track, 'return');
+          if (move) void move.then(finish, finish);
+          else finish();
+        });
         return;
       }
       release();
