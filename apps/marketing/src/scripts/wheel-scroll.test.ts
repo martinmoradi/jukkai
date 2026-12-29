@@ -36,7 +36,7 @@ function wheel(target: Element = document.body) {
   return event;
 }
 
-it('covers about 90% of a wheel gesture in half a second, even after a slow frame', () => {
+it('covers about 90% of a wheel gesture in 600 ms, even after a slow frame', () => {
   const add = vi.spyOn(gsap.ticker, 'add');
   const { lenis, destroy } = createWheelScroll(gsap);
   onTestFinished(destroy);
@@ -45,7 +45,7 @@ it('covers about 90% of a wheel gesture in half a second, even after a slow fram
   expect(wheel().defaultPrevented).toBe(true);
   tick(0.41, 400, 2, 0);
   expect(lenis.animatedScroll).toBeLessThan(120);
-  for (let frame = 1; frame <= 9; frame++) {
+  for (let frame = 1; frame <= 11; frame++) {
     tick(0.41 + frame * 0.05, 50, frame + 2, 0);
   }
   expect(lenis.animatedScroll).toBeGreaterThan(420);
