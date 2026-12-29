@@ -107,9 +107,11 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
 - In the December 29 copy pass following Crystelle’s review, Laura appears
   by first name. Home and the professional FAQ share the project examples.
   The studio speaks as « nous » when explaining its work.
-- The new « Pourquoi faire appel à une architecte d’intérieur ? » study pairs
-  finding room for a bedroom with privacy at a reception desk. The reader’s
-  own situation comes next, then the mission letter, insurance and first call.
+- « Pourquoi faire appel à une architecte d’intérieur ? » places three
+  situations side by side. They explore room for a bedroom, the passage
+  between occupied tables and privacy at a reception desk. A dark rectangle
+  invites the reader’s own question before the mission letter, insurance
+  and first call.
 - The four steps borrow the double ring from the carousel, with just the
   current step inside. Each uses a detail from a different project. These and the kitchen
   photograph keep descriptive alt text and credit metadata without visible captions.

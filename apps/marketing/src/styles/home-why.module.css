@@ -2,35 +2,44 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--chapter-gap);
   justify-items: center;
-  padding: max(var(--home-section-gap), var(--header-height) + 16px)
-    var(--gutter) 0;
+  padding-top: max(var(--home-section-gap), var(--header-height) + 16px);
   color: var(--ink);
-  text-align: center;
   scroll-margin-top: calc(-1 * var(--anchor-offset));
   background: var(--home-sheet);
 }
 .why h2 {
-  font: 200 clamp(38px, var(--home-spread) * 0.062, 128px) / 1.06 var(--serif);
+  width: var(--home-spread);
+  margin-bottom: var(--chapter-gap);
+  font: 200 clamp(38px, var(--home-spread) * 0.058, 124px) / 1.14 var(--serif);
+  text-align: center;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.why em {
+.why h2 em {
   display: block;
 }
-.situations {
+.situations,
+.question,
+.scope {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--chapter-gap);
   width: var(--home-spread);
-  max-width: 100%;
-  text-align: left;
+  font-size: var(--reading-size);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.situations {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--copy-gap) calc(var(--home-column-step) * 0.6);
+  /* The header stays light until the dark invitation reaches it. */
+  padding-bottom: var(--chapter-gap);
+  background: var(--home-sheet);
 }
 .situations > div {
   display: grid;
-  gap: var(--copy-gap);
-  align-content: start;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
 }
 .situations p:first-child {
   display: flex;
@@ -45,48 +54,102 @@
   background: var(--line);
 }
 .situations h3 {
-  font: 300 clamp(30px, var(--home-spread) * 0.029, 64px) / 1.14 var(--serif);
+  font: 300 clamp(25px, var(--home-spread) * 0.026, 56px) / 1.18 var(--serif);
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.situations p:last-child,
+.question,
 .scope {
-  font-size: var(--reading-size);
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--photo-gap);
+  align-items: center;
 }
-.situations p:last-child {
-  max-width: 44ch;
+.question {
+  justify-self: end;
+  width: calc(100% - var(--photo-gap));
+  padding-block: var(--chapter-gap);
+  padding-inline: calc((100% - var(--home-spread)) / 2 - var(--photo-gap))
+    calc((100% - var(--home-spread)) / 2);
+  color: #fff7e6;
+  background: var(--studio-ground);
 }
-.scope {
-  display: grid;
-  gap: var(--block-gap);
-  justify-items: center;
-  max-width: 62ch;
+.question p:first-child {
+  max-width: 15em;
+  font: 300 clamp(36px, var(--home-spread) * 0.036, 80px) / 1.15 var(--serif);
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
-.scope p:first-child {
-  font: 300 clamp(28px, var(--home-spread) * 0.026, 54px) / 1.2 var(--serif);
-  letter-spacing: -0.025em;
+.question em {
+  color: #ffc078;
+  white-space: nowrap;
 }
-.scope p:last-of-type {
-  max-width: 53ch;
+.question p + p {
+  max-width: 42ch;
+  font-size: 1.1em;
+  text-wrap: balance;
+}
+.scope {
+  grid-template-columns: 1fr auto;
+  gap: var(--chapter-gap);
+  margin-top: var(--chapter-gap);
+}
+.scope p {
+  max-width: 65ch;
+}
+@media (max-width: 1000px) {
+  .situations {
+    grid-template-columns: 1fr;
+    gap: var(--block-gap);
+  }
+  .situations > div {
+    grid-template-rows: auto auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-row: auto;
+    gap: 0.65em var(--block-gap);
+  }
+  .situations h3 {
+    font-size: clamp(25px, 8vw, 30px);
+  }
+  .situations p:last-child {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+  }
 }
 @media (max-width: 760px) {
   .why h2 {
     max-width: 13em;
     font-size: clamp(35px, 9.5vw, 58px);
   }
-  .why em {
+  .why h2 em {
     display: inline;
   }
-  .situations {
-    grid-template-columns: 1fr;
-    gap: var(--block-gap);
+  .situations,
+  .scope {
     max-width: 540px;
   }
-  .scope {
-    max-width: min(100%, 540px);
+  .scope,
+  .question {
+    grid-template-columns: 1fr;
+    gap: var(--block-gap);
+  }
+  .situations {
+    gap: var(--chapter-gap);
+  }
+  .situations > div {
+    grid-template-columns: 1fr;
+    gap: var(--copy-gap);
+  }
+  .situations p:last-child {
+    grid-area: auto;
+  }
+  .question {
+    padding-inline: max(var(--block-gap), (100% - 540px) / 2);
+  }
+  .question p:first-child {
+    font-size: clamp(30px, 9.3vw, 36px);
+  }
+  .question p + p {
+    font-size: 1em;
+    text-wrap: pretty;
   }
 }

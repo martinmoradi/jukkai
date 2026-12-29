@@ -12,31 +12,44 @@ import styles from '#/styles/home-why.module.css';
   <h2 id='pourquoi-title'>
     Pourquoi faire appel à une <em>architecte d’intérieur&nbsp;?</em>
   </h2>
-  <div class={styles.situations}>
+  <div class={styles.situations} data-header-tone='light'>
     <div>
       <p class='section-label'>À la maison</p>
       <h3>Faut-il vraiment agrandir&nbsp;?</h3>
       <p>
-        Il vous manque une chambre. Avant de pousser les murs, nous redessinons
-        le plan de l’étage pour voir si elle peut y trouver sa place.
+        Il vous manque une chambre. Sur le plan de l’étage, nous regardons
+        d’abord ce qu’on pourrait gagner sur le palier et le couloir.
       </p>
     </div>
     <div>
-      <p class='section-label'>Au travail</p>
+      <p class='section-label'>Au restaurant</p>
+      <h3>Une table de plus&nbsp;?</h3>
+      <p>
+        Sur le plan, elle tient. Mais une fois les chaises tirées, peut-on
+        encore passer avec un plateau&nbsp;? Nous testons le trajet de la
+        cuisine à chaque table.
+      </p>
+    </div>
+    <div>
+      <p class='section-label'>Au bureau</p>
       <h3>Que voit-on en entrant&nbsp;?</h3>
       <p>
-        Depuis la file d’attente, on peut lire l’écran de l’accueil. Nous
+        Depuis la salle d’attente, on peut lire l’écran de l’accueil. Nous
         réorientons le comptoir pour que votre équipe voie qui arrive sans
-        exposer les dossiers aux regards.
+        dévoiler les dossiers.
       </p>
     </div>
   </div>
-  <div class={styles.scope}>
+  <div class={styles.question} data-header-tone='dark'>
     <p>
-      Votre question est peut-être tout autre. Racontez‑nous une journée dans
-      votre maison, votre commerce ou vos bureaux. C’est là que commence notre
-      travail.
+      Votre question est peut-être <em>tout autre.</em>
     </p>
+    <p>
+      Racontez‑nous une journée dans votre maison, votre commerce ou vos
+      bureaux. C’est là que commence notre travail.
+    </p>
+  </div>
+  <div class={styles.scope}>
     <p>
       Des premiers plans au suivi du chantier, notre{' '}
       <strong>lettre de&nbsp;mission</strong> précise ce que vous nous confiez.
