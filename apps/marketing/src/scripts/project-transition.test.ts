@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { crop, openProject } from './project-transition';
+import { crop, moveProjectPhoto } from './project-transition';
 
 describe('opening a project', () => {
   it('keeps a landscape photo centred while its card opens into a portrait screen', () => {
@@ -30,7 +30,9 @@ describe('opening a project', () => {
     const link = document.createElement('a');
     link.innerHTML = '<div data-preview data-hero-sizes="100vw"><img></div>';
     const track = vi.fn();
-    expect(openProject(link, document.body, track)).toBeUndefined();
+    expect(
+      moveProjectPhoto(link, document.body, track, 'open'),
+    ).toBeUndefined();
     expect(track).not.toHaveBeenCalled();
   });
 });
