@@ -1,0 +1,85 @@
+.round {
+  --turn: 0deg;
+  --rise: cubic-bezier(0.35, 0.35, 0, 1);
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  color: var(--face);
+  border-radius: 50%;
+  isolation: isolate;
+}
+.ink {
+  --face: var(--ink);
+  --reverse: var(--paper);
+  border: 1px solid var(--line);
+}
+.ivory,
+.solid {
+  --face: #fff7e6;
+  --reverse: var(--studio-ground);
+}
+.ivory {
+  border: 1px solid rgb(255 247 230 / 70%);
+}
+.solid {
+  background: var(--reverse);
+}
+.round[data-direction='down'] {
+  --turn: 90deg;
+}
+.round[data-direction='left'] {
+  --turn: 180deg;
+}
+.round[data-direction='diagonal'] {
+  --turn: -45deg;
+}
+/* Only turn the glyph. The fill and the arrow's arc always rise from below. */
+.round::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: var(--face);
+  border-radius: 50%;
+  transform-origin: bottom;
+  scale: 1 0;
+  transition: scale 850ms var(--rise);
+}
+.round svg {
+  grid-area: 1/1;
+  width: 55%;
+  stroke-width: 1.8;
+  transform-origin: 50% 290%;
+  transition: rotate 900ms var(--rise);
+}
+.round path {
+  transform: rotate(var(--turn));
+  transform-origin: center;
+}
+.solid svg {
+  stroke-width: 1.2;
+}
+.round svg + svg {
+  color: var(--reverse);
+  rotate: -90deg;
+}
+:is(a, button):is(:hover, :focus-visible) .round {
+  &::before {
+    scale: 1;
+  }
+  & svg:first-child {
+    rotate: 90deg;
+  }
+  & svg + svg {
+    rotate: 0deg;
+  }
+}
+@media (forced-colors: active) {
+  .round {
+    border: 1px solid;
+  }
+}

@@ -57,23 +57,10 @@
   background: none;
   border: none;
 }
-.viewer button span {
+.viewer form button span {
   font-size: 1.75em;
 }
 .controls button {
-  border: 1px solid currentColor;
+  width: 44px;
   border-radius: 50%;
-  transition:
-    background 0.3s,
-    color 0.3s;
-}
-.controls button:hover {
-  color: var(--ink);
-  background: var(--ivory);
-}
-.controls svg {
-  width: 24px;
-}
-.controls button:first-child {
-  rotate: 180deg;
 }

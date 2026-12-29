@@ -1,5 +1,5 @@
 ---
-import Arrow from '#/components/Arrow.astro';
+import RoundArrow from '#/components/RoundArrow.astro';
 import styles from '#/styles/project-viewer.module.css';
 
 interface Props {
@@ -28,13 +28,13 @@ const { title, count } = Astro.props;
     <p data-credit></p>
     <div class={styles.controls}>
       <button data-previous aria-label='Photographie précédente'>
-        <Arrow />
+        <RoundArrow direction='left' tone='ivory' />
       </button>
       <p aria-live='polite'>
         <span data-counter></span> / {count}
       </p>
       <button data-next aria-label='Photographie suivante'>
-        <Arrow />
+        <RoundArrow tone='ivory' />
       </button>
     </div>
   </div>

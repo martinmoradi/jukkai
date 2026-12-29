@@ -2,6 +2,7 @@
 import { getImage, Image } from 'astro:assets';
 
 import Arrow from '#/components/Arrow.astro';
+import RoundArrow from '#/components/RoundArrow.astro';
 import { coverSizes, coverWidths } from '#/data/project-cover';
 import { slides } from '#/data/studio';
 import styles from '#/styles/studio-carousel.module.css';
@@ -85,7 +86,7 @@ const covers = await Promise.all(
         </div>
         <span class={styles.action}>
           <span>Voir le projet</span>
-          <Arrow diagonal />
+          <RoundArrow direction='diagonal' tone='ivory' />
         </span>
       </a>
       <div class={styles.navigation}>
@@ -109,15 +110,10 @@ const covers = await Promise.all(
             }
             data-prev={direction === 'prev' || undefined}
             data-next={direction === 'next' || undefined}>
-            {[0, 1].map(() => (
-              <svg
-                viewBox='0 0 48 32'
-                fill='none'
-                stroke='currentColor'
-                aria-hidden='true'>
-                <path d='M1 16h45M37 2l9 14-9 14'></path>
-              </svg>
-            ))}
+            <RoundArrow
+              tone='solid'
+              direction={direction === 'prev' ? 'left' : 'right'}
+            />
             {direction === 'next' && (
               <svg
                 class={styles.timer}

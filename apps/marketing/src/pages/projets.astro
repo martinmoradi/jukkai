@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 
 import Arrow from '#/components/Arrow.astro';
 import EditorialButton from '#/components/EditorialButton.astro';
+import RoundArrow from '#/components/RoundArrow.astro';
 import { FIRST_CALL } from '#/data/first-call';
 import { coverSizes, coverWidths, previewDetail } from '#/data/project-cover';
 import { numberLabel, realisations } from '#/data/realisations';
@@ -109,9 +110,7 @@ const cards = await Promise.all(
               <p id={`category-${slug}`} class='section-label'>
                 {category}
               </p>
-              <div class={styles.arrow}>
-                <Arrow diagonal />
-              </div>
+              <RoundArrow class={styles.arrow} direction='diagonal' />
             </a>
           </article>
         ),

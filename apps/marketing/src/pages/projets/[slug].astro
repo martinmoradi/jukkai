@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 
 import Arrow from '#/components/Arrow.astro';
 import ProjectViewer from '#/components/ProjectViewer.astro';
+import RoundArrow from '#/components/RoundArrow.astro';
 import { FIRST_CALL } from '#/data/first-call';
 import { coverSizes, coverWidths, previewDetail } from '#/data/project-cover';
 import { numberLabel, realisations } from '#/data/realisations';
@@ -78,7 +79,7 @@ const widths = [540, 800, 1080, 1440, 1920, 2400];
         class={styles.cue}
         href='#visite'
         aria-label='Parcourir la réalisation'>
-        <Arrow />
+        <RoundArrow direction='down' tone='ivory' />
       </a>
     </div>
     <div class={styles.pages} data-header-tone='light'>

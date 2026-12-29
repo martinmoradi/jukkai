@@ -132,31 +132,10 @@
   grid-column: 1;
   margin-top: 0.5em;
 }
-.arrow {
-  display: grid;
+.project .arrow {
   grid-area: 2/2/4;
-  place-items: center;
   align-self: start;
   width: clamp(36px, 3vw, 70px);
-  aspect-ratio: 1;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transition:
-    background 0.4s,
-    border-color 0.4s,
-    color 0.4s;
-}
-.arrow svg {
-  width: 60%;
-  transition: rotate 0.6s var(--ease);
-}
-.project a:is(:hover, :focus-visible) .arrow {
-  color: var(--paper);
-  background: var(--ink);
-  border-color: var(--ink);
-}
-.project a:is(:hover, :focus-visible) .arrow svg {
-  rotate: 45deg;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .project a:hover .frame img {

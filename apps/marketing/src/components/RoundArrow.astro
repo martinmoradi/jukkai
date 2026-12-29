@@ -1,0 +1,22 @@
+---
+import styles from '#/styles/round-arrow.module.css';
+
+interface Props {
+  class?: string;
+  direction?: 'left' | 'right' | 'down' | 'diagonal';
+  tone?: 'ink' | 'ivory' | 'solid';
+}
+
+const { class: className, direction = 'right', tone = 'ink' } = Astro.props;
+---
+
+<span
+  class:list={[styles.round, styles[tone], className]}
+  data-direction={direction}
+  aria-hidden='true'>
+  {[0, 1].map(() => (
+    <svg viewBox='0 0 48 48' fill='none' stroke='currentColor'>
+      <path d='M1 24h45M37 10l9 14-9 14' />
+    </svg>
+  ))}
+</span>

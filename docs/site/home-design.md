@@ -86,7 +86,9 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   remain provisional. Reduced motion keeps the opening still, blue pair, full
   introduction and badge, with manual carousel controls and no pause.
 - The caption and « Voir le projet » open the visit for the current photograph.
-  On narrow frames the arrow sits beside the caption. The selected photograph
+  The preview pairs a small label with an outlined arrow. Narrow frames keep
+  the arrow beside the caption. The carousel, project cards, visit cue and
+  viewer share the rising fill on hover and keyboard focus. The selected photograph
   expands into the visit, with an interior detail lifting to reveal the room.
   The link below the carousel still leads to all Réalisations.
   In the new study, « Et chez vous ? »
