@@ -2,16 +2,84 @@
   "source": "media/projects/manifest.csv on Storage, keyed by SHA-256 to protect client names",
   "images": [
     {
+      "file": "trattoria.webp",
+      "sourceSha256": "786e51b458ed6fbd67a9f21fe63a63814b52c2b56cc9cbd0c1cb8c634664a352",
+      "sha256": "75390ddb23ad9376db3965a1d55cd60b71329002b1873325436a4c97a71b0d5e",
+      "dimensions": "2600x1463",
+      "depthFile": "trattoria-depth.webp",
+      "depthSha256": "3425528da6c75f0987b768631ab3a67850a16529e6d31f00875e35b0948fb4f4"
+    },
+    {
       "file": "scooter.webp",
       "sourceSha256": "3d57f597b5a68da772f7c669c5bf3eacbddaba53b1d64f6a5266ebdf245d4828",
       "sha256": "3c9090edd5407e9e5a4cc94031d46b59c92a478df522117add02af7aadec2c3b",
       "dimensions": "2450x1378"
     },
     {
-      "file": "cuisine.webp",
-      "sourceSha256": "eab86d80f81a2bb24887a968aa6b321fb2aa5faf616ed6662759e6096d83f217",
-      "sha256": "8f7cd95d91258ab2fbcb4e2e972e1b48e92b24e81ac7abae66c01020bc49ac2d",
-      "dimensions": "2450x1633"
+      "file": "fresque.webp",
+      "sourceSha256": "e45338aad469d4184b8aaab6b2197ec99de86ddfa5b575886c3a4acc53a5bcb2",
+      "sha256": "b892973d9e65287945cc23251674ea5999de991259dee8feac7b90d5b3abf8b1",
+      "dimensions": "1535x2300"
+    },
+    {
+      "file": "salle.webp",
+      "sourceSha256": "ea999ccc4716e7480a2026f5adcf8aae26c1784085c5aa7d2699aaada38ae243",
+      "sha256": "842c78949c689aeda98934a5380fb7bc59f3cdb15993515f5306803d0008d0cf",
+      "dimensions": "2200x1238"
+    },
+    {
+      "file": "cabaret.webp",
+      "sourceSha256": "fc9935bb7316e2b3fe1c0dec9e9c1da943d3b755463701be8c7ddf5490aa8c38",
+      "sha256": "b6ab3772f4213dc95a0730a8e3c710c6a29915262d2d526f1253b11656e9e8f1",
+      "dimensions": "1533x2300"
+    },
+    {
+      "file": "scene.webp",
+      "sourceSha256": "248451d7457bb87fff8e6dac07ab2369b3462582ca4b0f4d39e906a51e553c78",
+      "sha256": "0de0ed35c14798a7f785884bc80db31c9549b99fb14dac988ac1a282e346e9cc",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "verriere.webp",
+      "sourceSha256": "d3bd2ab030a72f826f8a2528b89fa04b7836cbd84b113523e82bbedbad8e127c",
+      "sha256": "73e0810a3603d4409b30e6ae74e8378378cd6cb3ccbf299478fc0dce381581a1",
+      "dimensions": "1867x2800",
+      "depthFile": "verriere-depth.webp",
+      "depthSha256": "e4d8dbcecf70398156d4739639351a68b22e2e69f25e9b03996ff789645b8fa1"
+    },
+    {
+      "file": "porte-acier.webp",
+      "sourceSha256": "6025920910fcd10c648f3cd2a88413f319c974d484b166c59f780256970c46a4",
+      "sha256": "56bca158ccce3835cd8cb0ff55d06af672f1da0772417ba71fce9fd0b5230856",
+      "dimensions": "1867x2800",
+      "depthFile": "porte-acier-depth.webp",
+      "depthSha256": "fdca1d59a0967f16f8a43f1cb73437bd4e9067906e783ab0c7b4c274973db605"
+    },
+    {
+      "file": "vitrail.webp",
+      "sourceSha256": "510d69161b8d0b3965e7fe43f7766973e4858b71a40058bdd8c020b75e06e34f",
+      "sha256": "36efa34d7c821468c70cbc64b8ca418ae21d21fb854d6ab0dd6774d11ec48911",
+      "dimensions": "1533x2300"
+    },
+    {
+      "file": "jardin.webp",
+      "sourceSha256": "4f95437f4dcf55b121202f1f9944f6e1b1a1e6d26018c1c7f6304ff9af81068a",
+      "sha256": "0970514dcd645998525c0b4f272224fcf203649d98c5becf47768ff5b460ef2c",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "terrasse.webp",
+      "sourceSha256": "e39edd77db251b4f9631f58ee479cc9f129530b895fb2f80d3a2f8c5c17a17fb",
+      "sha256": "12ca19761f6863edda67a14c57b40a4c302b8d32385e432f4976e22b45b16426",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "balancoires.webp",
+      "sourceSha256": "bd2cf4101dff766011154ff02916c98c281630804916e38020612db866e79e3e",
+      "sha256": "8a7caeb228beaa53ab5eb0e430b4b5b7b96aff0ec17b96efc75555bbda258ac9",
+      "dimensions": "1869x2800",
+      "depthFile": "balancoires-depth.webp",
+      "depthSha256": "549955cc530b5bdd94280f40d8133226550915830ba3ac90f39795495587dc70"
     },
     {
       "file": "salon.webp",
@@ -20,10 +88,391 @@
       "dimensions": "2450x1378"
     },
     {
+      "file": "cloison-orange.webp",
+      "sourceSha256": "c969f11023f880b0197b52d0e5d85b832c1348b215abe2a125c5c47c7a8609ed",
+      "sha256": "64730ba461607ee8f2f33e4974a186ef93373b235d446206ff330b507d12ab68",
+      "dimensions": "1536x2300"
+    },
+    {
+      "file": "campus.webp",
+      "sourceSha256": "5943d318484e55088dfb52055a62e80ee43a8e80980bce129d32d93df0eabfeb",
+      "sha256": "da70620819f0edfdf12d652db18840c1d708a939fcc48c576c1942db29727401",
+      "dimensions": "2200x1469"
+    },
+    {
+      "file": "chaises.webp",
+      "sourceSha256": "47b93c96c721a5d33c715f8b369cb6fc1960c59aa6ef9ce39f267872572d2c01",
+      "sha256": "a1c3e9ae0cebe2b525ebffc14f33fca28d247872229a15ba72aacf03c0d7d2b1",
+      "dimensions": "2200x1469"
+    },
+    {
+      "file": "feuilles.webp",
+      "sourceSha256": "84b7796dbc7ba4fdaa962a20060e36454906cb65f058d48cbc6386e041f2e193",
+      "sha256": "f1e2878fc6874924e5e6392a9cbd7d4e199433ceda01294b74d147b512a16a73",
+      "dimensions": "1535x2300"
+    },
+    {
+      "file": "cuisine.webp",
+      "sourceSha256": "eab86d80f81a2bb24887a968aa6b321fb2aa5faf616ed6662759e6096d83f217",
+      "sha256": "8f7cd95d91258ab2fbcb4e2e972e1b48e92b24e81ac7abae66c01020bc49ac2d",
+      "dimensions": "2450x1633",
+      "depthFile": "cuisine-depth.webp",
+      "depthSha256": "c4b835c128fa796cfac2dcad8163f6e4ba668dba7cdea69a3728623e0d484095"
+    },
+    {
+      "file": "comptoir.webp",
+      "sourceSha256": "606d37032af9f09238203690e4efc218d69f47d02772e2c3dcbb5c76000ffdec",
+      "sha256": "c50939ca63e64bd83bae332bf3ba3e3be9dcf98c5395e564c48d75dde2e70e80",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "claustra.webp",
+      "sourceSha256": "f8aa7de002a5e98b83d6eec078752a467883750997b770a4f62b304150ebfad2",
+      "sha256": "101784d91f3e5bd03af05d49523f046b90f8d18e91399b60da308d3e1b1d4e3b",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "sejour.webp",
+      "sourceSha256": "27996fe1ce375b5b5b511c18de45de9b39087d174b4a4390cf745ea8dc6900bd",
+      "sha256": "68bb2fe958edb666ad07776ef3eddaa5a150b8554bb47685650edd3f7af41d8c",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "menuiserie.webp",
+      "sourceSha256": "a0f98deba4bddad1b739b2484bb3ced90121677310612c507e3673306b439dbe",
+      "sha256": "d0740fcc4b0b9cafc79336b004df834b5d030aeec9da3a239e76ffe3dcadd040",
+      "dimensions": "1533x2300"
+    },
+    {
+      "file": "accueil.webp",
+      "sourceSha256": "e8db9bad447a3b637ff40eac99fc7041d5ba3f353d55971aff00087fc06b9ab3",
+      "sha256": "fe8798fcbddb6c81766226f5260421bf04b5d0de52c6092399479e8fb03e435b",
+      "dimensions": "2600x1733",
+      "depthFile": "accueil-depth.webp",
+      "depthSha256": "6bd280c99e130bfb2196c3a234c1f4cc9dfc136c6eb2f468b42e82a84ae71eea"
+    },
+    {
+      "file": "bibliotheque.webp",
+      "sourceSha256": "96e2a23a9bff2a7e9a3957476854043fde33c797445bb5fdd6916624241de966",
+      "sha256": "3d22f38697631d4e89e018600f62ac81d2f864647637588567b03ab7f5fddb81",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "atelier.webp",
+      "sourceSha256": "1dfbe5221304c535a5f09da2c6d364ca534eae3c6924396e8945875f2275facd",
+      "sha256": "24c1b0147fed68e6135fc041f74b5bda9a137bbd19b4ac97416000c9d0a12251",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "reunion.webp",
+      "sourceSha256": "e6175977e1f2581bd59bfc3efd0a08647f9235787e63aeeb7524709ef9372e20",
+      "sha256": "268ed0052e61a8d6ecd097c9788d87a752c1e402790df6b3252aafa7ba0a9108",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "entree.webp",
+      "sourceSha256": "8813ecf11fca02ca7821c83ed82d3b95e9c7f884b6a26f3f1108779a2a29f011",
+      "sha256": "0ca2a6b8e991e338c1b0cff8e7b7812345fb26ac2475e4793ecc64fc65867bc4",
+      "dimensions": "1876x2800",
+      "depthFile": "entree-depth.webp",
+      "depthSha256": "43827af03b7a76049c939900bc0c117dd4654d8434bfa969981d14283306a5f1"
+    },
+    {
+      "file": "arrondi.webp",
+      "sourceSha256": "490be627f7032521527dac29d1a53db985a7c0f203c1d562ec92630939520c66",
+      "sha256": "a7c8ec83626d932470e7653bf1f28027196b5a2f54a5a29e1ce9c6dd5346be20",
+      "dimensions": "2100x2800",
+      "depthFile": "arrondi-depth.webp",
+      "depthSha256": "8cb301661dcbe51536a5fccfae0f0d9a41e0cf38ec724811a34065d094cd03ff"
+    },
+    {
+      "file": "pavillon.webp",
+      "sourceSha256": "a83a2abf2d1a2133791cdfe2abb8bad358aa7e081024883a7e4e8647075da161",
+      "sha256": "85e0232a3c6f9a23825065eaae90c2e31833c7254560df0905ec2bbc03df2858",
+      "dimensions": "2200x1598"
+    },
+    {
+      "file": "meubles.webp",
+      "sourceSha256": "936e2c6e80f814bafe273c9d5fbadd96de812d8312203ebda37dcc1fe0d045ff",
+      "sha256": "030845f8050e0824c74143ea9a4320de31dfe4fdf91462c1e3d6a68df41a40f7",
+      "dimensions": "1663x2300"
+    },
+    {
+      "file": "angle.webp",
+      "sourceSha256": "f3f06b9860e29cc1ec80a7141bc58611da249d4c275cec248923ee5155e0cbc3",
+      "sha256": "8bd8848a72b0151937e0b4cf367dfa14b44aabef692eebdcff201e288fdd4ef3",
+      "dimensions": "1781x2300"
+    },
+    {
+      "file": "lanternes.webp",
+      "sourceSha256": "dd8b1f3bddd56d7bcabd72de2ef31a0ea944ba5472606f55d54b2751eedd9748",
+      "sha256": "176973ec09e8c3fc3dbee75b9b8f762156f1ac31877987e1e37c9affaf706baf",
+      "dimensions": "2600x1733",
+      "depthFile": "lanternes-depth.webp",
+      "depthSha256": "f29b1682abf4476b28ca1b0d115b6a54909a2ce869034a58d323d26d43603bb3"
+    },
+    {
+      "file": "velours.webp",
+      "sourceSha256": "c1a9068c856d83fba569c27eef0fb41f4543fb43649148c5d3e6e91f3a6290a4",
+      "sha256": "3963bb89de351c2eb55402533c6cd4c0496a14bab16a1e3463bce85cae044186",
+      "dimensions": "1867x2800",
+      "depthFile": "velours-depth.webp",
+      "depthSha256": "0490c7583a896bc60e3dd45eb1d6afbf03e5e902d9ec0d9c24d3eb977ce0d2c4"
+    },
+    {
+      "file": "petit-dejeuner.webp",
+      "sourceSha256": "21d56f10356019ed3afeb67516a4760f1b49f8f9fa56cf274cb7f7ab86433302",
+      "sha256": "8bacf541fc9043247e4e4f50e6630914e39488c69f2585848d24c668809b5389",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "dossier.webp",
+      "sourceSha256": "892f9cf046f2f2ca3dfd400b0f30cfa73f877be53d737eaafffeb1d94fdef08c",
+      "sha256": "dfe414e691505eb3341e2defa85165c52fbe8d923bededeff4d2448f4b8a7159",
+      "dimensions": "1533x2300"
+    },
+    {
+      "file": "bois.webp",
+      "sourceSha256": "4cf1bb3bbd496f0d3bdeea8321472cfb4fba8b3fb17cc0a1254fc8a4590f4fd5",
+      "sha256": "c70de164d50b39c1649d4353cc868d55edb8c02f1a8c111cef1da97b0fbe6c74",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "buffet.webp",
+      "sourceSha256": "cdc11e001a20740a554bba38e9a78161378ff54d21f3d88bcd10a8cd8906c409",
+      "sha256": "b5907d82fa014b220768859fcc7fc2e06aaf5b782d7bbaa2bcfb2b79d02a720f",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "suspensions.webp",
+      "sourceSha256": "b627bc1471d823307578bc64c71a22fc6acb21bb16d07a7f623fd869c4163abe",
+      "sha256": "2fd71b9e7fb4a9cd244f22c3790f84dea94266f1629424a7957c61983a6dbf9f",
+      "dimensions": "2600x1733",
+      "depthFile": "suspensions-depth.webp",
+      "depthSha256": "30a09861c3a5e3c7fccaaaf2cfd210e36d61a27e24b5368589cfa2b40c264918"
+    },
+    {
+      "file": "bureaux.webp",
+      "sourceSha256": "5e08e6efed01bce372ae66b6a517aa0fc5e7ca78942f9bde29da0bc8c567d7d5",
+      "sha256": "cf6c6a34f4dc01d8117c281d5cb915e4dadadcd0fc04aadba6a9bb5a3e561083",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "poufs.webp",
+      "sourceSha256": "df238cb57fb506c44e8e94839dcc30c8aff398c8386af92dee778247df9b7669",
+      "sha256": "353e6f24c9bd67bca9dadd1d10ad68790ea27faf2c9d771e10290684fd7b0bf6",
+      "dimensions": "1533x2300"
+    },
+    {
+      "file": "canape.webp",
+      "sourceSha256": "c60a4c71ccc6153f3f78e02cb42d00e8c99c0b73ea54fdd8426c90e8ec7c298a",
+      "sha256": "11d4d3b842bcb6cf25812715d8cff8cde737391d60c6545d28df6a1938d64f29",
+      "dimensions": "1533x2300"
+    },
+    {
+      "file": "verre.webp",
+      "sourceSha256": "edcdb0453b3f254b32f9753440ccbb3686dcd0c13161ae259c9e3849a9dd60e0",
+      "sha256": "808aea94c7fe9eadc17225d015ace45a39b21a7b349c3dcec8a343e1689c2f45",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "escalier.webp",
+      "sourceSha256": "a9a714e4b6fd3861ce6601065c81dc03c5d5a09804ecfa5399a657bf8340ac98",
+      "sha256": "7942b1f9d5346a58b3efa461fe1e6e4fdc94cd07022c40c3c5ba4ab2bb96a626",
+      "dimensions": "2600x1736",
+      "depthFile": "escalier-depth.webp",
+      "depthSha256": "621f7c94a7857f92aa196e95edc218e867abf7a8e8a7f5227880c4a46f453726"
+    },
+    {
+      "file": "marches.webp",
+      "sourceSha256": "a079a1f81d9069be82c2a8b55b1afc471e18e2a7577aad472c7a84c4400a4267",
+      "sha256": "3f9302f396f73a95429ef2bbd42f3fad1c815b12f5c5456417a8158063d16af7",
+      "dimensions": "2600x1736",
+      "depthFile": "marches-depth.webp",
+      "depthSha256": "e88986588b9d23f4ce03201b0bad78b71cd124259c51893679c724ba581cd80a"
+    },
+    {
+      "file": "canape-bleu.webp",
+      "sourceSha256": "be8205d3990153d385cfcd69f3f1f16c17ab3e5baf6b468f5902b975493f4055",
+      "sha256": "d3e31dd07171c6a0e96e0032ac83b517e0fb0b8dde2aba5fe835415f1b5a664a",
+      "dimensions": "2200x1469"
+    },
+    {
+      "file": "palier.webp",
+      "sourceSha256": "d8d4b8e3ec2e7c87b749fbd3993fb0c6ca315b8457cc759b3daff45853fc8ebb",
+      "sha256": "d8d76556ced2e38cae0d67889cfa3bcf3ee9941b5f890a4dfb9831fdf42f9fdd",
+      "dimensions": "2200x1469"
+    },
+    {
+      "file": "bar.webp",
+      "sourceSha256": "da21516c7507dd2d2dff510ca9321038b7f3875fcec8cdd46375b98cf05eafc1",
+      "sha256": "189c7889132dd8793deb5007252513b8d2dbebe9762949261b077dae324c397d",
+      "dimensions": "2200x1469"
+    },
+    {
       "file": "panoramique.webp",
       "sourceSha256": "49386cd3efbae23c07e7c597dbe517d52f8ba6e1ef89007eb709081899ea5ea3",
       "sha256": "470c85e48588831b892b89d18841db0061dcbe46ed4bf6143bb97868e9e4e6bf",
       "dimensions": "2450x1633"
+    },
+    {
+      "file": "foret.webp",
+      "sourceSha256": "5f4ef47643a41e2731101298dcd09a2da0f677e82ca10479aab0c7baed125348",
+      "sha256": "cff42db694c7779d04ddda5f53937a6e0ebd908b255b11c0f110a781025c21dd",
+      "dimensions": "1533x2300"
+    },
+    {
+      "file": "rouge.webp",
+      "sourceSha256": "14b0b5a42a33e443774ed5392818aa482f4f3b455f6257b540a7084279afb4f8",
+      "sha256": "81d24c056538a54aa73a329a69767e7e4c0ffe906804a1bd6476496713eb3002",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "plafonnier.webp",
+      "sourceSha256": "57260dca49e33992202300f1c65f762a7598b4184248ec687b3806c592111ae9",
+      "sha256": "c5f1e2dcdf081b2fea84525a7bd9b08005a80ab7183502ba80448a7260f36f36",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "traversee.webp",
+      "sourceSha256": "a27ad805f4e189f963f6e454df566ff0ac5f6cd3538092c52d5c3ca62afa00c1",
+      "sha256": "da63cc3cb705a9d43c01f58e621c4c27c35c0ce262a1261ffce0fdbff8f77442",
+      "dimensions": "1533x2300"
+    },
+    {
+      "file": "jeux.webp",
+      "sourceSha256": "6a0f81fc49c09877888d25e2f288d03496dbea75688f84d4ff99183b7a05e6f5",
+      "sha256": "6cbe05236f54573ddb518ec46642a14b6be150951ca820fa487e011d2aec8bd9",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "ecole.webp",
+      "sourceSha256": "b9309a6f9e8ab3e185c4579265b9e1e8c1da913305e6bedb172eb7042198d3bf",
+      "sha256": "29146e0a748d358ce60da91009703a3d99333548694d05cc59d164bb9850bed3",
+      "dimensions": "1867x2800",
+      "depthFile": "ecole-depth.webp",
+      "depthSha256": "bcbae4a6eae883b59d151ff28a8a385e8565592679b1cb03bbfa88e6d6b938cf"
+    },
+    {
+      "file": "assemblage.webp",
+      "sourceSha256": "193c09a4228b674531836b3bcb335a87c77780c47fb909b52e00dc1df9e0f522",
+      "sha256": "9440a40dc93319f5ad855b1dde2a1d1e414f3af38538339bee627d4472a64a18",
+      "dimensions": "2600x1733",
+      "depthFile": "assemblage-depth.webp",
+      "depthSha256": "d91d0b9217f92cbfd30acbc734d441b2f2d0cb4a214af24efade43a749b454d3"
+    },
+    {
+      "file": "table.webp",
+      "sourceSha256": "bc406a6a2d264e881830f3218aca4105eab2cb001439b45a72ec7df0cdc73680",
+      "sha256": "55291c47435b7e614820744f0080368cb9e4189d7168c37ea1c17cd7116fa73e",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "alcove.webp",
+      "sourceSha256": "e82fed5b0ee8a1c936b5b0e371b001e588bb9b34d186a0a129c03989f8db9dfb",
+      "sha256": "a30267d1682d4b2890a0d506ca5ea15991c5a814fc5a0e09ddc1533c275f4c45",
+      "dimensions": "1533x2300"
+    },
+    {
+      "file": "lampe.webp",
+      "sourceSha256": "6786850ec592870bb5fe79cdad3df0ba05e7979253bca1628cfdd4e69b184704",
+      "sha256": "6a4fb279fae198ea66e3c63165b642edec81f19b14cb92888588d9966679e964",
+      "dimensions": "1533x2300"
+    },
+    {
+      "file": "micro-creche.webp",
+      "sourceSha256": "905ea00bfa405ac0237ced59fc09c27c35cba08c911c1a23fbc93442aa6da7b9",
+      "sha256": "9aa514e62e00d0abfe66cc4e7a0b4e5b9870da7c744e0d14ad7200badc483e49",
+      "dimensions": "1867x2800",
+      "depthFile": "micro-creche-depth.webp",
+      "depthSha256": "966e8559fe92878b7ce5a64fd23950cd7664d9124cd6df8dd0238574e99d2611"
+    },
+    {
+      "file": "change.webp",
+      "sourceSha256": "14a38c63688ba6a241208f9dfa12aeb87f0e69fbfca1704f0204a45a0b72fd52",
+      "sha256": "48d3f9b9fdafdc2bf5a5954620e0ae67109e974ef572ce78a789a748ad8586d1",
+      "dimensions": "2600x1733",
+      "depthFile": "change-depth.webp",
+      "depthSha256": "7e2ca1b093e976176a923da027952ff3ccf896ca49df99436bf9a44585ffc7b4"
+    },
+    {
+      "file": "creche.webp",
+      "sourceSha256": "fb65fbcd92897a574618afd592872c125ddd3e4edd989317b5126a3f32502c45",
+      "sha256": "7ce7cfb65518adf664ea507faa6e0b6f17028f62fd32cf3ec9b5e342c7e02208",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "jouets.webp",
+      "sourceSha256": "11eb7d8827cb383ce55e3a229f5028005d06b4251d8e6d995f4f383cec9dac96",
+      "sha256": "a5dab5f0550d4d7e7a5732aad8f6e4d327413f03ca20a929db302423a4f9b786",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "escalier-bleu.webp",
+      "sourceSha256": "f5e0b80e8cbd1a99ab1c777e3dbaa626d526a40d0186a309b6ed2018bc18fadf",
+      "sha256": "72844d52099c0fe309e3d6e54e746f3fe35056228804d93854052e668181fb0f",
+      "dimensions": "2600x1734",
+      "depthFile": "escalier-bleu-depth.webp",
+      "depthSha256": "016539f83dc6eb0c62e78f13287c579f036c8d6edc862ff8db1e52bd9b0b443a"
+    },
+    {
+      "file": "vestiaire.webp",
+      "sourceSha256": "6fa36d74f82f3b7835592b8452c05fe0dbdcff2a061845e537150dd76f42925a",
+      "sha256": "1955e3af069eb9bd6cc600d2b016e1bf687fa73c330723ee76886db85084d7f6",
+      "dimensions": "2600x1734",
+      "depthFile": "vestiaire-depth.webp",
+      "depthSha256": "b8b288c250ceea0f239f280cb9dfa89f029f06e512f1907990fa07d7064ec318"
+    },
+    {
+      "file": "couloir.webp",
+      "sourceSha256": "13bc14a9930b2707e392ed0aa0a69259df6b185fe99d3a65f3b6f13185fd1b28",
+      "sha256": "da49cf86cf30a7543b38bfc43858058fee0509c99bc7af18dd375e167caa733c",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "canape-gris.webp",
+      "sourceSha256": "ac13fd848b56f743a3a637dc66cfc5dc416f16ca316a403546161798918c0f19",
+      "sha256": "0fb44ac6af281d3e3d41ea9d0982fcd17d16af61c9439fcbabb74666f0a97fe4",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "plan.webp",
+      "sourceSha256": "43c6d4027bdf6a7b054e1d887eceef5a3f554f398d778658118f747ae942aa05",
+      "sha256": "9d97f04529a1e095f120e5f130d0987fa2a4c17d6b1db383e28cea35882e8842",
+      "dimensions": "2200x1467"
+    },
+    {
+      "file": "../studio/table-zellige.webp",
+      "depthFile": "table-zellige-depth.webp",
+      "depthSha256": "aad6715185b2ea6da4a44e1a69860c2d635ff2a9e1dc4bdb143218c7b68693ba",
+      "sourceSha256": "690a7c97d10216762a033318df43ebc6316370f0f6889ec910b4c6411271a01e",
+      "sha256": "6908f3fc3efbffa50cfd8873c97c54b220c26b69b28ff76f217257ba0dba17ec",
+      "dimensions": "2560x1709"
+    },
+    {
+      "file": "../studio/accueil-corail.webp",
+      "depthFile": "accueil-corail-depth.webp",
+      "depthSha256": "54cd44ef30901fd346b4376f3c6b16af5c85e586ccafd886b5082d4765c1b5ad",
+      "sourceSha256": "3138cd07350152b31b3d462551ab2e049000d69ed123537eb42e9f1f9030d77d",
+      "sha256": "23076b6dca341e13d074cddd5e9ba62dc49a8513c22f7615f6f747ac45b62ac6",
+      "dimensions": "2560x1707"
+    },
+    {
+      "file": "../studio/assises.webp",
+      "depthFile": "assises-depth.webp",
+      "depthSha256": "966cb16a96b6eaf9b9badd1198ed4d3fd2d0403622438fbf37eb97ac070050b7",
+      "sourceSha256": "0291873b07d7f35736f876e4b953331c88c8521b7322c40c05dc2c28dcd21841",
+      "sha256": "a7239fde8cf61df6fa9846c098111efa7a7f4c39ba323ba8b0880de2296c5fc3",
+      "dimensions": "1707x2560"
+    },
+    {
+      "file": "../studio/billard.webp",
+      "depthFile": "billard-depth.webp",
+      "depthSha256": "b347968d5844ad42d688ec04d1b5f23967746f8af22e01f0af76e3802bdfa251",
+      "sourceSha256": "689f3bc64c16ddab5ef81499eddcf38e4a4cd6c96b9a8566bff681f0f78c8552",
+      "sha256": "d1b7e21a29e989497696d620715827949bd8701ad191a46caa410e4ce6143fd4",
+      "dimensions": "2560x1707"
     }
-  ]
+  ],
+  "depth": "Maps baked by scripts/film-depth.py with Depth Anything V2 Small. Shared studio photographs are recorded in ../studio/manifest.json."
 }
