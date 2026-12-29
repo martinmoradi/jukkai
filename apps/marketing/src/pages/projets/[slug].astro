@@ -41,6 +41,7 @@ const widths = [540, 800, 1080, 1440, 1920, 2400];
       class:list={[styles.opening, portrait && styles.portrait]}
       data-header-tone='dark'>
       <a
+        style={`--subject:${project.mobilePosition ?? '50%'}`}
         href={cover.src.src}
         class={styles.cover}
         data-photo
@@ -51,7 +52,11 @@ const widths = [540, 800, 1080, 1440, 1920, 2400];
           alt={cover.alt}
           widths={widths}
           width={1920}
-          sizes={portrait ? '(max-width: 760px) 100vw, 55vw' : '100vw'}
+          sizes={
+            portrait
+              ? '(max-width: 760px) 100vw, (max-aspect-ratio: 1/1) 100vw, 55vw'
+              : `max(100vw, ${Math.ceil((90 * cover.src.width) / cover.src.height)}svh)`
+          }
           quality={84}
           loading='eager'
           fetchpriority='high'
@@ -139,6 +144,7 @@ const widths = [540, 800, 1080, 1440, 1920, 2400];
       class={styles.next}
       href={`/projets/${next.slug}/`}
       data-header-tone='dark'
+      style={`--subject:${next.mobilePosition ?? '50%'}`}
       data-next-project>
       <Image
         src={next.cover.src}

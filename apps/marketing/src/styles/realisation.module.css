@@ -43,10 +43,11 @@
   content: '';
   background: linear-gradient(
     to top,
-    rgb(16 10 5 / 72%),
-    transparent 46%,
-    transparent 73%,
-    rgb(16 10 5 / 46%)
+    rgb(16 10 5 / 78%),
+    transparent 47%,
+    transparent 65%,
+    rgb(16 10 5 / 52%) 86%,
+    rgb(16 10 5 / 64%)
   );
 }
 .cover:focus-visible {
@@ -128,6 +129,9 @@
   .portrait .cover {
     left: auto;
     width: 54%;
+  }
+  .portrait .cover::after {
+    background: linear-gradient(to top, rgb(16 10 5 / 40%), transparent 36%);
   }
   .portrait .heading {
     width: 43%;
@@ -266,6 +270,10 @@
   .back {
     top: calc(var(--header-height) + 10px);
   }
+  .cover img,
+  .next img {
+    object-position: var(--subject, 50%) center;
+  }
   .heading {
     width: calc(100% - 60px);
   }
@@ -298,7 +306,44 @@
   .spread a {
     display: block;
   }
+  .spread span {
+    right: 12px;
+    bottom: 12px;
+    width: 32px;
+    font-size: 21px;
+    opacity: 0.9;
+    scale: 1;
+  }
   .spread a + a {
     margin-top: var(--photo-gap);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heading {
+    animation: arrival 1.15s var(--ease) backwards;
+  }
+  .cover img {
+    animation: open-cover 1.65s var(--ease) backwards;
+  }
+  .cover {
+    overflow: hidden;
+  }
+  @supports (animation-timeline: view()) {
+    .spread {
+      animation: arrival linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@keyframes arrival {
+  from {
+    opacity: 0.25;
+    translate: 0 30px;
+  }
+}
+@keyframes open-cover {
+  from {
+    scale: 1.04;
   }
 }
