@@ -57,7 +57,10 @@ const cards = await Promise.all(
     <div class={styles.grid} data-realisations>
       {cards.map(
         ({ slug, title, category, cover, preview, depth, wide }, index) => (
-          <article class:list={[styles.project, wide && styles.wide]} id={slug}>
+          <article
+            style={`--order:${index}`}
+            class:list={[styles.project, wide && styles.wide]}
+            id={slug}>
             <a
               href={`/projets/${slug}/`}
               aria-labelledby={`title-${slug} category-${slug}`}>
@@ -106,3 +109,7 @@ const cards = await Promise.all(
     </nav>
   </div>
 </EditorialLayout>
+<script>
+  import { initProjectPreviews } from '#/scripts/project-previews';
+  initProjectPreviews();
+</script>
