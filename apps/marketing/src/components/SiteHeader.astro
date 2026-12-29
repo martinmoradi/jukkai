@@ -38,7 +38,7 @@ const action = gallery
       <img src={wordmark.src} width='887' height='356' alt='' />
     </a>
     <div class={styles.actions}>
-      <div class={styles.activities}>
+      <div class:list={[styles.activities, styles.divider]}>
         <EditorialButton
           compact
           href='/projets/'

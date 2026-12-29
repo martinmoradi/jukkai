@@ -8,6 +8,7 @@ import { FIRST_CALL } from '#/data/first-call';
 import { HOME_FILM } from '#/data/home-film';
 import { realisations } from '#/data/realisations';
 import { slides } from '#/data/studio';
+import chrome from '#/styles/chrome.module.css';
 import styles from '#/styles/site-footer.module.css';
 
 // One line per project, whether its photos appear in the film, the carousel or both.
@@ -25,44 +26,30 @@ const credits =
 ---
 
 <footer class={styles.footer} data-header-tone='dark'>
-  <div class={styles.info}>
-    <dl class={styles.hours}>
-      <div>
-        <dt>
-          <a href='/#architecture'>
-            Le studio <Arrow diagonal />
-          </a>
-        </dt>
-        <dd>
-          Du lundi au vendredi
-          <br />
-          Sur rendez-vous
-        </dd>
-      </div>
-      <div>
-        <dt>
-          <a href='/galerie/'>
-            La Galerie <Arrow diagonal />
-          </a>
-        </dt>
-        <dd>
-          <Hours />
-        </dd>
-      </div>
-    </dl>
-    <address>
-      <a href='/galerie/#ouverture'>
-        {CRYSTELLE.address.street}
+  <dl class:list={[styles.hours, chrome.divider]}>
+    <div>
+      <dt>
+        <a href='/#architecture'>
+          Le studio <Arrow diagonal />
+        </a>
+      </dt>
+      <dd>
+        Du lundi au vendredi
         <br />
-        {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
-        <Arrow diagonal />
-      </a>
-      <div>
-        <a href={`tel:${CRYSTELLE.phoneTel}`}>{CRYSTELLE.phoneDisplay}</a>
-        <a href={`mailto:${CRYSTELLE.email}`}>{CRYSTELLE.email}</a>
-      </div>
-    </address>
-  </div>
+        Sur rendez-vous
+      </dd>
+    </div>
+    <div>
+      <dt>
+        <a href='/galerie/'>
+          La Galerie <Arrow diagonal />
+        </a>
+      </dt>
+      <dd>
+        <Hours />
+      </dd>
+    </div>
+  </dl>
   <div class={styles.signature}>
     <svg
       class={styles.brush}
@@ -126,6 +113,17 @@ const credits =
       />
     </a>
   </div>
+  <address>
+    <a href='/galerie/#ouverture'>
+      <span>{CRYSTELLE.address.street}</span>{' '}
+      {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
+      <Arrow diagonal />
+    </a>
+    <div>
+      <a href={`tel:${CRYSTELLE.phoneTel}`}>{CRYSTELLE.phoneDisplay}</a>
+      <a href={`mailto:${CRYSTELLE.email}`}>{CRYSTELLE.email}</a>
+    </div>
+  </address>
   <div class={styles.colophon}>
     <nav aria-label='Navigation de bas de page'>
       <a href='/projets/'>Réalisations</a>
