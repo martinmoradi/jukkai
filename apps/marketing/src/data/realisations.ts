@@ -126,6 +126,7 @@ export interface Realisation {
   collaborator?: string;
   introduction: string;
   cover: Photograph;
+  mobilePosition?: string;
   spreads: Spread[];
   // The cut takes us from the cover to the first image inside.
   depth: [ImageMetadata, ImageMetadata];
@@ -460,6 +461,7 @@ export const realisations: Realisation[] = [
       src: lanternes,
       alt: 'Les tables de l’hôtel devant le mur à motifs de lanternes.',
     },
+    mobilePosition: '28%',
     depth: [lanternesDepth, veloursDepth],
     spreads: [
       {
@@ -594,6 +596,7 @@ export const realisations: Realisation[] = [
       src: billard,
       alt: 'Un billard rouge au pied de l’escalier, sous les lignes lumineuses du plafond.',
     },
+    mobilePosition: '82%',
     depth: [billardDepth, laqueRougeDepth],
     spreads: [
       {
@@ -677,7 +680,7 @@ export const realisations: Realisation[] = [
   },
   {
     slug: 'micro-creche-la-meziere',
-    title: 'La micro-crèche',
+    title: 'La micro‑crèche',
     category: 'Petite enfance · La Mézière',
     credit: 'C. Ablain',
     collaborator: 'Bâtiment par Bakelite Architecture',
