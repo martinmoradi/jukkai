@@ -28,6 +28,16 @@
   z-index: 20;
   height: var(--header-height);
 }
+/* Leave the schedules and credits unobstructed when the footer fills the screen.
+   Tab focus always brings the navigation back immediately. */
+.header[data-over-footer]:not(:focus-within) :is(.brand, .actions) {
+  translate: 0 -100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header:not(:focus-within) :is(.brand, .actions) {
+    transition: translate 220ms var(--ease);
+  }
+}
 /* White under a difference blend shows the negative of whatever is behind it. */
 .brand {
   left: var(--gutter);

@@ -27,6 +27,7 @@ export function initSiteHeader() {
   const visible = new Set<Element>();
   let current: HTMLElement | undefined;
   const tint = () => {
+    header.toggleAttribute('data-over-footer', current?.tagName === 'FOOTER');
     if (!current) return;
     header.dataset.tone = current.dataset.headerTone ?? 'light';
     header.toggleAttribute(
