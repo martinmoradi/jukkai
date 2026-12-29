@@ -9,7 +9,7 @@ interactions in the preview await his review.
 
 Martin requested the Galerie’s letter animation on Home and Réalisations.
 The preview keeps each typeface and brings in the four lines around the film,
-« Une même passion. Un même regard. », « Le studio », the budget heading and
+« Une même passion. Un même regard. », « Le studio », « Ce qui se voit. Et tout le reste. » and
 the invitation after the reviews. The trial runs one third faster on Home and Réalisations.
 The colour sweep starts after the blue hold, once the italic words have settled.
 The introduction’s reading sequence and the circle around « vous » keep their
@@ -113,15 +113,17 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
 - The process uses four details from separate projects. These and the kitchen
   photograph keep descriptive alt text and credit metadata without visible captions.
   The [Belle Époque kitchen](../reference/studioterrasson/particulier--belle-epoque/content.md)
-  returns from another angle (19). The choice between oak flooring and
-  wood-effect tiles is hypothetical. The fee basis now has its own FAQ entry.
+  returns from another angle (19). The studio describes the six-metre island
+  and the tiles protecting the oak. The preview uses the thickness of the
+  adhesive to explain how two floors meet, as an illustration of planning
+  rather than a record of that installation. Fees have their own FAQ entry.
 - Two Google reviews replace the Houzz selection in the preview. E. M.
   describes staying involved in decisions and P. M. recalls returning for a
   second project. Each review has a subtly different paper tone on a single
   square-edged ivory background with the carousel’s fine lines.
   The closing invitation pairs a fresh look at familiar spaces with Crystelle’s
   career, before practical questions.
-- In this preview, the examples, process, budget and closing share spacing
+- In this preview, the examples, process, kitchen and closing share spacing
   for paragraphs, headings and chapters. The kitchen photograph can grow
-  independently of the gap between the budget heading and its explanation.
+  independently of the gap between the heading and its explanation.
   [Source checks and Martin’s review](home.md#open-gaps) are tracked on Home.

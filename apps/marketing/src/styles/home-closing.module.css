@@ -31,16 +31,16 @@
 .budgetText {
   grid-area: 1 / 7 / 2 / -1;
 }
-.title h2,
+.budgetText h2,
 .contact h2,
 .questions h2 {
   font: 200 clamp(38px, var(--home-spread) * 0.056, 106px) / 1.1 var(--serif);
   letter-spacing: -0.035em;
 }
-.title h2 {
-  margin-block: 0.35em var(--block-gap);
+.budgetText h2 {
+  margin-bottom: var(--block-gap);
 }
-.title em {
+.budgetText em {
   color: #ffc078;
 }
 .kitchen {
@@ -225,7 +225,7 @@
   .spread {
     display: block;
   }
-  .title h2,
+  .budgetText h2,
   .questions h2 {
     font-size: clamp(36px, 10.5vw, 62px);
   }
@@ -239,7 +239,7 @@
   .budgetText {
     display: contents;
   }
-  .title h2 {
+  .budgetText h2 {
     margin-bottom: 0;
   }
   .budgetCopy {

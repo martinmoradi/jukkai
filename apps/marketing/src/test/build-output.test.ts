@@ -450,7 +450,11 @@ describe('published site', () => {
     expect(
       budget.querySelector('img[data-credit]')?.getAttribute('alt'),
     ).toBeTruthy();
-    expect(clean(budget)).toContain('préparation du sol');
+    expect(clean(budget)).not.toContain('Budget des travaux');
+    expect(clean(budget)).toContain('îlot de six mètres');
+    expect(clean(budget)).toContain(
+      'chaque épaisseur, jusqu’à celle de la colle',
+    );
     expect(clean(budget)).not.toContain('honoraires');
     expect(clean(budget)).not.toContain('12 à 16');
     const voices = main.querySelector('[aria-labelledby="voices-title"]');

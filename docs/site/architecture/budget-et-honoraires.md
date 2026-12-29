@@ -2,8 +2,8 @@
 
 **Status:** fee basis buildable now, in [#142](https://github.com/martinmoradi/jukkai/issues/142)'s
 slice; budget story waiting on [#146](https://github.com/martinmoradi/jukkai/issues/146).
-**URLs:** [Home](../home.md) shows a works comparison at `/#budget` and the fee basis
-in the FAQ at `/#questions`. **Last reviewed:** 2026-12-29.
+**URLs:** [Home](../home.md) explains the fee basis in the FAQ at `/#questions`.
+The existing `/#budget` link now opens the kitchen detail. **Last reviewed:** 2026-12-29.
 
 ## Goal and segment
 

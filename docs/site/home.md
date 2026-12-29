@@ -24,8 +24,8 @@ ce qui me concerne ? »
   « Une trattoria » on Home, keeping Le Capri’s name for the project page.
 - Clients can understand [what the studio takes on](architecture/missions.md),
   what the technical plans and site reports are for and [how to start](contact.md).
-  The kitchen example explains [works costs](architecture/budget-et-honoraires.md).
-  The FAQ explains how the studio calculates its fees.
+  The kitchen shows how two finishes meet underfoot. The FAQ explains
+  [how the studio calculates its fees](architecture/budget-et-honoraires.md).
 
 ## Evidence
 
