@@ -5,6 +5,14 @@ and the [design study](https://github.com/martinmoradi/jukkai/issues/164).
 Martin’s direction for December 18–19, 2026. The French, image selection and
 interactions in the preview await his review.
 
+## December 29 preview
+
+Martin requested the Galerie’s letter animation on Home and Réalisations.
+The preview keeps each typeface and brings in the four lines around the film,
+« Le studio », the budget heading and the closing question. The introduction’s
+reading sequence and the circle around « vous » keep their own timing.
+Headings settle once. Reduced motion keeps the type still.
+
 ## Martin’s direction
 
 - Alternate interiors and the Galerie in the film. Martin proposed the blue

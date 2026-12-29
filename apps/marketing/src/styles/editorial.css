@@ -142,6 +142,11 @@ address {
     --text-body: 18px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-letter-intro] [data-voyage-heading='intro'] {
+    visibility: hidden;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     /* ScrollTrigger can restore an inline smooth value after a live switch. */

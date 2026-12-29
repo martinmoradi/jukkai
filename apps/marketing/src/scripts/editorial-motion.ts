@@ -24,7 +24,7 @@ export function initEditorialMotion() {
       '[data-projects], [data-artwork-hero], [data-art-sequence], [data-voyage-heading], [data-picture-parallax]',
     )
   ) {
-    // The portfolio and contact pages need the clock, but no ScrollTrigger scenes.
+    // Project visits and contact need the clock, but no ScrollTrigger scenes.
     const eligible = matchMedia(wheelMotion);
     const start = () => {
       if (!eligible.matches) return;
@@ -59,6 +59,7 @@ export function initEditorialMotion() {
         if (followHash) followInitialHash();
       })
       .catch(() => {
+        delete document.documentElement.dataset.letterIntro;
         document
           .querySelectorAll('[data-motion]')
           .forEach((element) => element.removeAttribute('data-motion'));
@@ -72,41 +73,39 @@ export function initEditorialMotion() {
 }
 
 async function animateEditorial() {
-  const [{ gsap }, { ScrollTrigger }, { animatePictureParallax }] =
-    await Promise.all([
-      import('gsap'),
-      import('gsap/ScrollTrigger'),
-      import('./picture-parallax'),
-    ]);
+  const [
+    { gsap },
+    { ScrollTrigger },
+    { animatePictureParallax },
+    { animateVoyageHeadings },
+    home,
+    gallery,
+    sequence,
+  ] = await Promise.all([
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+    import('./picture-parallax'),
+    import('./voyage-heading'),
+    document.querySelector('[data-projects]') && import('./home-motion'),
+    document.querySelector('[data-artwork-hero]') && import('./hero-motion'),
+    document.querySelector('[data-art-sequence]') &&
+      import('./artwork-sequence'),
+  ]);
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
-  if (document.querySelector('[data-projects]')) {
-    const [{ animateHome }] = await Promise.all([
-      import('./home-motion'),
-      document.fonts.ready,
-    ]);
-    animateHome(gsap);
-  } else {
-    const [
-      { animateHero },
-      { animateArtworkSequence },
-      { animateVoyageHeadings },
-    ] = await Promise.all([
-      import('./hero-motion'),
-      import('./artwork-sequence'),
-      import('./voyage-heading'),
-    ]);
+  if (!home) {
     gsap
       .matchMedia()
       .add(
         wheelMotion,
         () => createWheelScroll(gsap, () => ScrollTrigger.update()).destroy,
       );
-    animateHero(gsap);
-    await document.fonts.ready;
-    animateArtworkSequence(gsap);
-    animateVoyageHeadings(gsap);
   }
+  gallery?.animateHero(gsap);
+  await document.fonts.ready;
+  home?.animateHome(gsap);
+  sequence?.animateArtworkSequence(gsap);
+  animateVoyageHeadings(gsap);
   animatePictureParallax(gsap);
   ScrollTrigger.refresh();
   // Native fragments may have landed before enhancement changed section heights.

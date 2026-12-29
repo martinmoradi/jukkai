@@ -120,7 +120,7 @@ export function animateHome(gsap: typeof Gsap) {
         },
       },
     );
-    document.querySelectorAll('#architecture :is(h2,h3)').forEach((heading) => {
+    document.querySelectorAll('#architecture h3').forEach((heading) => {
       if (heading.getBoundingClientRect().top < innerHeight) return;
       gsap.from(heading, {
         y: '0.38em',

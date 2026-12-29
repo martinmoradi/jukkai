@@ -124,23 +124,7 @@
 }
 .line {
   display: block;
-  clip-path: inset(-0.3em -0.2em 0);
-}
-.line > span {
-  display: block;
-  animation: rise 1.5s var(--ease) both;
-}
-.architecture .line > span {
-  animation-delay: 350ms;
-}
-.architecture .line + .line > span {
-  animation-delay: 450ms;
-}
-.gallery .line > span {
-  animation-delay: 650ms;
-}
-.gallery .line + .line > span {
-  animation-delay: 750ms;
+  white-space: nowrap;
 }
 .architecture .line + .line {
   margin-left: var(--step-studio);
@@ -274,11 +258,6 @@
 @keyframes dim {
   from {
     opacity: 0;
-  }
-}
-@keyframes rise {
-  from {
-    transform: translateY(108%);
   }
 }
 @keyframes shimmer {

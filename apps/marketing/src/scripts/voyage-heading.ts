@@ -12,10 +12,15 @@ export function animateVoyageHeadings(gsap: typeof Gsap) {
   const media = gsap.matchMedia();
   phrases.forEach((phrase) => {
     media.add('(prefers-reduced-motion: no-preference)', () => {
+      const intro = phrase.dataset.voyageHeading === 'intro';
+      const root = document.documentElement;
+      const waitForCurtain = intro && root.dataset.pageTransition === 'reveal';
       // Deep links and restored positions should arrive at readable text immediately.
       if (
         phrase.dataset.voyageRevealed ||
-        phrase.getBoundingClientRect().top < innerHeight * 0.82
+        (intro
+          ? !root.hasAttribute('data-letter-intro')
+          : phrase.getBoundingClientRect().top < innerHeight * 0.82)
       ) {
         phrase.dataset.voyageRevealed = 'true';
         return;
@@ -27,7 +32,7 @@ export function animateVoyageHeadings(gsap: typeof Gsap) {
         const split = SplitText.create(line, {
           type: 'words,chars',
           tag: 'span',
-          aria: 'none',
+          aria: line.closest('[aria-hidden]') ? 'none' : 'auto',
         });
         // Measure while the spans still share natural kerning. Preserve those
         // advances in em units so splitting and restoring do not move the letters.
@@ -63,11 +68,15 @@ export function animateVoyageHeadings(gsap: typeof Gsap) {
           // Scatter arrivals over 650ms, with a repeatable order for each line.
           // Neighbouring letters must remain at visibly different stages.
           stagger: (index) => ((index * 7 + lineIndex * 3) % 11) * 0.065,
-          scrollTrigger: {
-            trigger: line,
-            start: 'top 82%',
-            once: true,
-          },
+          paused: waitForCurtain,
+          delay: intro ? lineIndex * 0.1 : 0,
+          scrollTrigger: intro
+            ? undefined
+            : {
+                trigger: line,
+                start: 'top 82%',
+                once: true,
+              },
           onStart: () => {
             phrase.dataset.voyageRevealed = 'true';
           },
@@ -76,7 +85,15 @@ export function animateVoyageHeadings(gsap: typeof Gsap) {
         });
         return { split, tween };
       });
+      const play = () => {
+        for (const { tween } of entrances) void tween.play();
+      };
+      if (waitForCurtain)
+        document.addEventListener('jukkai:transition-end', play, {
+          once: true,
+        });
       return () => {
+        document.removeEventListener('jukkai:transition-end', play);
         entrances.forEach(({ split, tween }) => {
           tween.kill();
           split.revert();
@@ -84,4 +101,5 @@ export function animateVoyageHeadings(gsap: typeof Gsap) {
       };
     });
   });
+  delete document.documentElement.dataset.letterIntro;
 }

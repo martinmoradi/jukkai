@@ -28,8 +28,9 @@ const cards = await Promise.all(
   share={cards[0].cover}>
   <div class={styles.collection} data-header-tone='light'>
     <div class={styles.masthead}>
-      <h1>
-        Réalisations<sup>({cards.length})</sup>
+      <h1 data-voyage-heading='intro'>
+        <span data-voyage-line>Réalisations</span>
+        <sup>({cards.length})</sup>
       </h1>
       <p class={styles.lead}>
         Au restaurant comme à&nbsp;la&nbsp;maison, on finit toujours par avoir
