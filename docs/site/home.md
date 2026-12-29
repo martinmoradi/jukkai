@@ -45,7 +45,7 @@ ce qui me concerne ? »
 ## Open gaps
 
 - Martin is testing the [Architecture](architecture/index.md) explanation on Home,
-  a separate projects index and no second Galerie section. He reviews this split,
+  a [project-led destination](projets/index.md) in the main navigation and no second Galerie section. He reviews this split,
   the French, photographs, credits and [design direction](home-design.md) on the preview.
 - The [study](home-design.md#preview-choices-and-sources) keeps the last project
   in view during the first-call invitation where space allows. Four examples

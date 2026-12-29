@@ -1,20 +1,17 @@
 # Projets
 
-**Status:** curated index in review ([#179](https://github.com/martinmoradi/jukkai/pull/179)).
-Selection principles follow [#142](https://github.com/martinmoradi/jukkai/issues/142)
-and [#157](https://github.com/martinmoradi/jukkai/issues/157).
-**URL:** `/projets/` in the preview, `/projets/<descriptive-slug>/` per project later.
-**Last reviewed:** 2026-12-19.
+**Status:** Architecture d’intérieur collection and individual visits in [preview](https://github.com/martinmoradi/jukkai/pull/181). Martin requested a project-led destination on 29 December. The edit, copy and interactions await review.
+**URLs:** `/projets/` and `/projets/<descriptive-slug>/`.
+**Last reviewed:** 2026-12-29.
 
 ## Goal and segment
 
 Show that Crystelle's eye appeals and that her work answers situations like the
 visitor's. Jukkai shows its curated past projects itself. Ambitious projects
 attract the ceiling segment; a deliberate share of residential work keeps
-mid-budget missions welcome. The homepage carousel and footer lead to Réalisations.
-The preview pairs a room with a detail for each of four projects, then links to
-the [studio missions](../architecture/index.md) on Home and the first call.
-Future individual projects should retain those routes.
+mid-budget missions welcome. The header, homepage carousel and footer lead to the same collection.
+Each visit links to the [studio missions](../architecture/index.md) on Home,
+the first call, its place in the index and the next project.
 
 ## Two formats, one URL (Martin, 2026-10-08)
 
@@ -57,25 +54,21 @@ on another page (Martin, 2026-10-13; terms in `GLOSSARY.md`).
 - **3D renders,** once Crystelle supplies them, may sit beside photos, labelled.
 - Old captions are sources: their « astuces » become problem-led material, not text.
 
-## Provisional list (judge it on preview pages)
+## December preview, proposed edit
 
-Picked on 2026-10-08 from the old site's 1329 px exports, before the masters
-arrived. **Every master batch is eligible** (Martin, 2026-10-12): Martin selects from
-them with Crystelle's trust, and batches with only phone photos stay eligible as
-professional proof. How the selection is prepared is being reworked from
-[#157](https://github.com/martinmoradi/jukkai/issues/157).
+The [collection](../../../apps/marketing/src/data/realisations.ts) holds the order,
+photo pairings and descriptive slugs. The [export manifest](../../../apps/marketing/src/assets/projets/manifest.json)
+connects new photographs to the [masters](../../../media/README.md#project-masters) by checksum.
+This pass uses the tier notes and contact sheets. The board's export directory was empty.
 
-- **Kept from #142:** residential: Belle Époque, Sa Majesté l'Escalier, Tout en
-  Lumière, Wood Loft, Voir Rouge, Arrondir les Angles. Professional: Le Capri 2025,
-  SECIB (two sites, one réalisation), Bakelite offices, Hôtel La Marébaudière, the
-  La Mézière crèche.
-- **Surfaced by the masters, not selected** (agent recommendation,
-  [inventory §5](../../research/carry-over-proof.md#5-project-masters-update)): the
-  Université de Rennes 1 tiers-lieu (2026, professional shoot), IHECF (one shoot
-  covering both old school pages) and the 2024 house for the builder Bwood, which is
-  no longer conditional: its photos are in the master batches.
-- **Weaker on the masters** (agent assessment): Sa Majesté l'Escalier and Tout en
-  Lumière have wide, estate-agent-style photos.
+- Longer visits cover Le Capri (including the cabaret), the glass extension,
+  the university tiers-lieu, the néo-bretonne kitchen, La Marébaudière,
+  SECIB (two addresses) and the house with the billiard room.
+- Short visits cover Bakelite, the blue entrance, the steel and oak stair,
+  the study rooms, the micro-crèche and the house with the blue staircase.
+- Two views of the same selection, Photos and Index. Hover or keyboard focus
+  plays two shots with the homepage camera. The last project leads back to the
+  first. Visitors can reach the footer after one pass through the index.
 
 ## Evidence
 
@@ -88,9 +81,12 @@ professional proof. How the selection is prepared is being reworked from
 
 ## Open gaps
 
-- Image selection per project from its master batch: [#157](https://github.com/martinmoradi/jukkai/issues/157),
-  then Crystelle on the preview. Capture years in `projects.csv` are a starting
-  point for the year fact, not proof of the delivery year.
+- Martin and Crystelle review the selection and credits ([#157](https://github.com/martinmoradi/jukkai/issues/157)).
+  No named photographer in the records for the blue entrance or either staircase
+  project. The preview identifies the studio archive as the source.
+- The builder's house stays out pending confirmation of the studio's role.
+  School identity and dates of delivery are left out where the sources differ
+  or only date a photo shoot.
 - Facts per project: year, commune, scope, mission depth. Martin has warned
   Crystelle he will ask; drafts go ahead with what is known (Martin, 2026-10-11).
 - Each project's visitor question: found in later récit sessions.

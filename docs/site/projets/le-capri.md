@@ -1,10 +1,9 @@
 # Projet — Le Capri
 
-**Status:** waiting on [#149](https://github.com/martinmoradi/jukkai/issues/149) for the
-story; a réalisation can ship first in the Jukkai v1 tickets.
-**URL:** open; descriptive title, creative name only as an optional eyebrow
-([§8](../../strategy/foundation.md#8-seo-posture-and-ia-confidence-gate)).
-**Last reviewed:** 2026-10-11.
+**Status:** photographic visit in [preview](https://github.com/martinmoradi/jukkai/pull/181).
+The story waits for [#149](https://github.com/martinmoradi/jukkai/issues/149).
+**URL:** `/projets/restaurant-le-capri-fougeres/`.
+**Last reviewed:** 2026-12-29.
 
 ## Goal and segment
 
@@ -49,8 +48,8 @@ becomes a short continuity chapter, not a second page
 ## Open gaps (#149)
 
 - The brief, constraints, key choices, responsibility and result of the new work.
-- The credit line for the 2025 professional shoot (Julie Brichet, « all rights
-  reserved » in the files). The photographs themselves are strong
+- Review the two credits in the preview, Julie Brichet for the restaurant and
+  C. Ablain for the cabaret
   ([inventory §4](../../research/carry-over-proof.md#4-archive-review-credits-originals-and-image-quality)).
 - The year of the first intervention. The foundation says « roughly ten years »
   before the new work, but the first shoot is dated 2018-09, about seven years

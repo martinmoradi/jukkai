@@ -2,7 +2,7 @@
 
 **Status:** current. **Owns:** the target sitemap: one file per page, each holding
 why the page exists, what it must prove and what is still missing.
-**Last reviewed:** 2026-12-19 for the homepage and projects preview. Created for [#141](https://github.com/martinmoradi/jukkai/issues/141).
+**Last reviewed:** 2026-12-29 for the architecture and projects preview. Created for [#141](https://github.com/martinmoradi/jukkai/issues/141).
 **Revisit when:** a session ticket closes, a page ships or a page is added or dropped.
 
 The destination of the [sessions-driven site map](https://github.com/martinmoradi/jukkai/issues/139).
@@ -64,18 +64,18 @@ back to studioterrasson.fr.
 
 ## Page tree
 
-| File                                                           | Page                         | Status                                                                                                                                                                         |
-| -------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [home](home.md)                                                | `/`                          | magazine edition live, rebuild in review ([#179](https://github.com/martinmoradi/jukkai/pull/179))                                                                             |
-| [architecture](architecture/index.md)                          | `/#architecture`             | on Home in review, separate page deferred in this direction                                                                                                                    |
-| · [missions](architecture/missions.md)                         | `/#missions`                 | in review                                                                                                                                                                      |
-| · [budget et honoraires](architecture/budget-et-honoraires.md) | `/#budget`                   | fee basis in review, case waiting on [#146](https://github.com/martinmoradi/jukkai/issues/146)                                                                                 |
-| · [conseil / mission déco](architecture/conseil.md)            | section                      | waiting on [#145](https://github.com/martinmoradi/jukkai/issues/145)                                                                                                           |
-| [espaces professionnels](espaces-professionnels.md)            | page or section              | B2B in Jukkai v1 from proof; segments in [#147](https://github.com/martinmoradi/jukkai/issues/147), then [#148](https://github.com/martinmoradi/jukkai/issues/148) improves it |
-| [projets](projets/index.md)                                    | `/projets/` and réalisations | curated index in review ([#179](https://github.com/martinmoradi/jukkai/pull/179)), individual pages later                                                                      |
-| · [Le Capri](projets/le-capri.md)                              | réalisation, then récit      | réalisation in Jukkai v1; récit waiting on [#149](https://github.com/martinmoradi/jukkai/issues/149)                                                                           |
-| [galerie](galerie.md)                                          | `/galerie/`                  | dedicated page in review ([#179](https://github.com/martinmoradi/jukkai/pull/179)), more depth in [#150](https://github.com/martinmoradi/jukkai/issues/150)                    |
-| [contact](contact.md)                                          | `/contact/`                  | live; call booking and contact path in Jukkai v1                                                                                                                               |
+| File                                                           | Page                             | Status                                                                                                                                                                         |
+| -------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [home](home.md)                                                | `/`                              | magazine edition live, rebuild in review ([#179](https://github.com/martinmoradi/jukkai/pull/179))                                                                             |
+| [architecture](architecture/index.md)                          | `/projets/` and `/#architecture` | work in the portfolio, services on Home ([#181](https://github.com/martinmoradi/jukkai/pull/181))                                                                              |
+| · [missions](architecture/missions.md)                         | `/#missions`                     | in review                                                                                                                                                                      |
+| · [budget et honoraires](architecture/budget-et-honoraires.md) | `/#budget`                       | fee basis in review, case waiting on [#146](https://github.com/martinmoradi/jukkai/issues/146)                                                                                 |
+| · [conseil / mission déco](architecture/conseil.md)            | section                          | waiting on [#145](https://github.com/martinmoradi/jukkai/issues/145)                                                                                                           |
+| [espaces professionnels](espaces-professionnels.md)            | page or section                  | B2B in Jukkai v1 from proof; segments in [#147](https://github.com/martinmoradi/jukkai/issues/147), then [#148](https://github.com/martinmoradi/jukkai/issues/148) improves it |
+| [projets](projets/index.md)                                    | `/projets/` and réalisations     | collection and 13 photographic visits in review ([#181](https://github.com/martinmoradi/jukkai/pull/181))                                                                      |
+| · [Le Capri](projets/le-capri.md)                              | réalisation, then récit          | réalisation in review; récit waiting on [#149](https://github.com/martinmoradi/jukkai/issues/149)                                                                              |
+| [galerie](galerie.md)                                          | `/galerie/`                      | dedicated page in review ([#179](https://github.com/martinmoradi/jukkai/pull/179)), more depth in [#150](https://github.com/martinmoradi/jukkai/issues/150)                    |
+| [contact](contact.md)                                          | `/contact/`                      | live; call booking and contact path in Jukkai v1                                                                                                                               |
 
 **Outside these files:** Crystelle's Contact Card Page (`/contact/crystelle/`, live)
 follows the [contact-card guide](../operations/crystelle-contact-card.md). The site has
