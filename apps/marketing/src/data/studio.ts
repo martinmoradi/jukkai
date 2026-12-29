@@ -5,6 +5,7 @@ import games from '#/assets/studio/billard.webp';
 import kitchen from '#/assets/studio/ilot.webp';
 import swings from '#/assets/studio/salon-suspendu.webp';
 import capri from '#/assets/studio/table-zellige.webp';
+import { realisations } from '#/data/realisations';
 
 export const slides = [
   {
@@ -47,8 +48,20 @@ export const slides = [
   },
   {
     image: capri,
-    title: 'La trattoria Le Capri',
+    title: 'Une trattoria',
     alt: 'Une chaise rose et une table dressée contre un mur de carreaux bleu profond.',
     credit: 'Julie Brichet',
   },
-];
+].map((slide) => {
+  // The homepage captions are editorial. Resolve the visit from the photograph
+  // so a caption change or a new portfolio order cannot redirect the link.
+  const project = realisations.find(
+    ({ cover, spreads }) =>
+      cover.src.src === slide.image.src ||
+      spreads.some(({ photos }) =>
+        photos.some(({ src }) => src.src === slide.image.src),
+      ),
+  );
+  if (!project) throw new Error(`No project for ${slide.title}`);
+  return { ...slide, href: `/projets/${project.slug}/` };
+});

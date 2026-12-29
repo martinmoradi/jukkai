@@ -319,6 +319,21 @@ describe('published site', () => {
     expect(text.match(/Studio Terrasson/g)).toHaveLength(1);
     const slides = document.querySelectorAll('#architecture [data-slide]');
     expect(slides).toHaveLength(7);
+    const destinations = Array.from(slides, (slide) =>
+      slide.querySelector('figcaption a')!.getAttribute('href'),
+    );
+    expect(new Set(destinations).size).toBe(slides.length);
+    for (const href of destinations) expect(projectPaths).toContain(href);
+    expect(document.querySelector('[data-visit]')!.getAttribute('href')).toBe(
+      destinations[0],
+    );
+    expect(
+      clean(
+        document.querySelector(
+          '#architecture figcaption a[href="/projets/restaurant-le-capri-fougeres/"]',
+        )!,
+      ),
+    ).toBe('Une trattoria');
     const credits = document.querySelector('footer details')!;
     expect(credits.textContent).toContain('C. Ablain');
     expect(credits.textContent).toContain('Julie Brichet');

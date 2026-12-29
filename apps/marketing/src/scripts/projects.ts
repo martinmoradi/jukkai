@@ -52,14 +52,14 @@ function playback(track: HTMLElement, advance: () => void) {
     }
   });
   track
-    .querySelectorAll<HTMLButtonElement>('button:not([data-play])')
-    .forEach((button) => {
-      button.addEventListener('pointerenter', (event) => {
+    .querySelectorAll<HTMLElement>('button:not([data-play]), [data-visit]')
+    .forEach((control) => {
+      control.addEventListener('pointerenter', (event) => {
         if (event.pointerType !== 'mouse') return;
         hover = true;
         sync();
       });
-      button.addEventListener('pointerleave', () => {
+      control.addEventListener('pointerleave', () => {
         hover = false;
         sync();
       });
@@ -93,6 +93,7 @@ export function initProjects() {
   const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
   const labels = track.querySelectorAll('[data-lettering]');
   const title = track.querySelector<HTMLElement>('[data-title]')!;
+  const visit = track.querySelector<HTMLAnchorElement>('[data-visit]')!;
   const counter = track.querySelector<HTMLElement>('[data-count]')!;
   let current = 0;
   const rewind = playback(track, () => show(current + 1));
@@ -108,9 +109,10 @@ export function initProjects() {
       labels[i]?.toggleAttribute('data-leaving', leaving);
       labels[i]?.toggleAttribute('data-active', i === current);
     });
-    title.textContent = slides[current]
-      .querySelector('figcaption')!
-      .textContent.trim();
+    const caption = slides[current].querySelector('figcaption a')!;
+    title.textContent = caption.textContent.trim();
+    visit.href = caption.getAttribute('href')!;
+    visit.setAttribute('aria-label', `Voir le projet · ${title.textContent}`);
     counter.textContent = `${current + 1} / ${slides.length}`;
     rewind?.();
   }

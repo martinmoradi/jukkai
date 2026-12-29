@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 
+import Arrow from '#/components/Arrow.astro';
 import { slides } from '#/data/studio';
 import styles from '#/styles/studio-carousel.module.css';
 ---
@@ -15,7 +16,7 @@ import styles from '#/styles/studio-carousel.module.css';
       {slides.slice(1).map(({ image, title, position }, i) => (
         <button
           type='button'
-          aria-label={`Voir le projet · ${title}`}
+          aria-label={`Afficher la photo · ${title}`}
           data-pick={i + 1}>
           <Image
             src={image}
@@ -29,7 +30,7 @@ import styles from '#/styles/studio-carousel.module.css';
     </div>
     <div class={styles.window}>
       <div class={styles.arch}>
-        {slides.map(({ image, title, alt, position }, index) => (
+        {slides.map(({ image, title, alt, position, href }, index) => (
           <figure data-slide data-active={index === 0 || undefined}>
             <Image
               src={image}
@@ -41,22 +42,32 @@ import styles from '#/styles/studio-carousel.module.css';
               loading='lazy'
               quality={84}
             />
-            <figcaption>{title}</figcaption>
+            <figcaption>
+              <a href={href}>
+                {title} <Arrow diagonal />
+              </a>
+            </figcaption>
           </figure>
         ))}
       </div>
     </div>
     <div class={styles.controls} data-controls>
-      <div class={styles.titles}>
-        <span data-title aria-live='polite' aria-atomic='true'></span>
-        {slides.map(({ title }) => (
-          <span aria-hidden='true' data-lettering>
-            {Array.from(title).map((letter, i) => (
-              <span style={{ '--i': i }}>{letter}</span>
-            ))}
-          </span>
-        ))}
-      </div>
+      <a class={styles.visit} href={slides[0].href} data-visit>
+        <div class={styles.titles}>
+          <span data-title aria-live='polite' aria-atomic='true'></span>
+          {slides.map(({ title }) => (
+            <span aria-hidden='true' data-lettering>
+              {Array.from(title).map((letter, i) => (
+                <span style={{ '--i': i }}>{letter}</span>
+              ))}
+            </span>
+          ))}
+        </div>
+        <span class={styles.action}>
+          <span>Voir le projet</span>
+          <Arrow diagonal />
+        </span>
+      </a>
       <div class={styles.navigation}>
         <button
           type='button'

@@ -26,6 +26,15 @@
   margin-bottom: 20px;
   border-radius: var(--photo-radius);
 }
+.arch figcaption a {
+  display: inline-flex;
+  gap: 0.6em;
+  align-items: center;
+  min-height: 44px;
+}
+.arch figcaption svg {
+  width: 1.2em;
+}
 .collage,
 .controls,
 .track[data-ready] figure figcaption {
@@ -72,10 +81,47 @@
   bottom: var(--gap);
   left: var(--gap);
   display: block;
+  container-type: inline-size;
+}
+.visit {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin: 0 var(--gap) 10px;
+}
+.action {
+  display: inline-flex;
+  flex: none;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45em 0.8em 0.45em 1.05em;
+  font-size: clamp(15px, 1.15vw, 22px);
+  white-space: nowrap;
+  background: rgb(32 27 26 / 70%);
+  border: 1px solid #fff7e680;
+  border-radius: 3em;
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+.action svg {
+  width: 1.4em;
+  transition: rotate 0.6s var(--ease);
+}
+.visit:is(:hover, :focus-visible) .action {
+  color: var(--ground);
+  background: #fff7e6;
+}
+.visit:is(:hover, :focus-visible) .action svg {
+  rotate: 45deg;
 }
 .titles {
   display: grid;
-  margin: 0 var(--gap) 10px;
   font:
     400 clamp(26px, 2.7vw, 52px)/1.08 voyage,
     Georgia,
@@ -224,7 +270,18 @@
     margin: 0;
   }
   .titles {
-    font-size: clamp(23px, 7vw, 38px);
+    font-size: clamp(23px, 5.85vw, 38px);
+  }
+}
+@container (width < 560px) {
+  .action {
+    padding: 0;
+  }
+  .action span {
+    display: none;
+  }
+  .titles {
+    font-size: min(32px, calc((100cqw - 2 * var(--gap) - 56px) / 10.6));
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -374,6 +431,13 @@
       var(--arch-radius) var(--photo-radius) var(--photo-radius)
   );
   scale: calc(0.75 + var(--open) / 4);
+}
+.track[data-scroll] .arch::after {
+  background: linear-gradient(
+    transparent calc(22% + 17% * var(--travel-down)),
+    #11090585 calc(50% + 21% * var(--travel-down)),
+    #110905aa 90%
+  );
 }
 .track[data-scroll] figure {
   transform-origin: center bottom;
