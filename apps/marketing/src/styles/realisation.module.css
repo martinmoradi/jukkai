@@ -199,6 +199,7 @@
   width: 50px;
   aspect-ratio: 1;
   font: 300 28px/1 var(--display);
+  font-variant-alternates: styleset(round-dots);
   color: var(--ink);
   background: var(--home-sheet);
   border-radius: 50%;

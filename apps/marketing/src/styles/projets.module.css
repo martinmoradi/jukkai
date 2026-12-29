@@ -22,6 +22,7 @@
   display: inline-block;
   margin: 0.55em 0 0 0.45em;
   font: 400 0.16em/1 var(--sans);
+  font-variant-alternates: styleset(round-dots);
   vertical-align: top;
   letter-spacing: -0.035em;
 }
