@@ -99,23 +99,7 @@
   place-items: center;
   width: clamp(56px, 5vw, 110px);
   aspect-ratio: 1;
-  border: 1px solid;
   border-radius: 50%;
-  transition:
-    color 0.45s,
-    background 0.45s;
-}
-.cue svg {
-  width: 50%;
-  rotate: 90deg;
-  transition: translate 0.45s var(--ease);
-}
-.cue:hover {
-  color: var(--ink);
-  background: var(--home-sheet);
-}
-.cue:hover svg {
-  translate: 0 6%;
 }
 @media (min-width: 761px) and (aspect-ratio > 1/1) {
   .portrait .cover::after {
