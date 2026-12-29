@@ -98,25 +98,25 @@
   z-index: -1;
   width: 100%;
   height: 90%;
-  color: #a47314;
   pointer-events: none;
-  opacity: 0.62;
+}
+.fresh {
+  opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .brush path {
+  .brush use {
     stroke-dasharray: 1;
-    /* Slow the hand through the hairpin, then sweep off the right edge. */
-    transition: stroke-dashoffset 1s;
-    transition-timing-function: linear(
-      0,
-      0.39 29%,
-      0.47 38%,
-      0.61 65%,
-      0.69 75%,
-      1
-    );
+    /* Slow down at the two turns. The wash follows the bristles. */
+    transition: stroke-dashoffset 1.48s
+      linear(0, 0.26 19%, 0.32 31%, 0.44 44%, 0.49 56%, 1);
   }
-  .brush[data-waiting] path {
+  .brush .fresh {
+    transition-delay: 0s, 900ms;
+    transition-duration: 1.12s, 800ms;
+    transition-property: stroke-dashoffset, opacity;
+  }
+  .brush[data-waiting] use {
+    opacity: 1;
     stroke-dashoffset: 1;
     transition: none;
   }
