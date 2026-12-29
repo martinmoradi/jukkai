@@ -108,10 +108,14 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   by first name. Home and the professional FAQ share the project examples.
   The studio speaks as « nous » when explaining its work.
 - « Pourquoi faire appel à une architecte d’intérieur ? » places three
-  situations side by side. They explore room for a bedroom, the passage
-  between occupied tables and privacy at a reception desk. A dark rectangle
-  invites the reader’s own question before the mission letter, insurance
-  and first call.
+  situations side by side. The [couple whose children have left](../research/discovery-transcript.md)
+  might stay or sell. The restaurant tests the space between occupied tables.
+  The blues of the [Cesson-Sévigné crèche](../reference/studioterrasson/professionnel--bleu-de-prusse/content.md)
+  illustrate how a space can feel. This introduces Crystelle’s
+  [neuroarchitecture training](../strategy/foundation.md#10-proof-bank)
+  without promising a psychological outcome. A slimmer warm charcoal inset
+  invites the reader’s own question. The mission letter and insurance sit
+  above the call.
 - The four steps borrow the double ring from the carousel, with just the
   current step inside. Each uses a detail from a different project. These and the kitchen
   photograph keep descriptive alt text and credit metadata without visible captions.

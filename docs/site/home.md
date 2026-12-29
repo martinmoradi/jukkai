@@ -53,7 +53,7 @@ ce qui me concerne ? »
   the French, photographs, credits and [design direction](home-design.md) on the preview.
 - The [study](home-design.md#preview-choices-and-sources) keeps the last project
   in view during the first-call invitation where space allows. Examples from
-  a home, restaurant and office invite other questions. The scope and insurance evidence precede
+  a home, restaurant and crèche invite other questions. The scope and insurance evidence precede
   a further invitation to call. The [shared footer](home-design.md#shared-footer-study)
   separates studio appointments from Galerie hours after the FAQ.
 - The preview points to the studio’s décennale certificate without listing
