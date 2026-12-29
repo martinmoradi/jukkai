@@ -466,18 +466,21 @@ describe('published site', () => {
     expect(clean(budget)).not.toContain('honoraires');
     expect(clean(budget)).not.toContain('12 à 16');
     const voices = main.querySelector('[aria-labelledby="voices-title"]');
-    expect(voices?.querySelector('h2 + span')?.textContent).toBe(
-      homeReviews.length ? 'Avis publiés sur Google' : undefined,
+    expect(voices?.querySelector('h2')?.textContent).toBe(
+      homeReviews.length ? 'Les mots de nos clients' : undefined,
     );
+    expect(main.textContent).not.toContain('Avis publiés sur Google');
     expect(main.querySelector('[aria-labelledby="voices-title"] a')).toBeNull();
     for (const [index, quote] of journey.slice(5, -2).entries()) {
-      const { before, emphasis, after, credit } = homeReviews[index];
+      const { before, emphasis, after, author, project } = homeReviews[index];
       expect(quote.getAttribute('cite')).toBe(
         'https://www.google.com/maps/place//data=!4m4!3m3!1s0x480f27338aabc8af:0x84ba7ff07c868be!9m1!1b1',
       );
       expect(clean(quote)).toBe(`« ${before} ${emphasis} ${after} »`);
       expect(clean(quote.querySelector('em')!)).toBe(emphasis);
-      expect(quote.nextElementSibling?.textContent).toBe(credit);
+      const caption = quote.closest('figure')!.querySelector('figcaption')!;
+      expect(caption.querySelector('strong')?.textContent).toBe(author);
+      expect(caption.textContent).toContain(project);
     }
     const contact = closing.closest('section')!;
     expect(clean(contact.querySelector('h2')!)).toContain(
