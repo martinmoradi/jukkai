@@ -384,7 +384,7 @@ describe('published site', () => {
     page.window.close();
   });
 
-  it('explains why and how the studio works between the two invitations to call', async () => {
+  it('invites both audiences to call after explaining responsibilities and before the FAQ', async () => {
     const page = new JSDOM(await published('index.html'));
     const main = page.window.document.querySelector('main')!;
     // querySelectorAll returns matches in reading order, independent of selector order.
@@ -393,10 +393,10 @@ describe('published site', () => {
         '#pourquoi, #missions, #budget, blockquote, a[href="/contact/#appel"], #questions',
       ),
     ];
-    expect(journey).toHaveLength(6 + homeReviews.length);
-    const [invitation, why, process, budget] = journey;
+    expect(journey).toHaveLength(7 + homeReviews.length);
+    const [invitation, why, scopeCall, process, budget] = journey;
     const [closing, questions] = journey.slice(-2);
-    for (const call of [invitation, closing]) {
+    for (const call of [invitation, scopeCall, closing]) {
       expect(call.getAttribute('href')).toBe('/contact/#appel');
       expect(call.getAttribute('aria-label')).toBe(
         'Faire connaissance gratuitement',
@@ -409,15 +409,24 @@ describe('published site', () => {
     );
     expect([...why.querySelectorAll('h3')].map(clean)).toEqual([
       'Faut-il vraiment agrandir ?',
-      'Et si la table change de place ?',
-      'Et le parquet, qui le reprend ?',
-      'Comment s’isoler sans s’enfermer ?',
+      'Que voit-on en entrant ?',
     ]);
-    expect(why.querySelectorAll('h3 + p')).toHaveLength(4);
-    expect(clean(why)).toContain('plan électrique');
+    expect(clean(why)).toContain('À la maison');
+    expect(clean(why)).toContain('Au travail');
+    expect(clean(why)).toContain('Votre question est peut-être tout autre.');
+    expect(clean(why)).toContain('lettre de mission');
     expect(clean(why)).toContain('attestation d’assurance décennale');
+    expect(why.contains(scopeCall)).toBe(true);
     expect(process.id).toBe('missions');
     expect(process.querySelectorAll('h3')).toHaveLength(4);
+    const details = [
+      ...process.querySelectorAll('figure img[srcset]:not([alt=""])'),
+    ];
+    expect(
+      new Set(details.map((image) => image.getAttribute('src'))).size,
+    ).toBe(4);
+    expect(process.querySelectorAll('figcaption')).toHaveLength(4);
+    expect(clean(process)).not.toContain('SECIB');
     expect(clean(process)).toContain('lettre de mission');
     expect(clean(process)).toContain('budget prévu pour les travaux');
     expect(clean(process)).toContain('vues en 3D');
@@ -433,7 +442,7 @@ describe('published site', () => {
       homeReviews.length ? 'Avis publiés sur Google' : undefined,
     );
     expect(main.querySelector('[aria-labelledby="voices-title"] a')).toBeNull();
-    for (const [index, quote] of journey.slice(4, -2).entries()) {
+    for (const [index, quote] of journey.slice(5, -2).entries()) {
       const { before, emphasis, after, credit } = homeReviews[index];
       expect(quote.getAttribute('cite')).toBe(
         'https://www.google.com/maps/place//data=!4m4!3m3!1s0x480f27338aabc8af:0x84ba7ff07c868be!9m1!1b1',

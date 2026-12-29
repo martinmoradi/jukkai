@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 
-import screen from '#/assets/process/claustra.webp';
-import curve from '#/assets/process/courbe.webp';
-import chair from '#/assets/process/fauteuil.webp';
-import cloth from '#/assets/process/matieres.webp';
+import joint from '#/assets/projets/assemblage.webp';
+import chair from '#/assets/projets/dossier.webp';
+import stairs from '#/assets/projets/escalier-bleu.webp';
+import mural from '#/assets/projets/fresque.webp';
 import styles from '#/styles/home-process.module.css';
 
 const chapters = [
@@ -12,9 +12,9 @@ const chapters = [
     title: 'Faire',
     emphasis: 'connaissance',
     image: chair,
-    alt: 'Fauteuils jaunes et gris autour d’une table basse, dans un coin de l’accueil.',
-    caption: 'Où faire patienter un visiteur à l’écart du passage ?',
-    body: 'Le fauteuil que vous déplacez chaque matin pour lire au soleil nous en dit long sur votre façon d’habiter. À la maison comme au travail, nous partons de vos habitudes et de vos envies.',
+    alt: 'Une poignée noire sur le dossier orange d’une chaise.',
+    caption: 'Hôtel La Marébaudière · © C. Ablain',
+    body: 'Où posez-vous vos clés en rentrant ? Comment votre équipe prépare-t-elle la salle avant le premier service ? Vous nous faites visiter les lieux et nous parlez de ce qui vous plaît, de ce qui vous gêne et de votre budget.',
     deliverable: 'Une lettre de mission',
     outcome:
       'précise, avant le début des études, ce que vous nous confiez, le budget prévu pour les travaux et nos honoraires.',
@@ -22,11 +22,10 @@ const chapters = [
   {
     title: 'Se laisser',
     emphasis: 'surprendre',
-    image: curve,
-    alt: 'Le soleil passe entre les lames de bois d’un claustra courbe.',
-    caption:
-      'La courbe du claustra préserve l’intimité de l’espace d’attente. Entre les lames, la lumière passe.',
-    body: 'Une cloison, un claustra ou une verrière ? Votre fauteuil reste à la même place. D’une esquisse à l’autre, la lumière change, la vue sur l’entrée aussi.',
+    image: mural,
+    alt: 'Une lumière rasante révèle le relief et les couleurs d’une fresque.',
+    caption: 'Trattoria Le Capri · © Julie Brichet',
+    body: 'Et si la cuisine prenait la place du salon ? Sur les premières esquisses, vous suivez le trajet des plats jusqu’à la table et découvrez la vue que vous auriez depuis l’évier.',
     deliverable: 'Les plans et les vues en 3D',
     outcome:
       'vous permettent de comparer plusieurs aménagements. Notre mission peut s’arrêter à la conception.',
@@ -34,20 +33,19 @@ const chapters = [
   {
     title: 'Donner forme',
     emphasis: 'au projet',
-    image: cloth,
-    alt: 'Au pied du claustra, un arc de moquette bleue derrière un fauteuil gris.',
-    caption: 'Au sol, la courbe de la moquette répond à celle du bois.',
-    body: 'Pour découper la tablette, le menuisier a besoin du rayon exact de la courbe. Nous lui indiquons aussi l’écart entre les lames du claustra. Avec vous, nous choisissons les matières, les teintes et les finitions.',
+    image: joint,
+    alt: 'Le chant d’une tablette en bois clair rejoint une série de tasseaux.',
+    caption: 'Salles d’étude, Rennes · © C. Ablain',
+    body: 'Comment la tablette rejoint-elle les tasseaux ? Nous dessinons l’assemblage pour le menuisier. Avec vous, nous choisissons les matières, les teintes et les finitions.',
     deliverable: 'Les plans techniques cotés et les descriptifs',
     outcome: 'permettent aux entreprises d’établir leurs devis.',
   },
   {
     title: 'Suivre',
     emphasis: 'le chantier',
-    image: screen,
-    alt: 'Vue d’ensemble de l’espace d’attente, entouré de bois sur un disque de moquette bleue.',
-    caption:
-      'Depuis l’entrée, vous devinez l’espace d’attente à travers le claustra.',
+    image: stairs,
+    alt: 'Les marches en bois clair tournent entre deux murs bleu canard.',
+    caption: 'Maison à l’escalier bleu · Archives du studio',
     body: 'En mission complète, nous consultons les entreprises, étudions leurs devis et coordonnons leurs interventions. Sur place, nous vérifions que les travaux respectent les plans.',
     deliverable: 'Les comptes rendus hebdomadaires',
     outcome:
@@ -65,7 +63,7 @@ const chapters = [
     <h2 class='section-label' id='missions-title'>
       Votre projet avec le studio
     </h2>
-    <p>Quatre regards sur l’accueil de SECIB, à Rennes · © C. Ablain</p>
+    <p>De la première rencontre à la réception des travaux</p>
   </header>
   <div class={styles.sequence}>
     {chapters.map(

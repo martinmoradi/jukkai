@@ -27,6 +27,10 @@
   --photo-radius: calc(var(--photo-gap) * 0.4);
   --home-spread: min(100vw - 2 * var(--gutter), max(960px, 154svh), 2310px);
   --home-column-step: calc((var(--home-spread) + var(--photo-gap)) / 12);
+  --reading-size: clamp(18px, var(--home-spread) * 0.0165, 32px);
+  --copy-gap: 1em;
+  --block-gap: clamp(24px, 2.4vw, 48px);
+  --chapter-gap: clamp(44px, 5vw, 104px);
   --home-section-gap: clamp(72px, 9vw, 180px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--sans);

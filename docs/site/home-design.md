@@ -102,14 +102,11 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
 - In the December 29 copy pass following Crystelle’s review, Laura appears
   by first name. Home and the professional FAQ share the project examples.
   The studio speaks as « nous » when explaining its work.
-- « Pourquoi faire appel à une architecte d’intérieur ? » explores four
-  situations. Could a different plan make room for a bedroom? Where does
-  the pendant light go if the table moves? Who joins the floors when a wall
-  comes down? How can visitors talk privately in a bright reception area?
-  The mission letter and insurance note sit beside these examples on wide
-  screens and follow them on phones.
-- Four views of SECIB’s reception accompany the process. The first conversation
-  starts with everyday habits, like moving a chair to read in the sun.
+- The new « Pourquoi faire appel à une architecte d’intérieur ? » study pairs
+  finding room for a bedroom with privacy at a reception desk. The reader’s
+  own situation comes next, then the mission letter, insurance and first call.
+- The process uses four details from separate projects. Each caption identifies
+  the photograph independently of the illustrative situation alongside it.
   The [Belle Époque kitchen](../reference/studioterrasson/particulier--belle-epoque/content.md)
   returns from another angle (19). The choice between oak flooring and
   wood-effect tiles is hypothetical.
