@@ -41,7 +41,7 @@ export const HOME_FILM = [
     to: { zoom: 1.11, x: -0.04, dolly: 0.055, focus: 0.2 },
     aperture: 0.48,
     exposure: 1.18,
-    title: 'Le restaurant Le Capri',
+    title: 'La trattoria Le Capri',
     credit: 'Julie Brichet',
   },
   {
@@ -62,7 +62,7 @@ export const HOME_FILM = [
     from: { zoom: 1.05, focus: 0.42 },
     to: { zoom: 1.1, x: 0.05, dolly: 0.055, focus: 0.42 },
     exposure: 0.96,
-    title: 'Une verrière intérieure',
+    title: 'La cuisine et son extension',
     credit: 'C. Ablain · Architecte T. Rocher',
   },
   {
@@ -101,7 +101,7 @@ export const HOME_FILM = [
     from: { zoom: 1.05, x: 0.07, y: 0.031, focus: 0.75 },
     to: { zoom: 1.08, x: -0.054, y: -0.016, focus: 0.75 },
     exposure: 0.74,
-    title: 'Une cuisine ouverte',
+    title: 'La cuisine sur mesure',
     credit: 'C. Ablain',
   },
   {
@@ -120,7 +120,7 @@ export const HOME_FILM = [
     from: { zoom: 1.05, x: -0.024, y: 0.024 },
     to: { zoom: 1.09, x: 0.02, y: -0.03 },
     exposure: 1.08,
-    title: 'Le restaurant Le Capri',
+    title: 'La trattoria Le Capri',
     credit: 'Julie Brichet',
   },
   {

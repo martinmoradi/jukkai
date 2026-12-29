@@ -241,6 +241,7 @@ describe('published site', () => {
         expect(image.hasAttribute('alt')).toBe(true);
       }
       expect(html).not.toContain('fonts.martinmoradi.com');
+      expect(html).not.toContain('Corbel');
       page.window.close();
     },
   );
@@ -296,6 +297,8 @@ describe('published site', () => {
     const credits = document.querySelector('footer details')!;
     expect(credits.textContent).toContain('C. Ablain');
     expect(credits.textContent).toContain('Julie Brichet');
+    // The film and carousel share projects. Only the lacquer pendant is film-only.
+    expect(credits.querySelectorAll('dt')).toHaveLength(slides.length + 1);
     for (const slide of slides) {
       const title = slide.querySelector('figcaption')!.textContent.trim();
       expect(title).not.toContain('©');
@@ -430,9 +433,9 @@ describe('published site', () => {
     const practice = introduction.querySelector('[data-practice]')!;
     expect(clean(practice)).toContain('architectes d’intérieur diplômées');
     expect(clean(practice)).toContain('À Rennes et dans sa région');
-    expect(clean(practice)).toContain(
-      'des maisons, des restaurants et des bureaux',
-    );
+    expect(clean(practice)).toContain('un appartement');
+    expect(clean(practice)).toContain('une maison');
+    expect(clean(practice)).toContain('un hôtel');
     expect(clean(practice)).toContain('Membre qualifiée de l’UNAID');
     expect(clean(practice)).toContain(
       'Chaque contrainte est un terrain de jeu',
@@ -444,11 +447,11 @@ describe('published site', () => {
     expect(clean(handoff)).toMatch(/Sa carrière a commencé bien avant\.$/);
     // Laura is introduced by name in the paragraph her photograph follows.
     const team = practice.querySelector('figure')!;
-    expect(clean(team.previousElementSibling!)).toContain('Laura Corbel');
+    expect(clean(team.previousElementSibling!)).toContain('Crystelle et Laura');
     expect(clean(team)).toContain('Laura et Rio');
     const photos = team.querySelectorAll('img[srcset]');
     expect(photos).toHaveLength(2);
-    expect(photos[0].getAttribute('alt')).toContain('Laura Corbel');
+    expect(photos[0].getAttribute('alt')).toContain('Laura');
     expect(photos[1].getAttribute('alt')).toContain('Rio');
 
     // The standalone number refers to Crystelle's career, not the studio's age.

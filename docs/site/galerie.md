@@ -12,6 +12,7 @@ not an architecture segment. For architecture clients it is a halo, never a
 cross-sell ([§7](../strategy/foundation.md#7-offer-architecture)).
 
 The draft carries over the magazine film, story, artwork viewer and portrait.
+Crystelle’s biography uses Laura’s first name only, as on Home.
 The [homepage preview](home.md) introduces the Galerie in the film and portrait,
 with a direct route to visits in the footer. Martin wants to revisit the full
 Galerie experience after the homepage.
