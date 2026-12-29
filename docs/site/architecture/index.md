@@ -1,9 +1,9 @@
 # Architecture intérieure
 
-**Status:** on [Home](../home.md) in the [December preview](https://github.com/martinmoradi/jukkai/pull/179).
-Martin is testing a change to the separate page decided in [#142](https://github.com/martinmoradi/jukkai/issues/142).
-That page is deferred for this direction. **URL in review:** `/#architecture`.
-**Last reviewed:** 2026-12-19.
+**Status:** in [preview](https://github.com/martinmoradi/jukkai/pull/181). The header opens
+[Réalisations](../projets/index.md) at `/projets/`. The studio introduction,
+missions and fees remain on [Home](../home.md), starting at `/#architecture`.
+**Last reviewed:** 2026-12-29.
 
 ## Goal and segment
 
