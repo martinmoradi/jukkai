@@ -1,0 +1,165 @@
+.footer {
+  --rule: 1px solid #eae2d238;
+  padding-inline: var(--gutter);
+  color: var(--ivory);
+  background: #441c19;
+}
+.invitation {
+  display: grid;
+  place-items: center;
+  min-height: clamp(210px, 21vw, 400px);
+}
+.invitation a {
+  display: flex;
+  gap: 0.26em;
+  align-items: center;
+  font: 200 min(9vw, 175px) / 1 var(--serif);
+  letter-spacing: -0.035em;
+}
+.invitation svg {
+  width: 0.85em;
+  margin-top: -0.13em;
+  transition: translate 450ms var(--ease);
+}
+.invitation path {
+  stroke-width: 0.65;
+}
+.invitation a:is(:hover, :focus-visible) svg {
+  translate: 10% -10%;
+}
+.info {
+  display: grid;
+  grid-template-columns: 2fr 1.4fr 1.2fr auto;
+  gap: 20px;
+  align-items: center;
+  padding-bottom: clamp(32px, 3.6vw, 64px);
+  font-size: clamp(16px, 1.2vw, 20px);
+}
+.mark {
+  width: clamp(180px, 16vw, 280px);
+}
+.mark img {
+  width: 100%;
+  filter: brightness(0) saturate(100%) invert(91%) sepia(15%) saturate(239%)
+    hue-rotate(356deg) brightness(99%) contrast(88%);
+}
+.info :is(span, a:not(.mark)),
+.colophon a {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.1em;
+}
+.info svg,
+.colophon svg {
+  width: 1.1em;
+}
+.info a:hover,
+.colophon :is(a, summary):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.colophon {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  padding: 10px 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-top: var(--rule);
+}
+.colophon > span,
+.colophon a {
+  display: flex;
+  grid-row: 1;
+  align-items: center;
+  min-height: 44px;
+}
+.colophon > span {
+  grid-column: 1;
+}
+.colophon a {
+  grid-column: -2;
+  justify-self: end;
+}
+.colophon svg {
+  rotate: -90deg;
+}
+/* Share the first row with the other links, then open across the full width. */
+.credits {
+  grid-area: 1 / 1 / auto / -1;
+}
+.credits summary {
+  display: flex;
+  gap: 0.75em;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin-inline: auto;
+  cursor: pointer;
+  list-style: none;
+}
+.credits summary::-webkit-details-marker {
+  display: none;
+}
+.credits summary::after {
+  width: 1em;
+  height: 1em;
+  content: '';
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 1px no-repeat,
+    linear-gradient(currentColor 0 0) center / 1px 100% no-repeat;
+}
+.credits[open] summary::after {
+  background-size:
+    100% 1px,
+    0;
+}
+.credits dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  column-gap: var(--gutter);
+  margin-block: 10px 24px;
+  font-size: 15px;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.credits dl div {
+  padding-block: 10px;
+  border-top: var(--rule);
+}
+.credits dd {
+  margin: 0;
+  opacity: 0.8;
+}
+@media (max-width: 800px) {
+  .invitation {
+    min-height: clamp(160px, 35vw, 240px);
+  }
+  .invitation a {
+    font-size: min(14vw, 96px);
+  }
+  .info {
+    grid-template-columns: 1fr minmax(11em, 1.22fr);
+    gap: 18px 4vw;
+    font-size: clamp(14px, 3.95vw, 16px);
+  }
+  .mark {
+    width: min(100%, 180px);
+  }
+  .info a:not(.mark) {
+    min-height: 44px;
+  }
+  .colophon {
+    font-size: clamp(11px, 3vw, 13px);
+  }
+  .colophon > span {
+    display: none;
+  }
+  .credits summary {
+    margin: 0;
+  }
+}
