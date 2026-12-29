@@ -14,9 +14,9 @@ cross-sell ([§7](../strategy/foundation.md#7-offer-architecture)).
 The draft carries over the magazine film, story, artwork viewer and portrait.
 Crystelle’s biography uses Laura’s first name only, as on Home.
 The [homepage preview](home.md) introduces the Galerie in the film and portrait,
-with a direct route to visits beside the address in the [footer study](home-design.md#shared-footer-study).
-Martin wants to revisit the full
-Galerie experience after the homepage.
+with [Galerie hours](../../apps/marketing/src/components/Hours.astro) shown
+separately from studio appointments in the [footer study](home-design.md#shared-footer-study).
+Martin wants to revisit the full Galerie experience after the homepage.
 On this page the preview keeps a visit shortcut in the sticky header. It leads
 to hours, the address and directions at `/galerie/#ouverture`. The visit details follow [current delivery](../operations/current-delivery.md) and
 [#162](https://github.com/martinmoradi/jukkai/issues/162).

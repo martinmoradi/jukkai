@@ -28,8 +28,11 @@ an original terracotta stroke sweeps behind « Parlons-en » on burgundy.
 It draws as the invitation enters and can replay after visitors scroll back
 above it. Reduced motion keeps the finished stroke. The links work throughout.
 
-The invitation leads to the [first call](contact.md). The signed wordmark
-sits beside the visit details, direct contacts and navigation. Home and
+The invitation leads to the [first call](contact.md). Martin asked for
+separate studio and Galerie schedules so visitors can see at a glance
+that studio appointments start on Monday. The preview places them side by
+side on wide screens and gives each a labelled row on phones. The address
+and contact details are shared. Navigation sits below them. Home and
 [Réalisations](projets/index.md) keep their photo credits in an expandable list.
 
 ## Martin’s direction
