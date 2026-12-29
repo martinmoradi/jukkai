@@ -58,24 +58,20 @@
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.question,
-.scope {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--photo-gap);
-  align-items: center;
-}
 .question {
-  justify-self: end;
-  width: calc(100% - var(--photo-gap));
-  padding-block: var(--chapter-gap);
-  padding-inline: calc((100% - var(--home-spread)) / 2 - var(--photo-gap))
-    calc((100% - var(--home-spread)) / 2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--block-gap);
+  align-items: center;
+  width: min(
+    100% - 2 * var(--photo-gap),
+    var(--home-spread) + 2 * var(--block-gap)
+  );
+  padding: var(--block-gap);
   color: #fff7e6;
-  background: var(--studio-ground);
+  background: color-mix(in srgb, var(--studio-ground) 84%, #e59966);
 }
 .question p:first-child {
-  max-width: 15em;
-  font: 300 clamp(36px, var(--home-spread) * 0.036, 80px) / 1.15 var(--serif);
+  font: 300 clamp(28px, var(--home-spread) * 0.024, 56px) / 1.2 var(--serif);
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
@@ -84,17 +80,18 @@
   white-space: nowrap;
 }
 .question p + p {
-  max-width: 42ch;
-  font-size: 1.1em;
+  font-size: 0.9em;
   text-wrap: balance;
 }
 .scope {
-  grid-template-columns: 1fr auto;
-  gap: var(--chapter-gap);
+  gap: var(--block-gap);
+  justify-items: center;
   margin-top: var(--chapter-gap);
+  text-align: center;
+  text-wrap: balance;
 }
 .scope p {
-  max-width: 65ch;
+  max-width: 52ch;
 }
 @media (max-width: 1000px) {
   .situations {
@@ -127,10 +124,10 @@
   .scope {
     max-width: 540px;
   }
-  .scope,
   .question {
     grid-template-columns: 1fr;
-    gap: var(--block-gap);
+    gap: var(--copy-gap);
+    max-width: 588px;
   }
   .situations {
     gap: var(--chapter-gap);
@@ -142,14 +139,7 @@
   .situations p:last-child {
     grid-area: auto;
   }
-  .question {
-    padding-inline: max(var(--block-gap), (100% - 540px) / 2);
-  }
-  .question p:first-child {
-    font-size: clamp(30px, 9.3vw, 36px);
-  }
   .question p + p {
-    font-size: 1em;
     text-wrap: pretty;
   }
 }

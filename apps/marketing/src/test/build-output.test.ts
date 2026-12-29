@@ -419,13 +419,16 @@ describe('published site', () => {
       'Pourquoi faire appel à une architecte d’intérieur ?',
     );
     expect([...why.querySelectorAll('h3')].map(clean)).toEqual([
-      'Faut-il vraiment agrandir ?',
+      'Rester ou vendre ?',
       'Une table de plus ?',
-      'Que voit-on en entrant ?',
+      'Du bleu, mais lequel ?',
     ]);
     expect(clean(why)).toContain('À la maison');
+    expect(clean(why)).toContain('Les enfants ont quitté la maison');
     expect(clean(why)).toContain('Au restaurant');
-    expect(clean(why)).toContain('Au bureau');
+    expect(clean(why)).toContain('À la crèche');
+    expect(clean(why)).toContain('Formée à la neuroarchitecture, Crystelle');
+    expect(clean(why)).toContain('crèche de Cesson-Sévigné');
     expect(clean(why)).toContain('Votre question est peut-être tout autre.');
     expect(clean(why)).toContain('lettre de mission précise');
     expect(clean(why)).toContain('attestation d’assurance décennale');
