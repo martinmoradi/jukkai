@@ -1,4 +1,6 @@
 ---
+import EditorialButton from '#/components/EditorialButton.astro';
+import { FIRST_CALL } from '#/data/first-call';
 import styles from '#/styles/home-why.module.css';
 ---
 
@@ -7,41 +9,40 @@ import styles from '#/styles/home-why.module.css';
   id='pourquoi'
   data-header-tone='light'
   aria-labelledby='pourquoi-title'>
-  <div class={styles.spread}>
-    <h2 id='pourquoi-title'>
-      Pourquoi faire appel à une <em>architecte d’intérieur&nbsp;?</em>
-    </h2>
-    <div class={styles.situations}>
+  <h2 id='pourquoi-title'>
+    Pourquoi faire appel à une <em>architecte d’intérieur&nbsp;?</em>
+  </h2>
+  <div class={styles.situations}>
+    <div>
+      <p class='section-label'>À la maison</p>
       <h3>Faut-il vraiment agrandir&nbsp;?</h3>
       <p>
         Il vous manque une chambre. Avant de pousser les murs, nous redessinons
         le plan de l’étage pour voir si elle peut y trouver sa place.
       </p>
-      <h3>Et si la table change de place&nbsp;?</h3>
+    </div>
+    <div>
+      <p class='section-label'>Au travail</p>
+      <h3>Que voit-on en entrant&nbsp;?</h3>
       <p>
-        La suspension doit suivre. Sur le plan électrique, nous plaçons les
-        points lumineux et les prises en fonction du mobilier.
-      </p>
-      <h3>Et le parquet, qui le reprend&nbsp;?</h3>
-      <p>
-        La cloison va disparaître. Nous vérifions avec les artisans qui
-        raccordera les deux sols et à quel prix.
-      </p>
-      <h3>Comment s’isoler sans s’enfermer&nbsp;?</h3>
-      <p>
-        À l’accueil d’une entreprise, un claustra en bois met les visiteurs à
-        l’abri des regards sans les priver de lumière.
+        Depuis la file d’attente, on peut lire l’écran de l’accueil. Nous
+        réorientons le comptoir pour que votre équipe voie qui arrive sans
+        exposer les dossiers aux regards.
       </p>
     </div>
-    <div class={styles.scope}>
-      <p>
-        Des plans techniques au suivi du chantier, notre{' '}
-        <strong>lettre de mission</strong> précise ce que vous nous confiez.
-      </p>
-      <p>
-        Notre attestation d’<strong>assurance décennale</strong> indique les
-        activités&nbsp;couvertes.
-      </p>
-    </div>
+  </div>
+  <div class={styles.scope}>
+    <p>
+      Votre question est peut-être tout autre. Racontez-nous une journée dans
+      votre maison, votre commerce ou vos bureaux. C’est souvent dans les gestes
+      du quotidien que se dessine la première idée.
+    </p>
+    <p>
+      Des premiers plans au suivi du chantier, notre{' '}
+      <strong>lettre de mission</strong>
+      précise ce que vous nous confiez. Notre attestation d’
+      <strong>assurance décennale</strong> indique les activités couvertes.
+    </p>
+    <EditorialButton {...FIRST_CALL} />
   </div>
 </section>
