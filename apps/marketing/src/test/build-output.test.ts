@@ -233,16 +233,23 @@ describe('published site', () => {
       expect(
         document.querySelector('link[href="/fonts/generated/fonts.css"]'),
       ).not.toBeNull();
-      expect(
-        document.querySelector('a[href="tel:+33662728799"]'),
-      ).not.toBeNull();
-      expect(
-        document.querySelector('a[href="mailto:ct@jukkai.fr"]'),
-      ).not.toBeNull();
       expect(html).not.toMatch(/octobre 2026|Bientôt, les portes/i);
-      expect(
-        document.querySelector('footer a[href="/galerie/#ouverture"]'),
-      ).not.toBeNull();
+      const footer = document.querySelector('footer')!;
+      expect(clean(footer.querySelector('a[href="/contact/#appel"]')!)).toBe(
+        'Parlons-en',
+      );
+      for (const href of [
+        'tel:+33662728799',
+        'mailto:ct@jukkai.fr',
+        CRYSTELLE.instagram.url,
+        '/galerie/#ouverture',
+        '/#architecture',
+        '/projets/',
+        '/galerie/',
+        '#contenu',
+      ]) {
+        expect(footer.querySelector(`a[href="${href}"]`)).not.toBeNull();
+      }
 
       for (const image of document.querySelectorAll('img')) {
         expect(image.hasAttribute('alt')).toBe(true);

@@ -5,9 +5,41 @@
   background: #441c19;
 }
 .invitation {
+  position: relative;
   display: grid;
   place-items: center;
   min-height: clamp(210px, 21vw, 400px);
+  margin-inline: calc(-1 * var(--gutter));
+  isolation: isolate;
+}
+.brush {
+  position: absolute;
+  top: 2%;
+  z-index: -1;
+  width: 100%;
+  height: 91%;
+  color: var(--accent);
+  pointer-events: none;
+  opacity: 0.3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brush path {
+    stroke-dasharray: 1;
+    /* Slow the hand through the hairpin, then sweep off the right edge. */
+    transition: stroke-dashoffset 1s;
+    transition-timing-function: linear(
+      0,
+      0.39 29%,
+      0.47 38%,
+      0.61 65%,
+      0.69 75%,
+      1
+    );
+  }
+  .brush[data-waiting] path {
+    stroke-dashoffset: 1;
+    transition: none;
+  }
 }
 .invitation a {
   display: flex;
@@ -16,35 +48,39 @@
   font: 200 min(9vw, 175px) / 1 var(--serif);
   letter-spacing: -0.035em;
 }
-.invitation svg {
+.invitation a svg {
   width: 0.85em;
   margin-top: -0.13em;
   transition: translate 450ms var(--ease);
 }
-.invitation path {
+.invitation a path {
   stroke-width: 0.65;
 }
-.invitation a:is(:hover, :focus-visible) svg {
-  translate: 10% -10%;
+@media (prefers-reduced-motion: no-preference) {
+  .invitation a:is(:hover, :focus-visible) svg {
+    translate: 10% -10%;
+  }
 }
 .info {
   display: grid;
-  grid-template-columns: 2fr 1.4fr 1.2fr auto;
-  gap: 20px;
+  grid-template-columns:
+    minmax(0, 2fr) minmax(max-content, 1.4fr) minmax(max-content, 1.2fr)
+    auto;
+  gap: min(2vw, 20px);
   align-items: center;
   padding-bottom: clamp(32px, 3.6vw, 64px);
   font-size: clamp(16px, 1.2vw, 20px);
 }
 .mark {
-  width: clamp(180px, 16vw, 280px);
+  width: 100%;
+  max-width: clamp(180px, 16vw, 280px);
 }
 .mark img {
   width: 100%;
   filter: brightness(0) saturate(100%) invert(91%) sepia(15%) saturate(239%)
     hue-rotate(356deg) brightness(99%) contrast(88%);
 }
-.info :is(span, a:not(.mark)),
-.colophon a {
+.info :is(span, a:not(.mark)) {
   display: flex;
   gap: 0.5em;
   align-items: center;
@@ -82,6 +118,7 @@
 }
 .colophon a {
   grid-column: -2;
+  gap: 0.5em;
   justify-self: end;
 }
 .colophon svg {
@@ -135,7 +172,7 @@
   margin: 0;
   opacity: 0.8;
 }
-@media (max-width: 800px) {
+@media (width < 568px) {
   .invitation {
     min-height: clamp(160px, 35vw, 240px);
   }
@@ -147,12 +184,16 @@
     gap: 18px 4vw;
     font-size: clamp(14px, 3.95vw, 16px);
   }
-  .mark {
-    width: min(100%, 180px);
-  }
   .info a:not(.mark) {
     min-height: 44px;
   }
+}
+@media (min-width: 568px) and (max-width: 800px) {
+  .info {
+    font-size: clamp(14px, 2.1vw, 16px);
+  }
+}
+@media (max-width: 800px) {
   .colophon {
     font-size: clamp(11px, 3vw, 13px);
   }
@@ -161,5 +202,23 @@
   }
   .credits summary {
     margin: 0;
+  }
+}
+/* Leave the invitation clear of the fixed navigation on landscape phones. */
+@media (min-width: 568px) and (max-height: 480px) {
+  .invitation {
+    min-height: 42svh;
+  }
+  .invitation a {
+    font-size: min(9vw, 20svh);
+  }
+  .info {
+    padding-bottom: 16px;
+  }
+  .mark {
+    max-width: 180px;
+  }
+  .colophon {
+    padding-block: 0;
   }
 }
