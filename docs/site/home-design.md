@@ -32,9 +32,12 @@ contact details. The bottom row includes a [Contact](contact.md) link.
 Home and [Réalisations](projets/index.md) keep their expandable photo credits.
 
 The brush gesture Martin liked on [Félix Nieto’s site](https://www.felix-nieto.com/)
-now sits behind the larger Jukkai signature. It draws as the signature enters
-and can replay after visitors scroll back above it. Reduced motion keeps the
-finished stroke.
+now sits behind the larger Jukkai signature. This trial uses ochre and blue
+from the introduction. Martin’s watercolor experiment informed the texture.
+The brush deposits pigment, then the edges spread into a wash. Both stages
+were rendered offline and share one image. The stroke draws as the signature
+enters and can replay after visitors scroll back above it. Reduced motion
+keeps the finished stroke.
 
 ## Martin’s direction
 

@@ -68,19 +68,50 @@ const credits =
       class={styles.brush}
       data-footer-brush
       aria-hidden='true'
-      viewBox='0 0 1440 300'
+      viewBox='0 0 1440 360'
       preserveAspectRatio='none'>
-      <mask id='footer-bristles'>
-        <image href={brush.src} width='1440' height='300' />
-      </mask>
-      <path
+      <defs>
+        <linearGradient id='footer-ink'>
+          <stop stop-color='#b76039' />
+          <stop offset='0.25' stop-color='#a9733e' />
+          <stop offset='0.5' stop-color='#423329' />
+          <stop offset='0.72' stop-color='#374853' />
+          <stop offset='1' stop-color='#4a8fbc' />
+        </linearGradient>
+        <!-- The wash and its fresh deposit share a texture, one above the other. -->
+        <mask
+          id='footer-wash'
+          maskUnits='userSpaceOnUse'
+          x='0'
+          y='0'
+          width='1440'
+          height='360'>
+          <image href={brush.src} width='1440' height='720' />
+        </mask>
+        <mask
+          id='footer-bristles'
+          maskUnits='userSpaceOnUse'
+          x='0'
+          y='0'
+          width='1440'
+          height='360'>
+          <image href={brush.src} y='-360' width='1440' height='720' />
+        </mask>
+        <path
+          id='footer-stroke'
+          d='M-110 259 C93 204 407 56 545 63 C723 72 209 268 378 268 C585 268 1030 4 1550 99'
+          pathLength='1'
+          fill='none'
+          stroke='url(#footer-ink)'
+          stroke-width='148'
+          stroke-linecap='round'></path>
+      </defs>
+      <use href='#footer-stroke' mask='url(#footer-wash)' />
+      <use
+        class={styles.fresh}
+        href='#footer-stroke'
         mask='url(#footer-bristles)'
-        d='M-90 264 C164 191 661 60 852 63 S668 238 883 238 C1100 238 1256 91 1530 53'
-        pathLength='1'
-        fill='none'
-        stroke='currentColor'
-        stroke-width='132'
-        stroke-linecap='round'></path>
+      />
     </svg>
     <a
       class={styles.mark}
@@ -127,7 +158,7 @@ const credits =
   if (brush && window.IntersectionObserver) {
     // Let the brush tip come into view. Only reset when the signature is below
     // the screen, so reading the photo credits never replays the stroke.
-    const start = 0.8;
+    const start = 0.65;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (
