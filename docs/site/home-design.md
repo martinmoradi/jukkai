@@ -15,6 +15,11 @@ The colour sweep starts after the blue hold, once the italic words have settled.
 The introduction’s reading sequence and the circle around « vous » keep their
 own timing. Headings settle once. Reduced motion keeps the type still.
 
+In the preview, section links such as `/#missions` remain shareable while
+the destination is in view. Leaving it clears the fragment without adding a
+history entry. A fresh link lands below the header. Reloading preserves the
+reading position across the carousel’s change in height.
+
 ## Martin’s direction
 
 - Alternate interiors and the Galerie in the film. Martin proposed the blue

@@ -1,5 +1,6 @@
 import { initArtworkViewer } from './artwork-viewer';
 import { initHeroSequence } from './hero-sequence';
+import { initSectionLinks } from './section-links';
 import { initSiteHeader } from './site-header';
 import { createWheelScroll, wheelMotion } from './wheel-scroll';
 
@@ -13,6 +14,7 @@ export function initEditorialMotion() {
   ) {
     mapsLink.href = mapsLink.dataset.appleMapsUrl;
   }
+  const followInitialHash = initSectionLinks();
   initSiteHeader();
   initArtworkViewer();
   initHeroSequence();
@@ -37,17 +39,10 @@ export function initEditorialMotion() {
     };
     eligible.addEventListener('change', start);
     start();
+    void document.fonts.ready.then(followInitialHash);
     return;
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const initialHash = location.hash;
-  const followInitialHash = () => {
-    if (!initialHash || location.hash !== initialHash) return;
-    document.getElementById(initialHash.slice(1))?.scrollIntoView({
-      block: 'start',
-      behavior: 'instant',
-    });
-  };
   let started = false;
   let initialPass = true;
   const start = () => {

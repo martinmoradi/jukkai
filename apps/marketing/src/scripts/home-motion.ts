@@ -2,6 +2,7 @@ import type { gsap as Gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { animateIntroduction } from './home-introduction';
+import { watchSection } from './section-links';
 import { createWheelScroll, scrollScene, wheelMotion } from './wheel-scroll';
 
 function smoothHomeScroll(gsap: typeof Gsap) {
@@ -38,7 +39,11 @@ function smoothHomeScroll(gsap: typeof Gsap) {
     )
       return;
     event.preventDefault();
-    if (location.hash !== cue.hash) history.pushState(null, '', cue.hash);
+    if (location.hash !== cue.hash) {
+      history.pushState(null, '', cue.hash);
+      // pushState does not fire hashchange.
+      watchSection();
+    }
     introduction.focus({ preventScroll: true });
     lenis.scrollTo(introduction, {
       duration: 1.1,
