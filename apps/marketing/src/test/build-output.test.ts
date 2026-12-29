@@ -583,6 +583,41 @@ describe('published site', () => {
     }
   });
 
+  it('matches each card and next-project photograph to its opening crop', async () => {
+    const portfolio = new JSDOM(await published('projets/index.html'));
+    const frames = portfolio.window.document.querySelectorAll('[data-preview]');
+    for (const [index, path] of projectPaths.entries()) {
+      const page = new JSDOM(await published(path.slice(1) + 'index.html'));
+      const doc = page.window.document;
+      const opening = doc.querySelector('[data-photo]')!;
+      const card = frames[index];
+      const next = doc.querySelector('[data-next-project]')!;
+      const nextCard = frames[(index + 1) % frames.length];
+      expect(opening.getAttribute('style')).toContain(
+        card.getAttribute('data-preview'),
+      );
+      expect(opening.querySelector('img')!.sizes).toBe(
+        card.getAttribute('data-hero-sizes'),
+      );
+      expect(next.getAttribute('data-hero-sizes')).toBe(
+        nextCard.getAttribute('data-hero-sizes'),
+      );
+      for (const [a, b] of [
+        [opening, card],
+        [next, nextCard],
+      ]) {
+        expect(a.getAttribute('data-portrait')).toBe(
+          b.getAttribute('data-portrait'),
+        );
+        expect(a.querySelector('img')!.srcset).toBe(
+          b.querySelector('img')!.srcset,
+        );
+      }
+      page.window.close();
+    }
+    portfolio.window.close();
+  });
+
   it('keeps the glass navigation blurred in Safari before version 18', async () => {
     const page = new JSDOM(await published('index.html'));
     const sheets = [

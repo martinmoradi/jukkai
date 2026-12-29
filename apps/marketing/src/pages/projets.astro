@@ -1,23 +1,19 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
 
 import Arrow from '#/components/Arrow.astro';
 import EditorialButton from '#/components/EditorialButton.astro';
 import { FIRST_CALL } from '#/data/first-call';
+import { coverSizes, coverWidths, previewDetail } from '#/data/project-cover';
 import { numberLabel, realisations } from '#/data/realisations';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
 import styles from '#/styles/projets.module.css';
 
 const cards = await Promise.all(
   realisations.map(async (project, index) => {
-    const cut = project.spreads[0].photos[0].src;
-    const preview = await getImage({
-      src: cut,
-      width: Math.min(cut.width, 1280),
-      quality: 84,
-    });
+    const preview = await previewDetail(project);
     const wide = index === 4 || index === 9;
-    return { ...project, preview, wide };
+    return { ...project, preview, wide, sizes: coverSizes(project) };
   }),
 );
 ---
@@ -66,7 +62,20 @@ const cards = await Promise.all(
     </div>
     <div class={styles.grid} id='realisations' data-realisations>
       {cards.map(
-        ({ slug, title, category, cover, preview, depth, wide }, index) => (
+        (
+          {
+            slug,
+            title,
+            category,
+            cover,
+            preview,
+            depth,
+            wide,
+            sizes,
+            mobilePosition,
+          },
+          index,
+        ) => (
           <article
             style={`--order:${index}`}
             class:list={[styles.project, wide && styles.wide]}
@@ -80,12 +89,15 @@ const cards = await Promise.all(
               <div
                 class={styles.frame}
                 data-preview={preview.src}
+                data-hero-sizes={sizes}
+                data-portrait={cover.src.height > cover.src.width}
+                style={`--subject:${mobilePosition ?? '50%'}`}
                 data-depth={depth[0].src}
                 data-cut-depth={depth[1].src}>
                 <Image
                   src={cover.src}
                   alt={cover.alt}
-                  widths={[480, 760, 1080, 1440, 1920, 2400]}
+                  widths={coverWidths}
                   sizes={`(max-width: 700px) 90vw, ${wide ? '92vw' : index >= 10 ? '30vw' : '56vw'}`}
                   width={1440}
                   loading={index < 2 ? 'eager' : 'lazy'}
