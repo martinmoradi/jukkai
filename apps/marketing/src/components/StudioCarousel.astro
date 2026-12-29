@@ -129,7 +129,7 @@ const covers = await Promise.all(
             )}
           </button>
         ))}
-        <span data-count class={styles.count}></span>
+        <span data-count class:list={['ring-count', styles.count]}></span>
       </div>
     </div>
   </div>
