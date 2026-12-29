@@ -2,9 +2,9 @@
 import { Image } from 'astro:assets';
 
 import Arrow from '#/components/Arrow.astro';
+import ProjectInvitation from '#/components/ProjectInvitation.astro';
 import ProjectViewer from '#/components/ProjectViewer.astro';
 import RoundArrow from '#/components/RoundArrow.astro';
-import { FIRST_CALL } from '#/data/first-call';
 import { coverSizes, coverWidths, previewDetail } from '#/data/project-cover';
 import { numberLabel, realisations } from '#/data/realisations';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
@@ -131,17 +131,10 @@ const widths = [540, 800, 1080, 1440, 1920, 2400];
           </div>
         </>
       ))}
-      <nav class={styles.links} aria-label='Retrouver le studio'>
-        <a href={`/projets/#${slug}`}>
-          <Arrow /> Toutes les réalisations
-        </a>
-        <a href='/#missions'>
-          Les missions du studio <Arrow diagonal />
-        </a>
-        <a href={FIRST_CALL.href}>
-          {FIRST_CALL.label} <Arrow diagonal />
-        </a>
-      </nav>
+      <a class={styles.collection} href={`/projets/#${slug}`}>
+        <Arrow /> Toutes les réalisations
+      </a>
+      <ProjectInvitation />
     </div>
     <a
       class={styles.next}

@@ -62,7 +62,7 @@ export function initSectionLinks() {
   const restoring =
     navigation?.type === 'reload' || navigation?.type === 'back_forward';
   const position = document.querySelector(
-    '[data-projects], [data-art-sequence]',
+    '[data-projects], [data-art-sequence], [data-project-invitation]',
   )
     ? readingPosition()
     : undefined;

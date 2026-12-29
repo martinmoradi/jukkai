@@ -32,6 +32,16 @@ function clean(element: Element) {
   return element.textContent.replace(/\s+/g, ' ').trim();
 }
 
+function expectProjectInvitation(main: Element) {
+  const section = main.querySelector('[data-project-invitation]')!;
+  expect(clean(section.querySelector('h2')!)).toBe(
+    'Notre plus beau projet n’est peut-être pas encore ici. Et si c’était le vôtre ?',
+  );
+  expect(clean(section.querySelector('p')!)).toContain('Crystelle');
+  expect(section.querySelector('p + a[href="/contact/#appel"]')).not.toBeNull();
+  expect(main.querySelector('a[href="/#missions"]')).toBeNull();
+}
+
 async function exists(path: string) {
   return stat(join(outDir, path)).then(
     () => true,
@@ -594,8 +604,7 @@ describe('published site', () => {
         expect(await exists(path!.slice(1))).toBe(true);
       }
     }
-    expect(main.querySelector('a[href="/#missions"]')).not.toBeNull();
-    expect(main.querySelector('a[href="/contact/#appel"]')).not.toBeNull();
+    expectProjectInvitation(main);
     page.window.close();
   });
 
@@ -622,10 +631,7 @@ describe('published site', () => {
         ).toBeTruthy();
         expect(await exists(photo.getAttribute('href')!.slice(1))).toBe(true);
       }
-      expect(doc.querySelector('main a[href="/#missions"]')).not.toBeNull();
-      expect(
-        doc.querySelector('main a[href="/contact/#appel"]'),
-      ).not.toBeNull();
+      expectProjectInvitation(doc.querySelector('main')!);
       page.window.close();
     }
   });

@@ -1,10 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 
-import Arrow from '#/components/Arrow.astro';
-import EditorialButton from '#/components/EditorialButton.astro';
+import ProjectInvitation from '#/components/ProjectInvitation.astro';
 import RoundArrow from '#/components/RoundArrow.astro';
-import { FIRST_CALL } from '#/data/first-call';
 import { coverSizes, coverWidths, previewDetail } from '#/data/project-cover';
 import { numberLabel, realisations } from '#/data/realisations';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
@@ -116,25 +114,7 @@ const cards = await Promise.all(
         ),
       )}
     </div>
-    <section class={styles.next} aria-labelledby='projet-title'>
-      <h2 id='projet-title'>
-        Et votre <em>projet&nbsp;?</em>
-      </h2>
-      <div>
-        <p>
-          Vous savez ce qui vous gêne, mais pas encore quels travaux
-          envisager&nbsp;? Au téléphone, racontez à Crystelle ce que vous
-          aimeriez changer et ce que vous tenez à garder. Vous verrez ensemble
-          par où commencer.
-        </p>
-        <div class={styles.actions}>
-          <EditorialButton {...FIRST_CALL} />
-          <a href='/#missions'>
-            Les missions du studio <Arrow diagonal />
-          </a>
-        </div>
-      </div>
-    </section>
+    <ProjectInvitation />
   </div>
 </EditorialLayout>
 <script>

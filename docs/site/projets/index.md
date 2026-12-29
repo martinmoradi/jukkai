@@ -10,8 +10,8 @@ Show that Crystelle's eye appeals and that her work answers situations like the
 visitor's. Jukkai shows its curated past projects itself. Ambitious projects
 attract the ceiling segment; a deliberate share of residential work keeps
 mid-budget missions welcome. The header, homepage carousel and footer lead to the same collection.
-Each visit links to the [studio missions](../architecture/index.md) on Home,
-the first call, its place in the index and the next project.
+Each visit links to the first call, its place in the index and the next project.
+[Studio missions](../architecture/index.md) remain on Home.
 
 ## Two formats, one URL (Martin, 2026-10-08)
 
@@ -81,9 +81,12 @@ This pass uses the tier notes and contact sheets. The board's export directory w
   leave the title beside the image. Photos, Index and « Projet suivant » share
   this entrance. Reduced motion keeps the links direct. Browser Back can
   reverse the move when the browser restores the previous page from memory.
-- The closing invitation is for visitors who know what bothers them but have
-  yet to decide on the work. It offers the [introductory call](../contact.md)
-  and a quieter route to the studio’s missions. The copy awaits review.
+- Martin wants the closing question to take visitors from the finished
+  spaces to their own project. In this trial, the type holds briefly, then
+  the invitation to an [introductory call](../contact.md) follows in the flow
+  of the page. Both the collection and individual visits omit the missions
+  link here. Short windows, reduced motion and script-free visits show the
+  full message immediately. The wording and timing await review.
 - The collection and visits share the homepage wheel and trackpad timing with
   Galerie and Contact. Touch scrolling stays native, as does scrolling with
   reduced motion or in windows smaller than 800 × 540 CSS pixels. Opening a
