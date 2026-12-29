@@ -1,0 +1,63 @@
+.invitation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--block-gap);
+  justify-items: center;
+  padding-block: var(--home-section-gap);
+  text-align: center;
+}
+.story {
+  width: 100%;
+  margin-bottom: var(--block-gap);
+}
+.story h2 {
+  font: 200 clamp(36px, min(6.6vw, 10.2svh), 152px) / 1.07 var(--serif);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.story h2 > span {
+  display: block;
+}
+.question {
+  margin-top: 0.18em;
+  font-size: 1.18em;
+}
+.question em {
+  position: relative;
+  display: inline-block;
+  color: var(--accent-active);
+  white-space: nowrap;
+}
+.question svg {
+  position: absolute;
+  top: 94%;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+}
+.invitation p {
+  max-width: 42ch;
+  font-size: var(--reading-size);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* Only the type holds. The following copy and link always scroll into reach. */
+.invitation[data-motion] .story::after {
+  display: block;
+  height: 52svh;
+  content: '';
+}
+.invitation[data-motion] h2 {
+  position: sticky;
+  top: max(var(--anchor-offset), 22svh);
+}
+@media (max-width: 700px) {
+  .story h2 {
+    font-size: clamp(34px, 10.75vw, 64px);
+  }
+  .question {
+    margin-top: 0.45em;
+    font-size: 1.12em;
+  }
+}

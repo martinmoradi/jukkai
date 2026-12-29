@@ -23,10 +23,10 @@ export function initEditorialMotion() {
     void import('./home-film').then(({ initHomeFilm }) => initHomeFilm(film));
   if (
     !document.querySelector(
-      '[data-projects], [data-artwork-hero], [data-art-sequence], [data-voyage-heading], [data-picture-parallax]',
+      '[data-projects], [data-artwork-hero], [data-art-sequence], [data-voyage-heading], [data-picture-parallax], [data-project-invitation]',
     )
   ) {
-    // Project visits and contact need the clock, but no ScrollTrigger scenes.
+    // Pages without motion scenes need the clock, but no ScrollTrigger scenes.
     const eligible = matchMedia(wheelMotion);
     const start = () => {
       if (!eligible.matches) return;
@@ -76,6 +76,7 @@ async function animateEditorial() {
     home,
     gallery,
     sequence,
+    invitation,
   ] = await Promise.all([
     import('gsap'),
     import('gsap/ScrollTrigger'),
@@ -85,6 +86,8 @@ async function animateEditorial() {
     document.querySelector('[data-artwork-hero]') && import('./hero-motion'),
     document.querySelector('[data-art-sequence]') &&
       import('./artwork-sequence'),
+    document.querySelector('[data-project-invitation]') &&
+      import('./project-invitation'),
   ]);
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -100,6 +103,7 @@ async function animateEditorial() {
   await document.fonts.ready;
   home?.animateHome(gsap);
   sequence?.animateArtworkSequence(gsap);
+  invitation?.animateProjectInvitation(gsap);
   animateVoyageHeadings(gsap, gallery ? 1 : 4 / 3);
   animatePictureParallax(gsap);
   ScrollTrigger.refresh();
