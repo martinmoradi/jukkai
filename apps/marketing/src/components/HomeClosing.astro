@@ -58,24 +58,26 @@ const googleReviews =
 {homeReviews.length > 0 && (
   <section
     class={styles.voices}
+    id='temoignages'
     data-header-tone='light'
     aria-labelledby='voices-title'>
-    <div class={styles.spread}>
-      <div class={styles.source}>
-        <h2 id='voices-title' class='section-label'>
-          Leurs mots
-        </h2>
-        <span>Avis publiés sur Google</span>
-      </div>
-      {homeReviews.map(({ before, emphasis, after, credit }) => (
-        <figure>
-          <blockquote cite={googleReviews}>
-            «&nbsp;{before} <em>{emphasis}</em> {after}&nbsp;»
-          </blockquote>
-          <figcaption>{credit}</figcaption>
-        </figure>
-      ))}
-    </div>
+    <h2 id='voices-title'>
+      Les mots de <em>nos clients</em>
+    </h2>
+    {homeReviews.map(({ before, emphasis, after, author, project }) => (
+      <figure>
+        <figcaption>
+          <span class={styles.initial} aria-hidden='true'>
+            {author[0]}
+          </span>
+          <strong>{author}</strong>
+          <span>{project}</span>
+        </figcaption>
+        <blockquote cite={googleReviews}>
+          «&nbsp;{before} <em>{emphasis}</em> {after}&nbsp;»
+        </blockquote>
+      </figure>
+    ))}
   </section>
 )}
 

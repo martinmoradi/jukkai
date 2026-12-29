@@ -62,7 +62,8 @@ ce qui me concerne ? »
 - Martin reviews the two Google excerpts. Their wording was checked against
   the reviews he supplied. Live verification on Google remains open.
   The [Jukkai listing on Google Maps](https://www.google.com/maps/place//data=!4m4!3m3!1s0x480f27338aabc8af:0x84ba7ff07c868be!9m1!1b1)
-  still showed the former location on 19 December 2026. The preview credits
-  Google without a link until the location is verified.
+  still showed the former location on 19 December 2026. The preview retains
+  the source in each quotation’s `cite` attribute. Martin asked to remove the
+  visible Google label. Each reader sees the client’s name and project.
 - [#146](https://github.com/martinmoradi/jukkai/issues/146) covers the real budget case.
   Martin deferred [call booking](contact.md).

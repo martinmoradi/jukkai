@@ -1,5 +1,4 @@
 .budget,
-.voices,
 .contact,
 .questions {
   padding-inline: var(--gutter);
@@ -12,12 +11,6 @@
   width: var(--home-spread);
   max-width: 100%;
   margin-inline: auto;
-}
-.voices figcaption,
-.source span {
-  font-size: clamp(13px, 1vw, 17px);
-  line-height: 1.5;
-  text-wrap: pretty;
 }
 .budget {
   padding-block: var(--home-section-gap);
@@ -73,66 +66,83 @@
   white-space: nowrap;
 }
 .voices {
-  position: relative;
-  padding-block: var(--chapter-gap);
-  background: #f0dfc9;
-  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-top: var(--home-section-gap);
+  scroll-margin-top: calc(-1 * var(--anchor-offset));
+  background: var(--home-sheet);
 }
-.voices::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  content: '';
-  background: linear-gradient(
-    155deg,
-    #ac572a75,
-    transparent 30% 70%,
-    #ac572a75
-  );
-  mask: url('../assets/studio/contours.svg') center / 100% 100% no-repeat;
-}
-.voices .spread {
-  row-gap: var(--block-gap);
-}
-.source {
-  display: flex;
-  flex-wrap: wrap;
-  grid-column: 1/-1;
-  gap: 12px;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgb(91 53 24 / 32%);
-}
-.answers a:hover {
-  color: var(--accent-active);
+.voices h2 {
+  grid-column: 1 / -1;
+  padding-inline: var(--gutter);
+  margin-bottom: var(--chapter-gap);
+  font: 200 clamp(38px, 5.2vw, 112px) / 1.12 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 .voices figure {
+  --swatch: #9b4432;
   display: flex;
   flex-direction: column;
-  grid-column: span 6;
+  gap: var(--chapter-gap);
   justify-content: space-between;
-  padding: clamp(24px, 3.2vw, 72px);
-  margin-bottom: var(--block-gap);
-  background: #f7eada;
+  padding: var(--gutter);
+  background: #ede6da;
 }
-.voices figure + figure {
-  margin-block: var(--block-gap) 0;
-  background: #ebd6bc;
+.voices figure:nth-of-type(even) {
+  --swatch: #485548;
+  background: #ded2c0;
+}
+.voices figure:only-of-type {
+  grid-column: 1 / -1;
+}
+.voices figcaption {
+  display: grid;
+  grid-template-columns: auto 1fr 1.2fr;
+  gap: var(--photo-gap);
+  align-items: baseline;
+  font-size: clamp(14px, 1.1vw, 24px);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.voices strong {
+  font-size: 1.3em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.initial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 1.65em;
+  aspect-ratio: 1;
+  padding-top: 0.32em;
+  font: italic 300 clamp(56px, 5.4vw, 132px) / 1 var(--serif);
+  color: #fff7e6;
+  background: var(--swatch);
+}
+.initial::before {
+  position: absolute;
+  inset: 10% 12% 0;
+  content: '';
+  border: 1px solid currentColor;
+  border-bottom: none;
+  border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+  opacity: 0.5;
 }
 .voices blockquote {
+  max-width: 14.75em;
   margin: 0;
-  font: 200 clamp(28px, var(--home-spread) * 0.034, 68px) / 1.16 var(--serif);
+  font: 300 clamp(28px, 2.85vw, 70px) / 1.16 var(--serif);
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.voices em {
-  color: var(--accent-active);
+.voices blockquote em {
+  color: var(--swatch);
 }
-.voices figcaption {
-  max-width: 42ch;
-  margin-top: var(--block-gap);
-  text-wrap: pretty;
+.answers a:hover {
+  color: var(--accent-active);
 }
 .contact {
   display: grid;
@@ -251,26 +261,32 @@
   .answers {
     margin-top: var(--block-gap);
   }
-  .voices .spread {
-    display: grid;
+}
+@media (max-width: 959px) {
+  .voices {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--photo-gap);
-    max-width: 540px;
   }
-  .source {
-    margin-bottom: var(--photo-gap);
-  }
-  .voices figure,
-  .voices figure + figure {
-    grid-column: 1;
-    margin: 0;
+  .voices figure {
+    padding-block: var(--chapter-gap);
   }
   .voices blockquote {
-    font-size: clamp(24px, 6.65vw, 32px);
-    font-weight: 300;
+    max-width: 22em;
+    font-size: clamp(25px, 5vw, 36px);
   }
 }
 @media (max-width: 600px) {
+  .voices figcaption {
+    grid-template-columns: auto 1fr;
+    row-gap: 0.4em;
+    align-items: end;
+  }
+  .initial {
+    grid-row: span 2;
+    font-size: 48px;
+  }
+  .voices figcaption span:last-child {
+    align-self: start;
+  }
   .contact h2 {
     font-size: 10vw;
   }
