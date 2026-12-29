@@ -7,6 +7,7 @@ import HomeIntroduction from '#/components/HomeIntroduction.astro';
 import HomeProcess from '#/components/HomeProcess.astro';
 import HomeWhy from '#/components/HomeWhy.astro';
 import StudioCarousel from '#/components/StudioCarousel.astro';
+import { FIRST_CALL } from '#/data/first-call';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
 import styles from '#/styles/home.module.css';
 ---
@@ -50,11 +51,7 @@ import styles from '#/styles/home.module.css';
             Pas besoin d’avoir tout décidé.{' '}
             <span>Racontez-nous ce que vous aimeriez changer.</span>
           </p>
-          <EditorialButton
-            href='/contact/#appel'
-            label='Convenir d’un premier appel'
-            tone='ivory'
-          />
+          <EditorialButton {...FIRST_CALL} tone='ivory' />
         </div>
       </div>
     </div>

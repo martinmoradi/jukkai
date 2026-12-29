@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 
 import Arrow from '#/components/Arrow.astro';
 import ProjectViewer from '#/components/ProjectViewer.astro';
+import { FIRST_CALL } from '#/data/first-call';
 import { numberLabel, realisations } from '#/data/realisations';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
 import styles from '#/styles/realisation.module.css';
@@ -135,8 +136,8 @@ const widths = [540, 800, 1080, 1440, 1920, 2400];
         <a href='/#missions'>
           Les missions du studio <Arrow diagonal />
         </a>
-        <a href='/contact/#appel'>
-          Parler de votre projet <Arrow diagonal />
+        <a href={FIRST_CALL.href}>
+          {FIRST_CALL.label} <Arrow diagonal />
         </a>
       </nav>
     </div>

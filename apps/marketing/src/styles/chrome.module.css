@@ -91,7 +91,7 @@
 .actions > .button {
   grid-column: 3;
   justify-self: end;
-  width: clamp(180px, 14vw, 264px);
+  width: clamp(190px, 15vw, 280px);
 }
 .actions > .button[inert] {
   pointer-events: none;
@@ -237,8 +237,18 @@
     color 900ms var(--nav-ease),
     scale 900ms var(--nav-ease);
 }
-.button[aria-current] .rollingLabel {
-  box-shadow: 0 1px var(--foreground);
+/* Keep the active destination legible over paper, film and photographs. */
+.header .actions .button[aria-current] {
+  --surface: #3f383c;
+  --foreground: #fff8eb;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
+}
+@media (max-width: 360px) {
+  .button:not(.compact) {
+    padding-inline: 1em;
+    font-size: 12px;
+  }
 }
 .button:focus-visible {
   outline-offset: 4px;
@@ -266,6 +276,10 @@
 }
 /* Forced colours drop the fill and rim that otherwise outline the glass. */
 @media (forced-colors: active) {
+  .button[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
   .activities .button {
     border: 1px solid;
   }
