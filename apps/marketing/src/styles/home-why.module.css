@@ -33,6 +33,7 @@
 .situations h3 {
   font: 300 clamp(30px, 2.7vw, 54px) / 1.15 var(--serif);
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 .spread p {
   max-width: 39ch;
