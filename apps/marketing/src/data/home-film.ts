@@ -41,7 +41,7 @@ export const HOME_FILM = [
     to: { zoom: 1.11, x: -0.04, dolly: 0.055, focus: 0.2 },
     aperture: 0.48,
     exposure: 1.18,
-    title: 'La trattoria Le Capri',
+    title: 'Une trattoria',
     credit: 'Julie Brichet',
   },
   {
@@ -120,7 +120,7 @@ export const HOME_FILM = [
     from: { zoom: 1.05, x: -0.024, y: 0.024 },
     to: { zoom: 1.09, x: 0.02, y: -0.03 },
     exposure: 1.08,
-    title: 'La trattoria Le Capri',
+    title: 'Une trattoria',
     credit: 'Julie Brichet',
   },
   {
