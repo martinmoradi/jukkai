@@ -10,7 +10,7 @@ interactions in the preview await his review.
 Martin requested the Galerie’s letter animation on Home and Réalisations.
 The preview keeps each typeface and brings in the four lines around the film,
 « Une même passion. Un même regard. », « Le studio », the budget heading and
-the closing question. The trial runs one third faster on Home and Réalisations.
+the invitation after the reviews. The trial runs one third faster on Home and Réalisations.
 The colour sweep starts after the blue hold, once the italic words have settled.
 The introduction’s reading sequence and the circle around « vous » keep their
 own timing. Headings settle once. Reduced motion keeps the type still.
@@ -112,5 +112,10 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   wood-effect tiles is hypothetical.
 - Two Google reviews replace the Houzz selection in the preview. E. M.
   describes staying involved in decisions and P. M. recalls returning for a
-  second project. The call invitation returns, followed by practical questions.
+  second project. They share a curved ochre ground with the carousel’s fine lines.
+  The closing invitation pairs a fresh look at familiar spaces with Crystelle’s
+  career, before practical questions.
+- In this preview, the examples, process, budget and closing share spacing
+  for paragraphs, headings and chapters. The kitchen photograph can grow
+  independently of the gap between the budget heading and its explanation.
   [Source checks and Martin’s review](home.md#open-gaps) are tracked on Home.

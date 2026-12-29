@@ -17,15 +17,35 @@ const googleReviews =
   aria-labelledby='budget-title'
   data-header-tone='dark'>
   <div class={styles.spread}>
-    <div class={styles.title}>
-      <p class='section-label'>Budget et honoraires</p>
-      <h2 id='budget-title' data-voyage-heading>
-        <span data-voyage-line>Ce qui se voit.</span>
-        <br />
-        <span data-voyage-line>
-          Et tout le <em>reste.</em>
-        </span>
-      </h2>
+    <div class={styles.budgetText}>
+      <div class={styles.title}>
+        <p class='section-label'>Budget et honoraires</p>
+        <h2 id='budget-title' data-voyage-heading>
+          <span data-voyage-line>Ce qui se voit.</span>
+          <br />
+          <span data-voyage-line>
+            Et tout le <em>reste.</em>
+          </span>
+        </h2>
+      </div>
+      <div class={styles.budgetCopy}>
+        <p class={styles.lead}>
+          Regardez le sol. Un tapis de carreaux de ciment souligne les contours
+          de l’îlot.
+        </p>
+        <p>
+          Vous hésitez entre un parquet en chêne et un carrelage effet
+          bois&nbsp;? Si le nouveau sol est plus épais, faudra-t-il raboter les
+          portes&nbsp;? Nous comparons le coût des deux solutions, de la
+          préparation du sol à la pose.
+        </p>
+        <p>
+          Aux travaux s’ajoutent nos honoraires. Pour une mission d’études et de
+          maîtrise d’œuvre, ils représentent généralement{' '}
+          <strong>12 à 16&nbsp;%</strong> du montant estimé des travaux hors
+          taxes. Selon la mission, nous pouvons aussi convenir d’un forfait.
+        </p>
+      </div>
     </div>
     <figure class={styles.kitchen}>
       <Image
@@ -41,24 +61,6 @@ const googleReviews =
         <span>©&nbsp;C.&nbsp;Ablain</span>
       </figcaption>
     </figure>
-    <div class={styles.budgetCopy}>
-      <p class={styles.lead}>
-        Regardez le sol. Un tapis de carreaux de ciment souligne les contours de
-        l’îlot.
-      </p>
-      <p>
-        Vous hésitez entre un parquet en chêne et un carrelage effet bois&nbsp;?
-        Si le nouveau sol est plus épais, faudra-t-il raboter les portes&nbsp;?
-        Nous comparons le coût des deux solutions, de la préparation du sol à la
-        pose.
-      </p>
-      <p>
-        Aux travaux s’ajoutent nos honoraires. Pour une mission d’études et de
-        maîtrise d’œuvre, ils représentent généralement{' '}
-        <strong>12 à 16&nbsp;%</strong> du montant estimé des travaux hors
-        taxes. Selon la mission, nous pouvons aussi convenir d’un forfait.
-      </p>
-    </div>
   </div>
 </section>
 
@@ -91,10 +93,16 @@ const googleReviews =
   data-header-tone='light'
   aria-labelledby='contact-title'>
   <h2 id='contact-title' data-voyage-heading>
+    <span data-voyage-line>Un regard neuf.</span>{' '}
     <span data-voyage-line>
-      Qu’aimeriez-vous <em>changer&nbsp;?</em>
+      Plus de <em>30&nbsp;ans de métier.</em>
     </span>
   </h2>
+  <p>
+    Vous connaissez les lieux par cœur. Crystelle Terrasson y voit les
+    possibilités que l’habitude finit par cacher. Parlez‑lui de votre façon d’y
+    vivre, d’y travailler ou d’y recevoir vos clients.
+  </p>
   <EditorialButton {...FIRST_CALL} />
 </section>
 
