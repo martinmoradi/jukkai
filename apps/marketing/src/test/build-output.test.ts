@@ -416,12 +416,12 @@ describe('published site', () => {
     }
     expect(why.id).toBe('pourquoi');
     expect(clean(why.querySelector('h2')!)).toBe(
-      'Pourquoi faire appel à une architecte d’intérieur ?',
+      'Pourquoi faire appel à Jukkai ?',
     );
     expect([...why.querySelectorAll('h3')].map(clean)).toEqual([
       'Rester ou vendre ?',
       'Une table de plus ?',
-      'Du bleu, mais lequel ?',
+      'Du jeu à la sieste ?',
     ]);
     expect(clean(why)).toContain('À la maison');
     expect(clean(why)).toContain('Les enfants ont quitté la maison');
@@ -429,6 +429,7 @@ describe('published site', () => {
     expect(clean(why)).toContain('À la crèche');
     expect(clean(why)).toContain('Formée à la neuroarchitecture, Crystelle');
     expect(clean(why)).toContain('crèche de Cesson-Sévigné');
+    expect(clean(why)).toContain('espaces de jeu et de repos');
     expect(clean(why)).toContain('Votre question est peut-être tout autre.');
     expect(clean(why)).toContain('lettre de mission précise');
     expect(clean(why)).toContain('attestation d’assurance décennale');
@@ -451,6 +452,7 @@ describe('published site', () => {
     for (const image of details)
       expect(image.getAttribute('data-credit')).toBeTruthy();
     expect(clean(process)).not.toContain('SECIB');
+    expect(clean(process)).toContain('Parlez‑nous de ce qui vous plaît');
     expect(clean(process)).toContain('lettre de mission');
     expect(clean(process)).toContain('budget prévu pour les travaux');
     expect(clean(process)).toContain('vues en 3D');

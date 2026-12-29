@@ -22,6 +22,8 @@ ce qui me concerne ? »
 - [Réalisations](projets/index.md) show how the studio thinks about everyday life at home and at work.
   Each carousel caption opens the corresponding visit. Martin asked for
   « Une trattoria » on Home, keeping Le Capri’s name for the project page.
+- The three questions show why a client might choose Jukkai. At the crèche,
+  the children's daily rhythm informs both the layout and the colour choices.
 - Clients can understand [what the studio takes on](architecture/missions.md),
   what the technical plans and site reports are for and [how to start](contact.md).
   The kitchen shows how two finishes meet underfoot. The FAQ explains

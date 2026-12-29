@@ -107,13 +107,14 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
 - In the December 29 copy pass following Crystelle’s review, Laura appears
   by first name. Home and the professional FAQ share the project examples.
   The studio speaks as « nous » when explaining its work.
-- « Pourquoi faire appel à une architecte d’intérieur ? » places three
+- « Pourquoi faire appel à Jukkai ? » places three
   situations side by side. The [couple whose children have left](../research/discovery-transcript.md)
   might stay or sell. The restaurant tests the space between occupied tables.
-  The blues of the [Cesson-Sévigné crèche](../reference/studioterrasson/professionnel--bleu-de-prusse/content.md)
-  illustrate how a space can feel. This introduces Crystelle’s
-  [neuroarchitecture training](../strategy/foundation.md#10-proof-bank)
-  without promising a psychological outcome. A slimmer inset uses the
+  At the [Cesson-Sévigné crèche](../reference/studioterrasson/professionnel--bleu-de-prusse/content.md),
+  the transition from play to rest illustrates how Crystelle draws on her
+  [neuroarchitecture training](../strategy/foundation.md#10-proof-bank).
+  The layout and blues express a design intention without promising a sleep
+  outcome. A slimmer inset uses the
   carousel’s charcoal and fine lines to introduce the reader’s own question.
   Its outer edges follow the columns above, including on small screens.
   The mission letter and insurance sit above the call.
