@@ -367,8 +367,9 @@ describe('published site', () => {
     expect(clean(process)).toContain('comptes rendus hebdomadaires');
     expect(budget.id).toBe('budget');
     expect(clean(budget)).toContain(
-      '12 à 16 % du montant estimé des travaux hors taxes',
+      'généralement 12 à 16 % du montant estimé des travaux hors taxes',
     );
+    expect(clean(budget)).toContain('forfait');
     const voices = main.querySelector('[aria-labelledby="voices-title"]');
     expect(voices?.querySelector('h2 + span')?.textContent).toBe(
       homeReviews.length ? 'Avis publiés sur Google' : undefined,
@@ -383,9 +384,18 @@ describe('published site', () => {
       expect(clean(quote.querySelector('em')!)).toBe(emphasis);
       expect(quote.nextElementSibling?.textContent).toBe(credit);
     }
-    expect(
-      questions.querySelectorAll('details > summary').length,
-    ).toBeGreaterThan(0);
+    const faq = [...questions.querySelectorAll('details')];
+    expect(faq.map((item) => clean(item.querySelector('summary')!))).toEqual([
+      'Comment se passe le premier échange ?',
+      'Puis-je vous confier uniquement la conception ?',
+      'Et si je n’ai qu’une pièce à repenser ?',
+      'Travaillez-vous aussi pour les professionnels ?',
+      'Mon architecte peut-il travailler avec vous ?',
+    ]);
+    expect(clean(faq[0])).toMatch(
+      /Au téléphone, .*nous pouvons ensuite vous proposer un premier rendez-vous gratuit chez vous/,
+    );
+    expect(clean(faq[1])).not.toContain('organiser les travaux');
     page.window.close();
   });
 
