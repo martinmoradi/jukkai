@@ -56,14 +56,20 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   The first downward wheel or trackpad pass pauses while the circle draws.
   Touch scrolling stays native, with an earlier circle on touch-only devices.
   Smaller windows keep the single-image carousel and invitation in page flow.
-- « Pourquoi faire appel à une architecte d’intérieur ? » explores three
-  illustrative situations. Could a different plan make room for a bedroom?
-  Who joins the floors when a wall comes down? How can visitors talk privately
-  in a bright reception area?
+- In the December 29 copy pass following Crystelle’s review, Laura appears
+  by first name. Home and the professional FAQ share the project examples.
+  The studio speaks as « nous » when explaining its work.
+- « Pourquoi faire appel à une architecte d’intérieur ? » explores four
+  situations. Could a different plan make room for a bedroom? Where does
+  the pendant light go if the table moves? Who joins the floors when a wall
+  comes down? How can visitors talk privately in a bright reception area?
+  The mission letter and insurance note sit beside these examples on wide
+  screens and follow them on phones.
 - Four views of SECIB’s reception accompany the process. The first conversation
   starts with everyday habits, like moving a chair to read in the sun.
   The [Belle Époque kitchen](../reference/studioterrasson/particulier--belle-epoque/content.md)
-  returns from another angle (19). Moving the sink is a hypothetical choice.
+  returns from another angle (19). The choice between oak flooring and
+  wood-effect tiles is hypothetical.
 - Two Google reviews replace the Houzz selection in the preview. E. M.
   describes staying involved in decisions and P. M. recalls returning for a
   second project. The call invitation returns, followed by practical questions.
