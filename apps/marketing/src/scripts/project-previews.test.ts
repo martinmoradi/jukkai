@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createFilmRenderer } from './home-film-renderer';
 import { initProjectPreviews } from './project-previews';
+import { previewFrames } from './project-transition';
 
 vi.mock('./home-film-renderer', () => ({ createFilmRenderer: vi.fn() }));
 
@@ -66,16 +67,23 @@ describe('project previews', () => {
     initProjectPreviews();
     hover('first');
     await vi.advanceTimersByTimeAsync(500);
-    const canvas = document.querySelector('#first canvas');
+    const canvas = document.querySelector<HTMLCanvasElement>('#first canvas')!;
     expect(canvas).toHaveAttribute('data-playing', 'cover');
+    expect(previewFrames.get(canvas)?.image).toBe(
+      document.querySelector('#first img'),
+    );
     await vi.advanceTimersByTimeAsync(2600);
     expect(canvas).toHaveAttribute('data-playing', 'detail');
+    expect(previewFrames.get(canvas)?.image.src).toMatch(/detail\.webp$/);
+    expect(previewFrames.get(canvas)?.zoom).toBe(draw.mock.lastCall![1].zoom);
     hover('second');
+    expect(previewFrames.has(canvas)).toBe(false);
     await vi.advanceTimersByTimeAsync(500);
     expect(document.querySelector('#second canvas')).toBe(canvas);
     expect(release).toHaveBeenCalledTimes(2);
     document.dispatchEvent(new Event('jukkai:transition-start'));
     expect(canvas).not.toHaveAttribute('data-playing');
+    expect(previewFrames.has(canvas)).toBe(false);
     draw.mockClear();
     await vi.advanceTimersByTimeAsync(500);
     expect(draw).not.toHaveBeenCalled();

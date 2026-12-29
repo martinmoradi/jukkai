@@ -3,6 +3,7 @@
   min-height: max(490px, 100svh);
 }
 .frame {
+  --arrival-zoom: 1.06;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -22,4 +23,29 @@
   .frame {
     --focus: var(--subject, 50%);
   }
+}
+.frame[data-panning] {
+  overflow: visible;
+}
+.frame[data-panning] > div {
+  position: absolute;
+  transform-origin: 0 0;
+}
+.frame[data-panning] :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.frame[data-panning] canvas {
+  z-index: 1;
+  width: var(--width);
+  height: var(--height);
+}
+.screen[data-project-stage] {
+  position: relative;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: var(--studio-ground);
 }
