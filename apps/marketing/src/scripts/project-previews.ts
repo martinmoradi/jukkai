@@ -1,4 +1,5 @@
 import { createFilmRenderer, type Picture } from './home-film-renderer';
+import { previewFrames } from './project-transition';
 
 const shotDuration = 2600;
 
@@ -32,6 +33,7 @@ export function initProjectPreviews() {
     cancelAnimationFrame(raf);
     for (const picture of pictures) renderer?.release(picture);
     pictures.length = 0;
+    previewFrames.delete(canvas);
     canvas.removeAttribute('data-playing');
   }
 
@@ -64,6 +66,7 @@ export function initProjectPreviews() {
     if (ticket !== generation) return;
     frame.append(canvas);
     let detail = false;
+    let cut: HTMLImageElement | undefined;
     let elapsed = 0;
     let samples = 0;
     let frameTime = 0;
@@ -90,11 +93,12 @@ export function initProjectPreviews() {
       }
       const progress = Math.min(1, elapsed / shotDuration);
       const t = detail ? 1 - progress : progress;
+      const zoom = 1.01 + 0.075 * t;
       camera.draw(
         pictures[detail ? 1 : 0],
         {
           framing: { subject: [0.5, 0.5], position: [0.5, 0.5] },
-          zoom: 1.01 + 0.075 * t,
+          zoom,
           x: (detail ? -0.032 : 0.025) * t,
           y: -0.012 * t,
           dolly: 0.06 * t,
@@ -105,6 +109,7 @@ export function initProjectPreviews() {
         quality,
       );
       const shot = detail ? 'detail' : 'cover';
+      previewFrames.set(canvas, { image: detail ? cut! : cover, zoom, shot });
       if (canvas.dataset.playing !== shot) canvas.dataset.playing = shot;
       raf = requestAnimationFrame(draw);
     };
@@ -114,7 +119,10 @@ export function initProjectPreviews() {
       load(preview!),
       load(cutDepth!),
     ]);
-    if (ticket === generation) await prepare(image, secondMap);
+    if (ticket === generation) {
+      cut = image;
+      await prepare(image, secondMap);
+    }
   }
 
   function start(frame: HTMLElement) {

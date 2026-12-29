@@ -123,6 +123,18 @@ const structuredData = {
           incoming =
             pending?.href === location.href &&
             Date.now() - pending.time < 15000;
+          const arrival = incoming && pending.project;
+          if (arrival?.shot === 'cover' || arrival?.shot === 'detail') {
+            const root = document.documentElement;
+            root.dataset.projectArrival = arrival.shot;
+            if (arrival.poster?.startsWith(location.origin + '/_astro/')) {
+              root.style.setProperty(
+                '--project-poster',
+                `url("${encodeURI(arrival.poster)}")`,
+              );
+            }
+            return;
+          }
         } catch {
           /* Storage is optional; native navigation still works. */
         }

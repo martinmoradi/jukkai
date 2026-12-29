@@ -1,5 +1,6 @@
 import { EDITORIAL_PATHS } from '#/data/editorial-paths';
 
+import { openProject, type ProjectArrival } from './project-transition';
 import { animateStudioTransition } from './studio-transition';
 
 const STORAGE_KEY = 'jukkai:curtain';
@@ -25,9 +26,9 @@ export function initPageTransition() {
   let destination: string | undefined;
   let watchdog: ReturnType<typeof setTimeout> | undefined;
 
-  function track(animation: Animation) {
+  async function track(animation: Animation) {
     animations.add(animation);
-    return animation.finished.catch(() => undefined);
+    await animation.finished.catch(() => undefined);
   }
 
   function lock() {
@@ -45,6 +46,7 @@ export function initPageTransition() {
     clearTimeout(watchdog);
     animations.forEach((animation) => animation.cancel());
     animations.clear();
+    curtain?.querySelector('[data-project-stage]')?.remove();
     delete root.dataset.pageTransition;
     document
       .querySelectorAll<HTMLElement>('[data-transition-inert]')
@@ -118,12 +120,12 @@ export function initPageTransition() {
     finish();
   }
 
-  function navigate() {
+  function navigate(project?: ProjectArrival) {
     if (!destination) return;
     try {
       sessionStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ href: destination, time: Date.now() }),
+        JSON.stringify({ href: destination, time: Date.now(), project }),
       );
     } catch {
       /* The link still navigates when storage is unavailable. */
@@ -170,9 +172,15 @@ export function initPageTransition() {
     event.preventDefault();
     if (root.dataset.pageTransition || destination) return;
     destination = url.href;
-    root.dataset.pageTransition = 'cover';
-    lock();
     try {
+      // Capture the active camera before the transition lock stops previews.
+      const project = openProject(link, curtain, track);
+      root.dataset.pageTransition = project ? 'project' : 'cover';
+      lock();
+      if (project) {
+        void project.then(navigate, () => navigate());
+        return;
+      }
       void Promise.all([
         wipe(true),
         track(
@@ -184,8 +192,8 @@ export function initPageTransition() {
           }),
         ),
       ])
-        .then(navigate)
-        .catch(navigate);
+        .then(() => navigate())
+        .catch(() => navigate());
     } catch {
       navigate();
     }
@@ -194,6 +202,20 @@ export function initPageTransition() {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) {
       destination = undefined;
+      if (root.dataset.pageTransition === 'project' && !reduced.matches) {
+        // A restored collection still owns the photograph and its exact crop.
+        // Return it to its place without replaying the site-wide identity.
+        clearTimeout(watchdog);
+        watchdog = setTimeout(finish, 1500);
+        void Promise.all(
+          [...animations].map((animation) => {
+            animation.playbackRate = -1.5;
+            animation.play();
+            return track(animation);
+          }),
+        ).then(finish);
+        return;
+      }
       release();
       if (reduced.matches) finish();
       else {

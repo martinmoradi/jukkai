@@ -85,3 +85,7 @@ html[data-page-transition='cover'] .identity {
     display: none;
   }
 }
+html[data-page-transition='project'] .bands,
+html[data-page-transition='project'] .identity {
+  display: none;
+}

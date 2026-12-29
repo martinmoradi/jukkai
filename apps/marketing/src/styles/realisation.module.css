@@ -332,3 +332,81 @@
     scale: 1.04;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Pick up the scale and the light of the travelling image, then let the
+     room settle before the visitor starts reading. */
+  html[data-project-arrival] {
+    & .cover img {
+      background: var(--project-poster, none) var(--focus, 50%) center / cover;
+      animation: settle 3.8s cubic-bezier(0.18, 0.62, 0.27, 1) backwards;
+    }
+    & .cover::after,
+    & [data-site-header] nav > *,
+    & .cue {
+      animation: lights 0.74s ease-out backwards;
+    }
+    & .heading {
+      animation: none;
+    }
+    & .back,
+    & .heading p {
+      animation: caption 0.85s 0.12s var(--ease) backwards;
+    }
+    & .heading h1 {
+      animation: title 1.05s 0.14s var(--ease) backwards;
+    }
+  }
+  html[data-project-arrival='detail'] .heading :is(p, h1) {
+    animation-delay: 0.46s;
+  }
+  html[data-project-arrival='detail'] .cover::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: var(--detail) center / cover;
+    animation: cutaway 1.24s cubic-bezier(0.7, 0, 0.14, 1) both;
+  }
+  html[data-project-arrival='detail'] .cover img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+}
+@keyframes settle {
+  from {
+    scale: var(--arrival-zoom);
+  }
+}
+@keyframes cutaway {
+  from {
+    clip-path: inset(0);
+    scale: var(--arrival-zoom);
+  }
+  to {
+    clip-path: inset(0 0 100%);
+    scale: 1;
+    translate: 0 -7%;
+  }
+}
+@keyframes lights {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes caption {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes title {
+  from {
+    opacity: 0;
+    clip-path: inset(-0.2em -0.2em 100%);
+    translate: 0 0.65em;
+  }
+  to {
+    clip-path: inset(-0.2em);
+  }
+}
