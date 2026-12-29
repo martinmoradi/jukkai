@@ -41,7 +41,8 @@ hours comes later. Crystelle's yes is pending in
 - Never hide the phone or force a channel for cleaner analytics
   ([§3](../strategy/foundation.md#3-website-jobs), [ADR-0006](../adr/0006-cookieless-first-party-analytics.md)).
   The [footer preview](home-design.md#shared-footer-study) keeps the phone and
-  email visible. « Parlons-en » returns to the call options on this page.
+  email visible. It distinguishes Monday to Friday studio appointments from
+  [Galerie visits](galerie.md). « Parlons-en » returns to the call options here.
 - In [the preview](https://github.com/martinmoradi/jukkai/pull/181), Martin’s
   « Faire connaissance gratuitement » refers to the introductory phone call.
   Visitors can call directly or suggest a time by email.
