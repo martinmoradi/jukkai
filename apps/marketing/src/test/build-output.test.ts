@@ -352,9 +352,10 @@ describe('published site', () => {
     );
     expect(new Set(destinations).size).toBe(slides.length);
     for (const href of destinations) expect(projectPaths).toContain(href);
-    expect(document.querySelector('[data-visit]')!.getAttribute('href')).toBe(
-      destinations[0],
-    );
+    const visit = document.querySelector('[data-visit]')!;
+    expect(visit.getAttribute('href')).toBe(destinations[0]);
+    expect(visit.querySelector('[data-title]')).not.toBeNull();
+    expect(clean(visit)).not.toContain('Voir le projet');
     expect(
       clean(
         document.querySelector(

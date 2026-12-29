@@ -93,36 +93,46 @@
 }
 .visit {
   display: flex;
-  gap: 12px;
+  gap: 0.26em;
   align-items: center;
-  justify-content: space-between;
+  width: fit-content;
   min-height: 44px;
   margin: 0 var(--gap) 10px;
-}
-.action {
-  display: inline-flex;
-  flex: none;
-  gap: 0.9em;
-  align-items: center;
-  min-height: 44px;
-  font-size: clamp(12px, 0.96vw, 18px);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  text-shadow: 0 1px 5px #160802;
-}
-.action > :last-child {
-  width: clamp(36px, 3vw, 56px);
-  background: rgb(17 9 5 / 24%);
-}
-.titles {
-  display: grid;
   font:
     400 clamp(26px, 2.55vw, 52px)/1.08 voyage,
     Georgia,
     serif;
   letter-spacing: -0.02em;
   text-shadow: 0 2px 12px #16080280;
+}
+.visit svg {
+  flex: none;
+  width: 0.66em;
+  filter: drop-shadow(0 1px 3px #16080280);
+}
+/* Touchscreens keep a quiet cue. Revealing it never shifts the title. */
+@media (not (pointer: coarse)) {
+  .visit svg {
+    opacity: 0;
+    translate: -0.3em 0.3em;
+    transition:
+      opacity 240ms ease,
+      translate 450ms var(--ease);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .visit:is(:hover, :focus-visible) [data-active] span {
+      translate: 0 -0.09em;
+      transition-delay: calc(var(--i) * 12ms);
+    }
+  }
+  .visit:is(:hover, :focus-visible) svg {
+    opacity: 1;
+    translate: 0 -0.08em;
+  }
+}
+.titles {
+  position: relative;
+  white-space: nowrap;
 }
 .titles [data-title] {
   position: absolute;
@@ -133,7 +143,6 @@
 }
 .titles [data-lettering] {
   display: none;
-  grid-area: 1/1;
 }
 .titles [data-active] {
   display: block;
@@ -233,15 +242,12 @@
   .play {
     margin: 0;
   }
-  .titles {
+  .visit {
     font-size: clamp(23px, 5.85vw, 38px);
   }
 }
 @container (width < 600px) {
-  .action > :first-child {
-    display: none;
-  }
-  .titles {
+  .visit {
     font-size: min(32px, calc((100cqw - 2 * var(--gap) - 56px) / 10.6));
   }
 }
@@ -261,10 +267,15 @@
     transform: scale(1);
   }
   .titles [data-leaving] {
+    position: absolute;
+    top: 0;
+    left: 0;
     display: block;
+    pointer-events: none;
   }
   .titles [data-active] span,
   .titles [data-leaving] span {
+    transition: translate 420ms var(--ease);
     animation: letter-in 900ms var(--slide-ease) calc(var(--i) * 40ms) both;
   }
   .titles [data-leaving] span {

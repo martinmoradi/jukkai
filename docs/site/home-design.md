@@ -85,10 +85,10 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   document the current selection. The [image tiers](https://github.com/martinmoradi/jukkai/issues/157)
   remain provisional. Reduced motion keeps the opening still, blue pair, full
   introduction and badge, with manual carousel controls and no pause.
-- The caption and « Voir le projet » open the visit for the current photograph.
-  The preview pairs a small label with an outlined arrow. Narrow frames keep
-  the arrow beside the caption. The carousel, project cards, visit cue and
-  viewer share the rising fill on hover and keyboard focus. The selected photograph
+- The caption opens the visit for the current photograph. In this trial, its
+  letters lift in sequence and a small arrow appears on hover or keyboard focus.
+  Screens without hover keep the arrow. The round carousel controls, project
+  cards, visit cue and viewer share the rising fill. The selected photograph
   expands into the visit, with an interior detail lifting to reveal the room.
   The link below the carousel still leads to all Réalisations.
   In the new study, « Et chez vous ? »
