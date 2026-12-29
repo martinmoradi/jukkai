@@ -27,7 +27,10 @@ function playback(track: HTMLElement, advance: () => void) {
       'aria-label',
       paused ? 'Reprendre le défilement' : 'Suspendre le défilement',
     );
-    const enabled = !reduced.matches && !paused;
+    const enabled =
+      !reduced.matches &&
+      !paused &&
+      !document.documentElement.dataset.pageTransition;
     track
       .querySelector('[data-title]')!
       .setAttribute('aria-live', enabled ? 'off' : 'polite');
@@ -73,6 +76,8 @@ function playback(track: HTMLElement, advance: () => void) {
   ).observe(track.querySelector('[data-stage]')!);
   reduced.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
+  document.addEventListener('jukkai:transition-start', sync);
+  document.addEventListener('jukkai:transition-end', sync);
   sync();
   return () => {
     const offset = getComputedStyle(ring).strokeDashoffset;

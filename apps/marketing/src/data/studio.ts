@@ -63,5 +63,5 @@ export const slides = [
       ),
   );
   if (!project) throw new Error(`No project for ${slide.title}`);
-  return { ...slide, href: `/projets/${project.slug}/` };
+  return { ...slide, project, href: `/projets/${project.slug}/` };
 });

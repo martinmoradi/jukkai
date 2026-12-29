@@ -601,6 +601,21 @@ describe('published site', () => {
   it('matches each card and next-project photograph to its opening crop', async () => {
     const portfolio = new JSDOM(await published('projets/index.html'));
     const frames = portfolio.window.document.querySelectorAll('[data-preview]');
+    const home = new JSDOM(await published('index.html'));
+    for (const slide of home.window.document.querySelectorAll('[data-slide]')) {
+      const path = slide.querySelector('figcaption a')!.getAttribute('href')!;
+      const card = frames[projectPaths.indexOf(path)];
+      expect(slide.getAttribute('data-hero-srcset')).toBe(
+        card.querySelector('img')!.srcset,
+      );
+      expect(slide.getAttribute('data-hero-sizes')).toBe(
+        card.getAttribute('data-hero-sizes'),
+      );
+      expect(slide.getAttribute('data-portrait')).toBe(
+        card.getAttribute('data-portrait'),
+      );
+    }
+    home.window.close();
     for (const [index, path] of projectPaths.entries()) {
       const page = new JSDOM(await published(path.slice(1) + 'index.html'));
       const doc = page.window.document;

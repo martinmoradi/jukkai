@@ -1,6 +1,10 @@
 import styles from '#/styles/project-opening.module.css';
 
-export type ProjectArrival = { shot: 'cover' | 'detail'; poster?: string };
+export type ProjectArrival = {
+  shot: 'cover' | 'detail';
+  poster?: string;
+  cutaway?: string;
+};
 
 // Set by the wall's single camera. Never start WebGL just to open a project.
 export const previewFrames = new WeakMap<
@@ -32,12 +36,16 @@ export function moveProjectPhoto(
   track: (animation: Animation) => Promise<unknown>,
   direction: 'open' | 'return',
 ) {
-  const source = link.matches('[data-next-project]')
-    ? link
-    : link.querySelector<HTMLElement>('[data-preview]');
+  const carousel = link.closest('[data-projects]');
+  const source = carousel
+    ? carousel.querySelector<HTMLElement>('[data-slide][data-active]')
+    : link.matches('[data-next-project]')
+      ? link
+      : link.querySelector<HTMLElement>('[data-preview]');
   const cover = source?.querySelector('img');
   if (!source || !cover?.naturalWidth || !source.dataset.heroSizes) return;
-  const from = source.getBoundingClientRect();
+  const mask = carousel?.querySelector('[data-slide-window]') ?? source;
+  const from = mask.getBoundingClientRect();
   if (
     !from.width ||
     !from.height ||
@@ -51,17 +59,20 @@ export function moveProjectPhoto(
     !returning &&
     source.querySelector<HTMLCanvasElement>('canvas[data-playing]');
   const preview = canvas ? previewFrames.get(canvas) : undefined;
-  const shot = preview?.shot ?? 'cover';
+  const cutaway = source.hasAttribute('data-cutaway');
+  const shot: ProjectArrival['shot'] = cutaway
+    ? 'detail'
+    : (preview?.shot ?? 'cover');
   const image = preview?.image ?? cover;
   const aspect = image.naturalWidth / image.naturalHeight;
   const still = getComputedStyle(cover);
   const start = crop(
-    from,
+    source.getBoundingClientRect(),
     aspect,
     preview?.zoom ?? (parseFloat(still.scale) || 1),
     preview ? 0.5 : parseFloat(still.objectPosition) / 100,
   );
-  const radius = getComputedStyle(source).borderTopLeftRadius;
+  const radius = getComputedStyle(mask).borderTopLeftRadius;
 
   const stage = document.createElement('div');
   stage.className = styles.screen;
@@ -130,8 +141,19 @@ export function moveProjectPhoto(
   const large = new Image();
   large.fetchPriority = 'high';
   large.sizes = source.dataset.heroSizes;
-  large.srcset = cover.srcset;
+  large.srcset = source.dataset.heroSrcset ?? cover.srcset;
   if (shot === 'cover') picture.append(large);
+  if (returning && cutaway) {
+    // The visit has settled on the room. Uncover the carousel's own photograph
+    // while the frame is still full-size, before it docks in the collage.
+    frame.append(large);
+    void track(
+      large.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 230,
+        fill: 'both',
+      }),
+    );
+  }
 
   const transform = (box: typeof start) =>
     `translate(${box.x - to.left}px, ${box.y - to.top}px) scale(${box.width / end.width})`;
@@ -146,7 +168,7 @@ export function moveProjectPhoto(
   const finished = Promise.all([
     // Lift the actual tile out of the grid. A second copy would peek out when
     // a portrait travels from the left column to the right of the opening.
-    source === link ? fade(frame, 0, 0.22) : fade(source, 1, 0.12),
+    source === link || carousel ? fade(frame, 0, 0.22) : fade(source, 1, 0.12),
     fade(shade, 0, 0.72),
     track(
       picture.animate(
@@ -167,6 +189,7 @@ export function moveProjectPhoto(
   // On a slow connection keep the smaller, cached photo behind the hero.
   return finished.then(() => ({
     shot,
-    poster: large.naturalWidth ? undefined : cover.currentSrc,
+    poster: large.naturalWidth || cutaway ? undefined : cover.currentSrc,
+    cutaway: cutaway ? cover.currentSrc : undefined,
   }));
 }

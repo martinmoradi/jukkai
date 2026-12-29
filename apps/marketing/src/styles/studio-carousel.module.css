@@ -53,6 +53,14 @@
   border-radius: var(--photo-radius);
   isolation: isolate;
 }
+/* The expanding crop is smaller than the photograph underneath. Measure the
+   same insets for the journey to the project, including mid-scroll. */
+.window [data-slide-window] {
+  position: absolute;
+  inset: var(--edge-y, 0) var(--edge-x, 0);
+  pointer-events: none;
+  border-radius: var(--photo-radius);
+}
 .track[data-ready] figure {
   visibility: hidden;
 }

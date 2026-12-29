@@ -169,7 +169,9 @@ export function animateHome(gsap: typeof Gsap) {
           scrub: true,
           onUpdate: ({ progress }) => {
             collage.inert = progress > 0.3;
-            controls.inert = progress > 0.89;
+            // The caption link and navigation fade out in the first fifth
+            // of the arch morph. Never leave an invisible project link here.
+            controls.inert = progress >= 0.8;
           },
           invalidateOnRefresh: true,
         },
