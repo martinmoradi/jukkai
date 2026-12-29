@@ -1,6 +1,7 @@
 import { initArtworkViewer } from './artwork-viewer';
 import { initHeroSequence } from './hero-sequence';
 import { initSiteHeader } from './site-header';
+import { createWheelScroll, wheelMotion } from './wheel-scroll';
 
 /** Static content, contact links and image playback work without GSAP. */
 export function initEditorialMotion() {
@@ -22,8 +23,22 @@ export function initEditorialMotion() {
     !document.querySelector(
       '[data-projects], [data-artwork-hero], [data-art-sequence], [data-voyage-heading], [data-picture-parallax]',
     )
-  )
+  ) {
+    // The portfolio and contact pages need the clock, but no ScrollTrigger scenes.
+    const eligible = matchMedia(wheelMotion);
+    const start = () => {
+      if (!eligible.matches) return;
+      eligible.removeEventListener('change', start);
+      void import('gsap').then(({ gsap }) => {
+        gsap
+          .matchMedia()
+          .add(wheelMotion, () => createWheelScroll(gsap).destroy);
+      });
+    };
+    eligible.addEventListener('change', start);
+    start();
     return;
+  }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const initialHash = location.hash;
   const followInitialHash = () => {
@@ -81,6 +96,12 @@ async function animateEditorial() {
       import('./artwork-sequence'),
       import('./voyage-heading'),
     ]);
+    gsap
+      .matchMedia()
+      .add(
+        wheelMotion,
+        () => createWheelScroll(gsap, () => ScrollTrigger.update()).destroy,
+      );
     animateHero(gsap);
     await document.fonts.ready;
     animateArtworkSequence(gsap);

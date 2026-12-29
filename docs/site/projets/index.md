@@ -69,6 +69,10 @@ This pass uses the tier notes and contact sheets. The board's export directory w
 - Two views of the same selection, Photos and Index. Hover or keyboard focus
   plays two shots with the homepage camera. The last project leads back to the
   first. Visitors can reach the footer after one pass through the index.
+- The collection and visits share the homepage wheel and trackpad timing with
+  Galerie and Contact. Touch scrolling stays native, as does scrolling with
+  reduced motion or in windows smaller than 800 × 540 CSS pixels. Opening a
+  photograph stops the page underneath.
 
 ## Evidence
 
