@@ -420,10 +420,12 @@ describe('published site', () => {
     );
     expect([...why.querySelectorAll('h3')].map(clean)).toEqual([
       'Faut-il vraiment agrandir ?',
+      'Une table de plus ?',
       'Que voit-on en entrant ?',
     ]);
     expect(clean(why)).toContain('À la maison');
-    expect(clean(why)).toContain('Au travail');
+    expect(clean(why)).toContain('Au restaurant');
+    expect(clean(why)).toContain('Au bureau');
     expect(clean(why)).toContain('Votre question est peut-être tout autre.');
     expect(clean(why)).toContain('lettre de mission précise');
     expect(clean(why)).toContain('attestation d’assurance décennale');
