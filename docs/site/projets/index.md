@@ -66,9 +66,14 @@ This pass uses the tier notes and contact sheets. The board's export directory w
   SECIB (two addresses) and the house with the billiard room.
 - Short visits cover Bakelite, the blue entrance, the steel and oak stair,
   the study rooms, the micro-crèche and the house with the blue staircase.
-- Two views of the same selection, Photos and Index. Hover or keyboard focus
-  plays two shots with the homepage camera. The last project leads back to the
-  first. Visitors can reach the footer after one pass through the index.
+- The proposed opening pairs the restaurant and kitchen with a sentence about
+  a favourite seat. Photos open by default. A single Index control offers a
+  shorter path by project name, particularly on a phone. Martin is weighing
+  its value. Hover or keyboard focus plays two shots with the homepage camera.
+  The last project leads back to the first. The footer stays reachable.
+- The closing invitation is for visitors who know what bothers them but have
+  yet to decide on the work. It offers the [introductory call](../contact.md)
+  and a quieter route to the studio’s missions. The copy awaits review.
 - The collection and visits share the homepage wheel and trackpad timing with
   Galerie and Contact. Touch scrolling stays native, as does scrolling with
   reduced motion or in windows smaller than 800 × 540 CSS pixels. Opening a
