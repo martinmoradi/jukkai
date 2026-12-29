@@ -13,8 +13,8 @@ export function createWheelScroll(
 ) {
   const dialogs = Array.from(document.querySelectorAll('dialog'));
   const lenis = new Lenis({
-    // Cover 90% of a wheel gesture in about half a second.
-    lerp: 0.075,
+    // Cover 90% of a wheel gesture in about 600 ms.
+    lerp: 0.065,
     stopInertiaOnNavigate: true,
     virtualScroll: (data) => {
       if (

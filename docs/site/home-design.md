@@ -20,6 +20,11 @@ the destination is in view. Leaving it clears the fragment without adding a
 history entry. A fresh link lands below the header. Reloading preserves the
 reading position across the carousel’s change in height.
 
+The shared Lenis setting gives the wheel and trackpad a little more glide
+on Home, Réalisations, Galerie and Contact. The preview targets about 90% of
+the same travel in 600 ms. Touch, small screens and reduced motion keep native
+scrolling.
+
 ### Shared footer study
 
 Martin wants both schedules to stand out and the signature to have room
