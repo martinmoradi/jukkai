@@ -24,22 +24,23 @@ reading position across the carousel’s change in height.
 
 Martin wants both schedules to stand out and the signature to have room
 without taking up a screen on its own. In the [preview](https://github.com/martinmoradi/jukkai/pull/182),
-« Le studio » and « La Galerie » lead on charcoal. Studio appointments start
-on Monday. The Galerie’s public hours start on Wednesday. A fine rule separates
-the two schedules side by side on wide screens and stacked on phones.
-The headings link to the studio and Galerie. Both share the address and
-contact details. The bottom row includes a [Contact](contact.md) link.
-Home and [Réalisations](projets/index.md) keep their expandable photo credits.
-When the footer reaches the fixed navigation, the buttons slide away to
-keep the schedules clear. Scrolling back or focusing the header restores them.
+« Le studio » and « La Galerie » lead in Voyage on charcoal. Studio appointments
+start on Monday. The Galerie’s public hours start on Wednesday. The two
+schedules share the width equally and use the navbar’s centre divider.
+On phones they stack with a horizontal rule between them.
+
+The headings link to the studio and Galerie. The shared address, phone and
+email sit below the signature. The bottom row includes a [Contact](contact.md)
+link. Home and [Réalisations](projets/index.md) keep their expandable photo
+credits. When the footer reaches the fixed navigation, the buttons slide away
+to keep the schedules clear. Scrolling back or focusing the header restores them.
 
 The brush gesture Martin liked on [Félix Nieto’s site](https://www.felix-nieto.com/)
-now sits behind the larger Jukkai signature. This trial uses ochre and blue
-from the introduction. Martin’s watercolor experiment informed the texture.
-The brush deposits pigment, then the edges spread into a wash. Both stages
-were rendered offline and share one image. The stroke draws as the signature
-enters and can replay after visitors scroll back above it. Reduced motion
-keeps the finished stroke.
+now sits behind the larger Jukkai signature. Martin’s watercolor experiment
+informed the texture. The brush deposits pigment, then the edges spread into
+a wash. Both stages were rendered offline and share one image. The stroke
+draws as the signature enters. Gold, vermilion, violet and blue travel along
+it while it is visible. Reduced motion keeps a still, finished stroke.
 
 ## Martin’s direction
 

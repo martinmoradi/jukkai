@@ -59,11 +59,12 @@ const credits =
       preserveAspectRatio='none'>
       <defs>
         <linearGradient id='footer-ink'>
-          <stop stop-color='#b76039' />
-          <stop offset='0.25' stop-color='#a9733e' />
-          <stop offset='0.5' stop-color='#423329' />
-          <stop offset='0.72' stop-color='#374853' />
-          <stop offset='1' stop-color='#4a8fbc' />
+          <stop stop-color='#ff501c' />
+          <stop offset='0.22' stop-color='#ffa516' stop-opacity='0.82' />
+          <stop offset='0.42' stop-color='#ff6420' stop-opacity='0.42' />
+          <stop offset='0.6' stop-color='#ba346f' stop-opacity='0.38' />
+          <stop offset='0.78' stop-color='#344ee8' stop-opacity='0.78' />
+          <stop offset='1' stop-color='#009aff' />
         </linearGradient>
         <!-- The wash and its fresh deposit share a texture, one above the other. -->
         <mask
@@ -159,6 +160,7 @@ const credits =
     const start = 0.65;
     const observer = new IntersectionObserver(
       ([entry]) => {
+        brush.toggleAttribute('data-visible', entry.isIntersecting);
         if (
           entry.intersectionRatio >= start ||
           entry.boundingClientRect.top < 0
