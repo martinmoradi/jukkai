@@ -127,10 +127,16 @@ const structuredData = {
           if (arrival?.shot === 'cover' || arrival?.shot === 'detail') {
             const root = document.documentElement;
             root.dataset.projectArrival = arrival.shot;
-            if (arrival.poster?.startsWith(location.origin + '/_astro/')) {
+            const src = arrival.cutaway || arrival.poster;
+            const image = src && new URL(src);
+            if (
+              image?.origin === location.origin &&
+              (image.pathname.startsWith('/_astro/') ||
+                image.pathname === '/_image')
+            ) {
               root.style.setProperty(
-                '--project-poster',
-                `url("${encodeURI(arrival.poster)}")`,
+                arrival.cutaway ? '--project-cutaway' : '--project-poster',
+                `url("${image.href}")`,
               );
             }
             return;

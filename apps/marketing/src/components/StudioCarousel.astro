@@ -1,9 +1,21 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 
 import Arrow from '#/components/Arrow.astro';
+import { coverSizes, coverWidths } from '#/data/project-cover';
 import { slides } from '#/data/studio';
 import styles from '#/styles/studio-carousel.module.css';
+
+const covers = await Promise.all(
+  slides.map(({ project }) =>
+    getImage({
+      src: project.cover.src,
+      width: 1440,
+      widths: coverWidths,
+      quality: 84,
+    }),
+  ),
+);
 ---
 
 <div
@@ -30,8 +42,15 @@ import styles from '#/styles/studio-carousel.module.css';
     </div>
     <div class={styles.window}>
       <div class={styles.arch}>
-        {slides.map(({ image, title, alt, position, href }, index) => (
-          <figure data-slide data-active={index === 0 || undefined}>
+        {slides.map(({ image, title, alt, position, href, project }, index) => (
+          <figure
+            data-slide
+            data-active={index === 0 || undefined}
+            data-hero-sizes={coverSizes(project)}
+            data-hero-srcset={covers[index].srcSet.attribute}
+            data-portrait={project.cover.src.height > project.cover.src.width}
+            data-cutaway={image.src !== project.cover.src.src || undefined}
+            style={{ '--subject': project.mobilePosition ?? '50%' }}>
             <Image
               src={image}
               style={{ 'object-position': position }}
@@ -50,6 +69,7 @@ import styles from '#/styles/studio-carousel.module.css';
           </figure>
         ))}
       </div>
+      <span data-slide-window aria-hidden='true' />
     </div>
     <div class={styles.controls} data-controls>
       <a class={styles.visit} href={slides[0].href} data-visit>

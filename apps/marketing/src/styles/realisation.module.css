@@ -364,7 +364,7 @@
     position: absolute;
     inset: 0;
     content: '';
-    background: var(--detail) center / cover;
+    background: var(--project-cutaway, var(--detail)) center / cover;
     animation: cutaway 1.24s cubic-bezier(0.7, 0, 0.14, 1) both;
   }
   html[data-project-arrival='detail'] .cover img {
