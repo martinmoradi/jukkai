@@ -22,6 +22,7 @@ import { homeReviews } from '#/data/home-reviews';
  * asserting on the source instead would prove nothing about what deploys.
  */
 let outDir: string;
+let projectPaths: string[];
 
 async function published(path: string) {
   return readFile(join(outDir, path), 'utf8');
@@ -49,6 +50,11 @@ beforeAll(async () => {
   await promisify(execFile)('bunx', ['astro', 'build', '--outDir', outDir], {
     cwd: process.cwd(),
   });
+  const portfolio = new JSDOM(await published('projets/index.html'));
+  projectPaths = [
+    ...portfolio.window.document.querySelectorAll('main article a'),
+  ].map((link) => link.getAttribute('href')!);
+  portfolio.window.close();
 }, 120_000);
 
 afterAll(async () => {
@@ -190,6 +196,7 @@ describe('published site', () => {
       'https://jukkai.fr/contact/',
       'https://jukkai.fr/galerie/',
       'https://jukkai.fr/projets/',
+      ...projectPaths.map((path) => 'https://jukkai.fr' + path).sort(),
     ]);
     sitemap.window.close();
   });
@@ -489,21 +496,58 @@ describe('published site', () => {
     page.window.close();
   });
 
-  it('pairs each réalisation with a second view, clear credits and a route back to the studio', async () => {
+  it('offers photos and an index pointing to the same thirteen visits', async () => {
     const page = new JSDOM(await published('projets/index.html'));
     const main = page.window.document.querySelector('main')!;
-    const projects = main.querySelectorAll('article');
-    expect(projects.length).toBeGreaterThan(1);
-    for (const project of projects) {
+    expect(main.querySelectorAll('input[name="vue"]')).toHaveLength(2);
+    expect(projectPaths).toHaveLength(13);
+    expect(new Set(projectPaths).size).toBe(projectPaths.length);
+    for (const project of main.querySelectorAll('article')) {
       expect(project.querySelector('h2')?.textContent).toBeTruthy();
-      expect(
-        project.querySelectorAll('img[srcset]:not([alt=""])'),
-      ).toHaveLength(2);
-      expect(project.textContent).toMatch(/© (C\. Ablain|Julie Brichet)/);
+      expect(project.querySelector('img[srcset]:not([alt=""])')).not.toBeNull();
+      const frame = project.querySelector<HTMLElement>('[data-preview]')!;
+      for (const path of [
+        frame.dataset.preview,
+        frame.dataset.depth,
+        frame.dataset.cutDepth,
+      ]) {
+        expect(await exists(path!.slice(1))).toBe(true);
+      }
     }
     expect(main.querySelector('a[href="/#missions"]')).not.toBeNull();
     expect(main.querySelector('a[href="/contact/#appel"]')).not.toBeNull();
     page.window.close();
+  });
+
+  it('publishes the whole photo essay without scripting and loops to the next project', async () => {
+    for (const [index, path] of projectPaths.entries()) {
+      expect(path).toMatch(/^\/projets\/[a-z0-9-]+\/$/);
+      const page = new JSDOM(await published(path.slice(1) + 'index.html'));
+      const doc = page.window.document;
+      expect(doc.querySelectorAll('h1')).toHaveLength(1);
+      expect(
+        doc.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+      ).toBe('https://jukkai.fr' + path);
+      expect(
+        doc.querySelector('[data-next-project]')?.getAttribute('href'),
+      ).toBe(projectPaths[(index + 1) % projectPaths.length]);
+      const photos = doc.querySelectorAll('a[data-photo]');
+      expect(photos.length).toBeGreaterThanOrEqual(4);
+      expect(doc.querySelector('main')?.textContent).toMatch(
+        /Photographies (©|des archives)/,
+      );
+      for (const photo of photos) {
+        expect(
+          photo.querySelector('img[srcset]')?.getAttribute('alt'),
+        ).toBeTruthy();
+        expect(await exists(photo.getAttribute('href')!.slice(1))).toBe(true);
+      }
+      expect(doc.querySelector('main a[href="/#missions"]')).not.toBeNull();
+      expect(
+        doc.querySelector('main a[href="/contact/#appel"]'),
+      ).not.toBeNull();
+      page.window.close();
+    }
   });
 
   it('keeps the glass navigation blurred in Safari before version 18', async () => {
@@ -555,7 +599,7 @@ describe('published site', () => {
       const links = page.window.document.querySelectorAll('header nav a');
       expect([...links].map((link) => link.getAttribute('href'))).toEqual([
         '/',
-        '/#architecture',
+        '/projets/',
         '/galerie/',
         action,
       ]);
@@ -565,7 +609,13 @@ describe('published site', () => {
 
   it('resolves every editorial page link and fragment', async () => {
     const pages = new Map<string, JSDOM>();
-    for (const path of ['/', '/projets/', '/galerie/', '/contact/']) {
+    for (const path of [
+      '/',
+      '/projets/',
+      '/galerie/',
+      '/contact/',
+      ...projectPaths,
+    ]) {
       const url = new URL(path, 'https://jukkai.fr/');
       pages.set(
         path,

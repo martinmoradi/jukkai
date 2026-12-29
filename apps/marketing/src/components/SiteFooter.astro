@@ -4,15 +4,22 @@ import Arrow from '#/components/Arrow.astro';
 import EditorialButton from '#/components/EditorialButton.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 import { HOME_FILM } from '#/data/home-film';
+import { realisations } from '#/data/realisations';
 import { slides } from '#/data/studio';
 import styles from '#/styles/chrome.module.css';
 
 // One line per project, whether its photos appear in the film, the carousel or both.
-const credits = new Map(
+const homeCredits = new Map(
   [...slides, ...HOME_FILM].flatMap((item) =>
     'credit' in item ? [[item.title, item.credit]] : [],
   ),
 );
+const credits =
+  Astro.url.pathname === '/'
+    ? homeCredits
+    : Astro.url.pathname.replace(/\/$/, '') === '/projets'
+      ? new Map(realisations.map(({ title, credit }) => [title, credit]))
+      : undefined;
 ---
 
 <footer class={styles.footer} data-header-tone='dark'>
@@ -50,14 +57,14 @@ const credits = new Map(
   </a>
   <div class={styles.colophon}>
     <span>Architecture d’intérieur & Galerie</span>
-    {Astro.url.pathname === '/' && (
+    {credits && (
       <details class={styles.credits}>
         <summary>Crédits photos</summary>
         <dl>
           {[...credits].map(([title, credit]) => (
             <div>
               <dt>{title}</dt>
-              <dd>© {credit}</dd>
+              <dd>{credit ? `© ${credit}` : 'Archives du studio'}</dd>
             </div>
           ))}
         </dl>

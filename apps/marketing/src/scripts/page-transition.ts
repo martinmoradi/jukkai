@@ -162,7 +162,8 @@ export function initPageTransition() {
     const targetPath = path(url.pathname);
     if (
       url.origin !== location.origin ||
-      !EDITORIAL_PATHS.includes(targetPath) ||
+      (!EDITORIAL_PATHS.includes(targetPath) &&
+        !targetPath.startsWith('/projets/')) ||
       targetPath === path(location.pathname)
     )
       return;
