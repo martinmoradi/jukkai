@@ -53,19 +53,9 @@
   align-self: center;
 }
 .count {
-  display: flex;
-  gap: 1em;
-  align-items: center;
-  width: 100%;
-  font-size: clamp(14px, 1vw, 22px);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-}
-.count::after {
-  flex-grow: 1;
-  height: 1px;
-  content: '';
-  background-color: var(--line);
+  --diameter: clamp(48px, var(--home-spread) * 0.05, 92px);
+  margin: calc(var(--diameter) * 0.1);
+  color: var(--accent-active);
 }
 .chapter h3 {
   margin-block: var(--block-gap);

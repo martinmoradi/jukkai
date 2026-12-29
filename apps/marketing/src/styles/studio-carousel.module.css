@@ -206,25 +206,7 @@
   background: #51271e;
 }
 .count {
-  position: relative;
-  display: grid;
-  place-items: center;
   justify-self: end;
-  width: var(--diameter);
-  height: var(--diameter);
-  font:
-    400 clamp(20px, min(2.1vw, 3.5svh), 38px)/1 voyage,
-    Georgia,
-    serif;
-  border: 1px solid #fff7e647;
-  border-radius: 50%;
-}
-.count::before {
-  position: absolute;
-  inset: -10%;
-  content: '';
-  border: 1px solid #fff7e629;
-  border-radius: 50%;
 }
 @media (max-width: 760px) {
   .track[data-ready] .stage {

@@ -85,9 +85,9 @@ const chapters = [
             />
           </figure>
           <div class={styles.chapter}>
-            <div class={styles.count} aria-hidden='true'>
-              0{index + 1} / 0{chapters.length}
-            </div>
+            <span class:list={['ring-count', styles.count]} aria-hidden='true'>
+              {String(index + 1).padStart(2, '0')}
+            </span>
             <h3>
               {title} <em>{emphasis}</em>
             </h3>

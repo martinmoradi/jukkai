@@ -430,6 +430,12 @@ describe('published site', () => {
     expect(why.contains(scopeCall)).toBe(true);
     expect(process.id).toBe('missions');
     expect(process.querySelectorAll('h3')).toHaveLength(4);
+    expect([...process.querySelectorAll('.ring-count')].map(clean)).toEqual([
+      '01',
+      '02',
+      '03',
+      '04',
+    ]);
     const details = [
       ...process.querySelectorAll('figure img[srcset]:not([alt=""])'),
     ];

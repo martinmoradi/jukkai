@@ -110,7 +110,8 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
 - The new « Pourquoi faire appel à une architecte d’intérieur ? » study pairs
   finding room for a bedroom with privacy at a reception desk. The reader’s
   own situation comes next, then the mission letter, insurance and first call.
-- The process uses four details from separate projects. These and the kitchen
+- The four steps borrow the double ring from the carousel, with just the
+  current step inside. Each uses a detail from a different project. These and the kitchen
   photograph keep descriptive alt text and credit metadata without visible captions.
   The [Belle Époque kitchen](../reference/studioterrasson/particulier--belle-epoque/content.md)
   returns from another angle (19). The studio describes the six-metre island
