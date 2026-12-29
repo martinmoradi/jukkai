@@ -214,6 +214,7 @@
 .team {
   grid-area: 2 / 1 / 3 / 5;
   font: 400 clamp(14px, 1vw, 22px) / 1.35 var(--sans);
+  font-variant-alternates: styleset(round-dots);
 }
 .identity,
 .team figcaption {
@@ -221,6 +222,7 @@
 }
 .identity h3 {
   font: 500 1em / 1.35 var(--display);
+  font-variant-alternates: styleset(round-dots);
 }
 .identity p,
 .team figcaption {
@@ -229,6 +231,7 @@
 .story {
   grid-column: 7 / -1;
   font: 400 max(20px, var(--home-spread) * 0.0195) / 1.4 var(--sans);
+  font-variant-alternates: styleset(round-dots);
   letter-spacing: -0.02em;
   text-wrap: pretty;
 }
@@ -352,6 +355,7 @@
   grid-column: 7 / 12;
   max-width: 24em;
   font: 400 clamp(17px, 1.22vw, 28px) / 1.45 var(--sans);
+  font-variant-alternates: styleset(round-dots);
   text-wrap: pretty;
 }
 .detail p + p {
@@ -415,6 +419,7 @@
   top: 0;
   left: 98%;
   font: 300 0.32em / 1 var(--display);
+  font-variant-alternates: styleset(round-dots);
 }
 /* Marks the baseline, to find the heart of the zero's stroke. */
 .baseline {

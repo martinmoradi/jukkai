@@ -39,6 +39,7 @@
   max-width: 39ch;
   margin-top: 0.55em;
   font: 400 max(18px, var(--home-spread) * 0.0165) / 1.45 var(--sans);
+  font-variant-alternates: styleset(round-dots);
   letter-spacing: -0.01em;
   text-wrap: pretty;
 }
