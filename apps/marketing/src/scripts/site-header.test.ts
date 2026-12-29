@@ -13,12 +13,12 @@ function showInvitation() {
   studio.id = 'architecture';
   header().innerHTML = `
     <a href="/galerie/">Galerie</a>
-    <a id="duplicate" href="/contact/#appel">Convenir d’un appel</a>`;
+    <a id="duplicate" href="/contact/#appel">Faire connaissance</a>`;
   studio.innerHTML = `
     <div id="projects" data-projects></div>
     <div id="invitation" data-invitation>
       <a id="portfolio" href="/projets/">Voir les réalisations</a>
-      <a id="call" href="/contact/#appel">Convenir d’un premier appel</a>
+      <a id="call" href="/contact/#appel">Faire connaissance gratuitement</a>
     </div>`;
   studio.insertAdjacentHTML(
     'afterend',

@@ -1,4 +1,6 @@
-const callSelector = 'a[href="/contact/#appel"]';
+import { FIRST_CALL } from '#/data/first-call';
+
+const callSelector = `a[href="${FIRST_CALL.href}"]`;
 
 /** Match the navigation buttons to the section passing beneath them. */
 export function initSiteHeader() {

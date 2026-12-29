@@ -35,9 +35,10 @@ ce qui me concerne ? »
 - Follow the [name transition](../strategy/foundation.md#4-brand-and-name-architecture), [career and studio claims](../strategy/foundation.md#2-public-claims-canon) and [visible H1 guidance](../strategy/foundation.md#5-center-of-gravity-the-two-layers-and-the-open-ia-seam).
 - Pair art and interiors by colour without implying a [shared project history](../strategy/foundation.md#10-proof-bank).
 - The [first call](contact.md#constraints) helps Crystelle understand the enquiry.
-  In Crystelle’s December review, the studio may then offer a free first visit
-  at the client’s home to prepare a proposal. The invitation makes no pricing
-  promise for the call.
+  Martin requested « Faire connaissance gratuitement » for this conversation
+  in the December 29 preview. Crystelle’s December review describes a separate
+  step. The studio may then offer a free first visit at the client’s home to
+  prepare a proposal.
 - The [mission letter](../strategy/foundation.md#7-offer-architecture) defines
   the agreed work. The [insurance certificate](architecture/missions.md#constraints)
   identifies the insured activities. Keep the two distinct.

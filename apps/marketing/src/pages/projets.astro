@@ -3,6 +3,7 @@ import { getImage, Image } from 'astro:assets';
 
 import Arrow from '#/components/Arrow.astro';
 import EditorialButton from '#/components/EditorialButton.astro';
+import { FIRST_CALL } from '#/data/first-call';
 import { numberLabel, realisations } from '#/data/realisations';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
 import styles from '#/styles/projets.module.css';
@@ -101,10 +102,7 @@ const cards = await Promise.all(
         <a href='/#missions'>
           Les missions du studio <Arrow diagonal />
         </a>
-        <EditorialButton
-          href='/contact/#appel'
-          label='Convenir d’un premier appel'
-        />
+        <EditorialButton {...FIRST_CALL} />
       </div>
     </nav>
   </div>

@@ -348,7 +348,7 @@ describe('published site', () => {
     for (const call of [invitation, closing]) {
       expect(call.getAttribute('href')).toBe('/contact/#appel');
       expect(call.getAttribute('aria-label')).toBe(
-        'Convenir d’un premier appel',
+        'Faire connaissance gratuitement',
       );
       expect(call.closest('[inert]')).toBeNull();
     }

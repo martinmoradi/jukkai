@@ -1,6 +1,7 @@
 ---
 import wordmark from '#/assets/magazine/jukkai-wordmark-primary-no-byline.svg';
 import EditorialButton from '#/components/EditorialButton.astro';
+import { FIRST_CALL } from '#/data/first-call';
 import styles from '#/styles/chrome.module.css';
 
 interface Props {
@@ -18,8 +19,8 @@ const action = gallery
   : contact
     ? { href: '#appel', label: 'Contact' }
     : {
-        href: '/contact/#appel',
-        label: 'Convenir d’un appel',
+        href: FIRST_CALL.href,
+        label: 'Faire connaissance',
         shortLabel: 'Contact',
       };
 ---

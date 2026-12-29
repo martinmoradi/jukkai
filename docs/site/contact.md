@@ -1,6 +1,6 @@
 # Contact
 
-**Status:** live. **URL:** `/contact/`. **Last reviewed:** 2026-12-17.
+**Status:** live. **URL:** `/contact/`. **Last reviewed:** 2026-12-29.
 
 ## Goal and segment
 
@@ -40,6 +40,9 @@ hours comes later. Crystelle's yes is pending in
 
 - Never hide the phone or force a channel for cleaner analytics
   ([§3](../strategy/foundation.md#3-website-jobs), [ADR-0006](../adr/0006-cookieless-first-party-analytics.md)).
+- In [the preview](https://github.com/martinmoradi/jukkai/pull/181), Martin’s
+  « Faire connaissance gratuitement » refers to the introductory phone call.
+  Visitors can call directly or suggest a time by email.
 - The free first meeting comes after Crystelle has qualified the lead: no instant
   booking promise ([§7](../strategy/foundation.md#7-offer-architecture)). A booked
   call is that qualification step, so its copy never promises the meeting.
