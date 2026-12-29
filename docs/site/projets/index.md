@@ -64,6 +64,8 @@ This pass uses the tier notes and contact sheets. The board's export directory w
 - Longer visits cover Le Capri (including the cabaret), the glass extension,
   the university tiers-lieu, the néo-bretonne kitchen, La Marébaudière,
   SECIB (two addresses) and the house with the billiard room.
+  Following Crystelle’s correction, the Rennes visit calls the space around
+  the tree and swings a « tiers-lieu ».
 - Short visits cover Bakelite, the blue entrance, the steel and oak stair,
   the study rooms, the micro-crèche and the house with the blue staircase.
 - The Hatton title uses the Galerie’s letter entrance after the page transition.

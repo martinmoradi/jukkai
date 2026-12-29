@@ -267,10 +267,10 @@ export const realisations: Realisation[] = [
     category: 'Enseignement · Rennes',
     credit: 'Julie Brichet',
     introduction:
-      'Au milieu du salon, un poteau se prend pour un arbre. Des branches de bois se déploient au plafond. À ses pieds, on hésite entre un pouf et une balançoire.',
+      'Au cœur du tiers-lieu, un poteau se prend pour un arbre. Des branches de bois se déploient au plafond. À ses pieds, on hésite entre un pouf et une balançoire.',
     cover: {
       src: balancoires,
-      alt: 'Des balançoires vertes devant l’arbre du salon étudiant.',
+      alt: 'Des balançoires vertes devant le poteau en forme d’arbre du tiers-lieu.',
     },
     depth: [balancoiresDepth, arbreDepth],
     spreads: [
@@ -290,7 +290,7 @@ export const realisations: Realisation[] = [
         photos: [
           {
             src: salon,
-            alt: 'Le salon et ses poufs colorés vus à hauteur des assises.',
+            alt: 'Des poufs bleus et jaunes autour des balançoires vertes.',
           },
         ],
       },
