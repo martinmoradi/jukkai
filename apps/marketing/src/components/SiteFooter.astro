@@ -2,6 +2,7 @@
 import brush from '#/assets/footer-brush.webp';
 import wordmark from '#/assets/magazine/jukkai-wordmark-primary.svg';
 import Arrow from '#/components/Arrow.astro';
+import Hours from '#/components/Hours.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 import { FIRST_CALL } from '#/data/first-call';
 import { HOME_FILM } from '#/data/home-film';
@@ -63,28 +64,43 @@ const credits =
         loading='lazy'
       />
     </a>
+    <dl class={styles.hours}>
+      <div>
+        <dt>Le studio</dt>
+        <dd>
+          Du lundi au vendredi
+          <br />
+          Sur rendez-vous
+        </dd>
+      </div>
+      <div>
+        <dt>La Galerie</dt>
+        <dd>
+          <Hours />
+        </dd>
+      </div>
+    </dl>
     <address>
       <span>{CRYSTELLE.address.street}</span>
       <span>{`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}</span>
       <a href='/galerie/#ouverture'>
-        Horaires et accès <Arrow diagonal />
+        Accès et itinéraire <Arrow diagonal />
       </a>
     </address>
-    <div>
+    <div class={styles.contact}>
       <a href={`tel:${CRYSTELLE.phoneTel}`}>{CRYSTELLE.phoneDisplay}</a>
       <a href={`mailto:${CRYSTELLE.email}`}>{CRYSTELLE.email}</a>
       <a href={CRYSTELLE.instagram.url}>
         Instagram <Arrow diagonal />
       </a>
     </div>
+  </div>
+  <div class={styles.colophon}>
     <nav aria-label='Navigation de bas de page'>
       <a href='/#architecture'>Le studio</a>
       <a href='/projets/'>Réalisations</a>
       <a href='/galerie/'>La Galerie</a>
     </nav>
-  </div>
-  <div class={styles.colophon}>
-    <span>Architecture d’intérieur & Galerie</span>
     {credits && (
       <details class={styles.credits}>
         <summary>Crédits photos</summary>

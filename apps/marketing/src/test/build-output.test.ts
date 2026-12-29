@@ -238,6 +238,17 @@ describe('published site', () => {
       expect(clean(footer.querySelector('a[href="/contact/#appel"]')!)).toBe(
         'Parlons-en',
       );
+      const [studio, gallery] = footer.querySelectorAll('dt:not(details dt)');
+      expect(clean(studio)).toBe('Le studio');
+      const appointments = clean(studio.nextElementSibling!);
+      expect(appointments).toContain('Du lundi au vendredi');
+      expect(appointments).toContain('Sur rendez-vous');
+      expect(appointments).not.toContain('mercredi');
+      expect(clean(gallery)).toBe('La Galerie');
+      const visits = clean(gallery.nextElementSibling!);
+      expect(visits).toContain('Du mercredi au samedi');
+      expect(visits).toContain('10 h 30 – 12 h 30 et 14 h – 18 h');
+      expect(visits).toContain('Les autres jours sur rendez-vous');
       for (const href of [
         'tel:+33662728799',
         'mailto:ct@jukkai.fr',
