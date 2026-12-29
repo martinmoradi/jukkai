@@ -213,7 +213,7 @@
 }
 @media (width < 960px) {
   .hours {
-    font-size: clamp(19px, 2.85vw, 24px);
+    font-size: clamp(17px, 2.85vw, 24px);
   }
   .hours dt {
     font-size: 6.9vw;
@@ -246,9 +246,9 @@
     width: min(56vw, 68svh);
   }
 }
-@media (width < 720px) {
+@media (width < 600px) {
   .footer {
-    --space: clamp(20px, 9svh - 46px, 34px);
+    --space: clamp(16px, 8svh - 38px, 34px);
   }
   .info {
     grid-template-columns: 1fr;
@@ -258,7 +258,7 @@
   .hours {
     grid-column: 1;
     row-gap: var(--space);
-    font-size: clamp(19px, 5.3vw, 24px);
+    font-size: clamp(18px, min(5.3vw, 2.45svh), 24px);
   }
   .hours > div + div {
     padding: var(--space) 0 0;
@@ -267,12 +267,12 @@
   }
   .hours dt {
     margin-bottom: 0.24em;
-    font-size: clamp(44px, 12vw, 58px);
+    font-size: clamp(38px, min(12vw, 5.55svh), 58px);
   }
   .info address {
     justify-content: space-between;
     padding-top: calc(var(--space) - 6px);
-    font-size: clamp(14px, 3.95vw, 18px);
+    font-size: clamp(14px, min(3.95vw, 1.85svh), 18px);
     line-height: 1.75;
   }
   .info address > a {
@@ -285,7 +285,12 @@
     padding-block: calc(var(--space) + 12px);
   }
   .mark {
-    width: min(74vw, 370px);
+    width: min(74vw, 33svh, 370px);
+  }
+}
+@media (width < 720px) {
+  .colophon :is(nav, a, summary) {
+    min-height: clamp(36px, 6svh, 44px);
   }
   .colophon nav {
     grid-column: 1 / -1;

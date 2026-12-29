@@ -30,6 +30,8 @@ the two schedules side by side on wide screens and stacked on phones.
 The headings link to the studio and Galerie. Both share the address and
 contact details. The bottom row includes a [Contact](contact.md) link.
 Home and [Réalisations](projets/index.md) keep their expandable photo credits.
+When the footer reaches the fixed navigation, the buttons slide away to
+keep the schedules clear. Scrolling back or focusing the header restores them.
 
 The brush gesture Martin liked on [Félix Nieto’s site](https://www.felix-nieto.com/)
 now sits behind the larger Jukkai signature. This trial uses ochre and blue

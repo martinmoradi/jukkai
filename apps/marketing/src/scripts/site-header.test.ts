@@ -161,10 +161,13 @@ describe('site header', () => {
     expect(header().dataset.tone).toBe('light');
   });
 
-  it('tints itself with the footer at the end of the page', () => {
+  it('yields to the footer and returns on the way back up', () => {
     notify([{ target: section('footer'), isIntersecting: true }]);
+    expect(header()).toHaveAttribute('data-over-footer');
     expect(header().dataset.tone).toBe('dark');
     expect(header().style.getPropertyValue('--ground')).toBe('rgb(29, 29, 27)');
+    notify([{ target: section('story'), isIntersecting: true }]);
+    expect(header()).not.toHaveAttribute('data-over-footer');
   });
 
   it('only hides the duplicate while the whole invitation link is available', () => {
