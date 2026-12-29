@@ -66,16 +66,13 @@ const googleReviews =
     </h2>
     {homeReviews.map(({ before, emphasis, after, author, project }) => (
       <figure>
-        <figcaption>
-          <span class={styles.initial} aria-hidden='true'>
-            {author[0]}
-          </span>
-          <strong>{author}</strong>
-          <span>{project}</span>
-        </figcaption>
         <blockquote cite={googleReviews}>
           «&nbsp;{before} <em>{emphasis}</em> {after}&nbsp;»
         </blockquote>
+        <figcaption>
+          <strong>{author}</strong>
+          {project}
+        </figcaption>
       </figure>
     ))}
   </section>
