@@ -80,6 +80,7 @@ const googleReviews =
 
 <section
   class={styles.contact}
+  id='rencontre'
   data-header-tone='light'
   aria-labelledby='contact-title'>
   <h2 id='contact-title' data-voyage-heading>
@@ -88,11 +89,17 @@ const googleReviews =
       Plus de <em>30&nbsp;ans de métier.</em>
     </span>
   </h2>
-  <p>
-    Vous connaissez les lieux par cœur. Crystelle Terrasson y voit les
-    possibilités que l’habitude finit par cacher. Parlez‑lui de votre façon d’y
-    vivre, d’y travailler ou d’y recevoir vos clients.
-  </p>
+  <div class={styles.invitation}>
+    <p>
+      Vous connaissez les lieux par&nbsp;cœur. Crystelle Terrasson y voit les
+      possibilités que l’habitude finit par cacher.
+    </p>
+    <p>
+      Racontez‑lui votre projet au téléphone. Selon vos besoins, elle pourra
+      ensuite vous proposer un{' '}
+      <strong>premier rendez‑vous gratuit chez vous</strong>.
+    </p>
+  </div>
   <EditorialButton {...FIRST_CALL} />
 </section>
 

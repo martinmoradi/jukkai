@@ -117,13 +117,15 @@
 }
 .contact {
   display: grid;
-  gap: var(--block-gap);
+  gap: clamp(36px, 3.8vw, 80px);
   justify-items: center;
-  padding-block: var(--home-section-gap);
+  padding-block: var(--home-section-start) var(--home-section-gap);
   text-align: center;
+  scroll-margin-top: calc(-1 * var(--anchor-offset));
 }
 .contact h2 {
-  font-size: clamp(36px, var(--home-spread) * 0.062, 128px);
+  font-size: clamp(36px, var(--home-spread) * 0.058, 120px);
+  line-height: 1.28;
   text-wrap: balance;
 }
 .contact h2 span[data-voyage-line] {
@@ -132,9 +134,20 @@
 .contact em {
   color: var(--accent-active);
 }
-.contact p {
-  max-width: 51ch;
+.invitation {
+  display: grid;
+  gap: var(--block-gap);
+  justify-items: center;
+}
+.invitation p {
+  max-width: 54ch;
   text-wrap: balance;
+}
+.invitation p:first-child {
+  max-width: 44ch;
+  font-size: clamp(21px, var(--home-spread) * 0.02, 38px);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 .questions {
   padding-bottom: var(--home-section-gap);

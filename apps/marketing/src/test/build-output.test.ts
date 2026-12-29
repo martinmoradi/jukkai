@@ -491,6 +491,9 @@ describe('published site', () => {
       'Plus de 30 ans de métier.',
     );
     expect(clean(contact.querySelector('p')!)).toContain('Crystelle Terrasson');
+    expect(clean(closing.previousElementSibling!)).toMatch(
+      /au téléphone\. Selon vos besoins, elle pourra ensuite vous proposer un premier rendez‑vous gratuit chez vous\./,
+    );
     const faq = [...questions.querySelectorAll('details')];
     expect(faq.map((item) => clean(item.querySelector('summary')!))).toEqual([
       'Comment se passe le premier échange ?',
