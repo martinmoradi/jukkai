@@ -1,0 +1,159 @@
+---
+import { Image } from 'astro:assets';
+
+import Arrow from '#/components/Arrow.astro';
+import ProjectViewer from '#/components/ProjectViewer.astro';
+import { numberLabel, realisations } from '#/data/realisations';
+import EditorialLayout from '#/layouts/EditorialLayout.astro';
+import styles from '#/styles/realisation.module.css';
+
+export function getStaticPaths() {
+  return realisations.map(({ slug }, index) => ({
+    params: { slug },
+    props: { index },
+  }));
+}
+
+const { index } = Astro.props;
+const project = realisations[index];
+const {
+  slug,
+  title,
+  category,
+  cover,
+  introduction,
+  spreads,
+  credit,
+  collaborator,
+} = project;
+const next = realisations[(index + 1) % realisations.length];
+const portrait = cover.src.height > cover.src.width;
+const count = 1 + spreads.reduce((total, row) => total + row.photos.length, 0);
+const widths = [540, 800, 1080, 1440, 1920, 2400];
+---
+
+<EditorialLayout
+  title={`${title} — ${category} — Jukkai by Crystelle Terrasson`}
+  description={introduction}
+  share={cover}>
+  <article class={styles.visit} aria-labelledby='titre'>
+    <div
+      class:list={[styles.opening, portrait && styles.portrait]}
+      data-header-tone='dark'>
+      <a
+        href={cover.src.src}
+        class={styles.cover}
+        data-photo
+        data-credit={credit}
+        aria-label={`Agrandir la photographie. ${cover.alt}`}>
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          widths={widths}
+          width={1920}
+          sizes={portrait ? '(max-width: 760px) 100vw, 55vw' : '100vw'}
+          quality={84}
+          loading='eager'
+          fetchpriority='high'
+        />
+      </a>
+      <a class={styles.back} href={`/projets/#${slug}`}>
+        <Arrow /> Réalisations{' '}
+        <span>
+          {numberLabel(index)} / {realisations.length}
+        </span>
+      </a>
+      <div class={styles.heading}>
+        <p class='section-label'>{category}</p>
+        <h1 id='titre'>{title}</h1>
+      </div>
+      <a
+        class={styles.cue}
+        href='#visite'
+        aria-label='Parcourir la réalisation'>
+        <Arrow />
+      </a>
+    </div>
+    <div class={styles.pages} data-header-tone='light'>
+      <div class={styles.intro} id='visite'>
+        <p>{introduction}</p>
+        <div>
+          <p class='section-label'>Architecture d’intérieur</p>
+          <p>Studio Crystelle Terrasson</p>
+          {collaborator && <p>{collaborator}</p>}
+          <p class={styles.byline}>
+            {credit
+              ? `Photographies © ${credit}`
+              : 'Photographies des archives du studio'}
+          </p>
+        </div>
+      </div>
+      {spreads.map(({ heading, credit: byline, photos }) => (
+        <>
+          {heading && (
+            <div class={styles.chapter}>
+              <h2>{heading}</h2>
+              {byline && <p>Photographies © {byline}</p>}
+            </div>
+          )}
+          <div class={styles.spread}>
+            {photos.map(({ src, alt }) => (
+              <a
+                href={src.src}
+                data-photo
+                data-credit={byline ?? credit}
+                aria-label={`Agrandir la photographie. ${alt}`}
+                style={`--ratio:${src.width / src.height}`}>
+                <Image
+                  src={src}
+                  alt={alt}
+                  widths={widths}
+                  width={1440}
+                  sizes={
+                    photos.length === 1
+                      ? '92vw'
+                      : '(max-width: 650px) 90vw, 55vw'
+                  }
+                  quality={84}
+                  loading='lazy'
+                />
+                <span aria-hidden='true'>+</span>
+              </a>
+            ))}
+          </div>
+        </>
+      ))}
+      <nav class={styles.links} aria-label='Retrouver le studio'>
+        <a href={`/projets/#${slug}`}>
+          <Arrow /> Toutes les réalisations
+        </a>
+        <a href='/#missions'>
+          Les missions du studio <Arrow diagonal />
+        </a>
+        <a href='/contact/#appel'>
+          Parler de votre projet <Arrow diagonal />
+        </a>
+      </nav>
+    </div>
+    <a
+      class={styles.next}
+      href={`/projets/${next.slug}/`}
+      data-header-tone='dark'
+      data-next-project>
+      <Image
+        src={next.cover.src}
+        alt=''
+        widths={widths}
+        width={1440}
+        sizes='100vw'
+        quality={84}
+        loading='lazy'
+      />
+      <span class='section-label'>Projet suivant</span>
+      <span>
+        {next.title} <Arrow />
+      </span>
+    </a>
+  </article>
+  <ProjectViewer title={title} count={count} />
+</EditorialLayout>

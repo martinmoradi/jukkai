@@ -1,6 +1,7 @@
 ---
 import '#/styles/editorial.css';
 
+import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 
 import sphere from '#/assets/jukkai-sphere.svg';
@@ -17,12 +18,18 @@ interface Props {
   title: string;
   description: string;
   contact?: boolean;
+  share?: { src: ImageMetadata; alt: string };
 }
 
-const { title, description, contact = false } = Astro.props;
+const { title, description, share, contact = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const [social, touchIcon] = await Promise.all([
-  getImage({ src: socialImage, width: 1200, height: 630, format: 'jpeg' }),
+  getImage({
+    src: share?.src ?? socialImage,
+    width: 1200,
+    height: 630,
+    format: 'jpeg',
+  }),
   getImage({ src: sphere, width: 180, height: 180, format: 'png' }),
 ]);
 const siteUrl = new URL('/', Astro.site).href;
@@ -95,7 +102,10 @@ const structuredData = {
     <meta property='og:image:height' content='630' />
     <meta
       property='og:image:alt'
-      content='Crystelle Terrasson parmi les peintures et sculptures qu’elle réunit pour Jukkai.'
+      content={
+        share?.alt ??
+        'Crystelle Terrasson parmi les peintures et sculptures qu’elle réunit pour Jukkai.'
+      }
     />
     <meta name='twitter:card' content='summary_large_image' />
     <meta name='theme-color' content='#f8f8f5' />
@@ -124,7 +134,8 @@ const structuredData = {
         const internalVisit =
           navigation?.type !== 'reload' &&
           previous?.origin === location.origin &&
-          EDITORIAL_PATHS.includes(previousPath) &&
+          (EDITORIAL_PATHS.includes(previousPath) ||
+            previousPath.startsWith('/projets/')) &&
           previousPath !== currentPath;
         const historyVisit = navigation?.type === 'back_forward';
         const mode =

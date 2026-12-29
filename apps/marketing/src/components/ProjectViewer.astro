@@ -1,0 +1,45 @@
+---
+import Arrow from '#/components/Arrow.astro';
+import styles from '#/styles/project-viewer.module.css';
+
+interface Props {
+  title: string;
+  count: number;
+}
+const { title, count } = Astro.props;
+---
+
+<dialog
+  class={styles.viewer}
+  data-viewer
+  aria-label={`Photographies de la réalisation. ${title}`}>
+  <div class={styles.bar}>
+    <p>{title}</p>
+    <form method='dialog'>
+      <button autofocus>
+        Fermer <span aria-hidden='true'>×</span>
+      </button>
+    </form>
+  </div>
+  <div class={styles.stage}>
+    <img alt='' draggable='false' />
+  </div>
+  <div class={styles.bar}>
+    <p data-credit></p>
+    <div class={styles.controls}>
+      <button data-previous aria-label='Photographie précédente'>
+        <Arrow />
+      </button>
+      <p aria-live='polite'>
+        <span data-counter></span> / {count}
+      </p>
+      <button data-next aria-label='Photographie suivante'>
+        <Arrow />
+      </button>
+    </div>
+  </div>
+</dialog>
+<script>
+  import { initProjectViewer } from '#/scripts/project-viewer';
+  initProjectViewer();
+</script>

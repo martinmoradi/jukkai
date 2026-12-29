@@ -8,8 +8,11 @@ interface Props {
 }
 const { contact = false } = Astro.props;
 const gallery = Astro.url.pathname.startsWith('/galerie');
-// The homepage opens on a photograph; scrolling then updates the tone.
-const tone = Astro.url.pathname === '/' ? 'dark' : 'light';
+const portfolio = Astro.url.pathname.startsWith('/projets');
+const project =
+  Astro.url.pathname.startsWith('/projets/') &&
+  Astro.url.pathname !== '/projets/';
+const tone = Astro.url.pathname === '/' || project ? 'dark' : 'light';
 const action = gallery
   ? { href: '#ouverture', label: 'Horaires et accès', shortLabel: 'Horaires' }
   : contact
@@ -37,7 +40,8 @@ const action = gallery
       <div class={styles.activities}>
         <EditorialButton
           compact
-          href='/#architecture'
+          href='/projets/'
+          aria-current={portfolio ? (project ? 'location' : 'page') : undefined}
           label='Architecture d’intérieur'
           shortLabel='Studio'
         />
