@@ -1,7 +1,7 @@
 # Home
 
 **Status:** magazine edition live, rebuild in review ([#179](https://github.com/martinmoradi/jukkai/pull/179)).
-**URL:** `/`. **Last reviewed:** 2026-12-19.
+**URL:** `/`. **Last reviewed:** 2026-12-29.
 
 ## Goal and segment
 
@@ -21,6 +21,7 @@ ce qui me concerne ? »
   she chooses for the [Galerie](galerie.md), which visitors can explore in person.
 - [Réalisations](projets/index.md) show how the studio thinks about everyday life at home and at work.
 - Clients can understand [what the studio takes on](architecture/missions.md),
+  what the technical plans and site reports are for,
   [how fees work](architecture/budget-et-honoraires.md) and [how to start](contact.md).
 
 ## Evidence
@@ -34,8 +35,12 @@ ce qui me concerne ? »
 - Follow the [name transition](../strategy/foundation.md#4-brand-and-name-architecture), [career and studio claims](../strategy/foundation.md#2-public-claims-canon) and [visible H1 guidance](../strategy/foundation.md#5-center-of-gravity-the-two-layers-and-the-open-ia-seam).
 - Pair art and interiors by colour without implying a [shared project history](../strategy/foundation.md#10-proof-bank).
 - The [first call](contact.md#constraints) helps Crystelle understand the enquiry.
-  The free project meeting follows qualification. The invitation makes no
-  pricing promise for the call.
+  In Crystelle’s December review, the studio may then offer a free first visit
+  at the client’s home to prepare a proposal. The invitation makes no pricing
+  promise for the call.
+- The [mission letter](../strategy/foundation.md#7-offer-architecture) defines
+  the agreed work. The [insurance certificate](architecture/missions.md#constraints)
+  identifies the insured activities. Keep the two distinct.
 
 ## Open gaps
 
@@ -43,8 +48,11 @@ ce qui me concerne ? »
   a separate projects index and no second Galerie section. He reviews this split,
   the French, photographs, credits and [design direction](home-design.md) on the preview.
 - The [study](home-design.md#preview-choices-and-sources) keeps the last project
-  in view during the first-call invitation where space allows. Three examples
+  in view during the first-call invitation where space allows. Four examples
   of when an interior architect can help follow.
+- The preview points to the studio’s décennale certificate without listing
+  covered activities. Check the wording against the current certificate before
+  publication, as required by the [proof bank](../strategy/foundation.md#10-proof-bank).
 - Martin reviews the two Google excerpts. Their wording was checked against
   the reviews he supplied. Live verification on Google remains open.
   The [Jukkai listing on Google Maps](https://www.google.com/maps/place//data=!4m4!3m3!1s0x480f27338aabc8af:0x84ba7ff07c868be!9m1!1b1)
