@@ -40,8 +40,9 @@ ce qui me concerne ? »
 - The [first call](contact.md#constraints) helps Crystelle understand the enquiry.
   Martin requested « Faire connaissance gratuitement » for this conversation
   in the December 29 preview. Crystelle’s December review describes a separate
-  step. The studio may then offer a free first visit at the client’s home to
-  prepare a proposal.
+  step. The closing invitation and FAQ explain that, depending on the project,
+  the studio may then offer a free first visit at the client’s home to prepare
+  a proposal.
 - The [mission letter](../strategy/foundation.md#7-offer-architecture) defines
   the agreed work. The [insurance certificate](architecture/missions.md#constraints)
   identifies the insured activities. Keep the two distinct.

@@ -131,8 +131,9 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   describes staying involved in decisions and P. M. recalls returning for a
   second project. At `/#temoignages`, each quote leads on its own paper
   tone with the client’s name and project in smaller type below.
-  The closing invitation pairs a fresh look at familiar spaces with Crystelle’s
-  career, before practical questions.
+  At `/#rencontre`, the closing invitation gives Crystelle’s years of
+  practice a separate line and explains when the studio may offer a free
+  home visit. The button still starts with a phone conversation.
 - In this preview, the examples, process, kitchen and closing share spacing
   for paragraphs, headings and chapters. The kitchen photograph can grow
   independently of the gap between the heading and its explanation.
