@@ -1,7 +1,9 @@
 ---
+import brush from '#/assets/footer-brush.webp';
 import wordmark from '#/assets/magazine/jukkai-wordmark-primary.svg';
 import Arrow from '#/components/Arrow.astro';
 import { CRYSTELLE } from '#/data/crystelle';
+import { FIRST_CALL } from '#/data/first-call';
 import { HOME_FILM } from '#/data/home-film';
 import { realisations } from '#/data/realisations';
 import { slides } from '#/data/studio';
@@ -23,7 +25,25 @@ const credits =
 
 <footer class={styles.footer} data-header-tone='dark'>
   <div class={styles.invitation}>
-    <a href='/contact/'>
+    <svg
+      class={styles.brush}
+      data-footer-brush
+      aria-hidden='true'
+      viewBox='0 0 1440 300'
+      preserveAspectRatio='none'>
+      <mask id='footer-bristles'>
+        <image href={brush.src} width='1440' height='300' />
+      </mask>
+      <path
+        mask='url(#footer-bristles)'
+        d='M-90 264 C164 191 661 60 852 63 S668 238 883 238 C1100 238 1256 91 1530 53'
+        pathLength='1'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='132'
+        stroke-linecap='round'></path>
+    </svg>
+    <a href={FIRST_CALL.href}>
       <span>
         Parlons-<i>en</i>
       </span>
@@ -83,3 +103,24 @@ const credits =
     </a>
   </div>
 </footer>
+
+<script>
+  const brush = document.querySelector('[data-footer-brush]');
+  if (brush && window.IntersectionObserver) {
+    // Let the brush tip come into view. Only reset when the invitation is below
+    // the screen, so reading the photo credits never replays the stroke.
+    const start = 0.8;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (
+          entry.intersectionRatio >= start ||
+          entry.boundingClientRect.top < 0
+        )
+          brush.removeAttribute('data-waiting');
+        else if (!entry.isIntersecting) brush.setAttribute('data-waiting', '');
+      },
+      { threshold: [0, start] },
+    );
+    observer.observe(brush);
+  }
+</script>
