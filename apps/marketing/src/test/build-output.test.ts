@@ -414,7 +414,7 @@ describe('published site', () => {
     expect(clean(why)).toContain('À la maison');
     expect(clean(why)).toContain('Au travail');
     expect(clean(why)).toContain('Votre question est peut-être tout autre.');
-    expect(clean(why)).toContain('lettre de mission');
+    expect(clean(why)).toContain('lettre de mission précise');
     expect(clean(why)).toContain('attestation d’assurance décennale');
     expect(why.contains(scopeCall)).toBe(true);
     expect(process.id).toBe('missions');
@@ -451,6 +451,11 @@ describe('published site', () => {
       expect(clean(quote.querySelector('em')!)).toBe(emphasis);
       expect(quote.nextElementSibling?.textContent).toBe(credit);
     }
+    const contact = closing.closest('section')!;
+    expect(clean(contact.querySelector('h2')!)).toContain(
+      'Plus de 30 ans de métier.',
+    );
+    expect(clean(contact.querySelector('p')!)).toContain('Crystelle Terrasson');
     const faq = [...questions.querySelectorAll('details')];
     expect(faq.map((item) => clean(item.querySelector('summary')!))).toEqual([
       'Comment se passe le premier échange ?',
