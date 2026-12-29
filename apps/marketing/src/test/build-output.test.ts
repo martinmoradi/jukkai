@@ -481,7 +481,8 @@ describe('published site', () => {
       );
       expect(clean(quote)).toBe(`« ${before} ${emphasis} ${after} »`);
       expect(clean(quote.querySelector('em')!)).toBe(emphasis);
-      const caption = quote.closest('figure')!.querySelector('figcaption')!;
+      const caption = quote.nextElementSibling!;
+      expect(caption.localName).toBe('figcaption');
       expect(caption.querySelector('strong')?.textContent).toBe(author);
       expect(caption.textContent).toContain(project);
     }

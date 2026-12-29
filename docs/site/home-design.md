@@ -129,10 +129,8 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   rather than a record of that installation. Fees have their own FAQ entry.
 - Two Google reviews replace the Houzz selection in the preview. E. M.
   describes staying involved in decisions and P. M. recalls returning for a
-  second project. At `/#temoignages`, the names and projects
-  lead into the quotes on two adjoining paper tones. The initials in small
-  arches are a proposed alternative to the portraits in Martin’s reference.
-  Only the quotes and their attributions sit on coloured panels.
+  second project. At `/#temoignages`, each quote leads on its own paper
+  tone with the client’s name and project in smaller type below.
   The closing invitation pairs a fresh look at familiar spaces with Crystelle’s
   career, before practical questions.
 - In this preview, the examples, process, kitchen and closing share spacing
