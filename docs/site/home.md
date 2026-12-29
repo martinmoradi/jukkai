@@ -20,6 +20,8 @@ ce qui me concerne ? »
 - Crystelle’s practice continues. The same eye shapes her interiors and the art
   she chooses for the [Galerie](galerie.md), which visitors can explore in person.
 - [Réalisations](projets/index.md) show how the studio thinks about everyday life at home and at work.
+  Each carousel caption opens the corresponding visit. Martin asked for
+  « Une trattoria » on Home, keeping Le Capri’s name for the project page.
 - Clients can understand [what the studio takes on](architecture/missions.md),
   what the technical plans and site reports are for,
   [how fees work](architecture/budget-et-honoraires.md) and [how to start](contact.md).

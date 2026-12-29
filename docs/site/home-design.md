@@ -63,7 +63,11 @@ He pointed to [Félix Nieto](https://www.felix-nieto.com/about) for explaining t
   document the current selection. The [image tiers](https://github.com/martinmoradi/jukkai/issues/157)
   remain provisional. Reduced motion keeps the opening still, blue pair, full
   introduction and badge, with manual carousel controls and no pause.
-- The carousel leads to Réalisations. In the new study, « Et chez vous ? »
+- The caption and « Voir le projet » open the visit for the current photograph.
+  On narrow frames the arrow sits beside the caption. The selected photograph
+  expands into the visit, with an interior detail lifting to reveal the room.
+  The link below the carousel still leads to all Réalisations.
+  In the new study, « Et chez vous ? »
   invites visitors to talk through a possible change before deciding.
   With motion enabled and at least 800 × 540 CSS pixels available, the
   collage opens and the light page rises over the pinned arch and invitation.
