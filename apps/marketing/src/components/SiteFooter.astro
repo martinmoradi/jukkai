@@ -16,6 +16,8 @@ interface Props {
   contact?: boolean;
 }
 const { contact = false } = Astro.props;
+const gallery = Astro.url.pathname.startsWith('/galerie');
+const showDetails = !contact && !gallery;
 
 // One line per project, whether its photos appear in the film, the carousel or both.
 const photos = contact
@@ -34,7 +36,7 @@ const credits =
 ---
 
 <footer class={styles.footer} data-header-tone='dark'>
-  {!contact && (
+  {showDetails && (
     <dl class:list={[styles.hours, chrome.divider]}>
       <div>
         <dt>
@@ -124,7 +126,7 @@ const credits =
       />
     </a>
   </div>
-  {!contact && (
+  {showDetails && (
     <address>
       <a href='/contact/#galerie'>
         <span>{CRYSTELLE.address.street}</span>{' '}
@@ -143,7 +145,7 @@ const credits =
       {contact ? (
         <a href='/galerie/'>Galerie</a>
       ) : (
-        <a href={FIRST_CALL.href}>Contact</a>
+        <a href={gallery ? '/contact/' : FIRST_CALL.href}>Contact</a>
       )}
       <a href={CRYSTELLE.instagram.url}>
         Instagram <Arrow diagonal />

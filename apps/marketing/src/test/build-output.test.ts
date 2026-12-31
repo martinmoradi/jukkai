@@ -302,7 +302,7 @@ describe('published site', () => {
       for (const href of [
         CRYSTELLE.instagram.url,
         '/projets/',
-        '/galerie/',
+        file === 'galerie/index.html' ? '/contact/' : '/galerie/',
         '#contenu',
       ]) {
         expect(footer.querySelector(`a[href="${href}"]`)).not.toBeNull();
@@ -317,7 +317,33 @@ describe('published site', () => {
     },
   );
 
-  it.each(['index.html', 'projets/index.html', 'galerie/index.html'])(
+  it('puts directions, direct contact and a single schedule together on Galerie', async () => {
+    const page = new JSDOM(await published('galerie/index.html'));
+    const document = page.window.document;
+    const visit = document.querySelector('#ouverture')!;
+    expect(document.querySelector('footer dl, footer address')).toBeNull();
+    expect(clean(visit.querySelector('address')!)).toContain(
+      CRYSTELLE.address.street,
+    );
+    expect(
+      visit.querySelector(`a[href="tel:${CRYSTELLE.phoneTel}"]`),
+    ).not.toBeNull();
+    expect(
+      visit.querySelector(`a[href="mailto:${CRYSTELLE.email}"]`),
+    ).not.toBeNull();
+    expect(clean(document.querySelector('main')!)).toContain(
+      'acheter une œuvre à la Galerie',
+    );
+    const artist = document.querySelector<HTMLAnchorElement>(
+      'a[href*="?subject=Pr%"]',
+    )!;
+    expect(decodeURIComponent(artist.href)).toBe(
+      `mailto:${CRYSTELLE.email}?subject=Présenter mon travail à la Galerie`,
+    );
+    page.window.close();
+  });
+
+  it.each(['index.html', 'projets/index.html'])(
     'separates the two schedules and links to both contact paths in the footer of %s',
     async (file) => {
       const page = new JSDOM(await published(file));

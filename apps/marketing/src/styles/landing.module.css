@@ -1,85 +1,101 @@
 .opening {
-  padding: clamp(96px, 11vw, 176px) var(--gutter) clamp(88px, 10vw, 160px);
-  color: var(--ivory);
-  background: var(--ink);
+  padding: var(--home-section-start) var(--gutter) 0;
+  background: var(--home-sheet);
 }
-.openingInner {
-  max-width: 1600px;
-  margin-inline: auto;
-}
-.openingLabel {
-  margin-bottom: clamp(52px, 6vw, 96px);
-}
-.openingTitle {
-  --voyage-size: clamp(76px, 11.4vw, 188px);
-  --voyage-size-mobile: 11.8vw;
-}
-.openingBottom {
+.visit {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(16px, 2vw, 32px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(44px, 8vw, 180px);
   align-items: center;
-  margin-top: clamp(104px, 12vw, 192px);
+  max-width: min(max(1120px, 136svh), 1720px);
+  margin: auto;
 }
 .rio {
-  grid-column: 2 / 6;
+  justify-self: end;
+  width: min(100%, max(390px, 58svh));
+}
+.rio img {
+  width: 100%;
+  border-radius: var(--photo-radius);
+}
+.rio figcaption {
+  margin-top: 0.9em;
+  font-size: clamp(14px, 1.1vw, 20px);
 }
 .invitation {
-  grid-column: 8 / 13;
-  max-width: 425px;
+  --space: clamp(20px, min(2.4vw, 3.8svh), 46px);
+  max-width: 24em;
+  font-size: clamp(17px, min(1.65vw, 2.8svh), 32px);
+  line-height: 1.35;
 }
-.invitation h3 {
-  margin-bottom: 36px;
-  font-family: var(--serif);
-  font-size: var(--statement-size);
-  font-weight: 300;
-  line-height: var(--statement-leading);
-  letter-spacing: var(--statement-tracking);
+.title {
+  --voyage-size: min(8vw, 13svh, 150px);
+  --voyage-size-mobile: min(16vw, 92px);
+  margin-block: 0.15em 0.38em;
 }
-.invitation address {
-  margin-bottom: 28px;
-  font-size: 18px;
-  line-height: 1.6;
+.invitation dt {
+  grid-row: 1 / 3;
 }
-.invitation dl {
-  margin-bottom: 36px;
-  font-size: clamp(16px, 1.8vw, 18px);
+.address,
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space);
+  margin-top: var(--space);
+  border-top: 1px solid var(--line);
 }
-.invitation p {
-  max-width: 25em;
-  margin-bottom: 36px;
-  font-size: 18px;
-  line-height: 1.6;
+.contact {
+  padding-top: calc(var(--space) - 6px);
+  font-family: var(--display);
 }
-@media (max-width: 800px) {
-  .opening {
-    padding-block: 76px 80px;
-  }
-  .openingLabel {
-    margin-bottom: 44px;
-    font-size: 12px;
-  }
-  .openingBottom {
+.contact a,
+.artist a {
+  display: inline-flex;
+  gap: 0.3em;
+  align-items: center;
+  min-height: 44px;
+}
+.opening svg {
+  flex: none;
+  width: 1em;
+  transition: translate 400ms var(--ease);
+}
+.opening a:is(:hover, :focus-visible) svg {
+  translate: 12% -12%;
+}
+.contact a:is(:hover, :focus-visible),
+.artist a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.artist {
+  padding-block: var(--chapter-gap);
+  font-size: clamp(16px, 1.25vw, 24px);
+  text-align: center;
+}
+@media (width <= 800px) {
+  .visit {
     grid-template-columns: 1fr;
-    gap: 48px;
-    margin-top: 72px;
-  }
-  .rio {
-    grid-column: 1;
-    width: 78%;
+    max-width: 520px;
   }
   .invitation {
-    grid-column: 1;
-    padding-left: min(12%, max(0px, 100% - 330px));
+    grid-row: 1;
+    max-width: none;
+    font-size: clamp(16px, 4.25vw, 22px);
   }
-  .invitation h3 {
-    margin-bottom: 28px;
+  .contact {
+    font-size: clamp(16px, 4.6vw, 23px);
   }
-}
-.invitation > a + p {
-  margin-top: 32px;
-}
-.invitation p a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  .rio {
+    justify-self: center;
+    width: 78%;
+  }
+  .artist {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 }
