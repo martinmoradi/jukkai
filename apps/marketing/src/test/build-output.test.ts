@@ -106,7 +106,10 @@ describe('published site', () => {
     expect(
       opening.querySelector('[data-maps-link]')?.getAttribute('href'),
     ).toContain(encodeURIComponent(CRYSTELLE.address.street));
-    expect(document.querySelector('h1')?.textContent).toContain('La Galerie');
+    expect(clean(document.querySelector('h1')!)).toBe('La Galerie');
+    expect(document.body.textContent).not.toContain(
+      'Un nouveau chapitre s’ouvre',
+    );
     expect(
       document.querySelector('[data-art-hero-image]')?.getAttribute('alt'),
     ).toContain('Yoann Bonneville');
@@ -371,6 +374,7 @@ describe('published site', () => {
   it.each([
     ['index.html', ['Architecture', 'd’intérieur', '& Galerie', 'd’art']],
     ['projets/index.html', ['Réalisations']],
+    ['galerie/index.html', ['La', 'Galerie']],
   ] as const)(
     'publishes the full title before the letter animation on %s',
     async (file, lines) => {

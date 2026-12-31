@@ -11,12 +11,12 @@ import bruneau from '#/assets/magazine/hero/nina-bruneau-01.webp';
 import bonnevilleOne from '#/assets/magazine/hero/yoann-bonneville-01.webp';
 import bonnevilleTwo from '#/assets/magazine/hero/yoann-bonneville-02.webp';
 import yoris from '#/assets/magazine/hero/yoris-01.webp';
-import wordmark from '#/assets/magazine/jukkai-wordmark-primary.svg';
+import RoundArrow from '#/components/RoundArrow.astro';
 import styles from '#/styles/artwork-hero.module.css';
 
 const artworks = [
-  { image: bonnevilleOne, position: '50% 24%' },
-  { image: bonnevilleTwo, position: '50% 24%' },
+  { image: bonnevilleOne, position: '70% 22%' },
+  { image: bonnevilleTwo, position: '70% 22%' },
   { image: hopeBear, position: '50% 0%' },
   { image: yoris, position: '50% 0%' },
   { image: laPointe, position: '50% 0%' },
@@ -73,32 +73,19 @@ const frames = await Promise.all(
       </div>
       <div class={styles.shade}></div>
     </div>
-    <p class={styles.editionNote} data-film-note>
-      <span>La Galerie</span>
-      <span>au cœur du studio.</span>
-    </p>
-    <h1
-      id='hero-title'
-      class={styles.wordmark}
-      data-film-mark
-      style={{ '--wordmark': `url("${wordmark.src}")` }}>
-      <span
-        class={styles.wordmarkFace}
-        data-film-face
-        aria-hidden='true'></span>
-      <span class={styles.accessibleTitle}>
-        Jukkai by Crystelle Terrasson — La Galerie à Châteaugiron
-      </span>
+    <h1 id='hero-title' data-film-title data-voyage-heading='intro'>
+      <span data-voyage-line>La</span> <span data-voyage-line>Galerie</span>
     </h1>
-    <div class={styles.bottom}>
-      <p class={styles.opening}>
-        <span class={styles.activity}>La Galerie</span>
-        <span>Châteaugiron, près de Rennes</span>
-        <a href='#ouverture'>Horaires et accès ↘</a>
-      </p>
-    </div>
-    <a class={styles.explore} href='#esprit' data-film-cue>
-      Découvrir la Galerie <span aria-hidden='true'>↓</span>
+    <p class={styles.place} data-film-note>
+      Peintures et sculptures
+      <br />à Châteaugiron, près de&nbsp;Rennes.
+    </p>
+    <a
+      class={styles.explore}
+      href='#esprit'
+      aria-label='Entrer dans la Galerie'
+      data-film-cue>
+      <RoundArrow direction='down' />
     </a>
   </div>
   <script is:inline>
