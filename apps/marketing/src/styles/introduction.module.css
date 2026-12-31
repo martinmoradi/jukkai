@@ -15,6 +15,9 @@
 .title {
   --voyage-size: min(9vw, 190px);
   --voyage-size-mobile: 14vw;
+  /* Anchor the hidden text here. Otherwise mobile Chromium can jump back
+     from #ouverture while the visible letters animate offscreen. */
+  position: relative;
 }
 .welcome {
   max-width: 21em;
