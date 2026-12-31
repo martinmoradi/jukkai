@@ -1,4 +1,7 @@
 .opening {
+  /* Give the hours and signature a full landing on tall tablets. */
+  align-content: center;
+  min-height: 75svh;
   padding: var(--home-section-start) var(--gutter) 0;
   background: var(--home-sheet);
 }
