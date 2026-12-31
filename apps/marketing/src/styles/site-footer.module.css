@@ -23,7 +23,7 @@
     serif;
   letter-spacing: -0.025em;
 }
-.hours a {
+.hours dt a {
   display: flex;
   gap: 0.22em;
   align-items: center;
@@ -170,7 +170,7 @@
   .hours svg {
     transition: translate 450ms var(--ease);
   }
-  .hours a:is(:hover, :focus-visible) svg {
+  .hours dt a:is(:hover, :focus-visible) svg {
     translate: 14% -14%;
   }
 }

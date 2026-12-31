@@ -41,6 +41,9 @@ function expectGalleryHours(container: Element) {
     ['Du jeudi au samedi', '10 h 30 – 12 h 30', '14 h – 18 h'],
     ['Les autres jours', 'Sur rendez-vous'],
   ]);
+  expect(
+    hours.querySelector('a[href^="mailto:ct@jukkai.fr?subject=Visite"]'),
+  ).not.toBeNull();
 }
 
 function expectProjectInvitation(main: Element) {
