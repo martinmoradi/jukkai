@@ -17,3 +17,11 @@
   text-align: right;
   white-space: nowrap;
 }
+.hours a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 0.18em;
+}
+.hours a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}

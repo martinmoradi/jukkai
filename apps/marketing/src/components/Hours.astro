@@ -1,4 +1,5 @@
 ---
+import { CRYSTELLE } from '#/data/crystelle';
 import styles from '#/styles/hours.module.css';
 ---
 
@@ -14,6 +15,12 @@ import styles from '#/styles/hours.module.css';
   </div>
   <div>
     <dt>Les autres jours</dt>
-    <dd>Sur rendez-vous</dd>
+    <dd>
+      <a
+        href={`mailto:${CRYSTELLE.email}?subject=Visite%20de%20la%20Galerie`}
+        aria-label='Sur rendez-vous, écrire à Crystelle pour visiter la Galerie'>
+        Sur rendez-vous
+      </a>
+    </dd>
   </div>
 </dl>
