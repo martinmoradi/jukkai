@@ -45,7 +45,7 @@ export const SPIRAL_ARTWORKS = [
     image: mHope02,
     subject: 'les cinq chats noirs',
     observation:
-      'Les chats noirs ont une ombre, les bonshommes n’en ont pas. Regardez les pattes de celui qui fait le dos rond.',
+      'Sous les pattes du chat qui fait le dos rond, l’ombre est bien réelle. Les cinq chats sont en relief.',
     caption: 'M. Hope · Peinture',
     alt: 'Composition de M. Hope avec des chats noirs en relief, des personnages colorés et des motifs dessinés dans un cadre blanc.',
   },

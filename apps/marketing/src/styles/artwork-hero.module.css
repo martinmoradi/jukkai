@@ -130,3 +130,38 @@
     height: 175svh;
   }
 }
+@media (height < 470px) and (width >= 550px) {
+  .stage {
+    --edge: var(--header-height);
+    --foot: 14px;
+    min-height: 320px;
+  }
+  .filmWindow {
+    --left: 44%;
+    --scale-delta: 0.12;
+    --x: 20%;
+    --y: 9%;
+  }
+  .stage h1 {
+    top: 50%;
+    right: auto;
+    font-size: min(13vw, 19svh);
+    line-height: 0.9;
+    text-align: left;
+  }
+  .stage h1 > span {
+    display: block;
+  }
+  .place {
+    bottom: var(--foot);
+    max-width: calc(40% - var(--gutter) - 54px);
+    font-size: clamp(13px, 1.65vw, 18px);
+    translate: none;
+  }
+  .explore {
+    right: 60%;
+    bottom: var(--foot);
+    width: 44px;
+    translate: none;
+  }
+}
