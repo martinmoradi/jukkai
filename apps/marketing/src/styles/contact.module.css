@@ -1,191 +1,222 @@
-.contact {
-  padding: 48px var(--gutter) 65px;
-  background: var(--paper-light);
-}
-.heading {
-  padding-bottom: 45px;
-}
-.heading h1 {
-  margin-top: 25px;
-  font-family: var(--display);
-  font-size: clamp(48px, 2rem + 3vw, 84px);
-  font-weight: 400;
-  line-height: 1.05;
-  word-spacing: normal;
-  letter-spacing: -0.015em;
-}
-.contactGrid {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 8%;
-  align-items: start;
-}
-.details {
-  max-width: 560px;
-}
-.intro {
-  max-width: 430px;
-  font-size: 18px;
-  line-height: 1.65;
-}
-.contactOptions {
-  margin: 32px 0 45px;
-}
-.contactOption {
-  display: block;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--line);
-}
-.contactOption:first-child {
-  border-top: 1px solid var(--line);
-}
-.contactOption > span:first-child {
-  font-size: 14px;
-}
-.contactValue {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 14px;
-  font-family: var(--display);
-  font-size: clamp(27px, 3vw, 47px);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-.contactValue svg {
-  width: 28px;
-  transition: transform 250ms var(--ease);
-}
-.contactOption:hover svg {
-  transform: translate(5px, -5px);
-}
-.contactOption:hover {
-  color: var(--accent);
-}
-.contactOption:active {
-  color: var(--ink);
-}
-.visit h2 {
-  margin-bottom: 22px;
-  font-family: var(--display);
-  font-size: clamp(27px, 2.5vw, 38px);
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: normal;
-}
-.visit address {
-  margin-bottom: 22px;
-  font-size: 19px;
-  line-height: 1.6;
-}
-.visit > p {
-  max-width: 430px;
-  font-size: 17px;
-  line-height: 1.7;
-}
-.visit a {
-  margin-top: 22px;
-}
-.visit a + p {
-  margin-top: 18px;
-}
-.otherLinks {
+/* The condensed footer can leave room on a tall screen. Share it around
+   the seal and the two activities, keeping the footer in normal flow. */
+body:has(.contact) {
   display: flex;
   flex-direction: column;
-  align-items: start;
-  padding-top: 20px;
-  margin-top: 30px;
-  border-top: 1px solid var(--line);
+  min-height: 100dvh;
 }
-.otherLinks a {
+main:has(.contact) {
   display: flex;
-  gap: 20px;
-  align-items: center;
-  min-height: 48px;
-  font-size: 16px;
+  flex-grow: 1;
 }
-.otherLinks a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-.otherLinks svg {
-  width: 17px;
-}
-.portrait {
-  position: sticky;
-  top: calc(var(--header-height) + 30px);
-}
-.portrait img {
+.contact {
+  --space: clamp(24px, min(3vw, 3.7svh), 60px);
+  --column: clamp(28px, 3.4vw, 70px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  max-width: 1940px;
+  min-height: calc(100svh - var(--header-height));
+  padding: clamp(14px, 2.5svh, 52px) var(--gutter) calc(2 * var(--space));
+  margin-inline: auto;
 }
-.portrait figcaption {
+.heading,
+.heading span {
+  display: flex;
+  gap: clamp(12px, 1.4vw, 30px);
+  align-items: center;
+}
+.heading span,
+.heading span:first-child::before,
+.heading span:last-child::after {
+  flex: 1;
+}
+.heading span:first-child::before,
+.heading span:last-child::after {
+  height: 1px;
+  content: '';
+  background: var(--line);
+}
+.heading img {
+  width: clamp(28px, min(2.8vw, 4.5svh), 52px);
+}
+.activities {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space) calc(2 * var(--column));
+  margin-top: var(--space);
+  font-size: clamp(16px, min(1.55vw, 2.65svh), 30px);
+}
+.activities::before {
+  position: absolute;
+  inset: 0 auto 0 calc(50% - 0.5px);
+  width: 1px;
+  content: '';
+  background: var(--line);
+}
+.activities section {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  /* Keep the seal and both destinations in view on a direct link. */
+  scroll-margin-top: 100svh;
+}
+.headingPair h2 {
+  margin-bottom: 0.26em;
+  font:
+    400 clamp(58px, min(8.7vw, 13.8svh), 165px) / 0.95 voyage,
+    Georgia,
+    serif;
+  text-align: center;
+  letter-spacing: -0.035em;
+}
+.headingPair img {
+  width: 100%;
+  height: clamp(104px, min(13.5vw, 19svh), 238px);
+  object-fit: cover;
+  object-position: 45% 48%;
+  border-radius: var(--photo-radius);
+}
+.headingPair .eyes {
+  object-position: 50% 17%;
+}
+.week,
+.actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 20px;
-  justify-content: space-between;
-  margin-top: 16px;
-  font-size: 16px;
-  line-height: 1.5;
-}
-.back {
-  display: inline-flex;
+  gap: 12px;
   align-items: center;
+  justify-content: space-between;
+  line-height: 1.3;
+}
+.intro {
+  max-width: 21em;
+  margin-top: 1em;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.actions {
+  padding-top: calc(var(--space) * 0.75);
+  border-top: 1px solid var(--line);
+}
+.channel {
+  display: grid;
+  gap: 0.4em;
+  align-content: center;
   min-height: 44px;
-  margin-top: 55px;
-  font-size: 16px;
 }
-.back:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.value {
+  display: flex;
+  gap: 0.24em;
+  align-items: center;
+  font: 400 clamp(20px, min(2.38vw, 4svh), 46px) / 1.1 var(--display);
+  letter-spacing: -0.025em;
 }
-@media (min-width: 1800px) {
+.value svg {
+  width: 0.78em;
+  transition: translate 400ms var(--ease);
+}
+.actions a:is(:hover, :focus-visible) .value {
+  color: var(--accent);
+}
+.actions a:is(:hover, :focus-visible) svg {
+  translate: 12% -12%;
+}
+/* Tall tablets have room for the signature in the same view. */
+@media (width > 760px) and (orientation: portrait) {
   .contact {
-    padding-right: max(var(--gutter), calc((100vw - 1700px) / 2));
-    padding-left: max(var(--gutter), calc((100vw - 1700px) / 2));
+    min-height: auto;
+  }
+  .headingPair img {
+    height: min(22vw, 16svh, 320px);
   }
 }
-@media (max-width: 800px) {
+@media (width <= 760px) {
   .contact {
-    padding-top: 30px;
-    padding-bottom: 35px;
+    --space: 20px;
+    max-width: 580px;
+    padding-top: 10px;
   }
-  .heading {
-    padding-bottom: 30px;
+  .heading img {
+    width: 22px;
   }
-  .heading h1 {
-    font-size: clamp(43px, 1rem + 7vw, 72px);
+  .activities {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    margin-top: 24px;
+    font-size: clamp(16px, 4.17vw, 20px);
   }
-  .contactGrid {
-    grid-template-columns: 1fr;
-    gap: 40px;
+  .activities::before {
+    display: none;
+  }
+  .activities section + section {
+    padding-top: 24px;
+    margin-top: 8px;
+    /* A short phone can land on the hours. Taller ones can show both. */
+    scroll-margin-top: max(0px, 100svh - 440px);
+    border-top: 1px solid var(--ink);
+  }
+  .headingPair {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .headingPair h2 {
+    margin: 0;
+    font-size: min(12.45vw, 74px);
+    white-space: nowrap;
+  }
+  .headingPair img {
+    width: 40%;
+    height: min(17vw, 88px);
+  }
+  .week {
+    gap: 2px;
   }
   .intro {
-    font-size: 17px;
+    margin-top: 0.8em;
   }
-  .contactOptions {
-    margin: 28px 0 38px;
+  .actions {
+    gap: 8px;
+    padding-top: 12px;
   }
-  .contactValue {
-    font-size: clamp(28px, 8vw, 40px);
+  .value {
+    font-size: clamp(18px, 5.2vw, 28px);
   }
-  .contactValue svg {
-    flex-shrink: 0;
-    width: 25px;
+  .actions address {
+    font-size: 0.95em;
   }
-  .visit h2 {
-    font-size: 32px;
+}
+
+@media (width < 360px) {
+  .actions a[data-maps-link] {
+    min-width: 0;
   }
-  .visit address {
-    font-size: 18px;
+  .week,
+  .activities dl,
+  .actions address {
+    font-size: 4.35vw;
   }
-  .portrait {
-    position: static;
+}
+@media (width <= 760px) and (height <= 720px) {
+  .contact {
+    padding-top: 0;
   }
-  .back {
-    margin-top: 30px;
+  .activities {
+    row-gap: 10px;
+    margin-top: 14px;
+  }
+  .activities section + section {
+    padding-top: 14px;
+    margin-top: 4px;
+  }
+  .headingPair img {
+    height: min(13vw, 60px);
+  }
+  .actions {
+    padding-top: 8px;
   }
 }

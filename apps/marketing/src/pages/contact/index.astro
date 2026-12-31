@@ -1,82 +1,82 @@
 ---
 import { Image } from 'astro:assets';
 
-import portrait from '#/assets/magazine/crystelle-galerie.webp';
+import eyes from '#/assets/film/portrait-bleu.webp';
+import seal from '#/assets/jukkai-seal.svg';
+import velvet from '#/assets/studio/banquette.webp';
 import Arrow from '#/components/Arrow.astro';
 import Directions from '#/components/Directions.astro';
-import EditorialButton from '#/components/EditorialButton.astro';
 import Hours from '#/components/Hours.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 import EditorialLayout from '#/layouts/EditorialLayout.astro';
 import styles from '#/styles/contact.module.css';
+
+const { street, postalCode, locality } = CRYSTELLE.address;
+const strip = {
+  alt: '',
+  width: 960,
+  widths: [180, 320, 480, 640, 840, 1080, 1360, 1680],
+  sizes: '(max-width: 760px) min(40vw, 220px), min(43vw, 820px)',
+  loading: 'eager' as const,
+};
 ---
 
 <EditorialLayout
-  title='Contact — Jukkai by Crystelle Terrasson'
-  description='Un projet d’intérieur ou une envie de découvrir la galerie ? Contactez Jukkai by Crystelle Terrasson à Châteaugiron : 06 62 72 87 99, ct@jukkai.fr.'
+  title='Contact et accès — Jukkai by Crystelle Terrasson'
+  description={`Contactez le studio d’architecture intérieure de Crystelle Terrasson au ${CRYSTELLE.phoneDisplay}. Retrouvez les horaires et l’itinéraire de la Galerie Jukkai à ${locality}.`}
   contact>
-  <section id='appel' class={styles.contact} aria-labelledby='contact-title'>
-    <div class={styles.heading}>
-      <p class='eyebrow'>Galerie & architecture d’intérieur</p>
-      <h1 id='contact-title'>Un mot à Crystelle.</h1>
-    </div>
-    <div class={styles.contactGrid}>
-      <div class={styles.details}>
-        <p class={styles.intro}>
-          Pour faire connaissance, appelez Crystelle ou envoyez-lui vos
-          disponibilités par e-mail. Ce premier échange téléphonique est
-          gratuit.
-        </p>
-        <div class={styles.contactOptions}>
-          <a href={`tel:${CRYSTELLE.phoneTel}`} class={styles.contactOption}>
-            <span class='eyebrow'>Appeler Crystelle</span>
-            <span class={styles.contactValue}>
+  <div class={styles.contact}>
+    <h1 class:list={[styles.heading, 'section-label']}>
+      <span>Contact</span>
+      <img src={seal.src} width={seal.width} height={seal.height} alt='' />
+      <span>et accès</span>
+    </h1>
+    <div class={styles.activities}>
+      <section id='appel' aria-labelledby='studio-title'>
+        <div class={styles.headingPair}>
+          <h2 id='studio-title'>Le studio</h2>
+          <Image src={velvet} {...strip} />
+        </div>
+        <div>
+          <p class={styles.week}>
+            <span>Du lundi au vendredi</span>
+            <span>Sur rendez-vous</span>
+          </p>
+          <p class={styles.intro}>
+            Un projet d’intérieur&nbsp;? Appelez‑nous ou indiquez vos
+            disponibilités par&nbsp;e‑mail. Le&nbsp;premier appel est gratuit.
+          </p>
+        </div>
+        <div class={styles.actions}>
+          <a class={styles.channel} href={`tel:${CRYSTELLE.phoneTel}`}>
+            <span class='section-label'>Nous appeler</span>
+            <span class={styles.value}>
               {CRYSTELLE.phoneDisplay} <Arrow diagonal />
             </span>
           </a>
-          <a href={`mailto:${CRYSTELLE.email}`} class={styles.contactOption}>
-            <span class='eyebrow'>Lui écrire</span>
-            <span class={styles.contactValue}>
+          <a class={styles.channel} href={`mailto:${CRYSTELLE.email}`}>
+            <span class='section-label'>Nous écrire</span>
+            <span class={styles.value}>
               {CRYSTELLE.email} <Arrow diagonal />
             </span>
           </a>
         </div>
-        <div class={styles.visit}>
-          <h2>Se retrouver à Châteaugiron</h2>
+      </section>
+      <section id='galerie' aria-labelledby='gallery-title'>
+        <div class={styles.headingPair}>
+          <h2 id='gallery-title'>La Galerie</h2>
+          <Image class={styles.eyes} src={eyes} {...strip} />
+        </div>
+        <Hours />
+        <div class={styles.actions}>
           <address>
-            {CRYSTELLE.address.street}
+            {street}
             <br />
-            {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
+            {`${postalCode} ${locality}`}
           </address>
-          <p>Le studio vous reçoit sur rendez-vous du lundi au vendredi.</p>
-          <EditorialButton href='/galerie/#ouverture' label='La Galerie' />
-          <Hours />
-          <Directions />
+          <Directions tone='ink' label='Itinéraire' />
         </div>
-        <div class={styles.otherLinks}>
-          <a href={CRYSTELLE.instagram.url}>
-            Retrouver Jukkai sur Instagram <Arrow diagonal />
-          </a>
-        </div>
-      </div>
-      <figure class={styles.portrait}>
-        <Image
-          src={portrait}
-          alt='Crystelle Terrasson au milieu des œuvres qu’elle réunit pour Jukkai.'
-          widths={[640, 960, 1440, 1920]}
-          sizes='(max-width: 760px) 90vw, 46vw'
-          width={1440}
-          loading='eager'
-          fetchpriority='high'
-        />
-        <figcaption>
-          <span>Crystelle Terrasson</span>
-          <span>Architecte d’intérieur · Fondatrice</span>
-        </figcaption>
-      </figure>
+      </section>
     </div>
-    <a class={styles.back} href='/'>
-      ← Retour à l’univers Jukkai
-    </a>
-  </section>
+  </div>
 </EditorialLayout>

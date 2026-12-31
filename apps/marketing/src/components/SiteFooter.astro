@@ -1,6 +1,7 @@
 ---
 import brush from '#/assets/footer-brush.webp';
 import wordmark from '#/assets/magazine/jukkai-wordmark-primary.svg';
+import velvet from '#/assets/studio/banquette.webp';
 import Arrow from '#/components/Arrow.astro';
 import Hours from '#/components/Hours.astro';
 import { CRYSTELLE } from '#/data/crystelle';
@@ -11,45 +12,54 @@ import { slides } from '#/data/studio';
 import chrome from '#/styles/chrome.module.css';
 import styles from '#/styles/site-footer.module.css';
 
+interface Props {
+  contact?: boolean;
+}
+const { contact = false } = Astro.props;
+
 // One line per project, whether its photos appear in the film, the carousel or both.
-const homeCredits = new Map(
-  [...slides, ...HOME_FILM].flatMap((item) =>
-    'credit' in item ? [[item.title, item.credit]] : [],
-  ),
-);
+const photos = contact
+  ? HOME_FILM.filter(({ image }) => image === velvet)
+  : [...slides, ...HOME_FILM];
 const credits =
-  Astro.url.pathname === '/'
-    ? homeCredits
+  contact || Astro.url.pathname === '/'
+    ? new Map(
+        photos.flatMap((item) =>
+          'credit' in item ? [[item.title, item.credit]] : [],
+        ),
+      )
     : Astro.url.pathname.replace(/\/$/, '') === '/projets'
       ? new Map(realisations.map(({ title, credit }) => [title, credit]))
       : undefined;
 ---
 
 <footer class={styles.footer} data-header-tone='dark'>
-  <dl class:list={[styles.hours, chrome.divider]}>
-    <div>
-      <dt>
-        <a href='/#architecture'>
-          Le studio <Arrow diagonal />
-        </a>
-      </dt>
-      <dd>
-        Du lundi au vendredi
-        <br />
-        Sur rendez-vous
-      </dd>
-    </div>
-    <div>
-      <dt>
-        <a href='/galerie/'>
-          La Galerie <Arrow diagonal />
-        </a>
-      </dt>
-      <dd>
-        <Hours />
-      </dd>
-    </div>
-  </dl>
+  {!contact && (
+    <dl class:list={[styles.hours, chrome.divider]}>
+      <div>
+        <dt>
+          <a href='/#architecture'>
+            Le studio <Arrow diagonal />
+          </a>
+        </dt>
+        <dd>
+          Du lundi au vendredi
+          <br />
+          Sur rendez-vous
+        </dd>
+      </div>
+      <div>
+        <dt>
+          <a href='/galerie/'>
+            La Galerie <Arrow diagonal />
+          </a>
+        </dt>
+        <dd>
+          <Hours />
+        </dd>
+      </div>
+    </dl>
+  )}
   <div class={styles.signature}>
     <svg
       class={styles.brush}
@@ -114,21 +124,27 @@ const credits =
       />
     </a>
   </div>
-  <address>
-    <a href='/galerie/#ouverture'>
-      <span>{CRYSTELLE.address.street}</span>{' '}
-      {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
-      <Arrow diagonal />
-    </a>
-    <div>
-      <a href={`tel:${CRYSTELLE.phoneTel}`}>{CRYSTELLE.phoneDisplay}</a>
-      <a href={`mailto:${CRYSTELLE.email}`}>{CRYSTELLE.email}</a>
-    </div>
-  </address>
+  {!contact && (
+    <address>
+      <a href='/contact/#galerie'>
+        <span>{CRYSTELLE.address.street}</span>{' '}
+        {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
+        <Arrow diagonal />
+      </a>
+      <div>
+        <a href={`tel:${CRYSTELLE.phoneTel}`}>{CRYSTELLE.phoneDisplay}</a>
+        <a href={`mailto:${CRYSTELLE.email}`}>{CRYSTELLE.email}</a>
+      </div>
+    </address>
+  )}
   <div class={styles.colophon}>
     <nav aria-label='Navigation de bas de page'>
       <a href='/projets/'>Réalisations</a>
-      <a href={FIRST_CALL.href}>Contact</a>
+      {contact ? (
+        <a href='/galerie/'>Galerie</a>
+      ) : (
+        <a href={FIRST_CALL.href}>Contact</a>
+      )}
       <a href={CRYSTELLE.instagram.url}>
         Instagram <Arrow diagonal />
       </a>
