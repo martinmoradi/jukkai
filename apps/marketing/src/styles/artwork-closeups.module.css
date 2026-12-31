@@ -1,0 +1,160 @@
+.closeups {
+  padding: var(--home-section-start) var(--gutter) var(--home-section-gap);
+  color: #fff7e6;
+  background: var(--studio-ground);
+}
+.closeups fieldset {
+  min-width: 0;
+  max-width: min(1740px, max(1060px, 162svh));
+  padding: 0;
+  margin: auto;
+  border: 0;
+}
+.closeups legend,
+.spread input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.spread {
+  --side: min(46vw, 73svh, 850px);
+  --step: clamp(24px, 4svh, 52px);
+  display: grid;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 5% var(--side);
+  gap: var(--step) clamp(10px, 1vw, 22px);
+}
+.title {
+  --voyage-size: min(8.7vw, max(95px, 14svh), 172px);
+  --voyage-size-mobile: min(16vw, max(60px, 10svh));
+  grid-area: 2 / 1 / 3 / 6;
+}
+.spread label {
+  position: relative;
+  grid-row: 3;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+.spread label img {
+  width: 100%;
+  border-radius: calc(var(--photo-radius) / 2);
+  opacity: 0.65;
+  transition: opacity 240ms;
+}
+.spread label:hover img,
+.spread input:is(:focus-visible, :checked) + img {
+  opacity: 1;
+}
+.spread input:checked + img {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+.spread input:focus-visible + img {
+  outline: 3px double currentColor;
+  outline-offset: 4px;
+}
+/* Native radio buttons keep selection and keyboard navigation script-free. */
+.spread figure {
+  display: contents;
+}
+.spread label:has(input:not(:checked)) + figure {
+  /* Reserve the longest caption so the controls stay still while choosing. */
+  visibility: hidden;
+}
+.picture {
+  position: relative;
+  grid-area: 1 / 7 / -1 / -1;
+  align-self: center;
+  cursor: zoom-in;
+}
+.picture img {
+  width: 100%;
+}
+.picture span {
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 4vw, 64px);
+  aspect-ratio: 1;
+  font: 400 30px / 1 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  transition: scale 420ms var(--ease);
+}
+.picture:is(:hover, :focus-visible) span {
+  scale: 1.12;
+}
+.spread figcaption {
+  grid-area: 4 / 1 / 5 / 6;
+}
+.spread p {
+  margin-block: 0.6em;
+  font: 300 clamp(24px, min(2.35vw, 3.75svh), 46px) / 1.23 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.enquire {
+  display: inline-flex;
+  gap: 0.55em;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(16px, 1.28vw, 23px);
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: #fff7e666;
+  text-underline-offset: 0.2em;
+}
+.enquire svg {
+  flex: none;
+  width: 1.1em;
+}
+.enquire:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+@media (width <= 800px) {
+  .spread {
+    --side: min(100%, 45svh);
+    --step: clamp(20px, 3svh, 30px);
+    grid-template-rows: auto;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: min(100%, max(300px, 53svh));
+    margin-inline: auto;
+  }
+  .title {
+    grid-row: 1;
+  }
+  .spread label {
+    grid-row: 2;
+  }
+  .picture {
+    grid-area: 3 / 1 / 4 / -1;
+    justify-self: center;
+    width: var(--side);
+  }
+  .spread figcaption {
+    grid-row: 4;
+  }
+  .spread p {
+    font-size: clamp(22px, 5.8vw, 30px);
+  }
+  .enquire {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spread label:has(input:checked) + figure :is(.picture, figcaption) {
+    animation: settle 540ms var(--ease);
+  }
+  @keyframes settle {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+}

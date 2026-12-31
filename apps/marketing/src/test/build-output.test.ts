@@ -206,6 +206,37 @@ describe('published site', () => {
     page.window.close();
   });
 
+  it('lets visitors revisit and enquire about each painting from the spiral without scripts', async () => {
+    const page = new JSDOM(await published('galerie/index.html'));
+    const document = page.window.document;
+    const spiral = [...document.querySelectorAll('[data-spiral-art]')];
+    const choices = [
+      ...document.querySelectorAll<HTMLInputElement>('input[name="oeuvre"]'),
+    ];
+    expect(choices).toHaveLength(5);
+    expect(choices.filter((choice) => choice.checked)).toEqual([choices[0]]);
+    const subjects = new Set<string>();
+    for (const [index, choice] of choices.entries()) {
+      expect(choice.type).toBe('radio');
+      const work = document.getElementById(
+        choice.getAttribute('aria-controls')!,
+      )!;
+      expect(choice.closest('label')!.nextElementSibling).toBe(work);
+      expect(work.querySelector('a[data-artwork]')?.getAttribute('href')).toBe(
+        spiral[index].getAttribute('href'),
+      );
+      const email = new URL(
+        work.querySelector<HTMLAnchorElement>('a[href^="mailto:"]')!.href,
+      );
+      expect(email.pathname).toBe(CRYSTELLE.email);
+      const subject = email.searchParams.get('subject')!;
+      expect(subject).toContain(choice.getAttribute('aria-label'));
+      subjects.add(subject);
+    }
+    expect(subjects.size).toBe(5);
+    page.window.close();
+  });
+
   it('offers the full artwork images even when scripts are unavailable', async () => {
     const page = new JSDOM(await published('galerie/index.html'));
     const links = page.window.document.querySelectorAll('a[data-artwork]');
