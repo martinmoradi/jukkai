@@ -77,7 +77,7 @@ export function initArtworkViewer(root: Document = document) {
       const inline = link.querySelector<HTMLImageElement>('img');
       const rect = inline?.getBoundingClientRect();
       const point =
-        event.detail && rect
+        event.detail && rect && event.target === inline
           ? {
               x: Math.max(
                 0,

@@ -97,23 +97,12 @@
   width: 100%;
   height: auto;
 }
-.orbit figcaption {
-  padding-top: 14px;
-  font-size: 13px;
-  line-height: 1.5;
-}
 .motionTrack,
 .stage {
   position: relative;
 }
-.spiral {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 48px;
-  max-width: 1600px;
-  padding: 30px var(--gutter) 100px;
-  margin-inline: auto;
-}
+/* The close-ups after the portrait carry the paintings in static flow. */
+.spiral,
 .stackCredit {
   display: none;
 }
@@ -195,9 +184,6 @@
 .sequence[data-motion='ready'] .artwork img {
   height: 100%;
   object-fit: contain;
-}
-.sequence[data-motion='ready'] .orbit figcaption {
-  display: none;
 }
 .sequence[data-motion='ready'] .invitation {
   position: absolute;
@@ -329,19 +315,6 @@
     width: 62%;
     margin-inline: auto;
   }
-  .spiral {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px 20px;
-    padding-block: 10px 60px;
-  }
-  .orbit:last-child {
-    grid-column: 1 / -1;
-    width: 80%;
-    margin: 15px auto;
-  }
-  .orbit figcaption {
-    font-size: 12px;
-  }
   .story {
     grid-template-columns: 1fr;
     padding-block: 45px 30px;
@@ -365,10 +338,6 @@
   }
   .sequence[data-motion='ready'] .scene[data-scene-gift] {
     width: min(44vw, 30svh);
-  }
-  .sequence[data-motion='ready'] .orbit:last-child {
-    width: 100%;
-    margin: 0;
   }
   .sequence[data-motion='ready'] .story {
     align-content: start;

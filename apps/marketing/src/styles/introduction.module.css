@@ -52,7 +52,7 @@
   flex: none;
   width: 1.3em;
 }
-@media (width <= 760px) {
+@media (width <= 800px) {
   .spread {
     display: flex;
     flex-direction: column;

@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+
+import Arrow from '#/components/Arrow.astro';
+import VoyageHeading from '#/components/VoyageHeading.astro';
+import { CRYSTELLE } from '#/data/crystelle';
+import { SPIRAL_ARTWORKS } from '#/data/galerie';
+import styles from '#/styles/artwork-closeups.module.css';
+---
+
+<section
+  class={styles.closeups}
+  aria-labelledby='closeups-title'
+  data-header-tone='dark'>
+  <fieldset>
+    <legend>Choisir une œuvre à regarder de près</legend>
+    <div class={styles.spread}>
+      <VoyageHeading
+        class={styles.title}
+        id='closeups-title'
+        lines={['Approchez.']}
+      />
+      {SPIRAL_ARTWORKS.map(
+        ({ image, caption, subject, alt, observation }, index) => {
+          const description = `${caption}, ${subject}`;
+          const email = `mailto:${CRYSTELLE.email}?subject=${encodeURIComponent(`Galerie — ${description}`)}`;
+          const id = `oeuvre-${index + 1}`;
+          return (
+            <>
+              <label>
+                <input
+                  type='radio'
+                  name='oeuvre'
+                  value={id}
+                  checked={index === 0}
+                  aria-label={description}
+                  aria-controls={id}
+                />
+                <Image src={image} alt='' width={180} loading='lazy' />
+              </label>
+              <figure id={id}>
+                <a
+                  class={styles.picture}
+                  href={image.src}
+                  data-artwork={id}
+                  data-art-src={image.src}
+                  data-art-caption={caption}
+                  aria-label={`Agrandir l’image. ${description}`}
+                  aria-haspopup='dialog'>
+                  <Image
+                    src={image}
+                    alt={alt}
+                    widths={[480, 800, 1200, 1600]}
+                    sizes='(max-width: 800px) min(90vw, 45svh), min(46vw, 73svh)'
+                    width={1200}
+                    quality={88}
+                    loading='lazy'
+                  />
+                  <span aria-hidden='true'>+</span>
+                </a>
+                <figcaption>
+                  <span class='section-label'>{caption}</span>
+                  <p>{observation}</p>
+                  <a class={styles.enquire} href={email}>
+                    Écrire au sujet de cette œuvre <Arrow diagonal />
+                  </a>
+                </figcaption>
+              </figure>
+            </>
+          );
+        },
+      )}
+    </div>
+  </fieldset>
+</section>
