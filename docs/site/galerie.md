@@ -1,26 +1,25 @@
 # Galerie
 
-**Status:** dedicated page in review ([#179](https://github.com/martinmoradi/jukkai/pull/179)).
+**Status:** open. Visit and artwork preview in [#186](https://github.com/martinmoradi/jukkai/pull/186).
 **URL:** `/galerie/`. **Last reviewed:** 2026-12-31.
 
 ## Goal and segment
 
-Make the Galerie visitable and desirable: what you will find when you push the door,
-how buying works, and when you can come. This is the site's first secondary job
-([foundation §3](../strategy/foundation.md#3-website-jobs)). It serves art visitors,
-not an architecture segment. For architecture clients it is a halo, never a
-cross-sell ([§7](../strategy/foundation.md#7-offer-architecture)).
+Help art visitors imagine a visit, ask about a work and find the door.
+[Home](home.md) introduces both activities and the change of name.
+The Galerie stands on its own for visitors with no architecture project
+([foundation §3](../strategy/foundation.md#3-website-jobs), [§7](../strategy/foundation.md#7-offer-architecture)).
 
-The draft carries over the magazine film, story, artwork viewer and portrait.
-Crystelle’s biography uses Laura’s first name only, as on Home.
-The [homepage preview](home.md) introduces the Galerie in the film and portrait,
-with [Galerie hours](../../apps/marketing/src/components/Hours.astro) shown
-separately from studio appointments in the [footer study](home-design.md#shared-footer-study).
-Martin wants to revisit the full Galerie experience after the homepage.
-On this page the preview keeps a visit shortcut in the sticky header. It leads
-to hours, the address and directions at `/galerie/#ouverture`. The Galerie, [Contact](contact.md)
-and shared footer use the same schedule, including Martin’s correction for
-[Wednesday afternoons](../operations/current-delivery.md).
+The preview opens on the artwork film. The room and puzzle photographs
+show the same sculpture from two distances and locate the studio behind
+the glass. The spiral hands over to Crystelle’s portrait. Visitors can
+then take their time with any of the five paintings, zoom in or start an
+email that identifies it. The observations describe visible details.
+Martin reviews the French, photographs and interactions on the preview.
+
+The sticky shortcut keeps `/galerie/#ouverture`. Hours, directions and direct
+contact appear together once, followed by a quiet route for artists and
+the signature. [Contact](contact.md) also explains studio appointments.
 
 ## Visitor question
 
@@ -35,6 +34,8 @@ and shared footer use the same schedule, including Martin’s correction for
 
 ## Evidence
 
+- [Visit arrangements](../operations/current-delivery.md), [shared hours](../../apps/marketing/src/components/Hours.astro) and [contact details](../../apps/marketing/src/data/crystelle.ts).
+- [Room and puzzle sources](../../apps/marketing/src/assets/film/manifest.json), [artwork captions](../../apps/marketing/src/data/galerie.ts) and [Crystelle’s interview](../research/discovery-transcript.md).
 - Discovery mixes visits, buying, objects and styles:
   [runs 4](../research/seo-runs/001-010.md#4-galerie-serp--what-does-broad-local-discovery-include),
   [6](../research/seo-runs/001-010.md#6-galerie-keywords--how-broad-is-the-discovery-vocabulary),
@@ -47,19 +48,16 @@ and shared footer use the same schedule, including Martin’s correction for
 
 ## Constraints
 
-- [Foundation §9](../strategy/foundation.md#9-the-galerie-promise-pre-opening) still
-  applies until #150 revisits it for an open Galerie: no art prices, no event
-  promises, no artist names without consent.
-- Never: a catalogue, ecommerce or investment claims
-  ([§9](../strategy/foundation.md#9-the-galerie-promise-pre-opening), [§10](../strategy/foundation.md#10-proof-bank)).
-- `Galerie` is the category; avoid boutique and catalogue codes
-  ([§11](../strategy/foundation.md#11-voice-and-public-french)). The thesis line is
-  Crystelle's to validate.
-- One quiet « vous êtes artiste ? » route, with no dedicated page.
+- [Foundation §9](../strategy/foundation.md#9-the-galerie-promise-pre-opening) and
+  [§11](../strategy/foundation.md#11-voice-and-public-french) guide the preview.
+  No public prices, catalogue, ecommerce, events or investment claims.
+- The photographs illustrate the selection. Enquiries ask about availability.
+  The preview carries over the spiral’s existing credits without adding names.
 
 ## Open gaps
 
-- **For #150:** the sale selection and why she chose it, how buying works, the
-  welcome in her own words, and which §9 rules still hold after opening.
-- Photography of the finished space; artwork captions and artist consent.
-- The artist enquiry route remains open for #150.
+- [#150](https://github.com/martinmoradi/jukkai/issues/150) stays open for Crystelle’s
+  welcome, why she chose particular works, which are for sale, buying and
+  collection arrangements, and which pre-opening limits still apply.
+- Before promotion, confirm permissions and attribution for the pictured works
+  with Crystelle. A credit in the existing page does not establish consent.
