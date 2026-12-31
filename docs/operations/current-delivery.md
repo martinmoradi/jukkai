@@ -19,10 +19,11 @@ decisions live in GitHub issues.
   interior-architecture side. She accepts older material being shown for now.
 - The Galerie is open but still settling in (Martin, 2026-10-08): artworks are
   installed, Crystelle is starting Saturdays, and full swing is a few weeks away.
-  Martin: the Galerie opens on 2026-10-09. Hours (Martin, 2026-10-12): Galerie
-  Wednesday to Saturday 10h30–12h30 and 14h–18h, other days by appointment; the
-  studio works Monday to Friday. The live site still says it opens in October
-  2026; [#162](https://github.com/martinmoradi/jukkai/issues/162) fixes it on its own.
+  Martin gave 2026-10-09 as opening day and corrected the hours on
+  2026-12-31. The Galerie opens Wednesday 14h–18h and Thursday to Saturday
+  10h30–12h30 and 14h–18h. Other days are by appointment. The studio works
+  Monday to Friday and receives visitors by appointment. The original October
+  announcement was tracked separately in [#162](https://github.com/martinmoradi/jukkai/issues/162).
 - The SEO research is done and was presented to Crystelle on 2026-10-01
   ([package](../working-notes/website/research-presentation-production.md)).
 

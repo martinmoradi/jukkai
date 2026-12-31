@@ -15,7 +15,7 @@
   text-align: center;
   letter-spacing: -0.02em;
 }
-.hours dt {
+.hours > div > dt {
   margin-bottom: 0.24em;
   font:
     400 clamp(50px, min(6.7vw, 10svh), 152px) / 1 voyage,
@@ -41,14 +41,14 @@
 .hours dd {
   margin: 0;
 }
-.hours span {
-  white-space: nowrap;
-}
-.hours p > span:last-child {
-  font-size: 0.72em;
-  color: #bfb9af;
+.hours dl {
+  width: min(96%, 21em);
+  margin-inline: auto;
+  font-size: clamp(16px, 2.2vw, 0.82em);
   letter-spacing: normal;
-  white-space: normal;
+}
+.hours dl > div:last-child {
+  color: #bfb9af;
 }
 .footer address {
   display: flex;
@@ -262,7 +262,7 @@
   .hours {
     font-size: clamp(17px, 2.6vw, 24px);
   }
-  .hours dt {
+  .hours > div > dt {
     font-size: 8vw;
   }
   .footer address span {
@@ -304,7 +304,7 @@
     padding-top: var(--space);
     border-top: 1px solid rgb(248 248 245 / 40%);
   }
-  .hours dt {
+  .hours > div > dt {
     font-size: clamp(40px, min(13.5vw, 6.2svh), 66px);
   }
   .footer address {

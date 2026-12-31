@@ -25,7 +25,8 @@
   grid-column: 2 / 6;
 }
 .invitation {
-  grid-column: 8 / 12;
+  grid-column: 8 / 13;
+  max-width: 425px;
 }
 .invitation h3 {
   margin-bottom: 36px;
@@ -39,6 +40,10 @@
   margin-bottom: 28px;
   font-size: 18px;
   line-height: 1.6;
+}
+.invitation dl {
+  margin-bottom: 36px;
+  font-size: clamp(16px, 1.8vw, 18px);
 }
 .invitation p {
   max-width: 25em;
@@ -65,15 +70,10 @@
   }
   .invitation {
     grid-column: 1;
-    padding-left: 12%;
+    padding-left: min(12%, max(0px, 100% - 330px));
   }
   .invitation h3 {
     margin-bottom: 28px;
-  }
-}
-@media (max-width: 360px) {
-  .invitation {
-    padding-left: 8%;
   }
 }
 .invitation > a + p {

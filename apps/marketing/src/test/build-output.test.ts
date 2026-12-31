@@ -32,6 +32,17 @@ function clean(element: Element) {
   return element.textContent.replace(/\s+/g, ' ').trim();
 }
 
+function expectGalleryHours(container: Element) {
+  const hours = container.querySelector('dl')!;
+  expect(
+    [...hours.children].map((row) => [...row.children].map(clean)),
+  ).toEqual([
+    ['Mercredi', '14 h – 18 h'],
+    ['Du jeudi au samedi', '10 h 30 – 12 h 30', '14 h – 18 h'],
+    ['Les autres jours', 'Sur rendez-vous'],
+  ]);
+}
+
 function expectProjectInvitation(main: Element) {
   const section = main.querySelector('[data-project-invitation]')!;
   expect(clean(section.querySelector('h2')!)).toBe(
@@ -88,8 +99,7 @@ describe('published site', () => {
     expect(introduction.textContent).toContain('poursuit ses projets');
     expect(introduction.textContent).toContain('fondé en 2012');
     const opening = document.querySelector('#ouverture')!;
-    expect(opening.textContent).toContain('Du mercredi au samedi');
-    expect(opening.textContent).toContain('Les autres jours sur rendez-vous');
+    expectGalleryHours(opening);
     expect(
       opening.querySelector('[data-maps-link]')?.getAttribute('href'),
     ).toContain(encodeURIComponent(CRYSTELLE.address.street));
@@ -255,10 +265,7 @@ describe('published site', () => {
       expect(appointments).toContain('Sur rendez-vous');
       expect(appointments).not.toContain('mercredi');
       expect(clean(gallery)).toBe('La Galerie');
-      const visits = clean(gallery.nextElementSibling!);
-      expect(visits).toContain('Du mercredi au samedi');
-      expect(visits).toContain('10 h 30 – 12 h 30 et 14 h – 18 h');
-      expect(visits).toContain('Les autres jours sur rendez-vous');
+      expectGalleryHours(gallery.nextElementSibling!);
       for (const href of [
         'tel:+33662728799',
         'mailto:ct@jukkai.fr',
@@ -281,17 +288,11 @@ describe('published site', () => {
     },
   );
 
-  it.each(['galerie/index.html', 'contact/index.html'])(
-    'publishes the visit hours in %s',
-    async (file) => {
-      const page = new JSDOM(await published(file));
-      const text = page.window.document
-        .querySelector('main')!
-        .textContent.replace(/\s+/g, ' ');
-      expect(text).toContain('10 h 30 – 12 h 30 et 14 h – 18 h');
-      page.window.close();
-    },
-  );
+  it('publishes the visit hours on Contact', async () => {
+    const page = new JSDOM(await published('contact/index.html'));
+    expectGalleryHours(page.window.document.querySelector('main')!);
+    page.window.close();
+  });
 
   it.each(['index.html', 'projets/index.html'])(
     'preserves both studio names in the description of %s during the transition',
