@@ -3,6 +3,7 @@
   color: #fff7e6;
   background: var(--studio-ground);
 }
+.purchase,
 .closeups fieldset {
   min-width: 0;
   max-width: min(1740px, max(1060px, 162svh));
@@ -99,6 +100,11 @@
   letter-spacing: -0.02em;
   text-wrap: pretty;
 }
+.purchase a {
+  text-decoration: underline;
+  text-decoration-color: #fff7e666;
+  text-underline-offset: 0.2em;
+}
 .enquire {
   display: inline-flex;
   gap: 0.55em;
@@ -114,10 +120,36 @@
   flex: none;
   width: 1.1em;
 }
+.purchase a:is(:hover, :focus-visible),
 .enquire:is(:hover, :focus-visible) {
   text-decoration-color: currentColor;
 }
+.purchase {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--chapter-gap);
+  align-items: center;
+  padding-top: var(--chapter-gap);
+  margin-top: var(--chapter-gap);
+  border-top: 1px solid #fff7e649;
+}
+.purchase h3 {
+  font: 300 var(--statement-size) / var(--statement-leading) var(--serif);
+  letter-spacing: var(--statement-tracking);
+  text-wrap: balance;
+}
+.purchase p {
+  max-width: 27em;
+  font-size: var(--reading-size);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
 @media (width <= 800px) {
+  .purchase {
+    grid-template-columns: 1fr;
+    gap: 1em;
+    max-width: 540px;
+  }
   .spread {
     --side: min(100%, 45svh);
     --step: clamp(20px, 3svh, 30px);
@@ -142,6 +174,11 @@
   }
   .spread p {
     font-size: clamp(22px, 5.8vw, 30px);
+  }
+  .purchase a {
+    text-decoration: underline;
+    text-decoration-color: #fff7e666;
+    text-underline-offset: 0.2em;
   }
   .enquire {
     font-size: 15px;

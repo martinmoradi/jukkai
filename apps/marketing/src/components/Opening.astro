@@ -2,56 +2,60 @@
 import { Image } from 'astro:assets';
 
 import rio from '#/assets/magazine/rio-chair.webp';
+import Arrow from '#/components/Arrow.astro';
 import Directions from '#/components/Directions.astro';
 import Hours from '#/components/Hours.astro';
 import VoyageHeading from '#/components/VoyageHeading.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 import styles from '#/styles/landing.module.css';
+
+const { street, postalCode, locality } = CRYSTELLE.address;
 ---
 
-<section
-  class={styles.opening}
-  aria-labelledby='opening-title'
-  data-header-tone='dark'>
-  <div class={styles.openingInner}>
-    <p class:list={['eyebrow', styles.openingLabel]}>Horaires et accès</p>
-    <VoyageHeading
-      id='opening-title'
-      class={styles.openingTitle}
-      align='staggered'
-      lines={['La porte', 'est ouverte.']}
-    />
-    <div class={styles.openingBottom}>
-      <figure class={styles.rio}>
-        <div data-picture-parallax>
-          <Image
-            src={rio}
-            alt='Rio, le petit chien blanc, installé dans un fauteuil de velours noir près de la fenêtre.'
-            widths={[480, 800, 1200, 1400]}
-            sizes='(max-width: 800px) 75vw, 32vw'
-            width={1200}
-            loading='lazy'
-          />
-        </div>
-      </figure>
-      <div class={styles.invitation} id='ouverture'>
-        <h3>
-          On se retrouve
-          <br />à Châteaugiron.
-        </h3>
+<section class={styles.opening} aria-labelledby='opening-title'>
+  <div class={styles.visit}>
+    <figure class={styles.rio} data-picture-parallax>
+      <Image
+        src={rio}
+        alt='Rio, le petit chien blanc, allongé dans un fauteuil de velours noir près de la fenêtre.'
+        widths={[480, 800, 1200, 1400]}
+        sizes='(max-width: 800px) 72vw, min(40vw, 58svh)'
+        width={1200}
+        loading='lazy'
+      />
+      <figcaption>Rio, à l’heure de la sieste.</figcaption>
+    </figure>
+    <div class={styles.invitation} id='ouverture'>
+      <p class='section-label'>Horaires et accès</p>
+      <VoyageHeading
+        id='opening-title'
+        class={styles.title}
+        lines={['La porte', 'est ouverte.']}
+      />
+      <Hours />
+      <div class={styles.address}>
         <address>
-          {CRYSTELLE.address.street}
+          {street}
           <br />
-          {`${CRYSTELLE.address.postalCode} ${CRYSTELLE.address.locality}`}
+          {`${postalCode} ${locality}`}
         </address>
-        <Hours />
-        <Directions />
-        <p>
-          Une œuvre vous plaît&nbsp;?{' '}
-          <a href={`mailto:${CRYSTELLE.email}`}>Écrivez à Crystelle</a> pour en
-          savoir plus.
-        </p>
+        <Directions tone='ink' label='Itinéraire' />
+      </div>
+      <div class={styles.contact}>
+        <a href={`tel:${CRYSTELLE.phoneTel}`}>
+          {CRYSTELLE.phoneDisplay} <Arrow diagonal />
+        </a>
+        <a href={`mailto:${CRYSTELLE.email}`}>
+          {CRYSTELLE.email} <Arrow diagonal />
+        </a>
       </div>
     </div>
   </div>
+  <p class={styles.artist}>
+    Vous êtes artiste&nbsp;?{' '}
+    <a
+      href={`mailto:${CRYSTELLE.email}?subject=${encodeURIComponent('Présenter mon travail à la Galerie')}`}>
+      Présentez votre travail à Crystelle <Arrow diagonal />
+    </a>
+  </p>
 </section>
