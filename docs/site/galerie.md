@@ -1,7 +1,7 @@
 # Galerie
 
 **Status:** dedicated page in review ([#179](https://github.com/martinmoradi/jukkai/pull/179)).
-**URL:** `/galerie/`. **Last reviewed:** 2026-12-19.
+**URL:** `/galerie/`. **Last reviewed:** 2026-12-31.
 
 ## Goal and segment
 
@@ -18,8 +18,9 @@ with [Galerie hours](../../apps/marketing/src/components/Hours.astro) shown
 separately from studio appointments in the [footer study](home-design.md#shared-footer-study).
 Martin wants to revisit the full Galerie experience after the homepage.
 On this page the preview keeps a visit shortcut in the sticky header. It leads
-to hours, the address and directions at `/galerie/#ouverture`. The visit details follow [current delivery](../operations/current-delivery.md) and
-[#162](https://github.com/martinmoradi/jukkai/issues/162).
+to hours, the address and directions at `/galerie/#ouverture`. The Galerie, [Contact](contact.md)
+and shared footer use the same schedule, including Martin’s correction for
+[Wednesday afternoons](../operations/current-delivery.md).
 
 ## Visitor question
 

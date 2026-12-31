@@ -1,9 +1,19 @@
-<p>
-  Du mercredi au samedi
-  <br />
-  <span>10 h 30 – 12 h 30</span> <span>et 14 h – 18 h</span>
-  <br />
-  <span>
-    Les autres jours <span>sur rendez-vous.</span>
-  </span>
-</p>
+---
+import styles from '#/styles/hours.module.css';
+---
+
+<dl class={styles.hours}>
+  <div>
+    <dt>Mercredi</dt>
+    <dd>14&#8239;h – 18&#8239;h</dd>
+  </div>
+  <div>
+    <dt>Du jeudi au samedi</dt>
+    <dd>10&#8239;h&#8239;30 – 12&#8239;h&#8239;30</dd>
+    <dd>14&#8239;h – 18&#8239;h</dd>
+  </div>
+  <div>
+    <dt>Les autres jours</dt>
+    <dd>Sur rendez-vous</dd>
+  </div>
+</dl>
