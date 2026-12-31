@@ -192,6 +192,8 @@ export function animateArtworkSequence(gsap: typeof Gsap) {
         .to(gift, { x: across(-0.95), duration: 0.2, ease: 'power2.in' }, 0.38)
         .to(heading, { autoAlpha: 0, y: -24, duration: 0.2 }, 0.38)
         .to({}, { duration: 0.035 });
+      // The still moments either side of the first word change.
+      preroll.addLabel('home', 0).addLabel('gift', 0.35);
       const drift = mobile ? 8 : 16;
       preroll
         .fromTo(
@@ -322,7 +324,28 @@ export function animateArtworkSequence(gsap: typeof Gsap) {
         )
         .to(invitation, { autoAlpha: 0, duration: 0.03 }, orbitStart + 0.42);
 
+      // Tabbing can reach a photograph outside the clipped stage. Scroll to
+      // its resting position, keeping both images accessible in either order.
+      const revealScene = (event: FocusEvent) => {
+        const link = event.target;
+        if (!(link instanceof HTMLElement) || !link.matches(':focus-visible'))
+          return;
+        const scene = link.closest<HTMLElement>('[data-scene]');
+        if (!scene) return;
+        const bounds = scene.getBoundingClientRect();
+        if (bounds.left >= 0 && bounds.right <= stage.clientWidth) return;
+        const trigger = timeline.scrollTrigger!;
+        const progress =
+          preroll.labels[scene.dataset.scene!] / timeline.duration();
+        window.scrollTo({
+          top: trigger.start + progress * (trigger.end - trigger.start),
+          behavior: 'instant',
+        });
+      };
+      stage.addEventListener('focusin', revealScene);
+
       return () => {
+        stage.removeEventListener('focusin', revealScene);
         sequence.removeAttribute('data-motion');
         ['--scene-height', '--story-height', '--motion-distance'].forEach(
           (property) => sequence.style.removeProperty(property),

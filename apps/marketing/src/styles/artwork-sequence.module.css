@@ -291,9 +291,7 @@
     max-width: 560px;
   }
   .line {
-    max-width: 8em;
-    font-size: clamp(40px, 8vw, 56px);
-    text-wrap: balance;
+    font-size: clamp(32px, 10.6vw, 56px);
   }
   .offer {
     max-width: 30em;

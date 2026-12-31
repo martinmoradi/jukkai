@@ -137,6 +137,11 @@
     order: 3;
     width: 100%;
   }
+  .controls .fit {
+    padding-inline: 8px;
+    margin-left: 0;
+    font-size: 15px;
+  }
   .close {
     gap: 8px;
     min-width: 44px;
