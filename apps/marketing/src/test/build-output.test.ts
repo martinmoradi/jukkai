@@ -258,23 +258,8 @@ describe('published site', () => {
       ).not.toBeNull();
       expect(html).not.toMatch(/octobre 2026|Bientôt, les portes/i);
       const footer = document.querySelector('footer')!;
-      expect(clean(footer.querySelector('a[href="/contact/#appel"]')!)).toBe(
-        'Contact',
-      );
-      const [studio, gallery] = footer.querySelectorAll('dt:not(details dt)');
-      expect(clean(studio)).toBe('Le studio');
-      const appointments = clean(studio.nextElementSibling!);
-      expect(appointments).toContain('Du lundi au vendredi');
-      expect(appointments).toContain('Sur rendez-vous');
-      expect(appointments).not.toContain('mercredi');
-      expect(clean(gallery)).toBe('La Galerie');
-      expectGalleryHours(gallery.nextElementSibling!);
       for (const href of [
-        'tel:+33662728799',
-        'mailto:ct@jukkai.fr',
         CRYSTELLE.instagram.url,
-        '/galerie/#ouverture',
-        '/#architecture',
         '/projets/',
         '/galerie/',
         '#contenu',
@@ -291,9 +276,76 @@ describe('published site', () => {
     },
   );
 
-  it('publishes the visit hours on Contact', async () => {
+  it.each(['index.html', 'projets/index.html', 'galerie/index.html'])(
+    'separates the two schedules and links to both contact paths in the footer of %s',
+    async (file) => {
+      const page = new JSDOM(await published(file));
+      const footer = page.window.document.querySelector('footer')!;
+      const [studio, gallery] = footer.querySelectorAll(
+        ':scope > dl > div > dt',
+      );
+      expect(clean(studio)).toBe('Le studio');
+      const appointments = clean(studio.nextElementSibling!);
+      expect(appointments).toContain('Du lundi au vendredi');
+      expect(appointments).toContain('Sur rendez-vous');
+      expect(appointments).not.toContain('Mercredi');
+      expect(clean(gallery)).toBe('La Galerie');
+      expectGalleryHours(gallery.nextElementSibling!);
+      expect(clean(footer.querySelector('a[href="/contact/#appel"]')!)).toBe(
+        'Contact',
+      );
+      expect(
+        footer.querySelector('address a[href="/contact/#galerie"]'),
+      ).not.toBeNull();
+      for (const href of [
+        'tel:+33662728799',
+        'mailto:ct@jukkai.fr',
+        '/#architecture',
+      ]) {
+        expect(footer.querySelector(`a[href="${href}"]`)).not.toBeNull();
+      }
+      page.window.close();
+    },
+  );
+
+  it('offers a direct first call and email alongside Galerie access on Contact', async () => {
     const page = new JSDOM(await published('contact/index.html'));
-    expectGalleryHours(page.window.document.querySelector('main')!);
+    const document = page.window.document;
+    const studio = document.querySelector('main #appel')!;
+    const gallery = document.querySelector('main #galerie')!;
+    expect(clean(studio.querySelector('h2')!)).toBe('Le studio');
+    expect(clean(studio)).toContain('Du lundi au vendredi');
+    expect(clean(studio)).toContain('Sur rendez-vous');
+    expect(clean(studio)).toContain('Le premier appel est gratuit');
+    expect(clean(studio)).toContain('Nous appeler');
+    expect(clean(studio)).toContain('Nous écrire');
+    expect(
+      clean(studio.querySelector('a[href="tel:+33662728799"]')!),
+    ).toContain(CRYSTELLE.phoneDisplay);
+    expect(
+      clean(studio.querySelector('a[href="mailto:ct@jukkai.fr"]')!),
+    ).toContain(CRYSTELLE.email);
+
+    expect(clean(gallery.querySelector('h2')!)).toBe('La Galerie');
+    expectGalleryHours(gallery);
+    const address = clean(gallery.querySelector('address')!);
+    const directions = gallery.querySelector('[data-maps-link]')!;
+    for (const part of [
+      CRYSTELLE.address.street,
+      CRYSTELLE.address.postalCode,
+      CRYSTELLE.address.locality,
+    ]) {
+      expect(address).toContain(part);
+      for (const attribute of ['href', 'data-apple-maps-url']) {
+        expect(directions.getAttribute(attribute)).toContain(
+          encodeURIComponent(part),
+        );
+      }
+    }
+    expect(document.querySelector('footer > dl, footer address')).toBeNull();
+    expect(clean(document.querySelector('footer details')!)).toContain(
+      'Julie Brichet',
+    );
     page.window.close();
   });
 

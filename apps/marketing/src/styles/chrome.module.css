@@ -7,6 +7,13 @@
   --rim: rgb(29 29 27 / 12%);
   height: var(--header-height);
 }
+/* Keep the short contact page's numbers clear of the fixed navigation. */
+.header:not([data-immersive]) {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ground);
+}
 .header[data-immersive] {
   margin-bottom: calc(-1 * var(--header-height));
 }

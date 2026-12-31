@@ -2,6 +2,11 @@
 import EditorialButton from '#/components/EditorialButton.astro';
 import { CRYSTELLE } from '#/data/crystelle';
 
+interface Props {
+  label?: string;
+  tone?: 'ink' | 'ivory';
+}
+const { tone = 'ivory', label = 'Voir l’itinéraire' } = Astro.props;
 const { street, postalCode, locality } = CRYSTELLE.address;
 const destination = encodeURIComponent(
   `${street}, ${postalCode} ${locality}, France`,
@@ -10,8 +15,8 @@ const destination = encodeURIComponent(
 
 <EditorialButton
   compact
-  tone='ivory'
-  label='Voir l’itinéraire'
+  tone={tone}
+  label={label}
   href={`https://www.google.com/maps/search/?api=1&query=${destination}`}
   data-maps-link
   data-apple-maps-url={`https://maps.apple.com/?q=${destination}`}
