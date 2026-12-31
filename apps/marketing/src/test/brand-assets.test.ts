@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
  */
 describe('committed brand exports', () => {
   it.each(['wordmark', 'seal'])(
-    'preserves the supplied Studio Terrasson %s in the transition',
+    'preserves the supplied Studio Terrasson %s export',
     async (name) => {
       const [source, appCopy] = await Promise.all([
         readFile(`../../brand/source/studio-terrasson/${name}.svg`, 'utf8'),

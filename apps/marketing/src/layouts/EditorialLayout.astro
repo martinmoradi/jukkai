@@ -161,20 +161,14 @@ const structuredData = {
         if (
           !historyVisit &&
           !location.hash &&
-          (currentPath === '/' || currentPath === '/projets')
+          ['/', '/projets', '/galerie'].includes(currentPath)
         ) {
           const root = document.documentElement;
           root.dataset.letterIntro = '';
           window.setTimeout(() => delete root.dataset.letterIntro, 1800);
         }
-        const mode =
-          incoming || internalVisit || historyVisit
-            ? 'reveal'
-            : currentPath === '/galerie' && !location.hash
-              ? 'intro'
-              : '';
-        if (!mode) return;
-        document.documentElement.dataset.pageTransition = mode;
+        if (!incoming && !internalVisit && !historyVisit) return;
+        document.documentElement.dataset.pageTransition = 'reveal';
         // A failed module/image/font must never strand the visitor behind the curtain.
         const watchdog = window.setTimeout(() => {
           if (!document.documentElement.dataset.pageTransition) return;

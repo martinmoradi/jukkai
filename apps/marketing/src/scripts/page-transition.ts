@@ -1,7 +1,6 @@
 import { EDITORIAL_PATHS } from '#/data/editorial-paths';
 
 import { moveProjectPhoto, type ProjectArrival } from './project-transition';
-import { animateStudioTransition } from './studio-transition';
 
 const STORAGE_KEY = 'jukkai:curtain';
 // A deliberate slow start, accelerating all the way offscreen.
@@ -15,9 +14,6 @@ export function initPageTransition() {
   const bands = [
     ...curtain.querySelectorAll<HTMLElement>('[data-curtain-band]'),
   ];
-  const identity = curtain.querySelector<HTMLElement>(
-    '[data-identity-entrance]',
-  )!;
   const content = curtain.querySelector<HTMLElement>(
     '[data-transition-content]',
   )!;
@@ -93,23 +89,18 @@ export function initPageTransition() {
   }
 
   async function reveal() {
-    const intro = root.dataset.pageTransition === 'intro';
     lock();
     const assets = [
       ...document.querySelectorAll<HTMLImageElement>(
-        '[data-hero-frame][data-active] img, [data-identity-entrance] img, [data-curtain-wordmark]',
+        '[data-hero-frame][data-active] img, [data-curtain-wordmark]',
       ),
     ].map((image) => image.decode().catch(() => undefined));
     const ready = Promise.allSettled([document.fonts.ready, ...assets]);
-    // Let the identity tell its story while the first hero image/font decodes.
-    const handover = intro
-      ? Promise.all(animateStudioTransition(identity).map(track))
-      : new Promise((resolve) => setTimeout(resolve, 180));
     await Promise.all([
-      handover,
+      new Promise((resolve) => setTimeout(resolve, 180)),
       Promise.race([
         ready,
-        new Promise((resolve) => setTimeout(resolve, intro ? 3600 : 1200)),
+        new Promise((resolve) => setTimeout(resolve, 1200)),
       ]),
     ]);
     if (!root.dataset.pageTransition) return;
