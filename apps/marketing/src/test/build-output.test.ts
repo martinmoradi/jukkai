@@ -86,21 +86,31 @@ afterAll(async () => {
 });
 
 describe('published site', () => {
-  it('introduces the Galerie while preserving Studio Terrasson continuity', async () => {
+  it('welcomes walk-in visitors and shows the Galerie beside the studio', async () => {
     const page = new JSDOM(await published('galerie/index.html'));
     const document = page.window.document;
     const introduction = document.querySelector('#esprit')!;
-    const introductionText = introduction.textContent?.replace(/\s+/g, ' ');
-    expect(introductionText).toContain(
-      'Depuis trente ans, Crystelle Terrasson imagine des intérieurs.',
+    expect(
+      document.querySelector('[data-film-cue]')?.getAttribute('href'),
+    ).toBe('#esprit');
+    expect(clean(introduction)).toContain(
+      'sans rendez‑vous aux heures d’ouverture',
     );
-    expect(introductionText).toContain(
-      'Aujourd’hui, le Studio Terrasson devient Jukkai.',
+    expect(introduction.querySelector('a[href="#ouverture"]')).not.toBeNull();
+    expect(
+      [...introduction.querySelectorAll('figure img')].map((img) =>
+        img.getAttribute('alt'),
+      ),
+    ).toEqual([
+      expect.stringContaining('verrière'),
+      expect.stringContaining('pièce de puzzle'),
+    ]);
+    expect(
+      document.querySelector('#architecture a')?.getAttribute('href'),
+    ).toBe('/projets/');
+    expect(document.body.textContent).not.toContain(
+      'Studio Terrasson devient Jukkai',
     );
-    expect(introduction.textContent).toContain('architecture');
-    expect(introduction.textContent).toContain('galerie d’art');
-    expect(introduction.textContent).toContain('poursuit ses projets');
-    expect(introduction.textContent).toContain('fondé en 2012');
     const opening = document.querySelector('#ouverture')!;
     expectGalleryHours(opening);
     expect(
@@ -113,9 +123,6 @@ describe('published site', () => {
     expect(
       document.querySelector('[data-art-hero-image]')?.getAttribute('alt'),
     ).toContain('Yoann Bonneville');
-    expect(document.querySelector('#esprit')?.textContent).toContain(
-      'Studio Terrasson',
-    );
     expect(document.querySelector('#architecture')?.textContent).toContain(
       'Laura',
     );

@@ -1,6 +1,6 @@
 .sequence {
   position: relative;
-  background: var(--ivory);
+  background: var(--home-sheet);
 }
 .galleryIntro {
   display: grid;
@@ -17,28 +17,32 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 14px;
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: clamp(14px, 1.1vw, 20px);
+  line-height: 1.35;
 }
 .galleryFigure figcaption svg {
   width: 18px;
   height: 18px;
 }
-.galleryCopy h2 {
-  margin-bottom: 32px;
+.galleryFigure img,
+.scene img {
+  border-radius: var(--photo-radius);
 }
 .line {
+  max-width: 8em;
   font-family: var(--serif);
   font-size: clamp(38px, 4.3vw, 72px);
   font-weight: 300;
   line-height: 1.06;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 .offer {
   max-width: 26em;
   margin-top: 36px;
-  font-size: clamp(18px, 1.4vw, 22px);
-  line-height: 1.6;
+  font-size: var(--reading-size);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 /* Static reading: three lines. Enhanced: "Pour" stays while the last word rolls. */
 .invitationHeading {
@@ -129,31 +133,29 @@
   padding: 32px var(--gutter);
 }
 .storyCopy h2 {
-  margin-bottom: 16px;
-  font-family: var(--display);
-  font-size: clamp(42px, 4.2vw, 68px);
-  font-weight: 400;
-  line-height: 1.03;
-  letter-spacing: -0.04em;
-}
-.profession {
-  margin-bottom: 34px;
-  font-size: 15px;
+  max-width: 7em;
+  margin-bottom: 0.46em;
+  font:
+    400 clamp(58px, min(7vw, 11svh), 145px) / 0.96 voyage,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
 }
 .biography {
-  max-width: 510px;
-  font-size: clamp(17px, 1.3vw, 20px);
-  line-height: 1.65;
+  max-width: 24em;
+  font-size: var(--reading-size);
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 .biography p + p {
-  margin-top: 22px;
+  margin-top: 1em;
 }
-.storyCopy a {
-  gap: 20px;
-  margin-top: 26px;
+.biography a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
-.storyCopy a svg {
-  flex-shrink: 0;
+.biography a:is(:hover, :focus-visible) {
+  color: var(--accent);
 }
 .storyAnchor {
   display: none;
@@ -270,7 +272,7 @@
   min-height: 44px;
   padding: 0 14px;
   font-size: 14px;
-  background: var(--ivory);
+  background: var(--home-sheet);
 }
 .stackCredit a:hover {
   text-decoration: underline;
@@ -302,11 +304,10 @@
   .galleryCopy {
     max-width: 560px;
   }
-  .galleryCopy h2 {
-    margin-bottom: 24px;
-  }
   .line {
+    max-width: 8em;
     font-size: clamp(40px, 8vw, 56px);
+    text-wrap: balance;
   }
   .offer {
     max-width: 30em;
@@ -350,17 +351,8 @@
     padding: 40px var(--gutter) 25px;
   }
   .storyCopy h2 {
-    font-size: 48px;
-  }
-  .storyCopy h2 br {
-    display: none;
-  }
-  .profession {
-    margin-bottom: 28px;
-  }
-  .biography {
-    font-size: 18px;
-    line-height: 1.65;
+    max-width: none;
+    font-size: 10.4vw;
   }
   .sequence[data-motion='ready'] .spiral {
     width: min(70vw, 43svh);

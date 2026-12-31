@@ -1,131 +1,71 @@
-/* A name, an intention, then the person behind it. The whole passage stays in flow. */
 .introduction {
-  position: relative;
-  padding: clamp(88px, 10vw, 180px) var(--gutter) clamp(96px, 11vw, 180px);
-  /* Its own top padding clears the header without leaving a strip of hero above it. */
+  padding: var(--home-section-start) var(--gutter) var(--home-section-gap);
   scroll-margin-top: calc(-1 * var(--anchor-offset));
   background: var(--paper);
 }
-.name {
-  display: flex;
-  gap: 18px;
-  align-items: baseline;
-  margin-bottom: clamp(40px, 4.5vw, 72px);
-  font-size: 14px;
-}
-.name [lang='ja'] {
-  font-family: serif;
-  font-size: 20px;
-  white-space: nowrap;
-}
-.interpretation {
-  margin-left: auto;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-.story {
+.spread {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(16px, 2vw, 32px);
-  align-items: start;
-  max-width: 1600px;
-  margin: clamp(132px, 14vw, 232px) auto 0;
+  /* The two photographs keep their natural ratios and share a baseline. */
+  grid-template-columns: 2.14fr 1fr;
+  gap: var(--block-gap) var(--photo-gap);
+  align-items: center;
+  max-width: 1980px;
+  margin-inline: auto;
 }
-.chapter {
-  grid-column: 2 / -1;
-  margin-bottom: 36px;
-  font-size: 13px;
-  line-height: 1.5;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+.title {
+  --voyage-size: min(9vw, 190px);
+  --voyage-size-mobile: 14vw;
 }
-.lead {
-  grid-column: 2 / 12;
-  font-family: var(--serif);
-  font-size: var(--statement-size);
-  font-weight: 300;
-  line-height: var(--statement-leading);
-  text-indent: 2.4em;
-  letter-spacing: var(--statement-tracking);
+.welcome {
+  max-width: 21em;
+  font-size: var(--reading-size);
+  line-height: 1.4;
   text-wrap: pretty;
 }
-.keepTogether {
-  white-space: nowrap;
+.welcome a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.18em;
 }
-.photograph {
-  grid-row: 3;
-  grid-column: 2 / 7;
-  align-self: end;
-  margin-top: 64px;
+.welcome a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
 }
-.photograph a {
+.spread figure a {
   display: block;
   cursor: zoom-in;
 }
-.photograph img {
+.spread figure img {
   width: 100%;
+  border-radius: var(--photo-radius);
 }
-.continuation {
+.spread figcaption {
   display: flex;
-  flex-direction: column;
-  grid-row: 3;
-  grid-column: 8 / -1;
-  align-self: end;
-  margin-top: 64px;
-}
-.detail {
-  max-width: 30em;
-  padding-top: 0;
-  margin-top: auto;
-  font-size: clamp(18px, 1.4vw, 22px);
-  line-height: 1.6;
+  gap: 1em;
+  align-items: start;
+  justify-content: space-between;
+  padding-top: 0.9em;
+  font-size: clamp(14px, 1.1vw, 20px);
+  line-height: 1.35;
   text-wrap: pretty;
 }
-@media (max-width: 800px) {
-  .introduction {
-    padding-block: 76px 88px;
+.spread svg {
+  flex: none;
+  width: 1.3em;
+}
+@media (width <= 760px) {
+  .spread {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: start;
   }
-  .name {
-    gap: 12px;
-    margin-bottom: 44px;
-    font-size: 12px;
+  .welcome {
+    max-width: 26em;
+    margin-left: 0;
   }
-  .name [lang='ja'] {
-    font-size: 18px;
-  }
-  .interpretation {
-    font-size: 11px;
-    text-align: right;
-    text-wrap: balance;
-  }
-  .story {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    column-gap: 12px;
-    margin-top: 96px;
-  }
-  .chapter {
-    grid-column: 1 / -1;
-    margin-bottom: 28px;
-    font-size: 12px;
-  }
-  .lead {
-    grid-column: 1 / -1;
-    text-indent: 1.6em;
-  }
-
-  .photograph {
-    grid-row: 3;
-    grid-column: 1 / -1;
-    margin-top: 40px;
-  }
-  .continuation {
-    grid-row: 4;
-    grid-column: 1 / -1;
-    margin-top: 40px;
-  }
-  .detail {
-    padding-top: 0;
-    margin-top: 0;
-    font-size: 18px;
+  .puzzle {
+    align-self: end;
+    max-width: 65%;
+    margin-top: 10px;
   }
 }

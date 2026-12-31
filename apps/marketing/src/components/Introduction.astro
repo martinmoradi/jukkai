@@ -1,63 +1,72 @@
 ---
 import { Image } from 'astro:assets';
 
-import ouverture from '#/assets/magazine/ouverture.webp';
+import galerie from '#/assets/film/galerie.webp';
+import puzzle from '#/assets/film/puzzle.webp';
+import Arrow from '#/components/Arrow.astro';
 import VoyageHeading from '#/components/VoyageHeading.astro';
 import styles from '#/styles/introduction.module.css';
 
-const caption = 'Peintures et sculptures réunies pour Jukkai';
+const views = [
+  {
+    key: 'galerie',
+    image: galerie,
+    caption:
+      'La Galerie et, derrière la verrière, le studio d’architecture intérieure.',
+    alt: 'Tableaux sur les murs blancs et bleu nuit, sculptures sur des socles ronds et sur la console devant la verrière.',
+    sizes: '(max-width: 760px) 100vw, min(61vw, 1300px)',
+    widths: [480, 800, 1200, 1600, 2200],
+  },
+  {
+    key: 'puzzle',
+    image: puzzle,
+    caption: 'Vous l’aviez repérée, la pièce de puzzle ?',
+    alt: 'La sculpture en forme de pièce de puzzle, à carreaux rouges, bleus et jaunes, vue de près.',
+    sizes: '(max-width: 760px) 60vw, min(27vw, 570px)',
+    widths: [320, 480, 720, 960, 1200],
+  },
+];
 ---
 
 <section
   class={styles.introduction}
   id='esprit'
-  aria-labelledby='origin-title'
-  data-introduction>
-  <div class={styles.name}>
-    <span>Jukkai</span>
-    <span lang='ja'>述懐</span>
-    <span class={styles.interpretation}>Interprétation éditoriale du nom</span>
-  </div>
-  <VoyageHeading
-    id='origin-title'
-    align='staggered'
-    lines={['Délivrer ce que', 'le cœur gardait.']}
-  />
-  <div class={styles.story}>
-    <p class={styles.chapter}>Un nouveau chapitre</p>
-    <p class={styles.lead}>
-      Depuis trente ans,{' '}
-      <span class={styles.keepTogether}>Crystelle Terrasson</span> imagine des
-      intérieurs. Aujourd’hui,{' '}
-      <span class={styles.keepTogether}>le Studio Terrasson</span>{' '}
-      <span class={styles.keepTogether}>devient Jukkai.</span>
+  tabindex='-1'
+  aria-labelledby='welcome-title'>
+  <div class={styles.spread}>
+    <VoyageHeading
+      id='welcome-title'
+      class={styles.title}
+      lines={['Juste pour voir ?']}
+    />
+    <p class={styles.welcome}>
+      Bien sûr. Même si vous n’avez que cinq minutes, poussez la porte. La
+      galerie d’art se visite sans rendez‑vous{' '}
+      <a href='#ouverture'>aux heures d’ouverture</a>.
     </p>
-    <figure class={styles.photograph}>
-      <a
-        href={ouverture.src}
-        data-picture-parallax
-        data-artwork='introduction-ouverture'
-        data-art-src={ouverture.src}
-        data-art-caption={caption}
-        aria-label={`Explorer les détails : ${caption}`}
-        aria-haspopup='dialog'>
-        <Image
-          src={ouverture}
-          alt='Peintures colorées, grande toile bleue et figurines réunies autour d’un chevalet, près d’une fenêtre.'
-          widths={[480, 800, 1200, 1600]}
-          sizes='(max-width: 800px) calc(100vw - 40px), 40vw'
-          width={1600}
-          loading='lazy'
-        />
-      </a>
-    </figure>
-    <div class={styles.continuation}>
-      <p class={styles.detail}>
-        À Châteaugiron, le studio qu’elle a fondé en 2012 poursuit ses projets
-        d’architecture intérieure. Une galerie d’art le rejoint, née d’une envie
-        de longue date : travailler au contact des artistes et partager les
-        œuvres qui la touchent.
-      </p>
-    </div>
+    {views.map(({ key, image, caption, alt, sizes, widths }) => (
+      <figure class={styles[key]} data-picture-parallax>
+        <a
+          href={image.src}
+          data-artwork={key}
+          data-art-src={image.src}
+          data-art-caption={caption}
+          aria-label={`Agrandir la photo. ${caption}`}
+          aria-haspopup='dialog'>
+          <Image
+            src={image}
+            alt={alt}
+            widths={widths}
+            sizes={sizes}
+            width={widths[3]}
+            loading='lazy'
+          />
+        </a>
+        <figcaption>
+          {caption}
+          <Arrow diagonal />
+        </figcaption>
+      </figure>
+    ))}
   </div>
 </section>
