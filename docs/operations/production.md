@@ -1,8 +1,8 @@
 # Production delivery
 
-**Status:** first production release live; Martin verified the contact card on real phones ([#102](https://github.com/martinmoradi/jukkai/issues/102), closed 2026-10-07).
+**The full Jukkai site is live** on [jukkai.fr](https://jukkai.fr/).
 **Owns:** Cloudflare Pages settings, promotion procedure and release evidence.
-**Last reviewed:** 2026-09-15, live Pages deployment, domains, fonts, analytics and Android report.
+**Last reviewed:** 2026-12-31, production promotion and live checks.
 **Revisit when:** deployment settings, branch protections, domains or analytics change.
 
 ## Release contract
@@ -10,7 +10,8 @@
 Follow [ADR-0001](../adr/0001-manual-production-promotion.md). Changes reach `main`
 through PRs. A supervised promotion moves `production` to an explicitly verified
 commit already on `main`; it does not merge a separate production code history.
-The magazine edition has `/`, `/contact/` and `/contact/crystelle/`.
+The site includes the homepage, `/projets/` and 13 project pages, `/galerie/`,
+`/contact/` and `/contact/crystelle/`.
 The permanent printed `/c/crystelle` pointer redirects to the Contact Card Page.
 
 ## Cloudflare settings
@@ -81,6 +82,39 @@ back to.
 
 Do not change Studio Terrasson, mail, tunnel services or Business Profile settings
 as a side effect of publishing the magazine website.
+
+## Full site release on 2026-12-31
+
+Martin authorized a fast-forward of `production` to
+[`621d1bce9c298d89d00cf91816f506b4e6905f16`](https://github.com/martinmoradi/jukkai/commit/621d1bce9c298d89d00cf91816f506b4e6905f16)
+on `main`. Cloudflare reported success at 17:41:01 UTC.
+
+| Environment                                       | Pages deployment                                                             | Commit    |
+| ------------------------------------------------- | ---------------------------------------------------------------------------- | --------- |
+| [Production](https://jukkai.fr/)                  | [`53188ec3-3daf-4e60-87ef-0a64f0ccb5b8`](https://53188ec3.jukkai.pages.dev/) | `621d1bc` |
+| [Integration preview](https://preview.jukkai.fr/) | [`5149c5f5-2361-43f9-b665-a99d3a11bbec`](https://5149c5f5.jukkai.pages.dev/) | `621d1bc` |
+| Previous production for rollback                  | [`2b331bbf-d178-4ed0-8a0c-b386e35641fc`](https://2b331bbf.jukkai.pages.dev/) | `5ec5748` |
+
+- `bun run check` passed with 10 script tests and 119 marketing tests. Real
+  font prefetch, the generated font check and the 18-page build passed.
+- All 18 pages passed checks on preview and production. The 17 public URLs
+  have HTTPS apex canonicals and appear in the sitemap. The contact card
+  remains `noindex`. HTTP and www redirects preserved the path and query.
+- The homepage, Galerie, project index, contact and card matched the production
+  deployment by title, stylesheets, scripts, images, sections and beacon.
+  The font manifest and a sampled WOFF2 matched the local build.
+- The printed route returned 302 to the card. The downloaded vCard matched
+  the build byte for byte with `text/vcard; charset=utf-8`. Browser checks
+  covered phone and email links, including the five Galerie enquiry subjects.
+- Chromium checks at 390 × 844 and 1440 × 900 showed same-origin fonts and
+  no failed requested images. Each sampled production page loaded one beacon
+  and received HTTP 204 for its measurement. Preview had no beacon and returned
+  `X-Robots-Tag: noindex`.
+
+The Cloudflare check on GitHub confirmed deployment. Dashboard access required
+renewed authentication, so the detailed Pages logs and Web Analytics reports
+remain unverified for this release. These checks did not include a new physical
+QR scan or a native contact import.
 
 ## First release evidence
 
